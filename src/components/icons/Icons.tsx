@@ -1,0 +1,104 @@
+import type { SVGProps } from "react";
+
+/** Ícones próprios DT Eyewear — traço fino 1.5, cantos retos. */
+type P = SVGProps<SVGSVGElement> & { size?: number };
+
+function Svg({ size = 20, children, ...rest }: P) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="square"
+      strokeLinejoin="miter"
+      aria-hidden="true"
+      focusable="false"
+      {...rest}
+    >
+      {children}
+    </svg>
+  );
+}
+
+export const IconSearch = (p: P) => (
+  <Svg {...p}><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></Svg>
+);
+export const IconUser = (p: P) => (
+  <Svg {...p}><circle cx="12" cy="8" r="4" /><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" /></Svg>
+);
+export const IconHeart = ({ filled, ...p }: P & { filled?: boolean }) => (
+  <Svg {...p} strokeLinecap="round" strokeLinejoin="round">
+    <path
+      d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"
+      fill={filled ? "currentColor" : "none"}
+    />
+  </Svg>
+);
+export const IconBag = (p: P) => (
+  <Svg {...p}><path d="M5 8h14l-1 13H6L5 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></Svg>
+);
+export const IconMenu = (p: P) => (
+  <Svg {...p}><path d="M3 8h18M3 16h12" /></Svg>
+);
+export const IconClose = (p: P) => (
+  <Svg {...p}><path d="M5 5l14 14M19 5 5 19" /></Svg>
+);
+export const IconArrowRight = (p: P) => (
+  <Svg {...p}><path d="M4 12h15M14 7l5 5-5 5" /></Svg>
+);
+export const IconArrowLeft = (p: P) => (
+  <Svg {...p}><path d="M20 12H5M10 7l-5 5 5 5" /></Svg>
+);
+export const IconArrowUpRight = (p: P) => (
+  <Svg {...p}><path d="M7 17 17 7M8 7h9v9" /></Svg>
+);
+export const IconPlay = (p: P) => (
+  <Svg {...p}><path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor" stroke="none" /></Svg>
+);
+export const IconPause = (p: P) => (
+  <Svg {...p}><path d="M8 5h2.5v14H8zM13.5 5H16v14h-2.5z" fill="currentColor" stroke="none" /></Svg>
+);
+export const IconPlus = (p: P) => (
+  <Svg {...p}><path d="M12 5v14M5 12h14" /></Svg>
+);
+export const IconMinus = (p: P) => (
+  <Svg {...p}><path d="M5 12h14" /></Svg>
+);
+export const IconChevronDown = (p: P) => (
+  <Svg {...p}><path d="m6 9 6 6 6-6" /></Svg>
+);
+export const IconCheck = (p: P) => (
+  <Svg {...p}><path d="m5 12.5 4.5 4.5L19 7.5" /></Svg>
+);
+export const IconSliders = (p: P) => (
+  <Svg {...p}><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></Svg>
+);
+export const IconSun = (p: P) => (
+  <Svg {...p} strokeLinecap="round">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
+  </Svg>
+);
+export const IconShade = (p: P) => (
+  <Svg {...p} strokeLinecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 8a4 4 0 0 0 0 8" fill="currentColor" /></Svg>
+);
+export const IconDrag = (p: P) => (
+  <Svg {...p}><path d="M8 8 4 12l4 4M16 8l4 4-4 4M4 12h16" /></Svg>
+);
+export const IconLock = (p: P) => (
+  <Svg {...p}><rect x="5" y="10.5" width="14" height="10" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></Svg>
+);
+export const IconTrash = (p: P) => (
+  <Svg {...p}><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" /></Svg>
+);
+export const IconGlasses = (p: P) => (
+  <Svg {...p} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M2 10.5h1.2M20.8 10.5H22" />
+    <rect x="3" y="8.5" width="7.5" height="6.5" rx="2.6" />
+    <rect x="13.5" y="8.5" width="7.5" height="6.5" rx="2.6" />
+    <path d="M10.5 10.5c.9-.8 2.1-.8 3 0" />
+  </Svg>
+);

@@ -1,0 +1,162 @@
+# DT Eyewear — Análise dos materiais e plano de implementação (Fase 1)
+
+Este documento registra a análise feita **antes** do desenvolvimento: estado do projeto,
+materiais enviados, prints de referência, benchmark internacional e as decisões de
+design e arquitetura tomadas a partir deles.
+
+---
+
+## 1. Estado do projeto
+
+- O repositório `LOJA_DT` estava **vazio** (sem commits, sem código, sem banco, sem
+  autenticação, sem carrinho e sem checkout). Não havia funcionalidades a preservar
+  nem integrações existentes de pagamento.
+- Decisão: criar o projeto do zero com **Next.js 16 (App Router) + TypeScript +
+  Tailwind CSS 4**, **Motion** (única biblioteca de animação) e **Zustand** (estado de
+  carrinho e favoritos, persistido no navegador). Next.js foi escolhido porque a fase 2
+  (produtos, pagamento, frete) exigirá rotas de servidor/API, renderização estática para
+  SEO e otimização de imagens nativa.
+
+---
+
+## 2. Materiais enviados (preservados em `assets-originais/`)
+
+### 2.1 `Referencias girando.zip` — 6 vídeos (1280×720, 24 fps, 15 s, com áudio)
+
+| Vídeo original | Modelo apresentado | Ângulos e detalhes | Uso no site |
+|---|---|---|---|
+| `15.50.42` | ICON — acetato havana rajado, formato gatinho/quadrado (logo "Icon." na haste) | Flutuando de frente → 3/4 → close no logo da haste | **Primeira dobra** (abre a exposição: elegante, neutro, ótimo em tela grande) |
+| `17.25.40` | Bicolor preto + cristal, hastes tartaruga | Frente flutuando com rotação contínua, quase sem cortes | **Primeira dobra** (contraste preto/branco alinhado à paleta) |
+| `16.03.06` | Solar tartaruga octogonal com medalhão dourado, lente degradê marrom | Frente, dobradiça, medalhão em macro, luz de janela | **Primeira dobra** (o mais "campanha" dos seis) |
+| `15.57.38` | ICON — bicolor laranja + tartaruga ("ITALY DESIGN / CE" na haste interna) | Frente, 3/4, close no logo, dobradiça metálica | **Primeira dobra** (ponto de cor) |
+| `16.08.07` | Bordô com pingente de coração dourado na haste metálica | 3/4, canto da lente, pingente em macro, ponteira | **Interlúdio "Em movimento"** (storytelling de detalhe) |
+| `15.00.53` | Solar gatinho rosa com hastes lilás (estilo infantil/teen) | 3/4, canto com rebite, ponteiras, perfil | **Interlúdio "Em movimento"** |
+
+Nenhum vídeo foi descartado. Os nomes das peças **não foram inventados**: quando a marca
+aparece no próprio vídeo (ICON), ela é citada; nos demais, a legenda descreve apenas o
+que é visível (cor, acabamento). Os rótulos ficam em `src/data/media.ts` para ajuste.
+
+### 2.2 `Monocromaatica.zip` — 3 vídeos
+
+| Vídeo original | Conteúdo | Experiência |
+|---|---|---|
+| `17.00.44` (15 s) | Armação sem aro, hastes creme com emblema. **Entre 2,42 s e 3,92 s a câmera fica parada e as lentes passam do bege claro ao escuro quando a luz do sol entra na cena.** Depois: closes do emblema, haste texturizada e ponteiras. | **Opção 1 — Tecnologia das lentes**: os 37 quadros reais da transição viram um controle interativo "Sem sol ↔ Sob o sol" (reversível, em canvas). O filme completo também pode ser assistido. |
+| `16.24.54` (10,8 s) | Armação dourada geométrica sem aro, lentes cinza: lente sem aro, haste com textura geométrica, fixação da lente e ponte, placa pentagonal em relevo, ponteira, vista completa | **Opção 2 — Qualidade e construção** (peça A, com capítulos navegáveis) |
+| `16.56.20` (6,4 s) | Armação sem aro com hastes marrons e emblema metálico: ponte e plaquetas, emblema na dobradiça, ponteiras, vista completa | **Opção 2 — Qualidade e construção** (peça B, com capítulos navegáveis) |
+
+Os textos descrevem apenas o que os vídeos mostram (mudança de tonalidade com o sol,
+detalhes visíveis). Nenhuma porcentagem, proteção UV ou especificação técnica foi criada.
+
+### 2.3 `Fotos cantinho de peças.zip` — 33 fotos, 17 marcas
+
+Todas as 17 marcas têm foto (VDT TEENS tem apenas uma versão). Fundos uniformes
+(#F0F0F0 ou branco). Para cada marca foi escolhida a foto e o recorte que mostram o
+detalhe mais característico — o recorte é só um corte 4:5, sem redesenho ou distorção.
+O fundo foi normalizado para #F0F0F0 com um ganho linear único (só altera as 3 fotos de
+fundo branco, em ~6%). Configuração reproduzível: `scripts/recortes-marcas.json`.
+
+| Marca | Foto usada no recorte | Detalhe valorizado | Foto inteira (página da marca) |
+|---|---|---|---|
+| DT EYEWEAR | DT EYEWEAR2.0 | Rebite em diamante + logo "DT" na haste | DT EYEWEAR |
+| VDT | VDT | Dobradiça metálica + haste bordô | VDT2.0 |
+| ICON | ICON2 | Haste trançada metálica + logo Icon | ICON |
+| VDT GOLD | VDT GOLD2 | Browline preto + haste com frisos vermelhos | VDT GOLD1 |
+| ICON CLIPON | ICON CLIPON2 | Clip solar sobre a armação + placa rosa "Icon" | ICON CLIPON1 |
+| VDT GOLD CLIPON | VDT GOLD CLIPON2 | Clip com gravação "VdT GOLD" + dobradiça | VDT GOLD CLIPON1 |
+| BEE | BEE2 | Logo "Bee" na haste com textura | BEE1 |
+| VDT KIDS | VDT KIDS2 | Ponteira de silicone rosa | VDT KIDS1 |
+| MAIARA E MAIARISA | MAIARA E MAIARISA1 | Canto com fio bordô no aro superior | MAIARA E MAIARISA2 |
+| RIO | RIO2 | Barras douradas + logo "Rio" | RIO1 |
+| VDT SOLAR | VDT SOLAR2 | Ornamento dourado/cravejado da haste | VDT SOLAR1 |
+| VDT+ | VDT+1 | Rebites duplos + adesivo "+2.00" | VDT+2 |
+| VDT KIDS SOLAR | VDT KIDS SOLAR2 | Emblema redondo da haste | VDT KIDS SOLAR1 |
+| DTRACK | DTRACK2 | Lente espelhada azul + logo DTRACK | DTRACK1 |
+| VDT TEENS | VDT TEENS2 | Dobradiça metálica fina | VDT TEENS2 |
+| VDT TITANIO | VDT TITANIO2 | Frente tartaruga + haste metálica | VDT TITANIO1 |
+| ÓCULOS DE SEGURANÇA | OCULOS DE SEGURANÇA2 | Protetor lateral transparente + haste | OCULOS DE SEGURANÇA1 |
+
+Observação: DTRACK, MAIARA E MAIARISA e RIO vieram em 1080 px (as demais em 2000 px),
+então seus recortes têm menos resolução nativa. Fotos maiores dessas marcas melhoram o
+resultado sem mudar código (basta rodar `npm run media:marcas`).
+
+### 2.4 Tina — `Tina - Essencia.webp`
+
+Personagem 3D (loira, rabo de cavalo) apresentando outro produto do ecossistema (spray
+"Essências"). Usada apenas como **referência de identidade da modelo**: aparece na
+seção de lançamentos como apresentação ("Conheça a Tina"), com legenda deixando claro
+que é uma imagem de referência. Ela **não** é exibida como se usasse os lançamentos.
+
+### 2.5 Logo DT LOG
+
+Wordmark geométrico pesado com o "sorriso" em pincel. A assinatura DT Eyewear foi
+derivada dele (mesmo peso geométrico, sorriso em vermelho).
+
+---
+
+## 3. Prints de referência
+
+| Print | O que demonstra | Onde é aplicado |
+|---|---|---|
+| 1. Gentle Monster (primeira dobra) | Produto gigante flutuando em fundo claro, navegação mínima, nome do produto + CTA centralizados embaixo | Primeira dobra: vídeo ocupa o palco, UI mínima por cima, título e CTA embaixo |
+| 2. Gentle Monster (Explore the Tech) | Imagem grande arredondada à esquerda; à direita título, seletor em pílula e texto curto | Seção Monocromática: mídia à esquerda, seletor de **duas** opções à direita |
+| 3. Warby Parker (Shop by color) | Recortes de cantinhos das armações, rótulo em pílula branca, setas no canto, fundo contínuo | Vitrine "Compre por marca" com as 17 marcas |
+| 4. Warby Parker (recém-chegados) | Cards com foto, nome, preço, cores; favorito e "Experimentar"; ao passar o mouse aparece a pessoa usando o produto | Vitrine de lançamentos com troca para a Tina usando o mesmo óculos |
+
+---
+
+## 4. Benchmark → decisões concretas
+
+| Pergunta | Observação nas referências | Decisão para a DT Eyewear |
+|---|---|---|
+| 1. Primeira dobra | GM: um produto, enorme, sem ruído. Apple: produto protagonista | Vídeo real em tela cheia (desktop) ou faixa ampliada (mobile); título curto e um CTA principal |
+| 2. Vídeo e animação | Nike: vídeo como campanha. Apple: animação guiada pela rolagem | Rolagem encolhe o palco do hero (escala + cantos), interlúdio em vídeo com parallax |
+| 3. Catálogos grandes | Ray-Ban: filtros laterais, ordenação, contagem de resultados | Catálogo com filtros reais por marca/categoria/cor/preço/disponibilidade, busca e ordenação refletidas na URL |
+| 4. Marcas e coleções | Warby: navegação visual por recortes | Vitrine horizontal de 17 recortes, setas, arraste e barra de progresso |
+| 5. Hover e transições | Warby: produto → pessoa usando. GM: transições suaves | Hover troca para Tina (toque no mobile); zoom suave nos recortes |
+| 6. Página de produto | Ray-Ban/Oakley: galeria grande, cores, detalhes técnicos em blocos | Galeria + seletor de cor + blocos "Armação" e "Lentes" exibidos apenas quando houver dado |
+| 7. Escolha de cor/modelo | Warby: bolinhas de cor no card | Swatches no card e na página do produto |
+| 8. Sofisticação × compra | Aesop: editorial com respiro; Ray-Ban: compra direta | Tipografia editorial, mas CTA de compra sempre visível |
+| 9. Mobile | Todas: menus em tela cheia, vitrines com rolagem lateral | Menu em tela cheia, vitrines com snap, carrinho em gaveta de altura total |
+| 10. Confiança | Oakley/Apple: características explicadas | Seções explicativas usam só informação comprovada pelos materiais |
+
+---
+
+## 5. Direção de arte
+
+- **Paleta**: preto `#0B0B0C`, branco `#FFFFFF`, cinzas `#F0F0F0 / #D4D4D2 / #8A8A87 / #3A3A38`,
+  vermelho `#E3141B` (somente destaques, progresso, estados ativos e foco).
+- **Ritmo de fundos**: hero (estúdio cinza) → Monocromática (branco) → Marcas (#F0F0F0)
+  → Em movimento (preto) → Lançamentos (branco) → Categorias (#F0F0F0) → Rodapé (preto).
+- **Tipografia**: Archivo variável (eixos de largura e peso) — títulos expandidos, rótulos
+  condensados em caixa alta; Instrument Serif itálico para acentos editoriais.
+- **Movimento**: curvas `expo-out`, revelações de 0,8–1,2 s, microinterações de 200–300 ms,
+  respeito total a `prefers-reduced-motion` (vídeos não iniciam sozinhos e animações de
+  transformação são desligadas).
+
+---
+
+## 6. Arquitetura
+
+```
+assets-originais/        materiais originais, intocados
+public/media/            versões otimizadas (vídeos sem áudio, pôsteres, recortes)
+scripts/                 geração reproduzível das mídias
+src/app/                 rotas (home, armacoes, produto/[slug], marcas, marcas/[slug],
+                         lancamentos, colecao-monocromatica, favoritos, checkout, conta)
+src/components/          brand, layout, home, catalog, product, checkout, ui, media
+src/data/                marcas, mídia, lançamentos, categorias, cores, produtos (JSON)
+src/lib/                 catálogo (filtros/ordenação/busca), validação, formatação
+src/store/               carrinho, favoritos e estado de interface
+```
+
+### Preparação para a fase 2 (produtos)
+
+- `src/data/catalog/products.json` começa **vazio**. Cada produto aceita: nome, código,
+  marca, preço, fotos, cores, descrição, características, disponibilidade, estoque e
+  variações (ver `src/types/catalog.ts`). O carregamento valida cada item.
+- Lançamentos: `src/data/launches.ts` define os espaços; cada um recebe o `slug` do
+  produto e a foto da Tina com **o mesmo óculos** (`public/media/tina/`).
+- Pagamento, frete, pedidos e autenticação: estrutura de interface pronta, **sem
+  simulação**. Botões que dependem dessas integrações ficam desativados e explicam o motivo.
+- Itens de demonstração (catálogo e página de produto) são opcionais, sinalizados como
+  "Demonstração", sem preço e sem fotos de óculos, apenas para visualizar a estrutura.

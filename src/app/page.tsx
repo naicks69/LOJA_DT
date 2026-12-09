@@ -1,0 +1,75 @@
+import { Hero } from "@/components/home/Hero";
+import { MonochromeSection } from "@/components/home/MonochromeSection";
+import { BrandRail } from "@/components/home/BrandRail";
+import { MotionInterlude } from "@/components/home/MotionInterlude";
+import { LaunchShowcase } from "@/components/home/LaunchShowcase";
+import { CategoryIndex } from "@/components/home/CategoryIndex";
+import { Reveal, RevealWords } from "@/components/ui/Reveal";
+import { ButtonLink } from "@/components/ui/Button";
+import { Smile } from "@/components/brand/Logo";
+import { brands } from "@/data/brands";
+import { SITE } from "@/lib/site";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE.url}/#org`,
+      name: "DT Eyewear",
+      url: SITE.url,
+      logo: `${SITE.url}/icon.svg`,
+      brand: brands.map((b) => ({ "@type": "Brand", name: b.name })),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#site`,
+      url: SITE.url,
+      name: "DT Eyewear",
+      inLanguage: "pt-BR",
+      publisher: { "@id": `${SITE.url}/#org` },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${SITE.url}/armacoes?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+  ],
+};
+
+/** Ordem da experiência: impacto → tecnologia → marcas → lançamentos → catálogo → compra. */
+export default function HomePage() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <Hero />
+      <MonochromeSection />
+      <BrandRail />
+      <MotionInterlude />
+      <LaunchShowcase />
+      <CategoryIndex />
+
+      <section aria-labelledby="final-title" className="relative overflow-hidden bg-mist py-24 md:py-32">
+        <div className="container-dt flex flex-col items-center text-center">
+          <Reveal>
+            <Smile className="h-6 w-16 text-signal" />
+          </Reveal>
+          <RevealWords
+            id="final-title"
+            text="Encontre a armação que é a sua cara."
+            accent={["sua", "cara"]}
+            className="stretch-semi mt-8 max-w-[16ch] text-[clamp(2.4rem,6.4vw,6rem)] font-[600] leading-[0.94] tracking-[-0.045em]"
+          />
+          <Reveal delay={0.2} className="mt-10 flex flex-wrap justify-center gap-3">
+            <ButtonLink href="/armacoes" size="lg">
+              Explorar o catálogo
+            </ButtonLink>
+            <ButtonLink href="/marcas" variant="outline" size="lg">
+              Conhecer as marcas
+            </ButtonLink>
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
+}

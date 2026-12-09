@@ -1,0 +1,122 @@
+/**
+ * Configuração das mídias reais usadas nas experiências da página inicial.
+ * Arquivos gerados por scripts/processar-videos.sh a partir de assets-originais/.
+ * Os rótulos descrevem apenas o que aparece nos vídeos (cor, acabamento, detalhe);
+ * a marca só é citada quando está visível na própria peça.
+ */
+
+export interface ReelItem {
+  id: string;
+  /** Nome curto exibido no índice da exposição. */
+  label: string;
+  /** Marca visível no vídeo (quando houver). */
+  brand?: string;
+  /** Detalhe visível usado como legenda. */
+  detail: string;
+  src: string;
+  srcMobile: string;
+  poster: string;
+  posterMobile: string;
+  /** Cor de fundo do estúdio no vídeo (para a composição flutuante). */
+  stage: string;
+  /** Arquivo original preservado. */
+  original: string;
+}
+
+const v = (slug: string) => ({
+  src: `/media/apresentacao/${slug}.mp4`,
+  srcMobile: `/media/apresentacao/${slug}-mobile.mp4`,
+  poster: `/media/apresentacao/${slug}-poster.webp`,
+  posterMobile: `/media/apresentacao/${slug}-poster-mobile.webp`,
+});
+
+/** Primeira dobra — exposição cinematográfica (ordem de exibição). */
+export const heroReel: ReelItem[] = [
+  { id: "icon-havana", label: "Havana rajado", brand: "ICON", detail: "Acetato rajado com logo na haste", stage: "#cccabe", original: "WhatsApp Video 2026-12-08 at 15.50.42.mp4", ...v("icon-havana-rajado") },
+  { id: "preto-cristal", label: "Preto e cristal", detail: "Frente bicolor com hastes tartaruga", stage: "#c6c7c6", original: "WhatsApp Video 2026-12-08 at 17.25.40.mp4", ...v("preto-cristal-bicolor") },
+  { id: "tartaruga-medalhao", label: "Tartaruga e medalhão", detail: "Solar octogonal com medalhão dourado", stage: "#d9d8d2", original: "WhatsApp Video 2026-12-08 at 16.03.06.mp4", ...v("solar-tartaruga-medalhao") },
+  { id: "icon-laranja", label: "Laranja e tartaruga", brand: "ICON", detail: "Bicolor com dobradiça metálica", stage: "#cdccc6", original: "WhatsApp Video 2026-12-08 at 15.57.38.mp4", ...v("icon-laranja-tartaruga") },
+];
+
+/** Interlúdio "Em movimento" — storytelling com os outros dois vídeos. */
+export const interludeReel: ReelItem[] = [
+  { id: "bordo-coracao", label: "Bordô e pingente", detail: "Pingente de coração dourado na haste", stage: "#c9c8be", original: "WhatsApp Video 2026-12-08 at 16.08.07.mp4", ...v("bordo-pingente-coracao") },
+  { id: "rosa-lilas", label: "Rosa e lilás", detail: "Solar gatinho com hastes lilás", stage: "#d1d1cb", original: "WhatsApp Video 2026-12-08 at 15.00.53.mp4", ...v("gatinho-rosa-lilas") },
+];
+
+/* ───────────── Coleção Monocromática ───────────── */
+
+export const lensExperience = {
+  /** 37 quadros reais (2,40 s → 3,92 s do vídeo 17.00.44): lente clara → escura. */
+  frameCount: 37,
+  frame: (i: number) => `/media/monocromatica/lentes-sequencia/${String(i).padStart(2, "0")}.webp`,
+  before: "/media/monocromatica/lentes-antes.webp",
+  after: "/media/monocromatica/lentes-depois.webp",
+  film: {
+    src: "/media/monocromatica/lentes-filme.mp4",
+    srcMobile: "/media/monocromatica/lentes-filme-mobile.mp4",
+    poster: "/media/monocromatica/lentes-filme-poster.webp",
+  },
+  original: "WhatsApp Video 2026-12-08 at 17.00.44.mp4",
+};
+
+export interface Chapter {
+  label: string;
+  /** Início do trecho, em segundos. */
+  at: number;
+}
+
+export interface ConstructionPiece {
+  id: string;
+  label: string;
+  src: string;
+  srcMobile: string;
+  poster: string;
+  duration: number;
+  chapters: Chapter[];
+  original: string;
+}
+
+/** Capítulos marcados assistindo aos vídeos quadro a quadro. */
+export const constructionPieces: ConstructionPiece[] = [
+  {
+    id: "dourada",
+    label: "Dourada geométrica",
+    src: "/media/monocromatica/construcao-dourado-geometrico.mp4",
+    srcMobile: "/media/monocromatica/construcao-dourado-geometrico-mobile.mp4",
+    poster: "/media/monocromatica/construcao-dourado-geometrico-poster.webp",
+    duration: 10.79,
+    original: "WhatsApp Video 2026-12-08 at 16.24.54.mp4",
+    chapters: [
+      { label: "Lente sem aro", at: 0 },
+      { label: "Haste com textura geométrica", at: 1.6 },
+      { label: "Fixação da lente e ponte", at: 3.9 },
+      { label: "Placa pentagonal em relevo", at: 5.9 },
+      { label: "Haste e ponteira", at: 8.0 },
+      { label: "Vista completa", at: 9.4 },
+    ],
+  },
+  {
+    id: "emblema",
+    label: "Marrom com emblema",
+    src: "/media/monocromatica/construcao-marrom-emblema.mp4",
+    srcMobile: "/media/monocromatica/construcao-marrom-emblema-mobile.mp4",
+    poster: "/media/monocromatica/construcao-marrom-emblema-poster.webp",
+    duration: 6.42,
+    original: "WhatsApp Video 2026-12-08 at 16.56.20.mp4",
+    chapters: [
+      { label: "Vista flutuante", at: 0 },
+      { label: "Ponte e plaquetas", at: 0.65 },
+      { label: "Emblema metálico na dobradiça", at: 2.35 },
+      { label: "Ponteiras", at: 4.45 },
+      { label: "Vista completa", at: 5.15 },
+    ],
+  },
+];
+
+export const tinaReference = {
+  src: "/media/tina/tina-referencia.webp",
+  width: 1023,
+  height: 1537,
+  original: "Tina - Essencia.webp",
+};

@@ -1,0 +1,55 @@
+# DT Eyewear — e-commerce (fase 1: estrutura)
+
+Loja da DT Eyewear (DT Log): home cinematográfica, Coleção Monocromática, as 17
+marcas, vitrine de lançamentos com a Tina, catálogo com filtros, página de produto,
+sacola, checkout, busca, favoritos e conta.
+
+A análise dos materiais e as decisões de design estão em
+[`docs/ANALISE-E-PLANO.md`](docs/ANALISE-E-PLANO.md).
+
+## Rodar
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+npm run lint       # verificação de tipos
+npm test           # testes (catálogo, filtros, sacola, máscaras)
+```
+
+Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion, Zustand.
+
+## Estrutura
+
+| Caminho | Conteúdo |
+|---|---|
+| `assets-originais/` | Materiais enviados, **intocados** |
+| `public/media/` | Versões otimizadas para web (geradas pelos scripts) |
+| `scripts/` | `processar-videos.sh` (vídeos) e `recortar-marcas.py` (recortes das marcas) |
+| `src/app/` | Páginas |
+| `src/components/` | Interface (home, catálogo, produto, checkout, layout, ui) |
+| `src/data/` | Marcas, categorias, mídias, lançamentos, itens de demonstração |
+| `src/data/catalog/products.json` | Catálogo real — **vazio até a fase 2** |
+| `src/lib/` | Regras de catálogo, filtros, URL, sacola, validações |
+
+## Fase 2 — cadastrar produtos
+
+1. Fotos dos produtos em `public/media/produtos/` (ou URLs de CDN liberadas em `next.config.ts`).
+2. Produtos em `src/data/catalog/products.json` seguindo `Product` em
+   `src/types/catalog.ts`. Itens inválidos são ignorados com aviso no build.
+3. Lançamentos: em `src/data/launches.ts`, informe o `productSlug` e a foto da Tina
+   usando **exatamente aquele óculos** (`public/media/tina/`). Sem foto, o card mostra
+   "fotografia em produção" — nunca outra imagem no lugar.
+4. Coleção Monocromática: produtos com `"collection": "monocromatica"` aparecem na página da coleção.
+
+## O que ainda não está ativo (e não é simulado)
+
+- **Pagamento, frete e pedidos**: o checkout valida contato e endereço, mas o botão
+  "Finalizar pedido" fica desativado. Nenhum dado é enviado.
+- **Login de clientes**: formulário valida os campos; criação de conta desativada.
+- **Itens de demonstração**: aparecem só com "Visualizar estrutura" no catálogo
+  (`/armacoes?demonstracao=1`), sem foto, preço ou estoque, e não seguem para pagamento.
+
+## Variáveis de ambiente
+
+- `NEXT_PUBLIC_SITE_URL` — URL pública (canonical, sitemap, dados estruturados).

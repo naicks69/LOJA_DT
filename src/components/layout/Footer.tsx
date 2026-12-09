@@ -1,0 +1,79 @@
+import Link from "next/link";
+import { Smile } from "@/components/brand/Logo";
+import { brands } from "@/data/brands";
+import { categories } from "@/data/categories";
+
+const shop = [
+  { href: "/armacoes", label: "Todas as armações" },
+  { href: "/lancamentos", label: "Lançamentos" },
+  { href: "/colecao-monocromatica", label: "Coleção Monocromática" },
+  { href: "/marcas", label: "Marcas" },
+];
+const account = [
+  { href: "/conta", label: "Conta do cliente" },
+  { href: "/favoritos", label: "Favoritos" },
+  { href: "/checkout", label: "Finalizar compra" },
+];
+
+export function Footer() {
+  return (
+    <footer className="relative overflow-hidden bg-ink text-paper">
+      <div className="container-dt pt-20 md:pt-28">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <p className="stretch-semi max-w-[16ch] text-[28px] font-[560] leading-[1.05] tracking-[-0.02em] md:text-[34px]">
+              Armações que fazem o olhar <span className="font-serif font-normal italic tracking-normal stretch-normal">falar.</span>
+            </p>
+            <Link href="/armacoes" className="link-line mt-8 inline-block text-[14px] font-[560]">
+              Explorar o catálogo
+            </Link>
+          </div>
+          <nav aria-label="Loja" className="md:col-span-2">
+            <p className="label text-steel">Loja</p>
+            <ul className="mt-5 space-y-3 text-[14px] text-paper/80">
+              {shop.map((l) => (
+                <li key={l.href}><Link href={l.href} className="hover:text-paper">{l.label}</Link></li>
+              ))}
+            </ul>
+            <p className="label mt-10 text-steel">Categorias</p>
+            <ul className="mt-5 space-y-3 text-[14px] text-paper/80">
+              {categories.map((c) => (
+                <li key={c.slug}><Link href={`/armacoes?categoria=${c.slug}`} className="hover:text-paper">{c.name}</Link></li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Marcas" className="md:col-span-4">
+            <p className="label text-steel">Marcas</p>
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-[14px] text-paper/80">
+              {brands.map((b) => (
+                <li key={b.slug}><Link href={`/marcas/${b.slug}`} className="hover:text-paper">{b.name}</Link></li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Conta" className="md:col-span-2">
+            <p className="label text-steel">Conta</p>
+            <ul className="mt-5 space-y-3 text-[14px] text-paper/80">
+              {account.map((l) => (
+                <li key={l.href}><Link href={l.href} className="hover:text-paper">{l.label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        <div className="mt-20 flex flex-col gap-3 border-t border-paper/10 py-6 text-[12px] text-paper/50 md:flex-row md:items-center md:justify-between">
+          <p>© {new Date().getFullYear()} DT Eyewear · DT Log. Todos os direitos reservados.</p>
+          <p>Imagens e vídeos: acervo DT Eyewear.</p>
+        </div>
+      </div>
+
+      <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden pt-4 text-center">
+        <span className="relative inline-block">
+          <span className="stretch-wide block whitespace-nowrap text-[12.2vw] font-[860] leading-[0.8] tracking-[-0.06em] text-paper/[0.06]">
+            DT EYEWEAR
+          </span>
+          <Smile className="absolute bottom-[0.6vw] right-[3%] w-[36%] text-signal/70" />
+        </span>
+      </div>
+    </footer>
+  );
+}

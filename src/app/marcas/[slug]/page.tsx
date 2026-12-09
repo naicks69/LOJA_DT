@@ -1,0 +1,126 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { brands, getBrand } from "@/data/brands";
+import { getProductsByBrand } from "@/lib/catalog";
+import { ProductCard } from "@/components/product/ProductCard";
+import { ButtonLink } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
+import { IconArrowLeft, IconArrowRight } from "@/components/icons/Icons";
+import { pad2 } from "@/lib/format";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return brands.map((b) => ({ slug: b.slug }));
+}
+
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const b = getBrand(slug);
+  if (!b) return {};
+  return {
+    title: b.name,
+    description: `Armações ${b.name} na DT Eyewear.`,
+    alternates: { canonical: `/marcas/${b.slug}` },
+    openGraph: { images: [{ url: b.photo, alt: b.photoAlt }] },
+  };
+}
+
+export default async function BrandPage({ params }: Props) {
+  const { slug } = await params;
+  const brand = getBrand(slug);
+  if (!brand) notFound();
+  const products = getProductsByBrand(brand.slug);
+  const idx = brand.order - 1;
+  const prev = brands[(idx - 1 + brands.length) % brands.length];
+  const next = brands[(idx + 1) % brands.length];
+
+  return (
+    <>
+      <section className="container-dt pb-16 pt-28 md:pt-32">
+        <nav aria-label="Trilha de navegação" className="text-[12px] text-steel">
+          <Link href="/" className="link-line hover:text-ink">Início</Link>
+          <span aria-hidden="true"> / </span>
+          <Link href="/marcas" className="link-line hover:text-ink">Marcas</Link>
+          <span aria-hidden="true"> / </span>
+          <span aria-current="page" className="text-graphite">{brand.name}</span>
+        </nav>
+
+        <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="label flex items-center gap-2 text-steel">
+              <span className="h-1.5 w-1.5 rounded-full bg-signal" /> Marca {pad2(brand.order)} de {brands.length}
+            </p>
+            <h1 className="stretch-wide mt-4 break-words text-[clamp(2.8rem,9vw,8.5rem)] font-[700] leading-[0.86] tracking-[-0.04em]">
+              {brand.name}
+            </h1>
+          </div>
+          <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
+            <ButtonLink href={`/armacoes?marca=${brand.slug}`} variant="outline" size="sm">
+              Ver no catálogo
+            </ButtonLink>
+          </div>
+        </div>
+
+        <div className="mt-10 grid gap-3 md:mt-14 md:grid-cols-12 md:gap-5">
+          <Reveal className="md:col-span-7" amount={0.1}>
+            <figure className="relative aspect-square overflow-hidden rounded-[22px] bg-mist md:rounded-[28px]">
+              <Image src={brand.photo} alt={brand.photoAlt} fill priority sizes="(max-width: 768px) 100vw, 58vw" className="object-cover" />
+            </figure>
+          </Reveal>
+          <Reveal className="md:col-span-5" delay={0.1} amount={0.1}>
+            <figure className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-mist md:rounded-[28px]">
+              <Image src={brand.tile} alt={brand.tileAlt} fill sizes="(max-width: 768px) 100vw, 42vw" className="object-cover" />
+            </figure>
+            <p className="mt-3 text-[12px] leading-relaxed text-steel">Fotografias reais de uma armação da linha {brand.name}.</p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section aria-labelledby="modelos" className="container-dt pb-20">
+        <div className="flex items-baseline justify-between gap-4 border-b border-ink/10 pb-4">
+          <h2 id="modelos" className="text-[18px] font-[600]">Modelos {brand.name}</h2>
+          <p className="tabular text-[13px] text-steel">{products.length}</p>
+        </div>
+        {products.length ? (
+          <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3 md:gap-x-5 xl:grid-cols-4">
+            {products.map((p, i) => (
+              <li key={p.slug}>
+                <ProductCard product={p} priority={i < 4} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="mt-8 flex flex-col items-start gap-4 rounded-[22px] bg-mist p-8 md:p-12">
+            <p className="font-serif text-[clamp(1.8rem,3.6vw,2.8rem)] italic leading-none">Modelos em cadastro.</p>
+            <p className="max-w-[52ch] text-[15px] leading-relaxed text-graphite">
+              Os modelos {brand.name} entram aqui com fotos, cores e preços reais assim que forem publicados no catálogo.
+            </p>
+            <ButtonLink href="/marcas" variant="outline" size="sm">Ver outras marcas</ButtonLink>
+          </div>
+        )}
+      </section>
+
+      <nav aria-label="Outras marcas" className="container-dt grid grid-cols-2 gap-3 pb-24 md:pb-32">
+        <Link href={`/marcas/${prev.slug}`} className="group/n flex items-center gap-4 rounded-[18px] border border-ink/10 p-4 transition-colors hover:border-ink md:p-6">
+          <IconArrowLeft size={18} className="shrink-0 transition-transform duration-500 group-hover/n:-translate-x-1" />
+          <span className="min-w-0">
+            <span className="label block text-[10px] text-steel">Anterior</span>
+            <span className="block truncate text-[15px] font-[600]">{prev.name}</span>
+          </span>
+        </Link>
+        <Link href={`/marcas/${next.slug}`} className="group/n flex items-center justify-end gap-4 rounded-[18px] border border-ink/10 p-4 text-right transition-colors hover:border-ink md:p-6">
+          <span className="min-w-0">
+            <span className="label block text-[10px] text-steel">Próxima</span>
+            <span className="block truncate text-[15px] font-[600]">{next.name}</span>
+          </span>
+          <IconArrowRight size={18} className="shrink-0 transition-transform duration-500 group-hover/n:translate-x-1" />
+        </Link>
+      </nav>
+    </>
+  );
+}

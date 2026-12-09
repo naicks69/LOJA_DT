@@ -1,0 +1,173 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { motion, useMotionValue, useSpring } from "motion/react";
+import { brands } from "@/data/brands";
+import { IconArrowLeft, IconArrowRight } from "@/components/icons/Icons";
+import { RevealWords, Reveal } from "@/components/ui/Reveal";
+import { cn } from "@/lib/cn";
+
+const ease = [0.16, 1, 0.3, 1] as const;
+
+/**
+ * "Compre por marca" — referência: seção de cores da Warby Parker.
+ * Cada recorte mostra apenas o cantinho real da armação de uma das 17 marcas.
+ */
+export function BrandRail() {
+  const rail = useRef<HTMLUListElement>(null);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+  const progress = useMotionValue(0);
+  const smooth = useSpring(progress, { stiffness: 200, damping: 30 });
+  const dragState = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const [dragging, setDragging] = useState(false);
+
+  const update = useCallback(() => {
+    const el = rail.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    setAtStart(el.scrollLeft <= 4);
+    setAtEnd(el.scrollLeft >= max - 4);
+    progress.set(max > 0 ? el.scrollLeft / max : 1);
+  }, [progress]);
+
+  useEffect(() => {
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [update]);
+
+  const page = (dir: 1 | -1) => {
+    const el = rail.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
+  };
+
+  // Arrastar com o mouse (no toque, a rolagem nativa já funciona)
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse" || e.button !== 0 || !rail.current) return;
+    dragState.current = { x: e.clientX, left: rail.current.scrollLeft, moved: false };
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const d = dragState.current;
+    if (!d || !rail.current) return;
+    const dx = e.clientX - d.x;
+    if (!d.moved && Math.abs(dx) > 5) {
+      d.moved = true;
+      setDragging(true);
+    }
+    if (d.moved) rail.current.scrollLeft = d.left - dx;
+  };
+  const endDrag = () => {
+    const d = dragState.current;
+    dragState.current = null;
+    if (d?.moved) window.setTimeout(() => setDragging(false), 0);
+  };
+
+  return (
+    <section id="marcas" aria-labelledby="marcas-title" className="relative overflow-hidden bg-mist py-20 md:py-28">
+      <div className="container-dt">
+        <div className="flex items-end justify-between gap-6">
+          <div>
+            <Reveal>
+              <p className="label text-steel">17 marcas · uma curadoria DT</p>
+            </Reveal>
+            <RevealWords
+              as="h2"
+              id="marcas-title"
+              text="Compre por marca"
+              className="stretch-semi mt-4 text-[clamp(2rem,4.6vw,3.6rem)] font-[600] leading-[0.95] tracking-[-0.04em]"
+            />
+          </div>
+          <div className="hidden shrink-0 items-center gap-2 sm:flex">
+            <button
+              type="button"
+              onClick={() => page(-1)}
+              disabled={atStart}
+              aria-label="Marcas anteriores"
+              className="grid h-12 w-12 place-items-center rounded-full border border-ink/15 bg-paper/0 transition-[background-color,border-color,opacity] duration-300 hover:border-ink hover:bg-paper disabled:opacity-30"
+            >
+              <IconArrowLeft size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={() => page(1)}
+              disabled={atEnd}
+              aria-label="Próximas marcas"
+              className="grid h-12 w-12 place-items-center rounded-full border border-ink/15 transition-[background-color,border-color,opacity] duration-300 hover:border-ink hover:bg-paper disabled:opacity-30"
+            >
+              <IconArrowRight size={18} />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <ul
+        ref={rail}
+        onScroll={update}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerLeave={endDrag}
+        className={cn(
+          "no-scrollbar mt-10 flex gap-2.5 overflow-x-auto overscroll-x-contain px-5 md:mt-14 md:gap-3 md:px-10 xl:px-14",
+          "scroll-px-5 md:scroll-px-10 xl:scroll-px-14",
+          dragging ? "cursor-grabbing select-none" : "snap-x snap-mandatory",
+        )}
+        aria-label="Marcas DT Eyewear"
+      >
+        {brands.map((b, i) => (
+          <motion.li
+            key={b.slug}
+            className="w-[42vw] shrink-0 snap-start xs:w-[38vw] sm:w-[27vw] md:w-[21vw] lg:w-[15.6vw] 3xl:w-[236px]"
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.9, ease, delay: Math.min(i, 7) * 0.05 }}
+          >
+            <Link
+              href={`/marcas/${b.slug}`}
+              draggable={false}
+              onClick={(e) => dragging && e.preventDefault()}
+              className="group relative block aspect-[4/5] overflow-hidden bg-mist"
+              aria-label={`${b.name} — ver produtos da marca`}
+            >
+              <Image
+                src={b.tile}
+                alt={b.tileAlt}
+                fill
+                draggable={false}
+                sizes="(max-width: 640px) 42vw, (max-width: 768px) 27vw, (max-width: 1024px) 21vw, 240px"
+                className="object-cover transition-transform duration-[1100ms] ease-[var(--ease-expo)] will-change-transform group-hover:scale-[1.12] group-focus-visible:scale-[1.12]"
+                style={{ transformOrigin: "40% 40%" }}
+              />
+              <span className="absolute inset-x-0 bottom-[11%] flex justify-center px-2">
+                <span className="relative inline-flex h-10 max-w-full items-center gap-0 overflow-hidden rounded-full bg-paper px-4 text-[12px] font-[600] tracking-[0.01em] shadow-[0_6px_20px_-12px_rgba(0,0,0,0.35)] transition-[background-color,color,padding,gap] duration-500 ease-[var(--ease-expo)] group-hover:gap-2 group-hover:bg-ink group-hover:pr-3 group-hover:text-paper sm:text-[13px]">
+                  <span className="truncate">{b.name}</span>
+                  <span className="grid w-0 place-items-center overflow-hidden transition-[width] duration-500 ease-[var(--ease-expo)] group-hover:w-4">
+                    <IconArrowRight size={14} />
+                  </span>
+                </span>
+              </span>
+              <span className="label tabular absolute left-3 top-3 text-ink/40 transition-colors group-hover:text-signal">
+                {String(b.order).padStart(2, "0")}
+              </span>
+            </Link>
+          </motion.li>
+        ))}
+        <li className="w-1 shrink-0" aria-hidden="true" />
+      </ul>
+
+      <div className="container-dt mt-8 flex items-center gap-6">
+        <div className="relative h-[2px] flex-1 overflow-hidden bg-ink/10">
+          <motion.span className="absolute inset-0 origin-left bg-ink" style={{ scaleX: smooth }} />
+        </div>
+        <Link href="/marcas" className="link-line shrink-0 text-[13px] font-[560]">
+          Ver todas as marcas
+        </Link>
+      </div>
+    </section>
+  );
+}

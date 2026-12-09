@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: dt-log
+    runtime: node
+    plan: free
+    branch: claude/vibrant-sagan-29isp6
+    buildCommand: npm ci && npm run build
+    startCommand: npm start -- -p $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false

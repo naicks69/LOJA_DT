@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     siteName: "DT Log",
-    images: [{ url: heroFilm.poster, width: 1280, height: 720, alt: "Armação ICON laranja e tartaruga flutuando no estúdio" }],
+    images: [{ url: heroFilm.poster, width: 1920, height: 1080, alt: "Armação ICON laranja e tartaruga flutuando no estúdio" }],
   },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },

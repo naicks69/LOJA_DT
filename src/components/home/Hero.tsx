@@ -10,9 +10,8 @@ import { useHydrated, usePortrait, usePrefersReducedMotion } from "@/hooks/useMe
 const ease = [0.16, 1, 0.3, 1] as const;
 
 /**
- * Primeira dobra: um único filme contínuo em que as seis armações se fundem
- * uma na outra (montado por scripts/montar-hero.mjs), com legenda mínima
- * centralizada abaixo da peça.
+ * Primeira dobra: um único filme contínuo (montado por scripts/montar-hero.mjs) em tela
+ * cheia — passa por trás do menu e da legenda mínima, centralizada sobre a parte de baixo.
  */
 export function Hero() {
   const [paused, setPaused] = useState(false);
@@ -68,19 +67,16 @@ export function Hero() {
     <section
       ref={section}
       aria-label="Armações em exposição"
-      className="relative h-[100svh] min-h-[560px] overflow-hidden [--faixa:clamp(8rem,21svh,11rem)] landscape:[--faixa:clamp(6.5rem,15svh,9rem)]"
+      className="relative h-[100svh] min-h-[560px] overflow-hidden"
       style={{ backgroundColor: heroFilm.stage }}
     >
-      {/* O filme vai de ponta a ponta da faixa entre o cabeçalho e a legenda, sem máscara:
-          nos trechos de longe as bordas já são o cinza da seção; nos de perto, a peça é
-          cortada pela borda da tela, como uma foto. Retrato: recorte 640×720 | paisagem: 16:9. */}
-      <motion.div
-        className="absolute inset-x-0 top-16 bottom-[var(--faixa)] md:top-[72px]"
-        style={reduced ? undefined : { y: filmY }}
-      >
+      {/* O filme ocupa a primeira dobra inteira, sem máscara, com o menu (transparente) e a
+          legenda por cima: nos trechos de longe as bordas já são o cinza da seção; nos de perto,
+          a peça é cortada pela borda da tela, como uma foto. Paisagem: 1920×1080 | retrato: 720×1080. */}
+      <motion.div className="absolute inset-0" style={reduced ? undefined : { y: filmY }}>
         <video
           ref={video}
-          className="h-full w-full object-cover object-[50%_46%]"
+          className="h-full w-full object-cover object-[50%_46%] portrait:object-center"
           muted
           loop
           playsInline
@@ -93,9 +89,9 @@ export function Hero() {
         />
       </motion.div>
 
-      {/* Legenda mínima, centralizada na faixa abaixo do filme */}
+      {/* Legenda mínima, centralizada sobre a parte de baixo do filme */}
       <motion.div
-        className="absolute inset-x-0 bottom-0 z-10 h-[var(--faixa)] px-6 pt-[clamp(1.1rem,3.2svh,1.9rem)] text-center"
+        className="absolute inset-x-0 bottom-[clamp(3.25rem,9svh,5.5rem)] z-10 px-6 text-center"
         style={reduced ? undefined : { opacity: captionOpacity, y: captionY }}
       >
         <motion.div

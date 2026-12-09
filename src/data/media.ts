@@ -32,9 +32,10 @@ const v = (slug: string) => ({
 });
 
 /**
- * Primeira dobra — filme contínuo em que as seis armações se fundem uma na outra,
- * alternando a peça inteira (de longe) e detalhes de perto em vários ângulos.
- * Montado por scripts/montar-hero.mjs a partir dos vídeos de apresentação.
+ * Primeira dobra — filme contínuo em que as armações se sucedem, passando pelo cinza do
+ * fundo, alternando a peça inteira (de longe) e detalhes de perto em vários ângulos.
+ * Montado por scripts/montar-hero.mjs a partir dos vídeos de apresentação em Full HD
+ * (paisagem 1920×1080, retrato 720×1080).
  */
 const heroV = `?v=${HERO_VERSAO}`; // /media é servido com cache imutável: endereço novo a cada filme
 export const heroFilm = {
@@ -42,24 +43,28 @@ export const heroFilm = {
   srcMobile: `/media/apresentacao/hero-continuo-mobile.mp4${heroV}`,
   poster: `/media/apresentacao/hero-continuo-poster.webp${heroV}`,
   posterMobile: `/media/apresentacao/hero-continuo-poster-mobile.webp${heroV}`,
-  /** Fundo de estúdio comum do filme (emenda com as bordas esfumadas no retrato). */
+  /** Fundo de estúdio comum do filme (emenda com as bordas dos trechos de longe). */
   stage: "#d4d3ce",
   /** Ordem de exibição, descrita só pelo que aparece no vídeo. */
   pieces: [
     "ICON laranja e tartaruga",
-    "preto e cristal com hastes tartaruga",
+    "solar gatinho ICON preta",
+    "solar gatinho rosa com hastes lilás",
     "solar tartaruga com medalhão dourado",
     "bordô com pingente de coração",
-    "solar gatinho rosa com hastes lilás",
-    "ICON havana rajado",
+    "sem aro com hastes pretas",
+    "esportivo DTRACK vermelho com lente espelhada",
   ],
+  /** Vídeos Full HD de origem, em assets-originais/videos-apresentacao-fullhd/. */
   originals: [
-    "WhatsApp Video 2026-12-08 at 15.57.38.mp4",
-    "WhatsApp Video 2026-12-08 at 17.25.40.mp4",
-    "WhatsApp Video 2026-12-08 at 16.03.06.mp4",
-    "WhatsApp Video 2026-12-08 at 16.08.07.mp4",
-    "WhatsApp Video 2026-12-08 at 15.00.53.mp4",
-    "WhatsApp Video 2026-12-08 at 15.50.42.mp4",
+    "9.mp4",
+    "3.mp4",
+    "6.mp4",
+    "2.mp4",
+    "Criar_comercial_de_oculos_luxo_292692cc_1080p.mp4",
+    "4.mp4",
+    "Eyewear_commercial_video_production_98d69e6d_1080p.mp4",
+    "DTRACK_sports_eyewear_commercial_5ff1e781_1080p.mp4",
   ],
 };
 

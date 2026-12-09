@@ -33,20 +33,37 @@ design e arquitetura tomadas a partir deles.
 | `15.00.53` | Solar gatinho rosa com hastes lilás (estilo infantil/teen) | 3/4, canto com rebite, ponteiras, perfil | **Primeira dobra** — longe 12,4–14,95 s (3/4) · perto 2,0–3,92 s (frente e aros) e 8,5–10,5 s (hastes e ponteiras) · **Interlúdio "Em movimento"** |
 
 **Filme da primeira dobra** (`scripts/montar-hero.mjs` → `public/media/apresentacao/hero-continuo*`):
-os seis vídeos entram em sequência e, para cada armação, o filme mostra a peça inteira e
-depois dois ou três ângulos de perto (frente e aros, ponte, dobradiça por dentro e por trás,
-hastes e ponteiras, ornamentos), sempre em trechos sem cortes internos. Os trechos de longe
-são reenquadrados com escala uniforme (sem distorcer a peça) para que todas ocupem o mesmo
-ponto do quadro; os de perto usam o quadro original inteiro, sem esfumado. No site, o filme
-vai de ponta a ponta da faixa entre o cabeçalho e a legenda: nos trechos de longe as bordas
-já são o cinza da página, e nos de perto a peça é cortada pela borda da tela, como uma foto. O fundo de estúdio é igualado, a câmera
-é desacelerada por interpolação de movimento e um trecho se funde no outro numa dissolução de
-curva suave. Nas telas em retrato, cada trecho tem o próprio recorte, centrado no detalhe.
-O fim do filme emenda no começo, então o loop não tem costura.
+desde 2026-12-09 é montado com os vídeos **Full HD** (1920×1080) de
+`assets-originais/videos-apresentacao-fullhd/` (ver o `LEIA-ME.md` de lá). Os vídeos HD acima
+continuam guardados; ICON laranja, medalhão, bordô e rosa-lilás têm versão Full HD idêntica
+(mesmos cortes, nos mesmos tempos), então os trechos indicados na tabela valem para elas.
+Entraram três peças novas: solar gatinho ICON preta (vídeos 3 e 6), sem aro com hastes pretas e
+esportivo DTRACK vermelho. Preto-cristal e ICON havana saíram por enquanto: só existem em HD e
+voltam quando chegarem em Full HD.
 
-Nenhum vídeo foi descartado. Os nomes das peças **não foram inventados**: quando a marca
-aparece no próprio vídeo (ICON), ela é citada; nos demais, a legenda descreve apenas o
-que é visível (cor, acabamento). Os rótulos ficam em `src/data/media.ts` para ajuste.
+Para cada armação, o filme mostra a peça inteira e depois dois ou três ângulos de perto (frente
+e aros, ponte, dobradiça por dentro, hastes e ponteiras, ornamentos), sempre em trechos sem
+cortes internos. Os trechos de longe são reenquadrados com escala uniforme (sem distorcer a
+peça) para que todas ocupem o mesmo ponto do quadro; os de perto usam o quadro original
+inteiro, sem esfumado. Sem aro e DTRACK aparecem girando em quadro inteiro, como foto de
+estúdio: a parede atrás delas tem sombra marcada, e clarear essa sombra clarearia a peça junto.
+No site, o filme ocupa a primeira dobra inteira e passa por trás do menu e da legenda (como na
+referência). O tom do fundo é igualado ao cinza da página; a câmera só é desacelerada (por
+interpolação de movimento) onde o plano original é curto demais. A passagem de um trecho ao
+outro é pelo cinza do fundo: a peça que sai se dissolve no fundo e a próxima surge dele, sem
+sobrepor duas imagens. Nas telas em retrato, cada trecho tem o próprio recorte (720×1080),
+centrado no detalhe, com os closes em resolução nativa; nos giros do sem aro e do DTRACK, que
+ocupam quase toda a largura, a armação aparece inteira, reduzida, com a parede e o chão do
+próprio estúdio estendidos acima e abaixo. O fim do filme emenda no começo, então
+o loop não tem costura. Entrega: 1920×1080 (paisagem) e 720×1080 (retrato), sem ampliação.
+
+Ficaram fora: o vídeo com "GENTLE MONSTER" na haste (marca de terceiros), dois vídeos de fundo
+escuro (o menu do site, preto, sumiria sobre eles) e, no vídeo 6, o trecho em que a haste aparece
+com câmera e botões — não se atribuem à armação recursos que ela não tem.
+
+Os nomes das peças **não foram inventados**: quando a marca aparece no próprio vídeo (ICON,
+DTRACK), ela é citada; nos demais, a legenda descreve apenas o que é visível (cor, acabamento).
+Os rótulos ficam em `src/data/media.ts` para ajuste.
 
 ### 2.2 `Monocromaatica.zip` — 3 vídeos
 
@@ -113,7 +130,7 @@ mesmas letras e mesma pincelada, com o sorriso no vermelho da loja. A assinatura
 
 | Print | O que demonstra | Onde é aplicado |
 |---|---|---|
-| 1. Gentle Monster (primeira dobra) | Produto gigante flutuando em fundo claro, navegação mínima, nome do produto + CTA centralizados embaixo | Primeira dobra: filme contínuo ocupa o palco, armações trocam sozinhas com fusão suave, alternando a peça inteira e detalhes de perto em vários ângulos, de ponta a ponta da tela; título curto centralizado embaixo |
+| 1. Gentle Monster (primeira dobra) | Produto gigante flutuando em fundo claro, navegação mínima, nome do produto + CTA centralizados embaixo | Primeira dobra: filme contínuo em tela cheia, por trás do menu e da legenda; armações trocam sozinhas passando pelo cinza do fundo, alternando a peça inteira e detalhes de perto em vários ângulos; título curto centralizado embaixo, sobre o filme |
 | 2. Gentle Monster (Explore the Tech) | Imagem grande arredondada à esquerda; à direita título, seletor em pílula e texto curto | Seção Monocromática: mídia à esquerda, seletor de **duas** opções à direita |
 | 3. Warby Parker (Shop by color) | Recortes de cantinhos das armações, rótulo em pílula branca, setas no canto, fundo contínuo | Vitrine "Compre por marca" com as 17 marcas |
 | 4. Warby Parker (recém-chegados) | Cards com foto, nome, preço, cores; favorito e "Experimentar"; ao passar o mouse aparece a pessoa usando o produto | Vitrine de lançamentos com troca para a Tina usando o mesmo óculos |
@@ -124,7 +141,7 @@ mesmas letras e mesma pincelada, com o sorriso no vermelho da loja. A assinatura
 
 | Pergunta | Observação nas referências | Decisão para a DT Log |
 |---|---|---|
-| 1. Primeira dobra | GM: um produto, enorme, sem ruído. Apple: produto protagonista | Filme real em tela cheia (desktop) ou faixa ampliada (mobile); legenda mínima centralizada, sem seletor nem arraste |
+| 1. Primeira dobra | GM: um produto, enorme, sem ruído. Apple: produto protagonista | Filme real em tela cheia (desktop e mobile); legenda mínima centralizada sobre o filme, sem seletor nem arraste |
 | 2. Vídeo e animação | Nike: vídeo como campanha. Apple: animação guiada pela rolagem | Hero com parallax leve na rolagem; interlúdio em vídeo com parallax |
 | 3. Catálogos grandes | Ray-Ban: filtros laterais, ordenação, contagem de resultados | Catálogo com filtros reais por marca/categoria/cor/preço/disponibilidade, busca e ordenação refletidas na URL |
 | 4. Marcas e coleções | Warby: navegação visual por recortes | Vitrine horizontal de 17 recortes, setas, arraste e barra de progresso |

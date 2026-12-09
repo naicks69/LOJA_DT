@@ -1,19 +1,25 @@
 #!/usr/bin/env node
 /**
- * Monta o filme contínuo da primeira dobra juntando os 6 vídeos de apresentação.
+ * Monta o filme contínuo da primeira dobra juntando os vídeos de apresentação em Full HD
+ * (assets-originais/videos-apresentacao-fullhd, 1920×1080).
  *
  * - Intercala, para cada armação, a amostra de longe (peça inteira) e duas ou três de perto,
  *   variando o ângulo (frente e aros, ponte, dobradiça por dentro e por trás, hastes e
  *   ponteiras, ornamentos), sempre em trechos sem cortes internos.
- * - Câmera lenta suave por interpolação de movimento.
+ * - Câmera lenta suave por interpolação de movimento só onde o plano original é curto demais;
+ *   trechos em velocidade normal (speed 1) entram com os quadros originais, sem interpolar.
  * - Iguala a cor do fundo de estúdio entre os vídeos.
  * - Reenquadra cada trecho com escala uniforme + deslocamento (sem distorcer a peça)
  *   para que todas as armações ocupem o mesmo lugar e tamanho no quadro; as bordas
  *   se dissolvem num cinza de estúdio uniforme (emenda com o fundo da página).
- * - Os detalhes de perto ocupam o quadro todo, sem esfumado: no site o filme vai de ponta a
- *   ponta da faixa, então a peça é cortada pela própria borda da tela, como uma foto.
- * - Funde um trecho no outro com dissolução de curva suave (smoothstep).
+ * - Os detalhes de perto ocupam o quadro todo, sem esfumado: no site o filme ocupa a primeira
+ *   dobra inteira (passa por trás do menu e da legenda), então a peça é cortada pela própria
+ *   borda da tela, como uma foto.
+ * - Passa de um trecho ao outro pelo cinza do fundo: a peça que sai se dissolve no fundo e a
+ *   próxima surge dele (curva suave), sem sobrepor duas imagens.
  * - O fim do filme emenda exatamente no começo (loop sem costura).
+ * - Trabalha e entrega em 1920×1080 (resolução dos originais) para telas em paisagem e
+ *   720×1080 para celulares em retrato (detalhes de perto em recorte nativo, sem ampliar).
  *
  * Os originais em assets-originais/ são apenas lidos; nada é sobrescrito.
  * Uso: node scripts/montar-hero.mjs [--limpar]   (requer ffmpeg e ffprobe no PATH)
@@ -26,26 +32,41 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const SRC = join(ROOT, "assets-originais/videos-apresentacao");
+const SRC = join(ROOT, "assets-originais/videos-apresentacao-fullhd");
 const OUT = join(ROOT, "public/media/apresentacao");
 const TMP = join(tmpdir(), "dtlog-hero");
 
-const W = 1280;
-const H = 720;
-const FADE = 1.2; // fusão entre armações (s)
+const W = 1920;
+const H = 1080;
+const K = W / 1280; // medidas em px abaixo foram afinadas num quadro de 1280 px; escalam com ele
+const FADE = 1.1; // passagem entre armações, pelo cinza do fundo (s)
 const TARGET = { x: 0.5, y: 0.46 }; // centro da armação no quadro final
 const STAGE = [212, 211, 206]; // cinza de estúdio comum (RGB) — o mesmo de heroFilm.stage
 const MATCH = 1; // fração da correção de cor aplicada (fundo junto da peça → STAGE)
-const FEATHER = 110; // px de transição padrão entre o quadro original e o fundo estendido
-const REACH = 90; // px em que o fundo estendido ainda segue o vídeo antes de virar cinza comum
-const MARGIN = { x: 64, y: 44 }; // folga (px) em volta da armação antes de o fundo se dissolver
+const FEATHER = 110 * K; // px de transição padrão entre o quadro original e o fundo estendido
+const REACH = 90 * K; // px em que o fundo estendido ainda segue o vídeo antes de virar cinza comum
+const MARGIN = { x: 64 * K, y: 44 * K }; // folga (px) em volta da armação antes de o fundo se dissolver
 const FADE_OUT = 0.5; // comprimento da dissolução do fundo (fração do semieixo)
-const MOBILE_W = 640; // recorte nativo para telas em retrato (640×720)
+// Retrato (celular, tela cheia): quadro 720×1080. Os detalhes de perto entram em recorte nativo
+// de 720×1080; os trechos de longe, num recorte de `longe` px de largura completado em cima e
+// embaixo pelo cinza do fundo e reduzido ao quadro (a armação inteira cabe na tela estreita).
+const RETRATO = { w: 720, h: 1080, longe: 1080 };
 const WIDE_ZOOM = 0.82; // escala extra dos trechos de longe (o filme é exibido de ponta a ponta)
-const FADE_CLOSE = 0.9; // fusão entre dois detalhes de perto da mesma armação (s)
+const FADE_CLOSE = 0.8; // passagem entre dois detalhes da mesma armação (s)
 const FLAT_MAX = { longe: 1.2, perto: 1.5 }; // ganho máximo da correção de vinheta
 
-const file = (t) => join(SRC, `WhatsApp Video 2026-12-08 at ${t}.mp4`);
+/** Vídeos de origem (ver assets-originais/videos-apresentacao-fullhd/LEIA-ME.md). */
+const VIDEOS = {
+  laranja: "9.mp4",
+  preto: "3.mp4",
+  preto2: "6.mp4",
+  rosa: "2.mp4",
+  medalhao: "Criar_comercial_de_oculos_luxo_292692cc_1080p.mp4",
+  bordo: "4.mp4",
+  semaro: "Eyewear_commercial_video_production_98d69e6d_1080p.mp4",
+  dtrack: "DTRACK_sports_eyewear_commercial_5ff1e781_1080p.mp4",
+};
+const file = (k) => join(SRC, VIDEOS[k]);
 
 /**
  * Ordem de exibição. from/to: trecho do original (s); speed: velocidade;
@@ -54,32 +75,44 @@ const file = (t) => join(SRC, `WhatsApp Video 2026-12-08 at ${t}.mp4`);
  * flat: iluminação do fundo do original, L(u,v) = c0 + c1·u + c2·v + c3·u² + c4·v² + c5·uv
  *   (ajuste quadrático nos pixels de fundo), usada para tirar a vinheta das laterais;
  * ring: cor medida do fundo junto da peça (RGB); fadeIn: fusão de entrada (padrão FADE);
- * feather: borda esfumada por lado (px) — menor onde a armação chega perto da borda do original.
- * perto: detalhe de perto — quadro inteiro (sem reenquadrar nem esfumar), cor corrigida pelo fundo;
- *   o ajuste `flat` é normalizado no centro do quadro.
- * mx: centro (fração da largura) do recorte de 640 px usado nas telas em retrato (padrão 0,5).
+ * feather: borda esfumada por lado (px num quadro de 1280) — menor onde a armação chega perto da
+ *   borda do original; cut: { b } descarta o original abaixo dessa fração da altura (chão claro
+ *   do estúdio), que passa a ser fundo estendido.
+ * perto: quadro inteiro (sem reenquadrar nem esfumar), cor corrigida pelo fundo — detalhes de perto e
+ *   os giros em que a parede do estúdio não é lisa; o ajuste `flat` é normalizado no centro do quadro.
+ * mx: centro (fração da largura) do recorte usado nas telas em retrato (padrão 0,5).
+ * inteiro: largura (px do original) que aparece inteira no retrato, em vez do recorte 1:1 — para
+ *   os giros em que a armação ocupa quase toda a largura do quadro.
  * O primeiro trecho é dividido em `split` para fechar o loop sem costura.
  */
 const CLIPS = [
-  { id: "icon-laranja", src: "15.57.38", from: 0.0, to: 3.9, speed: 0.7, s: 0.65, cx: 0.51, cy: 0.5, box: [0.14, 0.88, 0.28, 0.76], flat: [189.8, 89.0, -21.8, -92.5, 33.6, -0.2], ring: [213, 212, 206], feather: { l: 100, r: 90, t: 110, b: 110 }, split: 2.8 },
-  { id: "icon-laranja-aros", perto: true, src: "15.57.38", from: 4.6, to: 6.6, speed: 0.65, flat: [213.9, -3.5, -13.3, -27.6, 10.6, 18.3], ring: [208, 207, 202], mx: 0.5 },
-  { id: "icon-laranja-haste-interna", perto: true, src: "15.57.38", from: 12.05, to: 13.95, speed: 0.6, flat: [211.3, 6.1, -15.0, -20.0, 16.4, 14.4], ring: [212, 212, 205], mx: 0.55, fadeIn: FADE_CLOSE },
-  { id: "preto-cristal", src: "17.25.40", from: 6.0, to: 8.2, speed: 0.7, s: 0.55, cx: 0.51, cy: 0.52, box: [0.08, 0.94, 0.23, 0.85], flat: [186.5, 62.1, 15.8, -49.6, -16.2, -3.2], ring: [202, 202, 202], feather: { l: 40, r: 28, t: 80, b: 70 } },
-  { id: "preto-cristal-ponte", perto: true, src: "17.25.40", from: 2.02, to: 2.94, speed: 0.45, flat: [197.9, 15.5, 5.2, -37.3, -4.0, -0.3], ring: [198, 198, 198], mx: 0.47 },
-  { id: "preto-cristal-dobradica", perto: true, src: "17.25.40", from: 2.98, to: 3.94, speed: 0.45, flat: [197.7, 8.5, 10.0, -24.5, -8.2, -3.9], ring: [198, 198, 198], mx: 0.55, fadeIn: FADE_CLOSE },
-  { id: "preto-cristal-ponteira", perto: true, src: "17.25.40", from: 5.02, to: 5.94, speed: 0.45, flat: [188.7, 29.0, 16.1, -26.2, -12.8, -0.7], ring: [201, 202, 201], mx: 0.62, fadeIn: FADE_CLOSE },
-  { id: "medalhao", src: "16.03.06", from: 0.6, to: 1.98, speed: 0.5, s: 0.68, cx: 0.57, cy: 0.61, box: [0.15, 0.93, 0.31, 0.86], flat: [205.8, 30.6, 20.1, -24.6, -26.8, 9.9], ring: [215, 215, 210], feather: { l: 110, r: 50, t: 110, b: 55 } },
-  { id: "medalhao-traseira", perto: true, src: "16.03.06", from: 6.03, to: 7.88, speed: 0.6, flat: [203.4, 44.1, 2.5, -33.0, -13.7, 7.7], ring: [219, 219, 213], mx: 0.48 },
-  { id: "medalhao-ornamento", perto: true, src: "16.03.06", from: 12.03, to: 13.95, speed: 0.6, flat: [207.6, 26.2, 14.2, -20.5, -25.8, 6.4], ring: [221, 221, 215], mx: 0.45, fadeIn: FADE_CLOSE },
-  { id: "bordo-coracao", src: "16.08.07", from: 12.0, to: 14.95, speed: 0.7, s: 0.64, cx: 0.49, cy: 0.48, box: [0.16, 0.85, 0.25, 0.7], flat: [165.7, 106.0, 32.5, -50.2, -13.8, -55.2], ring: [202, 201, 193] },
-  { id: "bordo-pingente", perto: true, src: "16.08.07", from: 4.03, to: 5.75, speed: 0.55, flat: [172.6, 87.6, 40.2, -43.6, -24.4, -31.2], ring: [215, 214, 206], mx: 0.62 },
-  { id: "bordo-haste", perto: true, src: "16.08.07", from: 8.6, to: 10.9, speed: 0.65, flat: [143.5, 133.6, 55.4, -60.7, -29.8, -39.7], ring: [209, 208, 200], mx: 0.62, fadeIn: FADE_CLOSE },
-  { id: "rosa-lilas", src: "15.00.53", from: 12.4, to: 14.95, speed: 0.7, s: 0.58, cx: 0.49, cy: 0.51, box: [0.11, 0.85, 0.28, 0.74], flat: [219.0, -9.1, 20.5, -51.2, -27.8, 10.1], ring: [207, 208, 202], feather: { l: 70, r: 100, t: 100, b: 100 } },
-  { id: "rosa-lilas-frente", perto: true, src: "15.00.53", from: 2.0, to: 3.92, speed: 0.6, flat: [213.1, -8.3, 14.1, -17.2, -9.4, 3.8], ring: [213, 212, 206], mx: 0.55 },
-  { id: "rosa-lilas-hastes", perto: true, src: "15.00.53", from: 8.5, to: 10.5, speed: 0.65, flat: [218.6, -14.4, 6.5, -11.6, -7.3, 1.2], ring: [212, 212, 206], mx: 0.62, fadeIn: FADE_CLOSE },
-  { id: "icon-havana", src: "15.50.42", from: 0.0, to: 1.8, speed: 0.52, s: 0.95, cx: 0.5, cy: 0.5, box: [0.24, 0.76, 0.33, 0.67], flat: [181.0, 101.4, 43.5, -103.6, -43.2, 1.5], ring: [215, 211, 202] },
-  { id: "icon-havana-aros", perto: true, src: "15.50.42", from: 2.4, to: 4.3, speed: 0.6, flat: [182.5, 96.4, 34.1, -98.3, -33.7, 1.3], ring: [221, 218, 207], mx: 0.52 },
-  { id: "icon-havana-traseira", perto: true, src: "15.50.42", from: 11.0, to: 13.6, speed: 0.7, flat: [181.0, 102.7, 43.1, -102.6, -41.5, -0.9], ring: [223, 221, 209], mx: 0.58, fadeIn: FADE_CLOSE },
+  // ICON laranja e tartaruga
+  { id: "icon-laranja", src: "laranja", from: 0.0, to: 3.9, speed: 0.7, s: 0.65, cx: 0.51, cy: 0.5, box: [0.14, 0.88, 0.28, 0.76], flat: [189.8, 89.0, -21.8, -92.5, 33.6, -0.2], ring: [213, 212, 206], feather: { l: 100, r: 90, t: 110, b: 110 }, split: 2.8 },
+  { id: "icon-laranja-aros", perto: true, src: "laranja", from: 4.6, to: 6.6, speed: 0.65, flat: [213.9, -3.5, -13.3, -27.6, 10.6, 18.3], ring: [208, 207, 202], mx: 0.5 },
+  { id: "icon-laranja-haste-interna", perto: true, src: "laranja", from: 12.05, to: 13.95, speed: 0.6, flat: [211.3, 6.1, -15.0, -20.0, 16.4, 14.4], ring: [212, 212, 205], mx: 0.55, fadeIn: FADE_CLOSE },
+  // Solar gatinho ICON preta (a mesma peça em dois vídeos)
+  { id: "icon-preto", src: "preto", from: 6.1, to: 10.1, speed: 1, s: 0.66, cx: 0.49, cy: 0.53, box: [0.14, 0.85, 0.27, 0.78], flat: [190.1, 88.7, 29.3, -89.9, -28.8, 1.3], ring: [216, 222, 221] },
+  { id: "icon-preto-haste", perto: true, src: "preto2", from: 2.0, to: 3.9, speed: 0.8, flat: [141.3, 116.4, 40.3, -73.8, -28.5, 14.1], ring: [195, 199, 199], mx: 0.6 },
+  { id: "icon-preto-haste-interna", perto: true, src: "preto", from: 13.05, to: 14.9, speed: 0.8, flat: [194.9, 74.3, 23.2, -74.7, -23.6, 1.0], ring: [215, 222, 220], mx: 0.45, fadeIn: FADE_CLOSE },
+  // Solar gatinho rosa com hastes lilás
+  { id: "rosa-lilas", src: "rosa", from: 12.4, to: 14.9, speed: 0.7, s: 0.58, cx: 0.49, cy: 0.51, box: [0.11, 0.85, 0.28, 0.74], flat: [219.0, -9.1, 20.5, -51.2, -27.8, 10.1], ring: [207, 208, 202], feather: { l: 70, r: 100, t: 100, b: 100 } },
+  { id: "rosa-lilas-frente", perto: true, src: "rosa", from: 2.0, to: 3.92, speed: 0.6, flat: [213.1, -8.3, 14.1, -17.2, -9.4, 3.8], ring: [213, 212, 206], mx: 0.55 },
+  { id: "rosa-lilas-hastes", perto: true, src: "rosa", from: 8.5, to: 10.5, speed: 0.65, flat: [218.6, -14.4, 6.5, -11.6, -7.3, 1.2], ring: [212, 212, 206], mx: 0.62, fadeIn: FADE_CLOSE },
+  // Solar tartaruga com medalhão dourado
+  { id: "medalhao", src: "medalhao", from: 0.6, to: 1.98, speed: 0.42, s: 0.68, cx: 0.57, cy: 0.61, box: [0.15, 0.93, 0.31, 0.86], flat: [205.8, 30.6, 20.1, -24.6, -26.8, 9.9], ring: [215, 215, 210], feather: { l: 110, r: 50, t: 110, b: 55 } },
+  { id: "medalhao-traseira", perto: true, src: "medalhao", from: 6.03, to: 7.88, speed: 0.6, flat: [203.4, 44.1, 2.5, -33.0, -13.7, 7.7], ring: [219, 219, 213], mx: 0.48 },
+  { id: "medalhao-ornamento", perto: true, src: "medalhao", from: 12.03, to: 13.95, speed: 0.6, flat: [207.6, 26.2, 14.2, -20.5, -25.8, 6.4], ring: [221, 221, 215], mx: 0.45, fadeIn: FADE_CLOSE },
+  // Bordô com pingente de coração
+  { id: "bordo-coracao", src: "bordo", from: 12.0, to: 14.9, speed: 0.7, s: 0.64, cx: 0.49, cy: 0.48, box: [0.16, 0.85, 0.25, 0.7], flat: [165.7, 106.0, 32.5, -50.2, -13.8, -55.2], ring: [202, 201, 193] },
+  { id: "bordo-pingente", perto: true, src: "bordo", from: 4.03, to: 5.75, speed: 0.55, flat: [172.6, 87.6, 40.2, -43.6, -24.4, -31.2], ring: [215, 214, 206], mx: 0.62 },
+  { id: "bordo-haste", perto: true, src: "bordo", from: 8.6, to: 10.9, speed: 0.65, flat: [143.5, 133.6, 55.4, -60.7, -29.8, -39.7], ring: [209, 208, 200], mx: 0.62, fadeIn: FADE_CLOSE },
+  // Sem aro, hastes pretas
+  { id: "sem-aro-giro", perto: true, src: "semaro", from: 2.6, to: 5.6, speed: 1, ring: [195, 201, 201], mx: 0.5, inteiro: 1920 },
+  { id: "sem-aro-haste", perto: true, src: "semaro", from: 6.05, to: 8.4, speed: 0.8, flat: [171.8, 56.1, 26.0, -12.8, -2.6, -26.0], ring: [199, 205, 204], mx: 0.5 },
+  { id: "sem-aro-ponte", perto: true, src: "semaro", from: 8.6, to: 10.9, speed: 0.8, flat: [165.6, 80.2, -5.1, -30.5, 39.7, -29.4], ring: [195, 201, 200], mx: 0.45, fadeIn: FADE_CLOSE },
+  // Esportivo DTRACK vermelho
+  { id: "dtrack-giro", perto: true, src: "dtrack", from: 4.0, to: 7.9, speed: 1, ring: [198, 208, 211], mx: 0.5, inteiro: 1920 },
+  { id: "dtrack-frente", perto: true, src: "dtrack", from: 12.05, to: 13.35, speed: 0.6, flat: [197.0, 69.8, -11.7, -111.8, 7.3, 14.0], ring: [196, 204, 208], mx: 0.5 },
 ];
 
 const run = (args) => execFileSync("ffmpeg", ["-v", "error", "-y", ...args], { stdio: "inherit" });
@@ -101,8 +134,10 @@ function slowClip(c) {
   if (existsSync(out)) return out;
   const part = `${out}.parcial.mp4`;
   const vf =
-    `trim=start=${c.from}:end=${c.to},setpts=(PTS-STARTPTS)/${c.speed},` +
-    `minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1`;
+    c.speed === 1
+      ? `trim=start=${c.from}:end=${c.to},setpts=PTS-STARTPTS`
+      : `trim=start=${c.from}:end=${c.to},setpts=(PTS-STARTPTS)/${c.speed},` +
+        `minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1`;
   run(["-i", file(c.src), "-vf", vf, ...mezzanine, part]);
   renameSync(part, out); // só entra no cache quando termina
   return out;
@@ -114,6 +149,12 @@ function slowClip(c) {
  *    depois da armação (máscara superelíptica com folga), para que só a peça mude na fusão.
  */
 function toneOf(c, cx, cy, max) {
+  // Sem `flat` (giros em quadro inteiro): só leva o tom do fundo ao cinza comum, sem mexer na luz —
+  // a queda de luz da parede do estúdio fica como numa foto (corrigi-la clarearia a peça também).
+  // Tudo é limitado a 0–255: brilhos fortes não podem "dar a volta" e virar pontos coloridos.
+  if (!c.flat) {
+    return ["r", "g", "b"].map((ch, k) => `${ch}='clip(${ch}(X,Y)*${f3(1 + MATCH * (STAGE[k] / c.ring[k] - 1))},0,255)'`).join(":");
+  }
   // Correção de vinheta (flat-field): divide pela iluminação do fundo, normalizada em (cx, cy).
   const [c0, c1, c2, c3, c4, c5] = c.flat;
   const ref = c0 + c1 * cx + c2 * cy + c3 * cx ** 2 + c4 * cy ** 2 + c5 * cx * cy;
@@ -121,7 +162,7 @@ function toneOf(c, cx, cy, max) {
   const ringMean = (c.ring[0] + c.ring[1] + c.ring[2]) / 3;
   const gain = c.ring.map((v, k) => 1 + MATCH * (STAGE[k] / ((ref * v) / ringMean) - 1));
   const flat = `clip(${f3(ref)}/(${c0}+${c1}*X/W+${c2}*Y/H+${c3}*(X/W)*(X/W)+${c4}*(Y/H)*(Y/H)+${c5}*(X/W)*(Y/H)),0.85,${max})`;
-  return ["r", "g", "b"].map((ch, k) => `${ch}='${ch}(X,Y)*${f3(gain[k])}*${flat}'`).join(":");
+  return ["r", "g", "b"].map((ch, k) => `${ch}='clip(${ch}(X,Y)*${f3(gain[k])}*${flat},0,255)'`).join(":");
 }
 
 function frameClip(c, i, slow) {
@@ -134,13 +175,15 @@ function frameClip(c, i, slow) {
   const x0 = Math.max(0, -ox);
   const y0 = Math.max(0, -oy);
   const cw = (Math.min(sw, W - ox) - x0) & ~1; // dimensões pares (yuv420p)
-  const ch = (Math.min(sh, H - oy) - y0) & ~1;
+  const cutB = c.cut?.b ?? 1; // abaixo disso o original vira fundo estendido (chão do estúdio)
+  const ch = (Math.min(Math.floor(sh * cutB), H - oy) - y0) & ~1;
   const px = Math.max(0, ox);
   const py = Math.max(0, oy);
   const pad = { l: px, t: py, r: W - px - cw, b: H - py - ch };
 
   // Borda esfumada só nos lados em que o fundo foi estendido.
-  const fe = { l: FEATHER, r: FEATHER, t: FEATHER, b: FEATHER, ...c.feather };
+  const fe = { l: FEATHER, r: FEATHER, t: FEATHER, b: FEATHER };
+  for (const [k, v] of Object.entries(c.feather ?? {})) fe[k] = v * K;
   const side = (v, p, f) => (p > 0 ? `(${smoothstep(`${v}/${f}`)})` : "1");
   const mask = join(TMP, `borda-${i}.png`);
   run([
@@ -178,7 +221,7 @@ function frameClip(c, i, slow) {
     `color=c=0x${hex}:s=${W}x${H}:r=24,format=gbrp,split[st1][st2];` +
     `[0:v]format=gbrp,geq=${tone},` +
     `scale=${sw}:${sh}:flags=lanczos,crop=${cw}:${ch}:${x0}:${y0},split[f][e];` +
-    `[e]pad=${W}:${H}:${px}:${py},fillborders=left=${pad.l}:right=${pad.r}:top=${pad.t}:bottom=${pad.b}:mode=smear,gblur=sigma=40[ext];` +
+    `[e]pad=${W}:${H}:${px}:${py},fillborders=left=${pad.l}:right=${pad.r}:top=${pad.t}:bottom=${pad.b}:mode=smear,gblur=sigma=${40 * K}[ext];` +
     `[3:v]format=gray[r];[ext][r]alphamerge[exta];[st1][exta]overlay=0:0:format=gbrp:shortest=1[ext2];` +
     `[1:v]format=gray[m];[f][m]alphamerge[fa];` +
     `[ext2][fa]overlay=${px}:${py}:format=gbrp:shortest=1[comp];` +
@@ -204,9 +247,24 @@ function closeClip(c, i, slow) {
   return out;
 }
 
+// --testar=id1,id2: só gera esses trechos (em TMP/quadro-<n>.mp4) para conferência, sem montar o filme.
+const teste = process.argv.find((a) => a.startsWith("--testar="))?.slice(9).split(",");
+if (teste) {
+  CLIPS.forEach((c, i) => {
+    if (!teste.includes(c.id)) return;
+    const f = (c.perto ? closeClip : frameClip)(c, i, slowClip(c));
+    process.stdout.write(`${c.id}: ${f} (${probe(f).toFixed(2)} s)\n`);
+  });
+  process.exit(0);
+}
+
+// --reusar: aproveita os trechos e o master de paisagem já gerados em TMP — só quando nada mudou
+// neles (por exemplo, ao ajustar apenas o corte para retrato).
+const reusar = process.argv.includes("--reusar");
 const parts = CLIPS.map((c, i) => {
   process.stdout.write(`trecho ${i + 1}/${CLIPS.length} (${c.id})…\n`);
-  const f = (c.perto ? closeClip : frameClip)(c, i, slowClip(c));
+  const pronto = join(TMP, `quadro-${i}.mp4`);
+  const f = reusar && existsSync(pronto) ? pronto : (c.perto ? closeClip : frameClip)(c, i, slowClip(c));
   return { ...c, file: f, dur: probe(f) };
 });
 
@@ -215,7 +273,29 @@ const parts = CLIPS.map((c, i) => {
  *    `crop(p)` recorta cada trecho antes da fusão (usado no corte para retrato, centrado em `mx`).
  */
 const first = parts[0];
-const dissolve = `st(0,P*P*(3-2*P));A*ld(0)+B*(1-ld(0))`;
+/**
+ * Passagem pelo fundo: o trecho que sai se dissolve no cinza de estúdio nos primeiros 60% da
+ * passagem e o próximo surge dele nos últimos 60% (curvas smoothstep). No meio, cada imagem pesa
+ * menos de 8%: nunca há duas armações sobrepostas. P vai de 1 a 0; S = cinza do fundo (Y, U, V).
+ *   saída = A·(1 − sm(u)) + B·sm(v) + S·(sm(u) − sm(v)),  u = (1−P)/0,6,  v = (0,6−P)/0,6
+ * Os registradores st/ld são compartilhados pelas threads do xfade: só guardam valores iguais
+ * para o quadro inteiro (u e v); o que depende do plano fica em linha.
+ */
+const S_YUV = stageYUV();
+const sm = (r) => `ld(${r})*ld(${r})*(3-2*ld(${r}))`;
+const passagem =
+  `st(0,clip((1-P)/0.6,0,1));st(1,clip((0.6-P)/0.6,0,1));` +
+  `if(eq(PLANE,0),${S_YUV[0]},if(eq(PLANE,1),${S_YUV[1]},${S_YUV[2]}))*(${sm(0)}-${sm(1)})` +
+  `+A*(1-${sm(0)})+B*${sm(1)}`;
+
+/** Cinza do fundo em Y'CbCr, convertido pelo mesmo caminho (swscale) que os trechos. */
+function stageYUV() {
+  const raw = execFileSync("ffmpeg", [
+    "-v", "error", "-f", "lavfi", "-i", `color=c=0x${hex}:s=16x16,format=rgb24,format=yuv420p`,
+    "-frames:v", "1", "-f", "rawvideo", "-",
+  ]);
+  return [raw[0], raw[256], raw[320]];
+}
 function combine(out, crop = () => "") {
   const inputs = parts.flatMap((p) => ["-i", p.file]);
   const norm = (p) => `fps=24,settb=AVTB,format=yuv420p${crop(p)}`;
@@ -234,7 +314,7 @@ function combine(out, crop = () => "") {
   let total = seq[0].dur;
   seq.slice(1).forEach((s, k) => {
     const label = k === seq.length - 2 ? "out" : `x${k}`;
-    graph += `[${acc}][${s.label}]xfade=transition=custom:expr='${dissolve}':duration=${s.fadeIn}:offset=${f3(total - s.fadeIn)}[${label}];`;
+    graph += `[${acc}][${s.label}]xfade=transition=custom:expr='${passagem}':duration=${s.fadeIn}:offset=${f3(total - s.fadeIn)}[${label}];`;
     total += s.dur - s.fadeIn;
     acc = label;
   });
@@ -244,11 +324,41 @@ function combine(out, crop = () => "") {
   return { file: join(TMP, out), total };
 }
 
-const master = combine("master.mp4");
-const mobileX = (p) => Math.min(W - MOBILE_W, Math.max(0, Math.round((p.mx ?? TARGET.x) * W - MOBILE_W / 2)));
-const masterMobile = combine("master-retrato.mp4", (p) => `,crop=${MOBILE_W}:${H}:${mobileX(p)}:0`);
+const master =
+  reusar && existsSync(join(TMP, "master.mp4"))
+    ? { file: join(TMP, "master.mp4") }
+    : combine("master.mp4");
+const mobileX = (p, w) => Math.min(W - w, Math.max(0, Math.round((p.mx ?? TARGET.x) * W - w / 2)));
+const retrato = (p) => {
+  if (p.inteiro) {
+    // Giro inteiro: reduz a largura `inteiro` ao retrato e estende acima e abaixo a parede e o chão
+    // do próprio estúdio (última linha repetida, desfocada só na horizontal para não riscar),
+    // com a imagem nítida esfumada nas bordas de cima e de baixo.
+    const w = p.inteiro;
+    const h = Math.round((H * RETRATO.w) / w) & ~1;
+    const top = ((RETRATO.h - h) / 2) & ~1;
+    const bottom = RETRATO.h - h - top;
+    const L = `r${p.id.replace(/\W/g, "")}`;
+    return (
+      `,crop=${w}:${H}:${mobileX(p, w)}:0,scale=${RETRATO.w}:${h}:flags=lanczos+accurate_rnd,split[${L}a][${L}b];` +
+      `[${L}a]pad=${RETRATO.w}:${RETRATO.h}:0:${top},fillborders=top=${top}:bottom=${bottom}:mode=smear,` +
+      `gblur=sigma=28:sigmaV=0[${L}f];` +
+      `[${L}b]format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*clip(min(Y,H-1-Y)/56,0,1)'[${L}p];` +
+      `[${L}f][${L}p]overlay=0:${top}:format=yuv420,format=yuv420p`
+    );
+  }
+  if (p.perto) return `,crop=${RETRATO.w}:${RETRATO.h}:${mobileX(p, RETRATO.w)}:0`; // 1:1, nativo
+  // Longe: as bordas já são o cinza do fundo; completa a altura e reduz ao quadro de retrato.
+  const w = RETRATO.longe;
+  const h = Math.round((w * RETRATO.h) / RETRATO.w);
+  return (
+    `,crop=${w}:${H}:${mobileX(p, w)}:0,pad=${w}:${h}:0:${(h - H) / 2}:color=0x${hex},` +
+    `scale=${RETRATO.w}:${RETRATO.h}:flags=lanczos+accurate_rnd`
+  );
+};
+const masterMobile = combine("master-retrato.mp4", retrato);
 
-/** 4) Entregas: desktop 1280×720, retrato 640×720 (recorte nativo por trecho) e pôsteres (1º quadro). */
+/** 4) Entregas: paisagem 1920×1080, retrato 720×1080 e pôsteres (1º quadro), sem ampliar nada. */
 const tags = ["-colorspace", "smpte170m", "-color_primaries", "bt709", "-color_trc", "iec61966-2-1", "-color_range", "tv"];
 const h264 = (crf) => [
   "-an", "-c:v", "libx264", "-preset", "slow", "-crf", String(crf), "-profile:v", "high",
@@ -256,10 +366,10 @@ const h264 = (crf) => [
 ];
 const webp = (q) => ["-frames:v", "1", "-c:v", "libwebp", "-quality", String(q)];
 const HERO_FILES = ["hero-continuo.mp4", "hero-continuo-mobile.mp4", "hero-continuo-poster.webp", "hero-continuo-poster-mobile.webp"];
-run(["-i", master.file, ...h264(24), join(OUT, HERO_FILES[0])]);
-run(["-i", masterMobile.file, ...h264(26), join(OUT, HERO_FILES[1])]);
-run(["-i", master.file, ...webp(84), join(OUT, HERO_FILES[2])]);
-run(["-i", masterMobile.file, ...webp(82), join(OUT, HERO_FILES[3])]);
+run(["-i", master.file, ...h264(21), join(OUT, HERO_FILES[0])]);
+run(["-i", masterMobile.file, ...h264(23), join(OUT, HERO_FILES[1])]);
+run(["-i", master.file, ...webp(86), join(OUT, HERO_FILES[2])]);
+run(["-i", masterMobile.file, ...webp(84), join(OUT, HERO_FILES[3])]);
 
 /**
  * 5) Versão: /media é servido com cache imutável de 1 ano, então cada filme novo precisa de
@@ -275,4 +385,4 @@ writeFileSync(
     `export const HERO_VERSAO = "${versao}";\n`,
 );
 
-process.stdout.write(`pronto: public/media/apresentacao/hero-continuo* (${master.total.toFixed(2)} s, fundo #${hex}, versão ${versao})\n`);
+process.stdout.write(`pronto: public/media/apresentacao/hero-continuo* (${masterMobile.total.toFixed(2)} s, fundo #${hex}, versão ${versao})\n`);

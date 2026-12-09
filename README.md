@@ -25,7 +25,7 @@ Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion, Zu
 |---|---|
 | `assets-originais/` | Materiais enviados, **intocados** |
 | `public/media/` | Versões otimizadas para web (geradas pelos scripts) |
-| `scripts/` | `processar-videos.sh` (vídeos) e `recortar-marcas.py` (recortes das marcas) |
+| `scripts/` | `processar-videos.sh` (vídeos), `montar-hero.mjs` (filme contínuo da primeira dobra) e `recortar-marcas.py` (recortes das marcas) |
 | `src/app/` | Páginas |
 | `src/components/` | Interface (home, catálogo, produto, checkout, layout, ui) |
 | `src/data/` | Marcas, categorias, mídias, lançamentos, itens de demonstração |

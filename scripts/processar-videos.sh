@@ -20,16 +20,13 @@ poster() { # in out width time
   ffmpeg -v error -y -ss "$4" -i "$1" -frames:v 1 -vf "scale=$3:-2:flags=lanczos" -c:v libwebp -quality 82 "$2"
 }
 
-declare -A HERO=(
+# Interlúdio "Em movimento" (vídeos individuais).
+declare -A INTERLUDIO=(
   ["15.00.53"]="gatinho-rosa-lilas"
-  ["15.50.42"]="icon-havana-rajado"
-  ["15.57.38"]="icon-laranja-tartaruga"
-  ["16.03.06"]="solar-tartaruga-medalhao"
   ["16.08.07"]="bordo-pingente-coracao"
-  ["17.25.40"]="preto-cristal-bicolor"
 )
-for k in "${!HERO[@]}"; do
-  in="$SRC_A/WhatsApp Video 2026-12-08 at $k.mp4"; s="${HERO[$k]}"
+for k in "${!INTERLUDIO[@]}"; do
+  in="$SRC_A/WhatsApp Video 2026-12-08 at $k.mp4"; s="${INTERLUDIO[$k]}"
   enc "$in" "$OUT_A/$s.mp4" 1280 21
   enc "$in" "$OUT_A/$s-mobile.mp4" 854 23
   poster "$in" "$OUT_A/$s-poster.webp" 1280 0
@@ -59,3 +56,6 @@ ffmpeg -v error -y -ss 2.40 -to 3.92 -i "$LENS" -vf "scale=1280:-2:flags=lanczos
 poster "$LENS" "$OUT_M/lentes-antes.webp" 1280 2.45
 poster "$LENS" "$OUT_M/lentes-depois.webp" 1280 3.88
 echo "quadros: $(ls "$OUT_M/lentes-sequencia" | wc -l)"
+
+# Primeira dobra: filme contínuo com os 6 vídeos de apresentação fundidos.
+node "$ROOT/scripts/montar-hero.mjs"

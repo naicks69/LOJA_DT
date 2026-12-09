@@ -30,15 +30,37 @@ const v = (slug: string) => ({
   posterMobile: `/media/apresentacao/${slug}-poster-mobile.webp`,
 });
 
-/** Primeira dobra — exposição cinematográfica (ordem de exibição). */
-export const heroReel: ReelItem[] = [
-  { id: "icon-havana", label: "Havana rajado", brand: "ICON", detail: "Acetato rajado com logo na haste", stage: "#cccabe", original: "WhatsApp Video 2026-12-08 at 15.50.42.mp4", ...v("icon-havana-rajado") },
-  { id: "preto-cristal", label: "Preto e cristal", detail: "Frente bicolor com hastes tartaruga", stage: "#c6c7c6", original: "WhatsApp Video 2026-12-08 at 17.25.40.mp4", ...v("preto-cristal-bicolor") },
-  { id: "tartaruga-medalhao", label: "Tartaruga e medalhão", detail: "Solar octogonal com medalhão dourado", stage: "#d9d8d2", original: "WhatsApp Video 2026-12-08 at 16.03.06.mp4", ...v("solar-tartaruga-medalhao") },
-  { id: "icon-laranja", label: "Laranja e tartaruga", brand: "ICON", detail: "Bicolor com dobradiça metálica", stage: "#cdccc6", original: "WhatsApp Video 2026-12-08 at 15.57.38.mp4", ...v("icon-laranja-tartaruga") },
-];
+/**
+ * Primeira dobra — filme contínuo em que as seis armações se fundem uma na outra.
+ * Montado por scripts/montar-hero.mjs a partir dos vídeos de apresentação.
+ */
+export const heroFilm = {
+  src: "/media/apresentacao/hero-continuo.mp4",
+  srcMobile: "/media/apresentacao/hero-continuo-mobile.mp4",
+  poster: "/media/apresentacao/hero-continuo-poster.webp",
+  posterMobile: "/media/apresentacao/hero-continuo-poster-mobile.webp",
+  /** Fundo de estúdio comum do filme (emenda com as bordas esfumadas no retrato). */
+  stage: "#d4d3ce",
+  /** Ordem de exibição, descrita só pelo que aparece no vídeo. */
+  pieces: [
+    "ICON laranja e tartaruga",
+    "preto e cristal com hastes tartaruga",
+    "solar tartaruga com medalhão dourado",
+    "bordô com pingente de coração",
+    "solar gatinho rosa com hastes lilás",
+    "ICON havana rajado",
+  ],
+  originals: [
+    "WhatsApp Video 2026-12-08 at 15.57.38.mp4",
+    "WhatsApp Video 2026-12-08 at 17.25.40.mp4",
+    "WhatsApp Video 2026-12-08 at 16.03.06.mp4",
+    "WhatsApp Video 2026-12-08 at 16.08.07.mp4",
+    "WhatsApp Video 2026-12-08 at 15.00.53.mp4",
+    "WhatsApp Video 2026-12-08 at 15.50.42.mp4",
+  ],
+};
 
-/** Interlúdio "Em movimento" — storytelling com os outros dois vídeos. */
+/** Interlúdio "Em movimento" — storytelling com dois dos vídeos de apresentação. */
 export const interludeReel: ReelItem[] = [
   { id: "bordo-coracao", label: "Bordô e pingente", detail: "Pingente de coração dourado na haste", stage: "#c9c8be", original: "WhatsApp Video 2026-12-08 at 16.08.07.mp4", ...v("bordo-pingente-coracao") },
   { id: "rosa-lilas", label: "Rosa e lilás", detail: "Solar gatinho com hastes lilás", stage: "#d1d1cb", original: "WhatsApp Video 2026-12-08 at 15.00.53.mp4", ...v("gatinho-rosa-lilas") },

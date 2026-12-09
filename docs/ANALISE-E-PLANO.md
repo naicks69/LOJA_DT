@@ -25,12 +25,19 @@ design e arquitetura tomadas a partir deles.
 
 | Vídeo original | Modelo apresentado | Ângulos e detalhes | Uso no site |
 |---|---|---|---|
-| `15.50.42` | ICON — acetato havana rajado, formato gatinho/quadrado (logo "Icon." na haste) | Flutuando de frente → 3/4 → close no logo da haste | **Primeira dobra** (abre a exposição: elegante, neutro, ótimo em tela grande) |
-| `17.25.40` | Bicolor preto + cristal, hastes tartaruga | Frente flutuando com rotação contínua, quase sem cortes | **Primeira dobra** (contraste preto/branco alinhado à paleta) |
-| `16.03.06` | Solar tartaruga octogonal com medalhão dourado, lente degradê marrom | Frente, dobradiça, medalhão em macro, luz de janela | **Primeira dobra** (o mais "campanha" dos seis) |
-| `15.57.38` | ICON — bicolor laranja + tartaruga ("ITALY DESIGN / CE" na haste interna) | Frente, 3/4, close no logo, dobradiça metálica | **Primeira dobra** (ponto de cor) |
-| `16.08.07` | Bordô com pingente de coração dourado na haste metálica | 3/4, canto da lente, pingente em macro, ponteira | **Interlúdio "Em movimento"** (storytelling de detalhe) |
-| `15.00.53` | Solar gatinho rosa com hastes lilás (estilo infantil/teen) | 3/4, canto com rebite, ponteiras, perfil | **Interlúdio "Em movimento"** |
+| `15.50.42` | ICON — acetato havana rajado, formato gatinho/quadrado (logo "Icon." na haste) | Flutuando de frente → 3/4 → close no logo da haste | **Primeira dobra** — trecho 0–1,95 s (frente flutuando) |
+| `17.25.40` | Bicolor preto + cristal, hastes tartaruga | Frente flutuando com rotação contínua, quase sem cortes | **Primeira dobra** — trecho 6,0–8,5 s (3/4 flutuando) |
+| `16.03.06` | Solar tartaruga octogonal com medalhão dourado, lente degradê marrom | Frente, dobradiça, medalhão em macro, luz de janela | **Primeira dobra** — trechos 0,6–1,98 s e 14,08–15,02 s (3/4) |
+| `15.57.38` | ICON — bicolor laranja + tartaruga ("ITALY DESIGN / CE" na haste interna) | Frente, 3/4, close no logo, dobradiça metálica | **Primeira dobra** — trecho 0–3,9 s (3/4 flutuando, abre o filme) |
+| `16.08.07` | Bordô com pingente de coração dourado na haste metálica | 3/4, canto da lente, pingente em macro, ponteira | **Primeira dobra** — trecho 11,6–14,95 s (frente) · **Interlúdio "Em movimento"** (detalhes) |
+| `15.00.53` | Solar gatinho rosa com hastes lilás (estilo infantil/teen) | 3/4, canto com rebite, ponteiras, perfil | **Primeira dobra** — trecho 12,4–14,95 s (3/4) · **Interlúdio "Em movimento"** |
+
+**Filme da primeira dobra** (`scripts/montar-hero.mjs` → `public/media/apresentacao/hero-continuo*`):
+os seis vídeos entram em sequência, cada um só no trecho em que a armação aparece inteira e
+sem cortes. Cada trecho é reenquadrado com escala uniforme (sem distorcer a peça) para que
+todas ocupem o mesmo ponto do quadro; o fundo de estúdio é igualado; a câmera é desacelerada
+por interpolação de movimento; e uma armação se funde na outra numa dissolução de curva suave.
+O fim do filme emenda no começo, então o loop não tem costura.
 
 Nenhum vídeo foi descartado. Os nomes das peças **não foram inventados**: quando a marca
 aparece no próprio vídeo (ICON), ela é citada; nos demais, a legenda descreve apenas o
@@ -101,7 +108,7 @@ mesmas letras e mesma pincelada, com o sorriso no vermelho da loja. A assinatura
 
 | Print | O que demonstra | Onde é aplicado |
 |---|---|---|
-| 1. Gentle Monster (primeira dobra) | Produto gigante flutuando em fundo claro, navegação mínima, nome do produto + CTA centralizados embaixo | Primeira dobra: vídeo ocupa o palco, UI mínima por cima, título e CTA embaixo |
+| 1. Gentle Monster (primeira dobra) | Produto gigante flutuando em fundo claro, navegação mínima, nome do produto + CTA centralizados embaixo | Primeira dobra: filme contínuo ocupa o palco, armações trocam sozinhas com fusão suave, título curto centralizado embaixo |
 | 2. Gentle Monster (Explore the Tech) | Imagem grande arredondada à esquerda; à direita título, seletor em pílula e texto curto | Seção Monocromática: mídia à esquerda, seletor de **duas** opções à direita |
 | 3. Warby Parker (Shop by color) | Recortes de cantinhos das armações, rótulo em pílula branca, setas no canto, fundo contínuo | Vitrine "Compre por marca" com as 17 marcas |
 | 4. Warby Parker (recém-chegados) | Cards com foto, nome, preço, cores; favorito e "Experimentar"; ao passar o mouse aparece a pessoa usando o produto | Vitrine de lançamentos com troca para a Tina usando o mesmo óculos |
@@ -112,8 +119,8 @@ mesmas letras e mesma pincelada, com o sorriso no vermelho da loja. A assinatura
 
 | Pergunta | Observação nas referências | Decisão para a DT Log |
 |---|---|---|
-| 1. Primeira dobra | GM: um produto, enorme, sem ruído. Apple: produto protagonista | Vídeo real em tela cheia (desktop) ou faixa ampliada (mobile); título curto e um CTA principal |
-| 2. Vídeo e animação | Nike: vídeo como campanha. Apple: animação guiada pela rolagem | Rolagem encolhe o palco do hero (escala + cantos), interlúdio em vídeo com parallax |
+| 1. Primeira dobra | GM: um produto, enorme, sem ruído. Apple: produto protagonista | Filme real em tela cheia (desktop) ou faixa ampliada (mobile); legenda mínima centralizada, sem seletor nem arraste |
+| 2. Vídeo e animação | Nike: vídeo como campanha. Apple: animação guiada pela rolagem | Hero com parallax leve na rolagem; interlúdio em vídeo com parallax |
 | 3. Catálogos grandes | Ray-Ban: filtros laterais, ordenação, contagem de resultados | Catálogo com filtros reais por marca/categoria/cor/preço/disponibilidade, busca e ordenação refletidas na URL |
 | 4. Marcas e coleções | Warby: navegação visual por recortes | Vitrine horizontal de 17 recortes, setas, arraste e barra de progresso |
 | 5. Hover e transições | Warby: produto → pessoa usando. GM: transições suaves | Hover troca para Tina (toque no mobile); zoom suave nos recortes |

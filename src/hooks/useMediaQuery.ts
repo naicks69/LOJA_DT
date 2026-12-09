@@ -23,3 +23,6 @@ const noop = () => () => {};
 /** `false` no servidor e na hidratação; `true` depois. Evita que o HTML do
  *  servidor escolha a versão errada (desktop/celular) de um vídeo. */
 export const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);
+
+/** Tela em retrato (celular em pé, tablet em pé). */
+export const usePortrait = () => useMediaQuery("(orientation: portrait)");

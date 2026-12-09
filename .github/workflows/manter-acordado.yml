@@ -15,7 +15,7 @@ jobs:
     steps:
       - name: Visitar o site
         env:
-          SITE_URL: ${{ vars.SITE_URL || 'https://dt-log.onrender.com' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://dt-log-f99u.onrender.com' }}
         run: |
           code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 90 --retry 2 "$SITE_URL/")
           echo "Resposta de $SITE_URL: $code"

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     siteName: "DT Log",
-    images: [{ url: "/media/apresentacao/icon-havana-rajado-poster.webp", width: 1280, height: 720, alt: "Armação ICON havana rajado flutuando" }],
+    images: [{ url: "/media/apresentacao/hero-continuo-poster.webp", width: 1280, height: 720, alt: "Armação ICON laranja e tartaruga flutuando no estúdio" }],
   },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },

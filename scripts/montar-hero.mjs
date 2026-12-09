@@ -57,17 +57,18 @@ const file = (t) => join(SRC, `WhatsApp Video 2026-12-08 at ${t}.mp4`);
  */
 const CLIPS = [
   { id: "icon-laranja", src: "15.57.38", from: 0.0, to: 3.9, speed: 0.7, s: 0.65, cx: 0.51, cy: 0.5, box: [0.14, 0.88, 0.28, 0.76], flat: [189.8, 89.0, -21.8, -92.5, 33.6, -0.2], ring: [213, 212, 206], feather: { l: 100, r: 90, t: 110, b: 110 }, split: 2.8 },
-  { id: "icon-laranja-dobradica", perto: true, src: "15.57.38", from: 12.05, to: 13.95, speed: 0.7, flat: [211.3, 6.1, -15.0, -20.0, 16.4, 14.4], ring: [212, 212, 205], mx: 0.55 },
+  { id: "icon-laranja-dobradica", perto: true, src: "15.57.38", from: 12.05, to: 13.95, speed: 0.55, flat: [211.3, 6.1, -15.0, -20.0, 16.4, 14.4], ring: [212, 212, 205], mx: 0.55 },
   { id: "preto-cristal", src: "17.25.40", from: 6.0, to: 8.2, speed: 0.7, s: 0.55, cx: 0.51, cy: 0.52, box: [0.08, 0.94, 0.23, 0.85], flat: [186.5, 62.1, 15.8, -49.6, -16.2, -3.2], ring: [202, 202, 202], feather: { l: 40, r: 28, t: 80, b: 70 } },
   { id: "preto-cristal-dobradica", perto: true, src: "17.25.40", from: 2.98, to: 3.94, speed: 0.45, flat: [197.7, 8.5, 10.0, -24.5, -8.2, -3.9], ring: [198, 198, 198], mx: 0.55 },
+  { id: "preto-cristal-haste", perto: true, src: "17.25.40", from: 3.98, to: 4.96, speed: 0.45, flat: [186.2, 27.9, 10.2, -15.8, -7.4, -2.1], ring: [199, 199, 199], mx: 0.45, fadeIn: 0.8 },
   { id: "medalhao", src: "16.03.06", from: 0.6, to: 1.98, speed: 0.5, s: 0.68, cx: 0.57, cy: 0.61, box: [0.15, 0.93, 0.31, 0.86], flat: [205.8, 30.6, 20.1, -24.6, -26.8, 9.9], ring: [215, 215, 210], feather: { l: 110, r: 50, t: 110, b: 55 } },
-  { id: "medalhao-ornamento", perto: true, src: "16.03.06", from: 12.03, to: 13.95, speed: 0.7, flat: [207.6, 26.2, 14.2, -20.5, -25.8, 6.4], ring: [221, 221, 215], mx: 0.45 },
+  { id: "medalhao-ornamento", perto: true, src: "16.03.06", from: 12.03, to: 13.95, speed: 0.55, flat: [207.6, 26.2, 14.2, -20.5, -25.8, 6.4], ring: [221, 221, 215], mx: 0.45 },
   { id: "bordo-coracao", src: "16.08.07", from: 11.6, to: 14.95, speed: 0.7, s: 0.64, cx: 0.49, cy: 0.48, box: [0.16, 0.85, 0.25, 0.7], flat: [165.7, 106.0, 32.5, -50.2, -13.8, -55.2], ring: [202, 201, 193] },
-  { id: "bordo-pingente", perto: true, src: "16.08.07", from: 4.03, to: 5.75, speed: 0.6, flat: [172.6, 87.6, 40.2, -43.6, -24.4, -31.2], ring: [215, 214, 206], mx: 0.62 },
+  { id: "bordo-pingente", perto: true, src: "16.08.07", from: 4.03, to: 5.75, speed: 0.5, flat: [172.6, 87.6, 40.2, -43.6, -24.4, -31.2], ring: [215, 214, 206], mx: 0.62 },
   { id: "rosa-lilas", src: "15.00.53", from: 12.4, to: 14.95, speed: 0.7, s: 0.58, cx: 0.49, cy: 0.51, box: [0.11, 0.85, 0.28, 0.74], flat: [219.0, -9.1, 20.5, -51.2, -27.8, 10.1], ring: [207, 208, 202], feather: { l: 70, r: 100, t: 100, b: 100 } },
-  { id: "rosa-lilas-rebite", perto: true, src: "15.00.53", from: 3.98, to: 5.95, speed: 0.7, flat: [218.2, -11.6, 6.3, -11.7, -5.9, 0.3], ring: [214, 213, 207], mx: 0.36 },
+  { id: "rosa-lilas-rebite", perto: true, src: "15.00.53", from: 3.98, to: 5.95, speed: 0.55, flat: [218.2, -11.6, 6.3, -11.7, -5.9, 0.3], ring: [214, 213, 207], mx: 0.4 },
   { id: "icon-havana", src: "15.50.42", from: 0.0, to: 1.8, speed: 0.52, s: 0.95, cx: 0.5, cy: 0.5, box: [0.24, 0.76, 0.33, 0.67], flat: [181.0, 101.4, 43.5, -103.6, -43.2, 1.5], ring: [215, 211, 202] },
-  { id: "icon-havana-haste", perto: true, src: "15.50.42", from: 4.5, to: 6.9, speed: 0.7, flat: [182.3, 97.9, 39.8, -98.4, -39.0, 0.2], ring: [223, 220, 208], mx: 0.58 },
+  { id: "icon-havana-haste", perto: true, src: "15.50.42", from: 4.5, to: 6.9, speed: 0.62, flat: [182.3, 97.9, 39.8, -98.4, -39.0, 0.2], ring: [223, 220, 208], mx: 0.58 },
 ];
 
 const run = (args) => execFileSync("ffmpeg", ["-v", "error", "-y", ...args], { stdio: "inherit" });

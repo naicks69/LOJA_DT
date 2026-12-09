@@ -26,7 +26,7 @@ design e arquitetura tomadas a partir deles.
 | Vídeo original | Modelo apresentado | Ângulos e detalhes | Uso no site |
 |---|---|---|---|
 | `15.50.42` | ICON — acetato havana rajado, formato gatinho/quadrado (logo "Icon." na haste) | Flutuando de frente → 3/4 → close no logo da haste | **Primeira dobra** — longe 0–1,8 s (frente flutuando) · perto 4,5–6,9 s (logo na haste) |
-| `17.25.40` | Bicolor preto + cristal, hastes tartaruga | Frente flutuando com rotação contínua, quase sem cortes | **Primeira dobra** — longe 6,0–8,2 s (3/4 flutuando) · perto 2,98–3,94 s (dobradiça de cristal, lado interno) |
+| `17.25.40` | Bicolor preto + cristal, hastes tartaruga | Frente flutuando com rotação contínua, quase sem cortes | **Primeira dobra** — longe 6,0–8,2 s (3/4 flutuando) · perto 2,98–4,96 s (dobradiça de cristal por dentro e por fora) |
 | `16.03.06` | Solar tartaruga octogonal com medalhão dourado, lente degradê marrom | Frente, dobradiça, medalhão em macro, luz de janela | **Primeira dobra** — longe 0,6–1,98 s (3/4) · perto 12,03–13,95 s (medalhão em macro) |
 | `15.57.38` | ICON — bicolor laranja + tartaruga ("ITALY DESIGN / CE" na haste interna) | Frente, 3/4, close no logo, dobradiça metálica | **Primeira dobra** — longe 0–3,9 s (3/4 flutuando, abre o filme) · perto 12,05–13,95 s (dobradiça e haste interna) |
 | `16.08.07` | Bordô com pingente de coração dourado na haste metálica | 3/4, canto da lente, pingente em macro, ponteira | **Primeira dobra** — longe 11,6–14,95 s (frente) · perto 4,03–5,75 s (pingente na dobradiça) · **Interlúdio "Em movimento"** (detalhes) |

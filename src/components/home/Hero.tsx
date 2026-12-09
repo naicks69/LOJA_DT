@@ -78,9 +78,9 @@ export function Hero() {
             // As bordas do filme já são o cinza de estúdio do fundo da seção, então ele pode ser
             // exibido menor que a tela sem corte; a máscara só suaviza a emenda.
             // retrato: recorte central 768×720 | paisagem: quadro 16:9 inteiro.
-            "absolute left-1/2 top-[45%] -translate-x-1/2 -translate-y-1/2",
+            "absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2",
             "aspect-[16/15] w-[106vw] [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)]",
-            "landscape:top-[47%] landscape:aspect-video landscape:w-[min(92vw,150svh)]",
+            "landscape:top-[45%] landscape:aspect-video landscape:w-[min(92vw,140svh)]",
             "landscape:[mask-image:radial-gradient(closest-side,black_80%,transparent)]",
           )}
         >
@@ -95,14 +95,14 @@ export function Hero() {
             src={hydrated ? (portrait ? heroFilm.srcMobile : heroFilm.src) : undefined}
             onLoadedData={sync}
             disablePictureInPicture
-            aria-label={`Armações em exposição, em sequência: ${heroFilm.pieces.join(", ")}`}
+            aria-label={`Armações em exposição, de longe e em detalhes de perto, em sequência: ${heroFilm.pieces.join(", ")}`}
           />
         </div>
       </motion.div>
 
       {/* Legenda mínima, centralizada abaixo da armação */}
       <motion.div
-        className="absolute inset-x-0 bottom-[25svh] z-10 px-6 text-center landscape:bottom-[clamp(2.75rem,10svh,6.5rem)]"
+        className="absolute inset-x-0 bottom-[18svh] z-10 px-6 text-center landscape:bottom-[clamp(2.75rem,10svh,6.5rem)]"
         style={reduced ? undefined : { opacity: captionOpacity, y: captionY }}
       >
         <motion.div

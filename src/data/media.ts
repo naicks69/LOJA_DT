@@ -33,7 +33,7 @@ const v = (slug: string) => ({
 
 /**
  * Primeira dobra — filme contínuo em que as seis armações se fundem uma na outra,
- * alternando a peça inteira (de longe) e um detalhe de perto de cada uma.
+ * alternando a peça inteira (de longe) e detalhes de perto em vários ângulos.
  * Montado por scripts/montar-hero.mjs a partir dos vídeos de apresentação.
  */
 const heroV = `?v=${HERO_VERSAO}`; // /media é servido com cache imutável: endereço novo a cada filme

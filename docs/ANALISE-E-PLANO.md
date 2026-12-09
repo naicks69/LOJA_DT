@@ -25,19 +25,21 @@ design e arquitetura tomadas a partir deles.
 
 | Vídeo original | Modelo apresentado | Ângulos e detalhes | Uso no site |
 |---|---|---|---|
-| `15.50.42` | ICON — acetato havana rajado, formato gatinho/quadrado (logo "Icon." na haste) | Flutuando de frente → 3/4 → close no logo da haste | **Primeira dobra** — longe 0–1,8 s (frente flutuando) · perto 4,5–6,9 s (logo na haste) |
-| `17.25.40` | Bicolor preto + cristal, hastes tartaruga | Frente flutuando com rotação contínua, quase sem cortes | **Primeira dobra** — longe 6,0–8,2 s (3/4 flutuando) · perto 2,98–4,96 s (dobradiça de cristal por dentro e por fora) |
-| `16.03.06` | Solar tartaruga octogonal com medalhão dourado, lente degradê marrom | Frente, dobradiça, medalhão em macro, luz de janela | **Primeira dobra** — longe 0,6–1,98 s (3/4) · perto 12,03–13,95 s (medalhão em macro) |
-| `15.57.38` | ICON — bicolor laranja + tartaruga ("ITALY DESIGN / CE" na haste interna) | Frente, 3/4, close no logo, dobradiça metálica | **Primeira dobra** — longe 0–3,9 s (3/4 flutuando, abre o filme) · perto 12,05–13,95 s (dobradiça e haste interna) |
-| `16.08.07` | Bordô com pingente de coração dourado na haste metálica | 3/4, canto da lente, pingente em macro, ponteira | **Primeira dobra** — longe 11,6–14,95 s (frente) · perto 4,03–5,75 s (pingente na dobradiça) · **Interlúdio "Em movimento"** (detalhes) |
-| `15.00.53` | Solar gatinho rosa com hastes lilás (estilo infantil/teen) | 3/4, canto com rebite, ponteiras, perfil | **Primeira dobra** — longe 12,4–14,95 s (3/4) · perto 3,98–5,95 s (rebite entre frente e haste) · **Interlúdio "Em movimento"** |
+| `15.50.42` | ICON — acetato havana rajado, formato gatinho/quadrado (logo "Icon." na haste) | Flutuando de frente → 3/4 → close no logo da haste | **Primeira dobra** — longe 0–1,8 s (frente flutuando) · perto 2,4–4,3 s (frente e aros) e 11,0–13,6 s (traseira girando, logo na haste) |
+| `17.25.40` | Bicolor preto + cristal, hastes tartaruga | Frente flutuando com rotação contínua, quase sem cortes | **Primeira dobra** — longe 6,0–8,2 s (3/4 flutuando) · perto 2,02–2,94 s (ponte), 2,98–3,94 s (dobradiça por dentro) e 5,02–5,94 s (ponteira) |
+| `16.03.06` | Solar tartaruga octogonal com medalhão dourado, lente degradê marrom | Frente, dobradiça, medalhão em macro, luz de janela | **Primeira dobra** — longe 0,6–1,98 s (3/4) · perto 6,03–7,88 s (dobradiça vista por trás) e 12,03–13,95 s (medalhão em macro) |
+| `15.57.38` | ICON — bicolor laranja + tartaruga ("ITALY DESIGN / CE" na haste interna) | Frente, 3/4, close no logo, dobradiça metálica | **Primeira dobra** — longe 0–3,9 s (3/4 flutuando, abre o filme) · perto 4,6–6,6 s (frente e aros) e 12,05–13,95 s (dobradiça e haste interna) |
+| `16.08.07` | Bordô com pingente de coração dourado na haste metálica | 3/4, canto da lente, pingente em macro, ponteira | **Primeira dobra** — longe 12,0–14,95 s (frente) · perto 4,03–5,75 s (pingente na dobradiça) e 8,6–10,9 s (haste e ponteira por trás) · **Interlúdio "Em movimento"** (detalhes) |
+| `15.00.53` | Solar gatinho rosa com hastes lilás (estilo infantil/teen) | 3/4, canto com rebite, ponteiras, perfil | **Primeira dobra** — longe 12,4–14,95 s (3/4) · perto 2,0–3,92 s (frente e aros) e 8,5–10,5 s (hastes e ponteiras) · **Interlúdio "Em movimento"** |
 
 **Filme da primeira dobra** (`scripts/montar-hero.mjs` → `public/media/apresentacao/hero-continuo*`):
-os seis vídeos entram em sequência e, para cada armação, o filme intercala a amostra de longe
-(peça inteira) e a de perto (dobradiça, haste interna, aro, ornamento), sempre em trechos sem
-cortes internos. Os trechos de longe são reenquadrados com escala uniforme (sem distorcer a
-peça) para que todas ocupem o mesmo ponto do quadro; os de perto usam o quadro original
-inteiro, com as bordas dissolvidas no cinza do palco. O fundo de estúdio é igualado, a câmera
+os seis vídeos entram em sequência e, para cada armação, o filme mostra a peça inteira e
+depois dois ou três ângulos de perto (frente e aros, ponte, dobradiça por dentro e por trás,
+hastes e ponteiras, ornamentos), sempre em trechos sem cortes internos. Os trechos de longe
+são reenquadrados com escala uniforme (sem distorcer a peça) para que todas ocupem o mesmo
+ponto do quadro; os de perto usam o quadro original inteiro, sem esfumado. No site, o filme
+vai de ponta a ponta da faixa entre o cabeçalho e a legenda: nos trechos de longe as bordas
+já são o cinza da página, e nos de perto a peça é cortada pela borda da tela, como uma foto. O fundo de estúdio é igualado, a câmera
 é desacelerada por interpolação de movimento e um trecho se funde no outro numa dissolução de
 curva suave. Nas telas em retrato, cada trecho tem o próprio recorte, centrado no detalhe.
 O fim do filme emenda no começo, então o loop não tem costura.
@@ -111,7 +113,7 @@ mesmas letras e mesma pincelada, com o sorriso no vermelho da loja. A assinatura
 
 | Print | O que demonstra | Onde é aplicado |
 |---|---|---|
-| 1. Gentle Monster (primeira dobra) | Produto gigante flutuando em fundo claro, navegação mínima, nome do produto + CTA centralizados embaixo | Primeira dobra: filme contínuo ocupa o palco, armações trocam sozinhas com fusão suave, alternando a peça inteira e os detalhes de perto; título curto centralizado embaixo |
+| 1. Gentle Monster (primeira dobra) | Produto gigante flutuando em fundo claro, navegação mínima, nome do produto + CTA centralizados embaixo | Primeira dobra: filme contínuo ocupa o palco, armações trocam sozinhas com fusão suave, alternando a peça inteira e detalhes de perto em vários ângulos, de ponta a ponta da tela; título curto centralizado embaixo |
 | 2. Gentle Monster (Explore the Tech) | Imagem grande arredondada à esquerda; à direita título, seletor em pílula e texto curto | Seção Monocromática: mídia à esquerda, seletor de **duas** opções à direita |
 | 3. Warby Parker (Shop by color) | Recortes de cantinhos das armações, rótulo em pílula branca, setas no canto, fundo contínuo | Vitrine "Compre por marca" com as 17 marcas |
 | 4. Warby Parker (recém-chegados) | Cards com foto, nome, preço, cores; favorito e "Experimentar"; ao passar o mouse aparece a pessoa usando o produto | Vitrine de lançamentos com troca para a Tina usando o mesmo óculos |

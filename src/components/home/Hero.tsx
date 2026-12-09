@@ -6,7 +6,6 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { heroFilm } from "@/data/media";
 import { IconPause, IconPlay } from "@/components/icons/Icons";
 import { useHydrated, usePortrait, usePrefersReducedMotion } from "@/hooks/useMediaQuery";
-import { cn } from "@/lib/cn";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -69,40 +68,34 @@ export function Hero() {
     <section
       ref={section}
       aria-label="Armações em exposição"
-      className="relative h-[100svh] min-h-[560px] overflow-hidden"
+      className="relative h-[100svh] min-h-[560px] overflow-hidden [--faixa:clamp(8rem,21svh,11rem)] landscape:[--faixa:clamp(6.5rem,15svh,9rem)]"
       style={{ backgroundColor: heroFilm.stage }}
     >
-      <motion.div className="absolute inset-0" style={reduced ? undefined : { y: filmY }}>
-        <div
-          className={cn(
-            // As bordas do filme já são o cinza de estúdio do fundo da seção, então ele pode ser
-            // exibido menor que a tela sem corte; a máscara só suaviza a emenda.
-            // retrato: recorte central 768×720 | paisagem: quadro 16:9 inteiro.
-            "absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2",
-            "aspect-[16/15] w-[106vw] [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent)]",
-            "landscape:top-[45%] landscape:aspect-video landscape:w-[min(92vw,140svh)]",
-            "landscape:[mask-image:radial-gradient(closest-side,black_80%,transparent)]",
-          )}
-        >
-          <video
-            ref={video}
-            className="h-full w-full object-cover"
-            muted
-            loop
-            playsInline
-            preload="auto"
-            poster={hydrated && portrait ? heroFilm.posterMobile : heroFilm.poster}
-            src={hydrated ? (portrait ? heroFilm.srcMobile : heroFilm.src) : undefined}
-            onLoadedData={sync}
-            disablePictureInPicture
-            aria-label={`Armações em exposição, de longe e em detalhes de perto, em sequência: ${heroFilm.pieces.join(", ")}`}
-          />
-        </div>
+      {/* O filme vai de ponta a ponta da faixa entre o cabeçalho e a legenda, sem máscara:
+          nos trechos de longe as bordas já são o cinza da seção; nos de perto, a peça é
+          cortada pela borda da tela, como uma foto. Retrato: recorte 640×720 | paisagem: 16:9. */}
+      <motion.div
+        className="absolute inset-x-0 top-16 bottom-[var(--faixa)] md:top-[72px]"
+        style={reduced ? undefined : { y: filmY }}
+      >
+        <video
+          ref={video}
+          className="h-full w-full object-cover object-[50%_46%]"
+          muted
+          loop
+          playsInline
+          preload="auto"
+          poster={hydrated && portrait ? heroFilm.posterMobile : heroFilm.poster}
+          src={hydrated ? (portrait ? heroFilm.srcMobile : heroFilm.src) : undefined}
+          onLoadedData={sync}
+          disablePictureInPicture
+          aria-label={`Armações em exposição, de longe e em detalhes de perto, em sequência: ${heroFilm.pieces.join(", ")}`}
+        />
       </motion.div>
 
-      {/* Legenda mínima, centralizada abaixo da armação */}
+      {/* Legenda mínima, centralizada na faixa abaixo do filme */}
       <motion.div
-        className="absolute inset-x-0 bottom-[18svh] z-10 px-6 text-center landscape:bottom-[clamp(2.75rem,10svh,6.5rem)]"
+        className="absolute inset-x-0 bottom-0 z-10 h-[var(--faixa)] px-6 pt-[clamp(1.1rem,3.2svh,1.9rem)] text-center"
         style={reduced ? undefined : { opacity: captionOpacity, y: captionY }}
       >
         <motion.div

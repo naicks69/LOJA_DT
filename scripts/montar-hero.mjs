@@ -2,14 +2,16 @@
 /**
  * Monta o filme contínuo da primeira dobra juntando os 6 vídeos de apresentação.
  *
- * - Intercala, para cada armação, a amostra de longe (peça inteira) e a de perto
- *   (detalhe de dobradiça, haste, aro ou ornamento), sempre em trechos sem cortes internos.
+ * - Intercala, para cada armação, a amostra de longe (peça inteira) e duas ou três de perto,
+ *   variando o ângulo (frente e aros, ponte, dobradiça por dentro e por trás, hastes e
+ *   ponteiras, ornamentos), sempre em trechos sem cortes internos.
  * - Câmera lenta suave por interpolação de movimento.
  * - Iguala a cor do fundo de estúdio entre os vídeos.
  * - Reenquadra cada trecho com escala uniforme + deslocamento (sem distorcer a peça)
  *   para que todas as armações ocupem o mesmo lugar e tamanho no quadro; as bordas
  *   se dissolvem num cinza de estúdio uniforme (emenda com o fundo da página).
- * - Os detalhes de perto ocupam o quadro todo, com as bordas dissolvidas no mesmo cinza.
+ * - Os detalhes de perto ocupam o quadro todo, sem esfumado: no site o filme vai de ponta a
+ *   ponta da faixa, então a peça é cortada pela própria borda da tela, como uma foto.
  * - Funde um trecho no outro com dissolução de curva suave (smoothstep).
  * - O fim do filme emenda exatamente no começo (loop sem costura).
  *
@@ -38,8 +40,10 @@ const FEATHER = 110; // px de transição padrão entre o quadro original e o fu
 const REACH = 90; // px em que o fundo estendido ainda segue o vídeo antes de virar cinza comum
 const MARGIN = { x: 64, y: 44 }; // folga (px) em volta da armação antes de o fundo se dissolver
 const FADE_OUT = 0.5; // comprimento da dissolução do fundo (fração do semieixo)
-const MOBILE_W = 768; // recorte nativo para telas em retrato (768×720)
-const EDGE_IN = 0.72; // detalhes de perto: a borda começa a se dissolver no cinza a 72% do semieixo
+const MOBILE_W = 640; // recorte nativo para telas em retrato (640×720)
+const WIDE_ZOOM = 0.82; // escala extra dos trechos de longe (o filme é exibido de ponta a ponta)
+const FADE_CLOSE = 0.9; // fusão entre dois detalhes de perto da mesma armação (s)
+const FLAT_MAX = { longe: 1.2, perto: 1.5 }; // ganho máximo da correção de vinheta
 
 const file = (t) => join(SRC, `WhatsApp Video 2026-12-08 at ${t}.mp4`);
 
@@ -51,25 +55,31 @@ const file = (t) => join(SRC, `WhatsApp Video 2026-12-08 at ${t}.mp4`);
  *   (ajuste quadrático nos pixels de fundo), usada para tirar a vinheta das laterais;
  * ring: cor medida do fundo junto da peça (RGB); fadeIn: fusão de entrada (padrão FADE);
  * feather: borda esfumada por lado (px) — menor onde a armação chega perto da borda do original.
- * perto: detalhe de perto — quadro inteiro (sem reenquadrar), cor corrigida pelo fundo e bordas dissolvidas;
+ * perto: detalhe de perto — quadro inteiro (sem reenquadrar nem esfumar), cor corrigida pelo fundo;
  *   o ajuste `flat` é normalizado no centro do quadro.
- * mx: centro (fração da largura) do recorte de 768 px usado nas telas em retrato (padrão 0,5).
+ * mx: centro (fração da largura) do recorte de 640 px usado nas telas em retrato (padrão 0,5).
  * O primeiro trecho é dividido em `split` para fechar o loop sem costura.
  */
 const CLIPS = [
   { id: "icon-laranja", src: "15.57.38", from: 0.0, to: 3.9, speed: 0.7, s: 0.65, cx: 0.51, cy: 0.5, box: [0.14, 0.88, 0.28, 0.76], flat: [189.8, 89.0, -21.8, -92.5, 33.6, -0.2], ring: [213, 212, 206], feather: { l: 100, r: 90, t: 110, b: 110 }, split: 2.8 },
-  { id: "icon-laranja-dobradica", perto: true, src: "15.57.38", from: 12.05, to: 13.95, speed: 0.55, flat: [211.3, 6.1, -15.0, -20.0, 16.4, 14.4], ring: [212, 212, 205], mx: 0.55 },
+  { id: "icon-laranja-aros", perto: true, src: "15.57.38", from: 4.6, to: 6.6, speed: 0.65, flat: [213.9, -3.5, -13.3, -27.6, 10.6, 18.3], ring: [208, 207, 202], mx: 0.5 },
+  { id: "icon-laranja-haste-interna", perto: true, src: "15.57.38", from: 12.05, to: 13.95, speed: 0.6, flat: [211.3, 6.1, -15.0, -20.0, 16.4, 14.4], ring: [212, 212, 205], mx: 0.55, fadeIn: FADE_CLOSE },
   { id: "preto-cristal", src: "17.25.40", from: 6.0, to: 8.2, speed: 0.7, s: 0.55, cx: 0.51, cy: 0.52, box: [0.08, 0.94, 0.23, 0.85], flat: [186.5, 62.1, 15.8, -49.6, -16.2, -3.2], ring: [202, 202, 202], feather: { l: 40, r: 28, t: 80, b: 70 } },
-  { id: "preto-cristal-dobradica", perto: true, src: "17.25.40", from: 2.98, to: 3.94, speed: 0.45, flat: [197.7, 8.5, 10.0, -24.5, -8.2, -3.9], ring: [198, 198, 198], mx: 0.55 },
-  { id: "preto-cristal-haste", perto: true, src: "17.25.40", from: 3.98, to: 4.96, speed: 0.45, flat: [186.2, 27.9, 10.2, -15.8, -7.4, -2.1], ring: [199, 199, 199], mx: 0.45, fadeIn: 0.8 },
+  { id: "preto-cristal-ponte", perto: true, src: "17.25.40", from: 2.02, to: 2.94, speed: 0.45, flat: [197.9, 15.5, 5.2, -37.3, -4.0, -0.3], ring: [198, 198, 198], mx: 0.47 },
+  { id: "preto-cristal-dobradica", perto: true, src: "17.25.40", from: 2.98, to: 3.94, speed: 0.45, flat: [197.7, 8.5, 10.0, -24.5, -8.2, -3.9], ring: [198, 198, 198], mx: 0.55, fadeIn: FADE_CLOSE },
+  { id: "preto-cristal-ponteira", perto: true, src: "17.25.40", from: 5.02, to: 5.94, speed: 0.45, flat: [188.7, 29.0, 16.1, -26.2, -12.8, -0.7], ring: [201, 202, 201], mx: 0.62, fadeIn: FADE_CLOSE },
   { id: "medalhao", src: "16.03.06", from: 0.6, to: 1.98, speed: 0.5, s: 0.68, cx: 0.57, cy: 0.61, box: [0.15, 0.93, 0.31, 0.86], flat: [205.8, 30.6, 20.1, -24.6, -26.8, 9.9], ring: [215, 215, 210], feather: { l: 110, r: 50, t: 110, b: 55 } },
-  { id: "medalhao-ornamento", perto: true, src: "16.03.06", from: 12.03, to: 13.95, speed: 0.55, flat: [207.6, 26.2, 14.2, -20.5, -25.8, 6.4], ring: [221, 221, 215], mx: 0.45 },
-  { id: "bordo-coracao", src: "16.08.07", from: 11.6, to: 14.95, speed: 0.7, s: 0.64, cx: 0.49, cy: 0.48, box: [0.16, 0.85, 0.25, 0.7], flat: [165.7, 106.0, 32.5, -50.2, -13.8, -55.2], ring: [202, 201, 193] },
-  { id: "bordo-pingente", perto: true, src: "16.08.07", from: 4.03, to: 5.75, speed: 0.5, flat: [172.6, 87.6, 40.2, -43.6, -24.4, -31.2], ring: [215, 214, 206], mx: 0.62 },
+  { id: "medalhao-traseira", perto: true, src: "16.03.06", from: 6.03, to: 7.88, speed: 0.6, flat: [203.4, 44.1, 2.5, -33.0, -13.7, 7.7], ring: [219, 219, 213], mx: 0.48 },
+  { id: "medalhao-ornamento", perto: true, src: "16.03.06", from: 12.03, to: 13.95, speed: 0.6, flat: [207.6, 26.2, 14.2, -20.5, -25.8, 6.4], ring: [221, 221, 215], mx: 0.45, fadeIn: FADE_CLOSE },
+  { id: "bordo-coracao", src: "16.08.07", from: 12.0, to: 14.95, speed: 0.7, s: 0.64, cx: 0.49, cy: 0.48, box: [0.16, 0.85, 0.25, 0.7], flat: [165.7, 106.0, 32.5, -50.2, -13.8, -55.2], ring: [202, 201, 193] },
+  { id: "bordo-pingente", perto: true, src: "16.08.07", from: 4.03, to: 5.75, speed: 0.55, flat: [172.6, 87.6, 40.2, -43.6, -24.4, -31.2], ring: [215, 214, 206], mx: 0.62 },
+  { id: "bordo-haste", perto: true, src: "16.08.07", from: 8.6, to: 10.9, speed: 0.65, flat: [143.5, 133.6, 55.4, -60.7, -29.8, -39.7], ring: [209, 208, 200], mx: 0.62, fadeIn: FADE_CLOSE },
   { id: "rosa-lilas", src: "15.00.53", from: 12.4, to: 14.95, speed: 0.7, s: 0.58, cx: 0.49, cy: 0.51, box: [0.11, 0.85, 0.28, 0.74], flat: [219.0, -9.1, 20.5, -51.2, -27.8, 10.1], ring: [207, 208, 202], feather: { l: 70, r: 100, t: 100, b: 100 } },
-  { id: "rosa-lilas-rebite", perto: true, src: "15.00.53", from: 3.98, to: 5.95, speed: 0.55, flat: [218.2, -11.6, 6.3, -11.7, -5.9, 0.3], ring: [214, 213, 207], mx: 0.4 },
+  { id: "rosa-lilas-frente", perto: true, src: "15.00.53", from: 2.0, to: 3.92, speed: 0.6, flat: [213.1, -8.3, 14.1, -17.2, -9.4, 3.8], ring: [213, 212, 206], mx: 0.55 },
+  { id: "rosa-lilas-hastes", perto: true, src: "15.00.53", from: 8.5, to: 10.5, speed: 0.65, flat: [218.6, -14.4, 6.5, -11.6, -7.3, 1.2], ring: [212, 212, 206], mx: 0.62, fadeIn: FADE_CLOSE },
   { id: "icon-havana", src: "15.50.42", from: 0.0, to: 1.8, speed: 0.52, s: 0.95, cx: 0.5, cy: 0.5, box: [0.24, 0.76, 0.33, 0.67], flat: [181.0, 101.4, 43.5, -103.6, -43.2, 1.5], ring: [215, 211, 202] },
-  { id: "icon-havana-haste", perto: true, src: "15.50.42", from: 4.5, to: 6.9, speed: 0.62, flat: [182.3, 97.9, 39.8, -98.4, -39.0, 0.2], ring: [223, 220, 208], mx: 0.58 },
+  { id: "icon-havana-aros", perto: true, src: "15.50.42", from: 2.4, to: 4.3, speed: 0.6, flat: [182.5, 96.4, 34.1, -98.3, -33.7, 1.3], ring: [221, 218, 207], mx: 0.52 },
+  { id: "icon-havana-traseira", perto: true, src: "15.50.42", from: 11.0, to: 13.6, speed: 0.7, flat: [181.0, 102.7, 43.1, -102.6, -41.5, -0.9], ring: [223, 221, 209], mx: 0.58, fadeIn: FADE_CLOSE },
 ];
 
 const run = (args) => execFileSync("ffmpeg", ["-v", "error", "-y", ...args], { stdio: "inherit" });
@@ -103,21 +113,22 @@ function slowClip(c) {
  *    estende o fundo além das bordas do original e o dissolve no cinza comum logo
  *    depois da armação (máscara superelíptica com folga), para que só a peça mude na fusão.
  */
-function toneOf(c, cx, cy) {
+function toneOf(c, cx, cy, max) {
   // Correção de vinheta (flat-field): divide pela iluminação do fundo, normalizada em (cx, cy).
   const [c0, c1, c2, c3, c4, c5] = c.flat;
   const ref = c0 + c1 * cx + c2 * cy + c3 * cx ** 2 + c4 * cy ** 2 + c5 * cx * cy;
   // Depois dela, o fundo tem a luminância `ref` e o tom do anel medido: leva esse fundo ao cinza comum.
   const ringMean = (c.ring[0] + c.ring[1] + c.ring[2]) / 3;
   const gain = c.ring.map((v, k) => 1 + MATCH * (STAGE[k] / ((ref * v) / ringMean) - 1));
-  const flat = `clip(${f3(ref)}/(${c0}+${c1}*X/W+${c2}*Y/H+${c3}*(X/W)*(X/W)+${c4}*(Y/H)*(Y/H)+${c5}*(X/W)*(Y/H)),0.85,1.2)`;
+  const flat = `clip(${f3(ref)}/(${c0}+${c1}*X/W+${c2}*Y/H+${c3}*(X/W)*(X/W)+${c4}*(Y/H)*(Y/H)+${c5}*(X/W)*(Y/H)),0.85,${max})`;
   return ["r", "g", "b"].map((ch, k) => `${ch}='${ch}(X,Y)*${f3(gain[k])}*${flat}'`).join(":");
 }
 
 function frameClip(c, i, slow) {
-  const tone = toneOf(c, c.cx, c.cy);
-  const sw = even(W * c.s);
-  const sh = even(H * c.s);
+  const tone = toneOf(c, c.cx, c.cy, FLAT_MAX.longe);
+  const scale = c.s * WIDE_ZOOM;
+  const sw = even(W * scale);
+  const sh = even(H * scale);
   const ox = Math.round(TARGET.x * W - c.cx * sw);
   const oy = Math.round(TARGET.y * H - c.cy * sh);
   const x0 = Math.max(0, -ox);
@@ -183,28 +194,13 @@ function frameClip(c, i, slow) {
 }
 
 /**
- * 2b) Detalhe de perto: quadro inteiro do original (escala 1:1, sem reenquadrar nem distorcer),
- *     mesma correção de vinheta e cor; as bordas se dissolvem no cinza comum (superelipse).
+ * 2b) Detalhe de perto: quadro inteiro do original (escala 1:1, sem reenquadrar, distorcer
+ *     nem esfumar as bordas), com a mesma correção de vinheta e cor dos trechos de longe.
  */
 function closeClip(c, i, slow) {
-  const tone = toneOf(c, 0.5, 0.5);
-  const d = `pow(pow(abs(X-${W / 2})/${W / 2},4)+pow(abs(Y-${H / 2})/${H / 2},4),0.25)`;
-  const shape = join(TMP, `forma-${i}.png`);
-  run([
-    "-f", "lavfi", "-i", `color=c=black:s=${W}x${H}:d=1`,
-    "-vf", `format=gray,geq=lum='255*(1-(${smoothstep(`(${d}-${EDGE_IN})/${f3(1 - EDGE_IN)}`)}))'`,
-    "-frames:v", "1", shape,
-  ]);
-  const graph =
-    `color=c=0x${hex}:s=${W}x${H}:r=24,format=gbrp[st];` +
-    `[0:v]format=gbrp,geq=${tone},scale=${W}:${H}:flags=lanczos[f];` +
-    `[1:v]format=gray[g];[f][g]alphamerge[fa];` +
-    `[st][fa]overlay=0:0:format=gbrp:shortest=1,format=yuv420p[v]`;
+  const tone = toneOf(c, 0.5, 0.5, FLAT_MAX.perto);
   const out = join(TMP, `quadro-${i}.mp4`);
-  run([
-    "-i", slow, "-loop", "1", "-framerate", "24", "-i", shape,
-    "-filter_complex", graph, "-map", "[v]", "-t", f3(probe(slow)), ...mezzanine, out,
-  ]);
+  run(["-i", slow, "-vf", `format=gbrp,geq=${tone},scale=${W}:${H}:flags=lanczos,format=yuv420p`, ...mezzanine, out]);
   return out;
 }
 
@@ -252,7 +248,7 @@ const master = combine("master.mp4");
 const mobileX = (p) => Math.min(W - MOBILE_W, Math.max(0, Math.round((p.mx ?? TARGET.x) * W - MOBILE_W / 2)));
 const masterMobile = combine("master-retrato.mp4", (p) => `,crop=${MOBILE_W}:${H}:${mobileX(p)}:0`);
 
-/** 4) Entregas: desktop 1280×720, retrato 768×720 (recorte nativo por trecho) e pôsteres (1º quadro). */
+/** 4) Entregas: desktop 1280×720, retrato 640×720 (recorte nativo por trecho) e pôsteres (1º quadro). */
 const tags = ["-colorspace", "smpte170m", "-color_primaries", "bt709", "-color_trc", "iec61966-2-1", "-color_range", "tv"];
 const h264 = (crf) => [
   "-an", "-c:v", "libx264", "-preset", "slow", "-crf", String(crf), "-profile:v", "high",
@@ -260,8 +256,8 @@ const h264 = (crf) => [
 ];
 const webp = (q) => ["-frames:v", "1", "-c:v", "libwebp", "-quality", String(q)];
 const HERO_FILES = ["hero-continuo.mp4", "hero-continuo-mobile.mp4", "hero-continuo-poster.webp", "hero-continuo-poster-mobile.webp"];
-run(["-i", master.file, ...h264(23), join(OUT, HERO_FILES[0])]);
-run(["-i", masterMobile.file, ...h264(25), join(OUT, HERO_FILES[1])]);
+run(["-i", master.file, ...h264(24), join(OUT, HERO_FILES[0])]);
+run(["-i", masterMobile.file, ...h264(26), join(OUT, HERO_FILES[1])]);
 run(["-i", master.file, ...webp(84), join(OUT, HERO_FILES[2])]);
 run(["-i", masterMobile.file, ...webp(82), join(OUT, HERO_FILES[3])]);
 

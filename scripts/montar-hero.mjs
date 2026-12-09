@@ -17,7 +17,8 @@
  * Uso: node scripts/montar-hero.mjs [--limpar]   (requer ffmpeg e ffprobe no PATH)
  */
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, renameSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -258,9 +259,24 @@ const h264 = (crf) => [
   "-pix_fmt", "yuv420p", "-g", "48", ...tags, "-movflags", "+faststart",
 ];
 const webp = (q) => ["-frames:v", "1", "-c:v", "libwebp", "-quality", String(q)];
-run(["-i", master.file, ...h264(23), join(OUT, "hero-continuo.mp4")]);
-run(["-i", masterMobile.file, ...h264(25), join(OUT, "hero-continuo-mobile.mp4")]);
-run(["-i", master.file, ...webp(84), join(OUT, "hero-continuo-poster.webp")]);
-run(["-i", masterMobile.file, ...webp(82), join(OUT, "hero-continuo-poster-mobile.webp")]);
+const HERO_FILES = ["hero-continuo.mp4", "hero-continuo-mobile.mp4", "hero-continuo-poster.webp", "hero-continuo-poster-mobile.webp"];
+run(["-i", master.file, ...h264(23), join(OUT, HERO_FILES[0])]);
+run(["-i", masterMobile.file, ...h264(25), join(OUT, HERO_FILES[1])]);
+run(["-i", master.file, ...webp(84), join(OUT, HERO_FILES[2])]);
+run(["-i", masterMobile.file, ...webp(82), join(OUT, HERO_FILES[3])]);
 
-process.stdout.write(`pronto: public/media/apresentacao/hero-continuo* (${master.total.toFixed(2)} s, fundo #${hex})\n`);
+/**
+ * 5) Versão: /media é servido com cache imutável de 1 ano, então cada filme novo precisa de
+ *    endereço novo. O código (hash do conteúdo das entregas) vai como ?v= nas URLs do heroFilm.
+ */
+const hash = createHash("sha1");
+for (const f of HERO_FILES) hash.update(readFileSync(join(OUT, f)));
+const versao = hash.digest("hex").slice(0, 10);
+writeFileSync(
+  join(ROOT, "src/data/hero-versao.ts"),
+  `// Gerado por scripts/montar-hero.mjs — não editar à mão.\n` +
+    `// Muda a cada filme gerado, para o navegador não reaproveitar o vídeo antigo do cache.\n` +
+    `export const HERO_VERSAO = "${versao}";\n`,
+);
+
+process.stdout.write(`pronto: public/media/apresentacao/hero-continuo* (${master.total.toFixed(2)} s, fundo #${hex}, versão ${versao})\n`);

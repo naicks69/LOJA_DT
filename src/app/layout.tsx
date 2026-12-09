@@ -9,6 +9,7 @@ import { SearchOverlay } from "@/components/layout/SearchOverlay";
 import { CartDrawer } from "@/components/layout/CartDrawer";
 import { Toasts } from "@/components/ui/Toasts";
 import { SITE } from "@/lib/site";
+import { heroFilm } from "@/data/media";
 
 const archivo = localFont({
   src: "../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2",
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     siteName: "DT Log",
-    images: [{ url: "/media/apresentacao/hero-continuo-poster.webp", width: 1280, height: 720, alt: "Armação ICON laranja e tartaruga flutuando no estúdio" }],
+    images: [{ url: heroFilm.poster, width: 1280, height: 720, alt: "Armação ICON laranja e tartaruga flutuando no estúdio" }],
   },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },

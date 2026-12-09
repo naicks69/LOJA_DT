@@ -4,6 +4,7 @@
  * Os rótulos descrevem apenas o que aparece nos vídeos (cor, acabamento, detalhe);
  * a marca só é citada quando está visível na própria peça.
  */
+import { HERO_VERSAO } from "./hero-versao";
 
 export interface ReelItem {
   id: string;
@@ -35,11 +36,12 @@ const v = (slug: string) => ({
  * alternando a peça inteira (de longe) e um detalhe de perto de cada uma.
  * Montado por scripts/montar-hero.mjs a partir dos vídeos de apresentação.
  */
+const heroV = `?v=${HERO_VERSAO}`; // /media é servido com cache imutável: endereço novo a cada filme
 export const heroFilm = {
-  src: "/media/apresentacao/hero-continuo.mp4",
-  srcMobile: "/media/apresentacao/hero-continuo-mobile.mp4",
-  poster: "/media/apresentacao/hero-continuo-poster.webp",
-  posterMobile: "/media/apresentacao/hero-continuo-poster-mobile.webp",
+  src: `/media/apresentacao/hero-continuo.mp4${heroV}`,
+  srcMobile: `/media/apresentacao/hero-continuo-mobile.mp4${heroV}`,
+  poster: `/media/apresentacao/hero-continuo-poster.webp${heroV}`,
+  posterMobile: `/media/apresentacao/hero-continuo-poster-mobile.webp${heroV}`,
   /** Fundo de estúdio comum do filme (emenda com as bordas esfumadas no retrato). */
   stage: "#d4d3ce",
   /** Ordem de exibição, descrita só pelo que aparece no vídeo. */

@@ -68,7 +68,7 @@ export function SearchOverlay() {
           >
             <div className="container-dt pb-10 pt-5 md:pb-14 md:pt-8">
               <div className="flex items-center justify-between">
-                <p className="label text-steel">Buscar na DT Eyewear</p>
+                <p className="label text-steel">Buscar na DT Log</p>
                 <button type="button" onClick={close} aria-label="Fechar busca" className="-mr-2 grid h-11 w-11 place-items-center">
                   <IconClose size={22} />
                 </button>

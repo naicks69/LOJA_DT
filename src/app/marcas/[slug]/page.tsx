@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!b) return {};
   return {
     title: b.name,
-    description: `Armações ${b.name} na DT Eyewear.`,
+    description: `Armações ${b.name} na DT Log.`,
     alternates: { canonical: `/marcas/${b.slug}` },
     openGraph: { images: [{ url: b.photo, alt: b.photoAlt }] },
   };

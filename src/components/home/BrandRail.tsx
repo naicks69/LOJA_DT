@@ -116,7 +116,7 @@ export function BrandRail() {
           "scroll-px-5 md:scroll-px-10 xl:scroll-px-14",
           dragging ? "cursor-grabbing select-none" : "snap-x snap-mandatory",
         )}
-        aria-label="Marcas DT Eyewear"
+        aria-label="Marcas da DT Log"
       >
         {brands.map((b, i) => (
           <motion.li

@@ -1,8 +1,8 @@
 {
-  "name": "dt-eyewear",
+  "name": "dt-log",
   "version": "0.1.0",
   "private": true,
-  "description": "E-commerce DT Eyewear — fase 1 (estrutura e experiência visual)",
+  "description": "E-commerce DT Log — fase 1 (estrutura e experiência visual)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -30,13 +30,13 @@ const instrument = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: "DT Eyewear — Armações em movimento", template: "%s · DT Eyewear" },
+  title: { default: "DT Log — Armações em movimento", template: "%s · DT Log" },
   description: SITE.description,
-  applicationName: "DT Eyewear",
+  applicationName: "DT Log",
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    siteName: "DT Eyewear",
+    siteName: "DT Log",
     images: [{ url: "/media/apresentacao/icon-havana-rajado-poster.webp", width: 1280, height: 720, alt: "Armação ICON havana rajado flutuando" }],
   },
   twitter: { card: "summary_large_image" },

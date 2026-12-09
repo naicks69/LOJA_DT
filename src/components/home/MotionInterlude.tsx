@@ -44,7 +44,7 @@ export function MotionInterlude() {
           </div>
           <Reveal className="md:col-span-4 md:col-start-9" delay={0.15}>
             <p className="max-w-[36ch] text-[16px] leading-relaxed text-paper/65">
-              Pingentes, cores, rebites e ponteiras. As peças da DT Eyewear se revelam de perto — gire, aproxime e
+              Pingentes, cores, rebites e ponteiras. As peças da DT Log se revelam de perto — gire, aproxime e
               descubra.
             </p>
           </Reveal>

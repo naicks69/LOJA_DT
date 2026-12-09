@@ -1,7 +1,7 @@
 import type { Brand, BrandSlug } from "@/types/catalog";
 
 /**
- * As 17 marcas DT Eyewear, na ordem definida pela gerência.
+ * As 17 marcas da DT Log, na ordem definida pela gerência.
  * Cada recorte vem de uma fotografia real (assets-originais/fotos-marcas),
  * gerado por scripts/recortar-marcas.py — veja docs/ANALISE-E-PLANO.md.
  */

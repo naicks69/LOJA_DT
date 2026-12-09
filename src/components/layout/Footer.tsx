@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Smile } from "@/components/brand/Logo";
+import { DTLOG_LETTERS, DTLOG_SMILE, DTLOG_VIEWBOX } from "@/components/brand/dtlog-paths";
 import { brands } from "@/data/brands";
 import { categories } from "@/data/categories";
 
@@ -61,18 +61,16 @@ export function Footer() {
         </div>
 
         <div className="mt-20 flex flex-col gap-3 border-t border-paper/10 py-6 text-[12px] text-paper/50 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} DT Eyewear · DT Log. Todos os direitos reservados.</p>
-          <p>Imagens e vídeos: acervo DT Eyewear.</p>
+          <p>© {new Date().getFullYear()} DT Log. Todos os direitos reservados.</p>
+          <p>Imagens e vídeos: acervo DT Log.</p>
         </div>
       </div>
 
-      <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden pt-4 text-center">
-        <span className="relative inline-block">
-          <span className="stretch-wide block whitespace-nowrap text-[12.2vw] font-[860] leading-[0.8] tracking-[-0.06em] text-paper/[0.06]">
-            DT EYEWEAR
-          </span>
-          <Smile className="absolute bottom-[0.6vw] right-[3%] w-[36%] text-signal/70" />
-        </span>
+      <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden px-5 pt-6 md:px-10 xl:px-14">
+        <svg viewBox={DTLOG_VIEWBOX} className="mx-auto block h-auto w-full max-w-[112rem] pb-[2vw]" focusable="false">
+          <path d={DTLOG_LETTERS} fill="currentColor" fillRule="evenodd" className="text-paper/[0.07]" />
+          <path d={DTLOG_SMILE} fill="currentColor" fillRule="evenodd" className="text-signal/80" />
+        </svg>
       </div>
     </footer>
   );

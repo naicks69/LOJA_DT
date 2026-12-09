@@ -1,5 +1,5 @@
 /**
- * Modelo de dados do catálogo DT Eyewear.
+ * Modelo de dados do catálogo DT Log.
  *
  * Fase 1: a estrutura está pronta, mas nenhum produto foi cadastrado.
  * Fase 2: preencher `src/data/catalog/products.json` seguindo estes tipos.

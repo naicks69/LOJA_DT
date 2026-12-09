@@ -10,7 +10,7 @@ import { ButtonLink } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "Coleção Monocromática",
-  description: "Lançamento especial DT Eyewear: lentes que escurecem sob o sol e armações com construção à vista.",
+  description: "Lançamento especial DT Log: lentes que escurecem sob o sol e armações com construção à vista.",
   alternates: { canonical: "/colecao-monocromatica" },
   openGraph: { images: [{ url: lensExperience.film.poster }] },
 };

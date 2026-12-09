@@ -1,6 +1,6 @@
 import type { SVGProps } from "react";
 
-/** Ícones próprios DT Eyewear — traço fino 1.5, cantos retos. */
+/** Ícones próprios DT Log — traço fino 1.5, cantos retos. */
 type P = SVGProps<SVGSVGElement> & { size?: number };
 
 function Svg({ size = 20, children, ...rest }: P) {

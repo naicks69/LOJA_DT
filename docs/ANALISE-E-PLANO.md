@@ -1,4 +1,4 @@
-# DT Eyewear — Análise dos materiais e plano de implementação (Fase 1)
+# DT Log — Análise dos materiais e plano de implementação (Fase 1)
 
 Este documento registra a análise feita **antes** do desenvolvimento: estado do projeto,
 materiais enviados, prints de referência, benchmark internacional e as decisões de
@@ -88,8 +88,12 @@ que é uma imagem de referência. Ela **não** é exibida como se usasse os lan�
 
 ### 2.5 Logo DT LOG
 
-Wordmark geométrico pesado com o "sorriso" em pincel. A assinatura DT Eyewear foi
-derivada dele (mesmo peso geométrico, sorriso em vermelho).
+Wordmark geométrico pesado com o "sorriso" em pincel. **O nome da loja é DT Log.**
+O logo do site é o desenho original vetorizado (`src/components/brand/dtlog-paths.ts`):
+mesmas letras e mesma pincelada, com o sorriso no vermelho da loja. A assinatura
+"Suporte e administrativo" não entra na loja.
+
+"DT EYEWEAR" continua apenas como uma das 17 marcas/linhas do catálogo.
 
 ---
 
@@ -106,7 +110,7 @@ derivada dele (mesmo peso geométrico, sorriso em vermelho).
 
 ## 4. Benchmark → decisões concretas
 
-| Pergunta | Observação nas referências | Decisão para a DT Eyewear |
+| Pergunta | Observação nas referências | Decisão para a DT Log |
 |---|---|---|
 | 1. Primeira dobra | GM: um produto, enorme, sem ruído. Apple: produto protagonista | Vídeo real em tela cheia (desktop) ou faixa ampliada (mobile); título curto e um CTA principal |
 | 2. Vídeo e animação | Nike: vídeo como campanha. Apple: animação guiada pela rolagem | Rolagem encolhe o palco do hero (escala + cantos), interlúdio em vídeo com parallax |

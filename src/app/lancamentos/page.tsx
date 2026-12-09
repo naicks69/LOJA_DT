@@ -6,7 +6,7 @@ import { ProductCard } from "@/components/product/ProductCard";
 
 export const metadata: Metadata = {
   title: "Lançamentos",
-  description: "Lançamentos DT Eyewear apresentados pela modelo Tina.",
+  description: "Lançamentos DT Log apresentados pela modelo Tina.",
   alternates: { canonical: "/lancamentos" },
 };
 
@@ -14,7 +14,7 @@ export default function LancamentosPage() {
   const launches = getLaunches();
   return (
     <>
-      <PageHeader crumbs={[{ href: "/", label: "Início" }, { label: "Lançamentos" }]} eyebrow="Novidades DT Eyewear" title="Lançamentos" className="pb-0 md:pb-0" />
+      <PageHeader crumbs={[{ href: "/", label: "Início" }, { label: "Lançamentos" }]} eyebrow="Novidades DT Log" title="Lançamentos" className="pb-0 md:pb-0" />
       <LaunchShowcase />
       {launches.length > 0 && (
         <section aria-labelledby="todos-lancamentos" className="container-dt pb-24 md:pb-32">

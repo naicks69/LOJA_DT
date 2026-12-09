@@ -16,7 +16,7 @@ const jsonLd = {
     {
       "@type": "Organization",
       "@id": `${SITE.url}/#org`,
-      name: "DT Eyewear",
+      name: "DT Log",
       url: SITE.url,
       logo: `${SITE.url}/icon.svg`,
       brand: brands.map((b) => ({ "@type": "Brand", name: b.name })),
@@ -25,7 +25,7 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${SITE.url}/#site`,
       url: SITE.url,
-      name: "DT Eyewear",
+      name: "DT Log",
       inLanguage: "pt-BR",
       publisher: { "@id": `${SITE.url}/#org` },
       potentialAction: {

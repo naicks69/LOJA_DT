@@ -52,7 +52,7 @@ export function LaunchShowcase({ showIntro = true }: { showIntro?: boolean }) {
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-mist md:aspect-[2/2.6] md:rounded-[28px]">
                   <Image
                     src={tinaReference.src}
-                    alt="Tina, modelo da DT Eyewear — imagem de referência"
+                    alt="Tina, modelo da DT Log — imagem de referência"
                     fill
                     sizes="(max-width: 768px) 92vw, 40vw"
                     className="object-cover object-[50%_18%]"
@@ -72,7 +72,7 @@ export function LaunchShowcase({ showIntro = true }: { showIntro?: boolean }) {
                 <p className="label text-steel">Quem apresenta</p>
                 <h3 className="mt-4 font-serif text-[clamp(3rem,7vw,6.5rem)] italic leading-[0.9]">Tina</h3>
                 <p className="mt-6 max-w-[42ch] text-[17px] leading-relaxed text-graphite">
-                  A modelo que apresenta os lançamentos da DT Eyewear. Cada novidade vem acompanhada de uma fotografia
+                  A modelo que apresenta os lançamentos da DT Log. Cada novidade vem acompanhada de uma fotografia
                   dela usando aquele mesmo modelo, para você ver a armação no rosto antes de escolher.
                 </p>
               </Reveal>

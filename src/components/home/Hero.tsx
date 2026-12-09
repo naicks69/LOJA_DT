@@ -302,7 +302,7 @@ export function Hero() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.9, ease, delay: 0.3 }}
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-signal" /> DT Eyewear · Em exposição
+                  <span className="h-1.5 w-1.5 rounded-full bg-signal" /> DT Log · Em exposição
                 </motion.p>
                 <h1 className="stretch-semi mt-4 text-[clamp(2.6rem,7.4vw,6.6rem)] font-[600] leading-[0.92] tracking-[-0.045em]">
                   {["Olhar", "é", "só", "o"].map((w, i) => (

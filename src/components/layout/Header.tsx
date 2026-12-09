@@ -130,8 +130,8 @@ export function Header() {
           </div>
 
           {/* Centro: logo */}
-          <Link href="/" aria-label="DT Eyewear — página inicial" className="justify-self-center px-2 text-[15px] md:text-[17px]">
-            <Logo />
+          <Link href="/" aria-label="DT Log — página inicial" className="justify-self-center px-2 text-[15px] md:text-[17px]">
+            <Logo decorative />
           </Link>
 
           {/* Direita: utilidades */}

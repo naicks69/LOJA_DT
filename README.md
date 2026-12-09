@@ -1,6 +1,6 @@
-# DT Eyewear — e-commerce (fase 1: estrutura)
+# DT Log — e-commerce (fase 1: estrutura)
 
-Loja da DT Eyewear (DT Log): home cinematográfica, Coleção Monocromática, as 17
+Loja DT Log: home cinematográfica, Coleção Monocromática, as 17
 marcas, vitrine de lançamentos com a Tina, catálogo com filtros, página de produto,
 sacola, checkout, busca, favoritos e conta.
 

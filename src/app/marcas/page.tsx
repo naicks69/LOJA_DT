@@ -10,7 +10,7 @@ import { pad2 } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Marcas",
-  description: "As 17 marcas da DT Eyewear: DT EYEWEAR, VDT, ICON, VDT GOLD, BEE, RIO, DTRACK e mais.",
+  description: "As 17 marcas da DT Log: DT EYEWEAR, VDT, ICON, VDT GOLD, BEE, RIO, DTRACK e mais.",
   alternates: { canonical: "/marcas" },
 };
 

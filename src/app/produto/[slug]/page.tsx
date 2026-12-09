@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const image = p.images[0]?.src;
   return {
     title: p.demo ? `${p.name} (demonstração)` : `${p.name} · ${brandName(p.brand)}`,
-    description: p.demo ? "Página de demonstração da estrutura de produto DT Eyewear." : p.description,
+    description: p.demo ? "Página de demonstração da estrutura de produto DT Log." : p.description,
     alternates: { canonical: `/produto/${p.slug}` },
     robots: p.demo ? { index: false, follow: false } : undefined,
     openGraph: image ? { images: [{ url: image }] } : undefined,

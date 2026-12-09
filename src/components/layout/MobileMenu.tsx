@@ -39,8 +39,8 @@ export function MobileMenu() {
           transition={{ duration: 0.7, ease }}
         >
           <div className="container-dt flex h-16 shrink-0 items-center justify-between">
-            <Link href="/" onClick={close} className="text-[15px]" aria-label="DT Eyewear — página inicial">
-              <Logo />
+            <Link href="/" onClick={close} className="text-[15px]" aria-label="DT Log — página inicial">
+              <Logo decorative />
             </Link>
             <button type="button" aria-label="Fechar menu" onClick={close} className="-mr-2 grid h-11 w-11 place-items-center">
               <IconClose size={22} />

@@ -1,46 +1,39 @@
 import { cn } from "@/lib/cn";
+import { DTLOG_LETTERS, DTLOG_SMILE, DTLOG_SMILE_VIEWBOX, DTLOG_VIEWBOX } from "./dtlog-paths";
 
-/**
- * Assinatura DT Eyewear — derivada do wordmark DT LOG:
- * letras geométricas pesadas e o "sorriso" em pincel, aqui em vermelho.
- */
+/** O "sorriso" em pincel do logo DT LOG (cor via `currentColor`). */
 export function Smile({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 120 18" className={className} aria-hidden="true" focusable="false">
-      <path
-        d="M1.5 6.2C22 14.6 60 17.4 118.5 1.6c.6-.2 1 .6.4.9C84 17.8 33 20.6 1 8.4c-.9-.4-.4-2.6.5-2.2Z"
-        fill="currentColor"
-      />
+    <svg viewBox={DTLOG_SMILE_VIEWBOX} className={className} aria-hidden="true" focusable="false">
+      <path d={DTLOG_SMILE} fill="currentColor" fillRule="evenodd" />
     </svg>
   );
 }
 
+/**
+ * Logo DT LOG: letras em preto (ou branco) e o sorriso no vermelho da loja.
+ * `decorative` quando o link em volta já tem nome acessível.
+ */
 export function Logo({
   className,
   tone = "ink",
-  compact = false,
+  decorative = false,
 }: {
   className?: string;
   tone?: "ink" | "paper";
-  compact?: boolean;
+  decorative?: boolean;
 }) {
   return (
-    <span
-      className={cn(
-        "relative inline-flex select-none items-baseline gap-[0.42em] leading-none",
-        tone === "paper" ? "text-paper" : "text-ink",
-        className,
-      )}
+    <svg
+      viewBox={DTLOG_VIEWBOX}
+      className={cn("block h-[2.35em] w-auto", tone === "paper" ? "text-paper" : "text-ink", className)}
+      role={decorative ? undefined : "img"}
+      aria-label={decorative ? undefined : "DT Log"}
+      aria-hidden={decorative || undefined}
+      focusable="false"
     >
-      <span className="stretch-wide text-[1.55em] font-[860] tracking-[-0.045em]">DT</span>
-      {!compact && <span className="stretch-wide text-[0.62em] font-[620] tracking-[0.34em]">EYEWEAR</span>}
-      <Smile
-        className={cn(
-          "absolute text-signal",
-          compact ? "-bottom-[0.42em] left-[0.25em] w-[1.6em]" : "-bottom-[0.5em] right-[0.1em] w-[4.3em]",
-        )}
-      />
-      <span className="sr-only">DT Eyewear</span>
-    </span>
+      <path d={DTLOG_LETTERS} fill="currentColor" fillRule="evenodd" />
+      <path d={DTLOG_SMILE} fill="var(--color-signal)" fillRule="evenodd" />
+    </svg>
   );
 }

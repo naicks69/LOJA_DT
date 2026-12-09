@@ -2,13 +2,15 @@
 /**
  * Monta o filme contínuo da primeira dobra juntando os 6 vídeos de apresentação.
  *
- * - Usa só trechos em que a armação aparece inteira e sem cortes internos.
+ * - Intercala, para cada armação, a amostra de longe (peça inteira) e a de perto
+ *   (detalhe de dobradiça, haste, aro ou ornamento), sempre em trechos sem cortes internos.
  * - Câmera lenta suave por interpolação de movimento.
  * - Iguala a cor do fundo de estúdio entre os vídeos.
  * - Reenquadra cada trecho com escala uniforme + deslocamento (sem distorcer a peça)
  *   para que todas as armações ocupem o mesmo lugar e tamanho no quadro; as bordas
  *   se dissolvem num cinza de estúdio uniforme (emenda com o fundo da página).
- * - Funde uma armação na outra com dissolução de curva suave (smoothstep).
+ * - Os detalhes de perto ocupam o quadro todo, com as bordas dissolvidas no mesmo cinza.
+ * - Funde um trecho no outro com dissolução de curva suave (smoothstep).
  * - O fim do filme emenda exatamente no começo (loop sem costura).
  *
  * Os originais em assets-originais/ são apenas lidos; nada é sobrescrito.
@@ -35,7 +37,8 @@ const FEATHER = 110; // px de transição padrão entre o quadro original e o fu
 const REACH = 90; // px em que o fundo estendido ainda segue o vídeo antes de virar cinza comum
 const MARGIN = { x: 64, y: 44 }; // folga (px) em volta da armação antes de o fundo se dissolver
 const FADE_OUT = 0.5; // comprimento da dissolução do fundo (fração do semieixo)
-const MOBILE_W = 768; // recorte central nativo para telas em retrato (768×720)
+const MOBILE_W = 768; // recorte nativo para telas em retrato (768×720)
+const EDGE_IN = 0.72; // detalhes de perto: a borda começa a se dissolver no cinza a 72% do semieixo
 
 const file = (t) => join(SRC, `WhatsApp Video 2026-12-08 at ${t}.mp4`);
 
@@ -47,16 +50,24 @@ const file = (t) => join(SRC, `WhatsApp Video 2026-12-08 at ${t}.mp4`);
  *   (ajuste quadrático nos pixels de fundo), usada para tirar a vinheta das laterais;
  * ring: cor medida do fundo junto da peça (RGB); fadeIn: fusão de entrada (padrão FADE);
  * feather: borda esfumada por lado (px) — menor onde a armação chega perto da borda do original.
+ * perto: detalhe de perto — quadro inteiro (sem reenquadrar), cor corrigida pelo fundo e bordas dissolvidas;
+ *   o ajuste `flat` é normalizado no centro do quadro.
+ * mx: centro (fração da largura) do recorte de 768 px usado nas telas em retrato (padrão 0,5).
  * O primeiro trecho é dividido em `split` para fechar o loop sem costura.
  */
 const CLIPS = [
   { id: "icon-laranja", src: "15.57.38", from: 0.0, to: 3.9, speed: 0.7, s: 0.65, cx: 0.51, cy: 0.5, box: [0.14, 0.88, 0.28, 0.76], flat: [189.8, 89.0, -21.8, -92.5, 33.6, -0.2], ring: [213, 212, 206], feather: { l: 100, r: 90, t: 110, b: 110 }, split: 2.8 },
+  { id: "icon-laranja-dobradica", perto: true, src: "15.57.38", from: 12.05, to: 13.95, speed: 0.7, flat: [211.3, 6.1, -15.0, -20.0, 16.4, 14.4], ring: [212, 212, 205], mx: 0.55 },
   { id: "preto-cristal", src: "17.25.40", from: 6.0, to: 8.2, speed: 0.7, s: 0.55, cx: 0.51, cy: 0.52, box: [0.08, 0.94, 0.23, 0.85], flat: [186.5, 62.1, 15.8, -49.6, -16.2, -3.2], ring: [202, 202, 202], feather: { l: 40, r: 28, t: 80, b: 70 } },
-  { id: "medalhao-a", src: "16.03.06", from: 0.6, to: 1.98, speed: 0.5, s: 0.68, cx: 0.57, cy: 0.61, box: [0.15, 0.93, 0.31, 0.86], flat: [205.8, 30.6, 20.1, -24.6, -26.8, 9.9], ring: [215, 215, 210], feather: { l: 110, r: 50, t: 110, b: 55 } },
-  { id: "medalhao-b", src: "16.03.06", from: 14.08, to: 15.02, speed: 0.45, s: 0.46, cx: 0.5, cy: 0.52, box: [0.03, 0.98, 0.22, 0.8], flat: [202.1, 43.4, 15.3, -30.9, -22.4, 0.6], ring: [215, 215, 209], feather: { l: 18, r: 18, t: 80, b: 60 }, fadeIn: 0.6 },
+  { id: "preto-cristal-dobradica", perto: true, src: "17.25.40", from: 2.98, to: 3.94, speed: 0.45, flat: [197.7, 8.5, 10.0, -24.5, -8.2, -3.9], ring: [198, 198, 198], mx: 0.55 },
+  { id: "medalhao", src: "16.03.06", from: 0.6, to: 1.98, speed: 0.5, s: 0.68, cx: 0.57, cy: 0.61, box: [0.15, 0.93, 0.31, 0.86], flat: [205.8, 30.6, 20.1, -24.6, -26.8, 9.9], ring: [215, 215, 210], feather: { l: 110, r: 50, t: 110, b: 55 } },
+  { id: "medalhao-ornamento", perto: true, src: "16.03.06", from: 12.03, to: 13.95, speed: 0.7, flat: [207.6, 26.2, 14.2, -20.5, -25.8, 6.4], ring: [221, 221, 215], mx: 0.45 },
   { id: "bordo-coracao", src: "16.08.07", from: 11.6, to: 14.95, speed: 0.7, s: 0.64, cx: 0.49, cy: 0.48, box: [0.16, 0.85, 0.25, 0.7], flat: [165.7, 106.0, 32.5, -50.2, -13.8, -55.2], ring: [202, 201, 193] },
+  { id: "bordo-pingente", perto: true, src: "16.08.07", from: 4.03, to: 5.75, speed: 0.6, flat: [172.6, 87.6, 40.2, -43.6, -24.4, -31.2], ring: [215, 214, 206], mx: 0.62 },
   { id: "rosa-lilas", src: "15.00.53", from: 12.4, to: 14.95, speed: 0.7, s: 0.58, cx: 0.49, cy: 0.51, box: [0.11, 0.85, 0.28, 0.74], flat: [219.0, -9.1, 20.5, -51.2, -27.8, 10.1], ring: [207, 208, 202], feather: { l: 70, r: 100, t: 100, b: 100 } },
+  { id: "rosa-lilas-rebite", perto: true, src: "15.00.53", from: 3.98, to: 5.95, speed: 0.7, flat: [218.2, -11.6, 6.3, -11.7, -5.9, 0.3], ring: [214, 213, 207], mx: 0.36 },
   { id: "icon-havana", src: "15.50.42", from: 0.0, to: 1.8, speed: 0.52, s: 0.95, cx: 0.5, cy: 0.5, box: [0.24, 0.76, 0.33, 0.67], flat: [181.0, 101.4, 43.5, -103.6, -43.2, 1.5], ring: [215, 211, 202] },
+  { id: "icon-havana-haste", perto: true, src: "15.50.42", from: 4.5, to: 6.9, speed: 0.7, flat: [182.3, 97.9, 39.8, -98.4, -39.0, 0.2], ring: [223, 220, 208], mx: 0.58 },
 ];
 
 const run = (args) => execFileSync("ffmpeg", ["-v", "error", "-y", ...args], { stdio: "inherit" });
@@ -90,15 +101,19 @@ function slowClip(c) {
  *    estende o fundo além das bordas do original e o dissolve no cinza comum logo
  *    depois da armação (máscara superelíptica com folga), para que só a peça mude na fusão.
  */
-function frameClip(c, i, slow) {
-  // Correção de vinheta (flat-field): divide pela iluminação do fundo, normalizada no centro da peça.
+function toneOf(c, cx, cy) {
+  // Correção de vinheta (flat-field): divide pela iluminação do fundo, normalizada em (cx, cy).
   const [c0, c1, c2, c3, c4, c5] = c.flat;
-  const ref = c0 + c1 * c.cx + c2 * c.cy + c3 * c.cx ** 2 + c4 * c.cy ** 2 + c5 * c.cx * c.cy;
+  const ref = c0 + c1 * cx + c2 * cy + c3 * cx ** 2 + c4 * cy ** 2 + c5 * cx * cy;
   // Depois dela, o fundo tem a luminância `ref` e o tom do anel medido: leva esse fundo ao cinza comum.
   const ringMean = (c.ring[0] + c.ring[1] + c.ring[2]) / 3;
   const gain = c.ring.map((v, k) => 1 + MATCH * (STAGE[k] / ((ref * v) / ringMean) - 1));
   const flat = `clip(${f3(ref)}/(${c0}+${c1}*X/W+${c2}*Y/H+${c3}*(X/W)*(X/W)+${c4}*(Y/H)*(Y/H)+${c5}*(X/W)*(Y/H)),0.85,1.2)`;
-  const tone = ["r", "g", "b"].map((ch, k) => `${ch}='${ch}(X,Y)*${f3(gain[k])}*${flat}'`).join(":");
+  return ["r", "g", "b"].map((ch, k) => `${ch}='${ch}(X,Y)*${f3(gain[k])}*${flat}'`).join(":");
+}
+
+function frameClip(c, i, slow) {
+  const tone = toneOf(c, c.cx, c.cy);
   const sw = even(W * c.s);
   const sh = even(H * c.s);
   const ox = Math.round(TARGET.x * W - c.cx * sw);
@@ -165,53 +180,86 @@ function frameClip(c, i, slow) {
   return out;
 }
 
+/**
+ * 2b) Detalhe de perto: quadro inteiro do original (escala 1:1, sem reenquadrar nem distorcer),
+ *     mesma correção de vinheta e cor; as bordas se dissolvem no cinza comum (superelipse).
+ */
+function closeClip(c, i, slow) {
+  const tone = toneOf(c, 0.5, 0.5);
+  const d = `pow(pow(abs(X-${W / 2})/${W / 2},4)+pow(abs(Y-${H / 2})/${H / 2},4),0.25)`;
+  const shape = join(TMP, `forma-${i}.png`);
+  run([
+    "-f", "lavfi", "-i", `color=c=black:s=${W}x${H}:d=1`,
+    "-vf", `format=gray,geq=lum='255*(1-(${smoothstep(`(${d}-${EDGE_IN})/${f3(1 - EDGE_IN)}`)}))'`,
+    "-frames:v", "1", shape,
+  ]);
+  const graph =
+    `color=c=0x${hex}:s=${W}x${H}:r=24,format=gbrp[st];` +
+    `[0:v]format=gbrp,geq=${tone},scale=${W}:${H}:flags=lanczos[f];` +
+    `[1:v]format=gray[g];[f][g]alphamerge[fa];` +
+    `[st][fa]overlay=0:0:format=gbrp:shortest=1,format=yuv420p[v]`;
+  const out = join(TMP, `quadro-${i}.mp4`);
+  run([
+    "-i", slow, "-loop", "1", "-framerate", "24", "-i", shape,
+    "-filter_complex", graph, "-map", "[v]", "-t", f3(probe(slow)), ...mezzanine, out,
+  ]);
+  return out;
+}
+
 const parts = CLIPS.map((c, i) => {
   process.stdout.write(`trecho ${i + 1}/${CLIPS.length} (${c.id})…\n`);
-  const f = frameClip(c, i, slowClip(c));
+  const f = (c.perto ? closeClip : frameClip)(c, i, slowClip(c));
   return { ...c, file: f, dur: probe(f) };
 });
 
-/** 3) Sequência: [2ª parte do 1º] → 2º … último → [1ª parte do 1º] = loop sem costura. */
+/**
+ * 3) Sequência: [2ª parte do 1º] → 2º … último → [1ª parte do 1º] = loop sem costura.
+ *    `crop(p)` recorta cada trecho antes da fusão (usado no corte para retrato, centrado em `mx`).
+ */
 const first = parts[0];
-const inputs = parts.flatMap((p) => ["-i", p.file]);
-const norm = "fps=24,settb=AVTB,format=yuv420p";
-let graph =
-  `[0:v]${norm},split[s0][s1];` +
-  `[s0]trim=start=${first.split},setpts=PTS-STARTPTS[a2];` +
-  `[s1]trim=end=${first.split},setpts=PTS-STARTPTS[a1];`;
-const seq = [{ label: "a2", dur: first.dur - first.split }];
-parts.slice(1).forEach((p, k) => {
-  graph += `[${k + 1}:v]${norm}[c${k + 1}];`;
-  seq.push({ label: `c${k + 1}`, dur: p.dur, fadeIn: p.fadeIn ?? FADE });
-});
-seq.push({ label: "a1", dur: first.split, fadeIn: first.fadeIn ?? FADE });
-
 const dissolve = `st(0,P*P*(3-2*P));A*ld(0)+B*(1-ld(0))`;
-let acc = seq[0].label;
-let total = seq[0].dur;
-seq.slice(1).forEach((s, k) => {
-  const label = k === seq.length - 2 ? "out" : `x${k}`;
-  graph += `[${acc}][${s.label}]xfade=transition=custom:expr='${dissolve}':duration=${s.fadeIn}:offset=${f3(total - s.fadeIn)}[${label}];`;
-  total += s.dur - s.fadeIn;
-  acc = label;
-});
-graph = graph.replace(/;$/, "");
+function combine(out, crop = () => "") {
+  const inputs = parts.flatMap((p) => ["-i", p.file]);
+  const norm = (p) => `fps=24,settb=AVTB,format=yuv420p${crop(p)}`;
+  let graph =
+    `[0:v]${norm(first)},split[s0][s1];` +
+    `[s0]trim=start=${first.split},setpts=PTS-STARTPTS[a2];` +
+    `[s1]trim=end=${first.split},setpts=PTS-STARTPTS[a1];`;
+  const seq = [{ label: "a2", dur: first.dur - first.split }];
+  parts.slice(1).forEach((p, k) => {
+    graph += `[${k + 1}:v]${norm(p)}[c${k + 1}];`;
+    seq.push({ label: `c${k + 1}`, dur: p.dur, fadeIn: p.fadeIn ?? FADE });
+  });
+  seq.push({ label: "a1", dur: first.split, fadeIn: first.fadeIn ?? FADE });
 
-const master = join(TMP, "master.mp4");
-process.stdout.write(`fundindo ${seq.length} trechos (${total.toFixed(2)} s)…\n`);
-run([...inputs, "-filter_complex", graph, "-map", "[out]", ...mezzanine, master]);
+  let acc = seq[0].label;
+  let total = seq[0].dur;
+  seq.slice(1).forEach((s, k) => {
+    const label = k === seq.length - 2 ? "out" : `x${k}`;
+    graph += `[${acc}][${s.label}]xfade=transition=custom:expr='${dissolve}':duration=${s.fadeIn}:offset=${f3(total - s.fadeIn)}[${label}];`;
+    total += s.dur - s.fadeIn;
+    acc = label;
+  });
+  graph = graph.replace(/;$/, "");
+  process.stdout.write(`fundindo ${seq.length} trechos (${total.toFixed(2)} s) → ${out}…\n`);
+  run([...inputs, "-filter_complex", graph, "-map", "[out]", ...mezzanine, join(TMP, out)]);
+  return { file: join(TMP, out), total };
+}
 
-/** 4) Entregas: desktop 1280×720, retrato 768×720 (recorte nativo) e pôsteres (1º quadro). */
+const master = combine("master.mp4");
+const mobileX = (p) => Math.min(W - MOBILE_W, Math.max(0, Math.round((p.mx ?? TARGET.x) * W - MOBILE_W / 2)));
+const masterMobile = combine("master-retrato.mp4", (p) => `,crop=${MOBILE_W}:${H}:${mobileX(p)}:0`);
+
+/** 4) Entregas: desktop 1280×720, retrato 768×720 (recorte nativo por trecho) e pôsteres (1º quadro). */
 const tags = ["-colorspace", "smpte170m", "-color_primaries", "bt709", "-color_trc", "iec61966-2-1", "-color_range", "tv"];
 const h264 = (crf) => [
   "-an", "-c:v", "libx264", "-preset", "slow", "-crf", String(crf), "-profile:v", "high",
   "-pix_fmt", "yuv420p", "-g", "48", ...tags, "-movflags", "+faststart",
 ];
-const crop = `crop=${MOBILE_W}:${H}:${Math.round(TARGET.x * W - MOBILE_W / 2)}:0`;
 const webp = (q) => ["-frames:v", "1", "-c:v", "libwebp", "-quality", String(q)];
-run(["-i", master, ...h264(22), join(OUT, "hero-continuo.mp4")]);
-run(["-i", master, "-vf", crop, ...h264(24), join(OUT, "hero-continuo-mobile.mp4")]);
-run(["-i", master, ...webp(84), join(OUT, "hero-continuo-poster.webp")]);
-run(["-i", master, "-vf", crop, ...webp(82), join(OUT, "hero-continuo-poster-mobile.webp")]);
+run(["-i", master.file, ...h264(23), join(OUT, "hero-continuo.mp4")]);
+run(["-i", masterMobile.file, ...h264(25), join(OUT, "hero-continuo-mobile.mp4")]);
+run(["-i", master.file, ...webp(84), join(OUT, "hero-continuo-poster.webp")]);
+run(["-i", masterMobile.file, ...webp(82), join(OUT, "hero-continuo-poster-mobile.webp")]);
 
-process.stdout.write(`pronto: public/media/apresentacao/hero-continuo* (${total.toFixed(2)} s, fundo #${hex})\n`);
+process.stdout.write(`pronto: public/media/apresentacao/hero-continuo* (${master.total.toFixed(2)} s, fundo #${hex})\n`);

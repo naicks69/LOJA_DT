@@ -31,7 +31,8 @@ const v = (slug: string) => ({
 });
 
 /**
- * Primeira dobra — filme contínuo em que as seis armações se fundem uma na outra.
+ * Primeira dobra — filme contínuo em que as seis armações se fundem uma na outra,
+ * alternando a peça inteira (de longe) e um detalhe de perto de cada uma.
  * Montado por scripts/montar-hero.mjs a partir dos vídeos de apresentação.
  */
 export const heroFilm = {

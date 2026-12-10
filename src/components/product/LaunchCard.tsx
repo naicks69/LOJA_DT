@@ -28,6 +28,8 @@ function ModelSilhouette({ className }: { className?: string }) {
 
 interface LaunchCardProps {
   index: number;
+  /** Nome do espaço enquanto não há produto: "lançamento" ou "destaque". */
+  label?: string;
   product?: Product;
   tina?: ProductImage;
 }
@@ -37,13 +39,13 @@ interface LaunchCardProps {
  * Hover (ou toque em "Ver na Tina") troca a foto da armação pela Tina usando
  * EXATAMENTE o mesmo óculos. Sem produto/foto, mostra a estrutura sinalizada.
  */
-export function LaunchCard({ index, product, tina }: LaunchCardProps) {
+export function LaunchCard({ index, label = "lançamento", product, tina }: LaunchCardProps) {
   const [touchOn, setTouchOn] = useState(false);
   const n = pad2(index + 1);
   const pack = product?.images.find((i) => i.kind !== "modelo") ?? product?.images[0];
   const model = tina ?? product?.tina;
   const href = product ? `/produto/${product.slug}` : undefined;
-  const name = product?.name ?? `Lançamento ${n}`;
+  const name = product?.name ?? `${label.charAt(0).toUpperCase()}${label.slice(1)} ${n}`;
   const price = product ? effectivePrice(product) : null;
 
   return (
@@ -60,7 +62,7 @@ export function LaunchCard({ index, product, tina }: LaunchCardProps) {
           ) : (
             <span className="flex flex-col items-center gap-3 text-silver">
               <IconGlasses size={88} strokeWidth={0.9} />
-              <span className="label text-steel">Fotografia do lançamento {n}</span>
+              <span className="label text-steel">Fotografia do {label} {n}</span>
             </span>
           )}
         </div>
@@ -78,7 +80,7 @@ export function LaunchCard({ index, product, tina }: LaunchCardProps) {
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-ink px-6 text-center text-paper">
               <ModelSilhouette className="h-28 w-28 text-paper/50" />
-              <p className="font-serif text-[22px] italic leading-tight">Tina com o lançamento {n}</p>
+              <p className="font-serif text-[22px] italic leading-tight">Tina com o {label} {n}</p>
               <p className="label text-paper/50">Fotografia em produção</p>
             </div>
           )}

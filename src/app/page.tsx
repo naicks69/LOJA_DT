@@ -41,7 +41,7 @@ const jsonLd = {
 /** Regera a cada hora, para as Novidades (agendadas/vencidas) se atualizarem sem novo deploy. */
 export const revalidate = 3600;
 
-/** Ordem da experiência: impacto → tecnologia → marcas → lançamentos → novidades → catálogo → compra. */
+/** Ordem da experiência: impacto → tecnologia → marcas → destaques (mais vendidas) → novidades → catálogo → compra. */
 export default function HomePage() {
   return (
     <>
@@ -50,7 +50,7 @@ export default function HomePage() {
       <MonochromeSection />
       <BrandRail />
       <MotionInterlude />
-      <LaunchShowcase />
+      <LaunchShowcase kind="destaques" />
       <TinaNews />
       <CategoryIndex />
 

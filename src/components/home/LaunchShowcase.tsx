@@ -1,40 +1,74 @@
 import Image from "next/image";
 import { launchSlots } from "@/data/launches";
+import { highlightSlots } from "@/data/highlights";
 import { tinaPortrait } from "@/data/media";
 import { getProductBySlug } from "@/lib/catalog";
 import { LaunchCard } from "@/components/product/LaunchCard";
 import { Reveal, RevealWords } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 
+const variants = {
+  /** Home: armações que estão vendendo bastante (pedido da DT Log). */
+  destaques: {
+    id: "destaques",
+    eyebrow: "Destaques",
+    title: "As mais vendidas.",
+    accent: ["vendidas"],
+    cta: { href: "/armacoes", label: "Ver todas as armações" },
+    shelf: "Vitrine de destaques",
+    item: "destaque",
+    slots: highlightSlots,
+  },
+  /** Página /lancamentos. */
+  lancamentos: {
+    id: "lancamentos",
+    eyebrow: "Lançamentos",
+    title: "Recém-chegados, vistos na Tina.",
+    accent: ["Tina"],
+    cta: { href: "/lancamentos", label: "Ver todos os lançamentos" },
+    shelf: "Vitrine de lançamentos",
+    item: "lançamento",
+    slots: launchSlots,
+  },
+} as const;
+
 /**
- * Lançamentos com a Tina, garota-propaganda da DT Log (referências: Nike para a
- * campanha, Warby Parker para a troca produto → pessoa). A imagem de apresentação
- * dela é sem óculos — nunca aparece como se já estivesse usando um lançamento.
+ * Vitrine com a Tina, garota-propaganda da DT Log (referências: Nike para a
+ * campanha, Warby Parker para a troca produto → pessoa). Na home mostra os
+ * destaques (mais vendidas); em /lancamentos, os lançamentos. A imagem de
+ * apresentação dela é sem óculos — nunca aparece como se já usasse um modelo.
  */
-export function LaunchShowcase({ showIntro = true }: { showIntro?: boolean }) {
-  const slots = launchSlots.map((s) => ({ ...s, product: s.productSlug ? getProductBySlug(s.productSlug) : undefined }));
+export function LaunchShowcase({
+  showIntro = true,
+  kind = "lancamentos",
+}: {
+  showIntro?: boolean;
+  kind?: keyof typeof variants;
+}) {
+  const v = variants[kind];
+  const slots = v.slots.map((s) => ({ ...s, product: s.productSlug ? getProductBySlug(s.productSlug) : undefined }));
   const ready = slots.filter((s) => s.product).length;
 
   return (
-    <section id="lancamentos" aria-labelledby="lancamentos-title" className="relative bg-paper pb-24 pt-20 md:pb-36 md:pt-24">
+    <section id={v.id} aria-labelledby={`${v.id}-title`} className="relative bg-paper pb-24 pt-20 md:pb-36 md:pt-24">
       <div className="container-dt">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <Reveal>
               <p className="label flex items-center gap-2 text-steel">
-                <span className="h-1.5 w-1.5 rounded-full bg-signal" /> Lançamentos
+                <span className="h-1.5 w-1.5 rounded-full bg-signal" /> {v.eyebrow}
               </p>
             </Reveal>
             <RevealWords
-              id="lancamentos-title"
-              text="Recém-chegados, vistos na Tina."
-              accent={["Tina"]}
+              id={`${v.id}-title`}
+              text={v.title}
+              accent={[...v.accent]}
               className="stretch-semi mt-5 max-w-[14ch] text-[clamp(2.3rem,6vw,5.4rem)] font-[600] leading-[0.94] tracking-[-0.045em]"
             />
           </div>
           <Reveal delay={0.1}>
-            <ButtonLink href="/lancamentos" variant="outline" size="sm">
-              Ver todos os lançamentos
+            <ButtonLink href={v.cta.href} variant="outline" size="sm">
+              {v.cta.label}
             </ButtonLink>
           </Reveal>
         </div>
@@ -81,7 +115,7 @@ export function LaunchShowcase({ showIntro = true }: { showIntro?: boolean }) {
 
         <div className="mt-16 md:mt-24">
           <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-ink/10 pb-4">
-            <p className="text-[15px] font-[600]">Vitrine de lançamentos</p>
+            <p className="text-[15px] font-[600]">{v.shelf}</p>
             <p className="label text-steel">
               {ready > 0 ? `${ready} de ${slots.length} publicados` : "Estrutura pronta · produtos em cadastro"}
             </p>
@@ -89,14 +123,14 @@ export function LaunchShowcase({ showIntro = true }: { showIntro?: boolean }) {
           <ul className="no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-3 overflow-x-auto px-[var(--gutter)] pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
             {slots.map((s, i) => (
               <Reveal as="li" key={s.id} delay={0.08 * i} className="w-[80vw] shrink-0 snap-start xs:w-[70vw] md:w-auto">
-                <LaunchCard index={i} product={s.product} tina={s.tina} />
+                <LaunchCard index={i} label={v.item} product={s.product} tina={s.tina} />
               </Reveal>
             ))}
           </ul>
           {ready === 0 && (
             <p className="mt-5 max-w-[60ch] text-[13px] leading-relaxed text-steel">
               Os cards acima mostram a estrutura da vitrine. Nome, preço, fotografia da armação e a foto da Tina com o
-              modelo entram assim que cada lançamento for cadastrado.
+              modelo entram assim que cada {v.item} for cadastrado.
             </p>
           )}
         </div>

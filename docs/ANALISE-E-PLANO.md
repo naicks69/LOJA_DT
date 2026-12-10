@@ -87,7 +87,7 @@ porcentagem, nível de proteção UV ou outra especificação técnica foi criad
 
 ### 2.3 `Fotos cantinho de peças.zip` — 33 fotos, 17 marcas
 
-Todas as 17 marcas têm foto (VDT TEENS tem apenas uma versão). Fundos uniformes
+Todas as 17 marcas têm foto. Fundos uniformes
 (#F0F0F0 ou branco). O fundo foi normalizado para #F0F0F0 com um ganho linear único
 (só altera as 3 fotos de fundo branco, em ~6%).
 
@@ -111,7 +111,7 @@ uma foto trocada ganha endereço novo e aparece para todos sem precisar limpar o
 | VDT | VDT2.0 | | VDT2.0 |
 | ICON | ICON | | ICON |
 | VDT GOLD | VDT GOLD1 | | VDT GOLD1 |
-| ICON CLIPON | ICON CLIPON1 | Na foto de frente o clip está erguido acima da armação; o recorte mostra o canto do clip (canto e largura fixados no JSON) | ICON CLIPON1 |
+| ICON CLIPON | ICON CLIPON1 | Exceção pedida pela DT Log em 2026-12-10: o recorte abre mais (zoom 1,6) para mostrar o canto do clip erguido e o da armação logo abaixo, deixando claro que é um clip-on | ICON CLIPON1 |
 | VDT GOLD CLIPON | VDT GOLD CLIPON2 | Única foto com o clip encaixado na armação | VDT GOLD CLIPON1 |
 | BEE | BEE1 | | BEE1 |
 | VDT KIDS | VDT KIDS1 | | VDT KIDS1 |
@@ -121,7 +121,7 @@ uma foto trocada ganha endereço novo e aparece para todos sem precisar limpar o
 | VDT+ | VDT+1 | | VDT+2 |
 | VDT KIDS SOLAR | VDT KIDS SOLAR1 | | VDT KIDS SOLAR1 |
 | DTRACK | DTRACK3 | Foto nova (2026-12-10), ainda de 1080 px | DTRACK3 |
-| VDT TEENS | VDT TEENS2 | Única foto, em ângulo: zoom 0,85 para compensar a frente encurtada | VDT TEENS2 |
+| VDT TEENS | VDT TEENS3 | Foto nova de frente (2026-12-10), 2000 px; a antiga, em ângulo, continua guardada | VDT TEENS3 |
 | VDT TITANIO | VDT TITANIO1 | | VDT TITANIO1 |
 | ÓCULOS DE SEGURANÇA | OCULOS DE SEGURANÇA1 | | OCULOS DE SEGURANÇA1 |
 

@@ -1,11 +1,11 @@
 {
-  "_comentario": "Recorte do canto de cada armação, no mesmo padrão para as 17 marcas (veja scripts/recortar-marcas.py). 'foto' = arquivo em assets-originais/fotos-marcas, sempre a vista de frente quando existe; 'completa' = foto usada inteira na página da marca. Opcionais, em pixels da foto original: 'canto' = [x, y] do canto superior esquerdo da armação e 'largura' = largura da frente — usados quando algo além da armação (o clip erguido) aumenta a caixa medida automaticamente. 'zoom' muda a escala do quadro: na ICON CLIPON (1.6), a pedido da DT Log, o recorte abre mais para mostrar o clip e a armação juntos, deixando claro que é um clip-on.",
+  "_comentario": "Recorte do canto de cada armação, no mesmo padrão para as 17 marcas (veja scripts/recortar-marcas.py). 'foto' = arquivo em assets-originais/fotos-marcas, sempre a vista de frente quando existe; 'completa' = foto usada inteira na página da marca. Opcionais, em pixels da foto original: 'canto' = [x, y] do canto superior esquerdo da armação e 'largura' = largura da frente — usados quando algo além da armação (o clip erguido) aumenta a caixa medida automaticamente. 'zoom' muda a escala do quadro: nos dois clip-ons (ICON CLIPON e VDT GOLD CLIPON, 1.6), a pedido da DT Log, o recorte abre mais para mostrar o clip e a armação juntos, deixando claro que é um clip-on.",
   "dt-eyewear":          { "foto": "DT EYEWEAR.png",            "completa": "DT EYEWEAR.png" },
   "vdt":                 { "foto": "VDT2.0.png",                "completa": "VDT2.0.png" },
   "icon":                { "foto": "ICON.png",                  "completa": "ICON.png" },
   "vdt-gold":            { "foto": "VDT GOLD1.png",             "completa": "VDT GOLD1.png" },
   "icon-clipon":         { "foto": "ICON CLIPON1.png",          "canto": [45, 534], "largura": 1900, "zoom": 1.6, "completa": "ICON CLIPON1.png" },
-  "vdt-gold-clipon":     { "foto": "VDT GOLD CLIPON2.png",      "completa": "VDT GOLD CLIPON1.png" },
+  "vdt-gold-clipon":     { "foto": "VDT GOLD CLIPON1.png",      "canto": [50, 612], "largura": 1900, "zoom": 1.6, "completa": "VDT GOLD CLIPON1.png" },
   "bee":                 { "foto": "BEE1.png",                  "completa": "BEE1.png" },
   "vdt-kids":            { "foto": "VDT KIDS1.png",             "completa": "VDT KIDS1.png" },
   "maiara-e-maiarisa":   { "foto": "MAIARA E MAIARISA3.webp",   "completa": "MAIARA E MAIARISA3.webp" },

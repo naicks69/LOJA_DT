@@ -9,7 +9,7 @@ export const brandFiles: Record<BrandSlug, { tile: string; photo: string }> = {
   "icon": { tile: "/media/marcas/cantos/icon-d73a0152.webp", photo: "/media/marcas/icon-completa-239aed6a.webp" },
   "vdt-gold": { tile: "/media/marcas/cantos/vdt-gold-93601b2e.webp", photo: "/media/marcas/vdt-gold-completa-465ce031.webp" },
   "icon-clipon": { tile: "/media/marcas/cantos/icon-clipon-e67f9125.webp", photo: "/media/marcas/icon-clipon-completa-e00f810c.webp" },
-  "vdt-gold-clipon": { tile: "/media/marcas/cantos/vdt-gold-clipon-6d1788bf.webp", photo: "/media/marcas/vdt-gold-clipon-completa-ddf50846.webp" },
+  "vdt-gold-clipon": { tile: "/media/marcas/cantos/vdt-gold-clipon-2bd11a90.webp", photo: "/media/marcas/vdt-gold-clipon-completa-ddf50846.webp" },
   "bee": { tile: "/media/marcas/cantos/bee-05247a25.webp", photo: "/media/marcas/bee-completa-832e3b12.webp" },
   "vdt-kids": { tile: "/media/marcas/cantos/vdt-kids-f4cb52bd.webp", photo: "/media/marcas/vdt-kids-completa-93adf57b.webp" },
   "maiara-e-maiarisa": { tile: "/media/marcas/cantos/maiara-e-maiarisa-e06af837.webp", photo: "/media/marcas/maiara-e-maiarisa-completa-f46ff9f9.webp" },

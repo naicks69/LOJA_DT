@@ -13,7 +13,7 @@ const raw: Array<Omit<Brand, "order" | "tile" | "photo">> = [
   { slug: "icon", name: "ICON", tileAlt: "Canto da armação ICON translúcida fumê, vista de frente", photoAlt: "Armação ICON em acetato translúcido fumê, vista frontal" },
   { slug: "vdt-gold", name: "VDT GOLD", tileAlt: "Canto browline preto e dourado da armação VDT Gold, vista de frente", photoAlt: "Armação VDT Gold browline preta e dourada, vista frontal" },
   { slug: "icon-clipon", name: "ICON CLIPON", tileAlt: "Canto da armação ICON Clipon tartaruga com o clip solar de lente escura logo acima, mostrando as duas peças", photoAlt: "Armação ICON Clipon tartaruga com clip solar sobreposto" },
-  { slug: "vdt-gold-clipon", name: "VDT GOLD CLIPON", tileAlt: "Canto da armação VDT Gold Clipon com o clip solar marrom encaixado", photoAlt: "Armação VDT Gold Clipon com clip solar marrom" },
+  { slug: "vdt-gold-clipon", name: "VDT GOLD CLIPON", tileAlt: "Canto da armação VDT Gold Clipon preta com o clip solar de lente marrom logo acima, mostrando as duas peças", photoAlt: "Armação VDT Gold Clipon com clip solar marrom" },
   { slug: "bee", name: "BEE", tileAlt: "Canto da armação Bee preta, vista de frente", photoAlt: "Armação Bee preta, vista frontal" },
   { slug: "vdt-kids", name: "VDT KIDS", tileAlt: "Canto da armação infantil VDT Kids translúcida rosada, com a ponteira rosa ao fundo", photoAlt: "Armação VDT Kids translúcida rosada, vista frontal" },
   { slug: "maiara-e-maiarisa", name: "MAIARA E MAIARISA", tileAlt: "Canto da armação metálica dourada Maiara e Maiarisa, vista de frente", photoAlt: "Armação Maiara e Maiarisa metálica dourada, vista frontal" },

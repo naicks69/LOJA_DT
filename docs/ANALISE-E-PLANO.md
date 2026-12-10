@@ -112,7 +112,7 @@ uma foto trocada ganha endereço novo e aparece para todos sem precisar limpar o
 | ICON | ICON | | ICON |
 | VDT GOLD | VDT GOLD1 | | VDT GOLD1 |
 | ICON CLIPON | ICON CLIPON1 | Exceção pedida pela DT Log em 2026-12-10: o recorte abre mais (zoom 1,6) para mostrar o canto do clip erguido e o da armação logo abaixo, deixando claro que é um clip-on | ICON CLIPON1 |
-| VDT GOLD CLIPON | VDT GOLD CLIPON2 | Única foto com o clip encaixado na armação | VDT GOLD CLIPON1 |
+| VDT GOLD CLIPON | VDT GOLD CLIPON1 | Mesma exceção da ICON CLIPON (pedido de 2026-12-10): zoom 1,6 mostrando o clip erguido e a armação logo abaixo | VDT GOLD CLIPON1 |
 | BEE | BEE1 | | BEE1 |
 | VDT KIDS | VDT KIDS1 | | VDT KIDS1 |
 | MAIARA E MAIARISA | MAIARA E MAIARISA3 | Foto nova (2026-12-10), ainda de 1080 px | MAIARA E MAIARISA3 |

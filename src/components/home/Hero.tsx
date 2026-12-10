@@ -118,7 +118,7 @@ export function Hero() {
         >
           {/* Todas as frases ocupam a mesma célula da grade: a altura é a da mais longa, então a
               troca não empurra o resto da legenda. Leitores de tela ouvem só a primeira, fixa. */}
-          <h1 className="stretch-semi grid items-end justify-items-center text-[clamp(1.1rem,1.6vw,1.5rem)] font-[640] uppercase leading-[1.08] tracking-[0.015em] text-ink">
+          <h1 className="stretch-semi grid items-end justify-items-center text-[clamp(0.9rem,1.2vw,1.15rem)] font-[640] uppercase leading-[1.08] tracking-[0.015em] text-ink">
             <span className="sr-only">{SLOGANS[0]}</span>
             {SLOGANS.map((frase, i) => {
               const ativa = i === slogan;

@@ -1,21 +1,38 @@
 """Gera os recortes ("cantinhos") das 17 marcas a partir das fotos reais.
 
+Padrão único, como a vitrine "Shop by color" usada de referência: todas as
+marcas aparecem do mesmo jeito — o canto esquerdo da frente da armação, visto
+de frente, na mesma escala e na mesma posição do quadro (o canto encostado à
+esquerda, o aro superior a ~19% do topo e a lente correndo para fora pela
+direita e por baixo).
+
 - Nunca altera os originais (assets-originais/fotos-marcas).
-- Não redesenha nem distorce: apenas recorta (proporção 4:5) e redimensiona.
-- Normaliza o fundo para #F0F0F0 aplicando um ganho linear único por foto
-  (fundo 240 -> sem alteração; fundo branco 255 -> fator 0,941), para que
-  todas as marcas compartilhem o mesmo fundo na vitrine.
+- Não redesenha nem distorce: apenas recorta (proporção 4:5) e redimensiona
+  com a mesma escala nos dois eixos.
+- Escala: a largura do quadro é sempre 35% da largura da frente da armação,
+  medida na própria foto (caixa da armação sobre o fundo), então todas as
+  armações aparecem do mesmo tamanho.
+- Resolução: o recorte sai com os pixels reais da foto (sem ampliar). Só as
+  fotos originais de 1080 px, em que a armação ocupa menos espaço, ficam
+  abaixo de 600 px de largura; essas são levadas a 600 px com Lanczos e uma
+  nitidez leve — e estão listadas no relatório para troca por fotos maiores.
+- Fundo: normalizado para #F0F0F0 (o mesmo da seção) com um ganho linear
+  único por foto (fundo 240 -> sem alteração; fundo branco 255 -> 0,941).
 
 Uso: python3 scripts/recortar-marcas.py [--preview pasta]
 """
 import json, os, sys
-from PIL import Image, ImageFilter
+from PIL import Image, ImageChops, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "assets-originais", "fotos-marcas")
 OUT = os.path.join(ROOT, "public", "media", "marcas")
+OUT_TILES = os.path.join(OUT, "cantos")
 TARGET = 240
-TILE = (600, 750)
+ZOOM = 0.35  # largura do quadro / largura da frente da armação
+LEFT = 0.03  # folga à esquerda do canto, em fração da largura do quadro
+TOP = 0.19  # posição do aro superior, em fração da altura do quadro
+MIN_W = 600
 
 
 def normalize(im: Image.Image) -> Image.Image:
@@ -27,42 +44,70 @@ def normalize(im: Image.Image) -> Image.Image:
     return im.point(lambda v: min(255, round(v * k)))
 
 
+def frame_box(im: Image.Image):
+    """Caixa da armação: tudo o que difere do fundo em mais de 14 níveis."""
+    diff = ImageChops.difference(im, Image.new("RGB", im.size, (TARGET,) * 3))
+    return diff.convert("L").point(lambda v: 255 if v > 14 else 0).getbbox()
+
+
+def tile_for(c: dict):
+    im = normalize(Image.open(os.path.join(SRC, c["foto"])))
+    x0, y0, x1, _ = frame_box(im)
+    # Nos clip-ons fotografados de frente o clip fica erguido acima da armação:
+    # "canto" e "largura" (px da foto original) ancoram o recorte na armação.
+    if "canto" in c:
+        x0, y0 = c["canto"]
+    fw = c.get("largura", x1 - x0)
+    cw = ZOOM * fw * c.get("zoom", 1)
+    ch = cw * 1.25
+    left = x0 - LEFT * cw
+    top = y0 - TOP * ch
+    box = tuple(round(v) for v in (left, top, left + cw, top + ch))
+    crop = im.crop(box)
+    w = round(cw)
+    if w >= MIN_W:
+        w -= w % 2
+        tile = crop.resize((w, round(w * 1.25)), Image.LANCZOS)
+        tile = tile.filter(ImageFilter.UnsharpMask(radius=0.8, percent=40, threshold=2))
+    else:
+        tile = crop.resize((MIN_W, round(MIN_W * 1.25)), Image.LANCZOS)
+        tile = tile.filter(ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2))
+    return tile, round(cw)
+
+
 def main():
     cfg = json.load(open(os.path.join(ROOT, "scripts", "recortes-marcas.json"), encoding="utf-8"))
     preview = sys.argv[sys.argv.index("--preview") + 1] if "--preview" in sys.argv else None
-    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(OUT_TILES, exist_ok=True)
     tiles = []
     for slug, c in cfg.items():
         if slug.startswith("_"):
             continue
-        im = normalize(Image.open(os.path.join(SRC, c["foto"])))
-        W, H = im.size
-        x0, y0 = round(c["x"] * W), round(c["y"] * H)
-        cw = round(c["w"] * W)
-        ch = round(cw * 1.25)
-        crop = im.crop((x0, y0, x0 + cw, y0 + ch))
-        tile = crop.resize(TILE, Image.LANCZOS)
-        if cw < TILE[0]:  # fonte de menor resolução: nitidez suave após ampliar
-            tile = tile.filter(ImageFilter.UnsharpMask(radius=1.2, percent=60, threshold=2))
-        tiles.append((slug, tile, cw))
+        tile, native = tile_for(c)
+        tiles.append((slug, tile, native))
+        print(f"{slug}: {tile.size[0]}x{tile.size[1]} (pixels reais da foto: {native} de largura)")
         if preview:
             continue
-        tile.save(os.path.join(OUT, f"{slug}.webp"), "WEBP", quality=88, method=6)
+        tile.save(os.path.join(OUT_TILES, f"{slug}.webp"), "WEBP", quality=92, method=6)
         full = normalize(Image.open(os.path.join(SRC, c["completa"])))
         full = full.resize((1400, 1400), Image.LANCZOS) if full.size[0] > 1400 else full
         full.save(os.path.join(OUT, f"{slug}-completa.webp"), "WEBP", quality=86, method=6)
-        print(f"{slug}: recorte {cw}px -> {TILE[0]}px")
     if preview:
-        os.makedirs(preview, exist_ok=True)
-        tw, th = 240, 300
-        sheet = Image.new("RGB", (tw * 6 + 70, (th + 30) * 3 + 20), (255, 255, 255))
         from PIL import ImageDraw
+
+        os.makedirs(preview, exist_ok=True)
+        tw, th, cols = 236, 295, 9
+        rows = (len(tiles) + cols - 1) // cols
+        sheet = Image.new("RGB", (cols * (tw + 12) + 12, rows * (th + 12) + 12), (TARGET,) * 3)
         d = ImageDraw.Draw(sheet)
-        for i, (slug, tile, cw) in enumerate(tiles):
-            x, y = 10 + (i % 6) * (tw + 10), 10 + (i // 6) * (th + 30)
-            sheet.paste(tile.resize((tw, th)), (x, y))
-            d.text((x, y + th + 6), f"{slug} ({cw}px)", fill=(0, 0, 0))
-        sheet.save(os.path.join(preview, "marcas.jpg"), quality=85)
+        for i, (slug, tile, native) in enumerate(tiles):
+            x, y = 12 + (i % cols) * (tw + 12), 12 + (i // cols) * (th + 12)
+            sheet.paste(tile.resize((tw, th), Image.LANCZOS), (x, y))
+            cy = y + th * 0.89 - 20
+            d.rounded_rectangle((x + tw / 2 - 62, cy - 20, x + tw / 2 + 62, cy + 20), radius=20, fill=(255, 255, 255))
+            d.text((x + tw / 2, cy), slug, fill=(0, 0, 0), anchor="mm")
+            d.text((x + 8, y + 8), f"{native}px", fill=(150, 150, 150))
+        sheet.save(os.path.join(preview, "marcas.jpg"), quality=90)
 
 
 if __name__ == "__main__":

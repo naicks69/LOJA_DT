@@ -3,32 +3,33 @@ import type { Brand, BrandSlug } from "@/types/catalog";
 /**
  * As 17 marcas da DT Log, na ordem definida pela gerência.
  * Cada recorte vem de uma fotografia real (assets-originais/fotos-marcas),
- * gerado por scripts/recortar-marcas.py — veja docs/ANALISE-E-PLANO.md.
+ * gerado por scripts/recortar-marcas.py no mesmo padrão para todas: o canto
+ * da armação, de frente, na mesma escala e posição — veja docs/ANALISE-E-PLANO.md.
  */
 const raw: Array<Omit<Brand, "order" | "tile" | "photo">> = [
-  { slug: "dt-eyewear", name: "DT EYEWEAR", tileAlt: "Canto da armação DT Eyewear em acetato verde translúcido com rebite em diamante e logo DT na haste", photoAlt: "Armação DT Eyewear em acetato verde translúcido, vista frontal" },
-  { slug: "vdt", name: "VDT", tileAlt: "Dobradiça metálica e haste bordô da armação VDT", photoAlt: "Armação VDT metálica dourada, vista frontal" },
-  { slug: "icon", name: "ICON", tileAlt: "Haste trançada metálica com logo Icon na armação translúcida", photoAlt: "Armação ICON em acetato translúcido fumê, vista frontal" },
-  { slug: "vdt-gold", name: "VDT GOLD", tileAlt: "Canto browline preto e haste com frisos vermelhos da armação VDT Gold", photoAlt: "Armação VDT Gold browline preta e dourada, vista frontal" },
-  { slug: "icon-clipon", name: "ICON CLIPON", tileAlt: "Clip solar sobre a armação tartaruga com placa rosa Icon na haste", photoAlt: "Armação ICON Clipon tartaruga com clip solar sobreposto" },
-  { slug: "vdt-gold-clipon", name: "VDT GOLD CLIPON", tileAlt: "Clip solar marrom com gravação VdT GOLD sobre armação metálica", photoAlt: "Armação VDT Gold Clipon com clip solar marrom" },
-  { slug: "bee", name: "BEE", tileAlt: "Dobradiça e logo Bee na haste texturizada da armação preta", photoAlt: "Armação Bee preta, vista frontal" },
-  { slug: "vdt-kids", name: "VDT KIDS", tileAlt: "Armação infantil translúcida rosada com ponteira de silicone rosa", photoAlt: "Armação VDT Kids translúcida rosada, vista frontal" },
-  { slug: "maiara-e-maiarisa", name: "MAIARA E MAIARISA", tileAlt: "Canto da armação metálica com fio bordô no aro superior", photoAlt: "Armação Maiara e Maiarisa metálica, vista lateral" },
-  { slug: "rio", name: "RIO", tileAlt: "Barras douradas e logo Rio na haste preta", photoAlt: "Óculos Rio em acetato preto com lentes escuras, vista frontal" },
-  { slug: "vdt-solar", name: "VDT SOLAR", tileAlt: "Ornamento dourado cravejado na haste dos óculos VDT Solar", photoAlt: "Óculos VDT Solar em acetato rosado translúcido com lentes escuras" },
-  { slug: "vdt-plus", name: "VDT+", tileAlt: "Canto da armação VDT+ com rebites duplos e adesivo +2.00 na lente", photoAlt: "Armação VDT+ marrom escura, vista lateral" },
-  { slug: "vdt-kids-solar", name: "VDT KIDS SOLAR", tileAlt: "Emblema redondo na haste dos óculos VDT Kids Solar espelhados", photoAlt: "Óculos VDT Kids Solar com lente única espelhada" },
-  { slug: "dtrack", name: "DTRACK", tileAlt: "Lente espelhada azul e logo DTRACK na haste esportiva preta", photoAlt: "Óculos esportivos DTRACK com lentes espelhadas azuis" },
-  { slug: "vdt-teens", name: "VDT TEENS", tileAlt: "Dobradiça metálica fina da armação VDT Teens", photoAlt: "Armação VDT Teens metálica dourada, vista lateral" },
-  { slug: "vdt-titanio", name: "VDT TITANIO", tileAlt: "Frente tartaruga e haste metálica da armação VDT Titanio", photoAlt: "Armação VDT Titanio tartaruga, vista frontal" },
-  { slug: "oculos-de-seguranca", name: "ÓCULOS DE SEGURANÇA", tileAlt: "Protetor lateral transparente e haste preta dos óculos de segurança", photoAlt: "Óculos de segurança transparentes, vista frontal" },
+  { slug: "dt-eyewear", name: "DT EYEWEAR", tileAlt: "Canto da armação DT Eyewear verde translúcida, vista de frente", photoAlt: "Armação DT Eyewear em acetato verde translúcido, vista frontal" },
+  { slug: "vdt", name: "VDT", tileAlt: "Canto da armação VDT metálica dourada, vista de frente, com a haste bordô ao fundo", photoAlt: "Armação VDT metálica dourada, vista frontal" },
+  { slug: "icon", name: "ICON", tileAlt: "Canto da armação ICON translúcida fumê, vista de frente", photoAlt: "Armação ICON em acetato translúcido fumê, vista frontal" },
+  { slug: "vdt-gold", name: "VDT GOLD", tileAlt: "Canto browline preto e dourado da armação VDT Gold, vista de frente", photoAlt: "Armação VDT Gold browline preta e dourada, vista frontal" },
+  { slug: "icon-clipon", name: "ICON CLIPON", tileAlt: "Canto do clip solar tartaruga com lente escura da armação ICON Clipon", photoAlt: "Armação ICON Clipon tartaruga com clip solar sobreposto" },
+  { slug: "vdt-gold-clipon", name: "VDT GOLD CLIPON", tileAlt: "Canto da armação VDT Gold Clipon com o clip solar marrom encaixado", photoAlt: "Armação VDT Gold Clipon com clip solar marrom" },
+  { slug: "bee", name: "BEE", tileAlt: "Canto da armação Bee preta, vista de frente", photoAlt: "Armação Bee preta, vista frontal" },
+  { slug: "vdt-kids", name: "VDT KIDS", tileAlt: "Canto da armação infantil VDT Kids translúcida rosada, com a ponteira rosa ao fundo", photoAlt: "Armação VDT Kids translúcida rosada, vista frontal" },
+  { slug: "maiara-e-maiarisa", name: "MAIARA E MAIARISA", tileAlt: "Canto da armação metálica Maiara e Maiarisa com fio bordô no aro superior", photoAlt: "Armação Maiara e Maiarisa metálica, vista lateral" },
+  { slug: "rio", name: "RIO", tileAlt: "Canto dos óculos Rio pretos com rebites e lente escura, vista de frente", photoAlt: "Óculos Rio em acetato preto com lentes escuras, vista frontal" },
+  { slug: "vdt-solar", name: "VDT SOLAR", tileAlt: "Canto dos óculos VDT Solar rosados translúcidos com lente escura, vista de frente", photoAlt: "Óculos VDT Solar em acetato rosado translúcido com lentes escuras" },
+  { slug: "vdt-plus", name: "VDT+", tileAlt: "Canto da armação VDT+ marrom escura com rebites duplos, vista de frente", photoAlt: "Armação VDT+ marrom escura, vista lateral" },
+  { slug: "vdt-kids-solar", name: "VDT KIDS SOLAR", tileAlt: "Canto dos óculos VDT Kids Solar prateados com lente única espelhada", photoAlt: "Óculos VDT Kids Solar com lente única espelhada" },
+  { slug: "dtrack", name: "DTRACK", tileAlt: "Canto dos óculos esportivos DTRACK com lente espelhada azul", photoAlt: "Óculos esportivos DTRACK com lentes espelhadas azuis" },
+  { slug: "vdt-teens", name: "VDT TEENS", tileAlt: "Aro e ponte da armação VDT Teens metálica dourada", photoAlt: "Armação VDT Teens metálica dourada, vista lateral" },
+  { slug: "vdt-titanio", name: "VDT TITANIO", tileAlt: "Canto da armação VDT Titanio tartaruga com detalhe metálico, vista de frente", photoAlt: "Armação VDT Titanio tartaruga, vista frontal" },
+  { slug: "oculos-de-seguranca", name: "ÓCULOS DE SEGURANÇA", tileAlt: "Canto dos óculos de segurança transparentes, vista de frente", photoAlt: "Óculos de segurança transparentes, vista frontal" },
 ];
 
 export const brands: Brand[] = raw.map((b, i) => ({
   ...b,
   order: i + 1,
-  tile: `/media/marcas/${b.slug}.webp`,
+  tile: `/media/marcas/cantos/${b.slug}.webp`,
   photo: `/media/marcas/${b.slug}-completa.webp`,
 }));
 

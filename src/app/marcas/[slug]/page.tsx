@@ -74,7 +74,7 @@ export default async function BrandPage({ params }: Props) {
           </Reveal>
           <Reveal className="md:col-span-5" delay={0.1} amount={0.1}>
             <figure className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-mist md:rounded-[28px]">
-              <Image src={brand.tile} alt={brand.tileAlt} fill sizes="(max-width: 768px) 100vw, 42vw" className="object-cover" />
+              <Image src={brand.tile} alt={brand.tileAlt} fill sizes="(max-width: 768px) 100vw, 42vw" quality={90} className="object-cover" />
             </figure>
             <p className="mt-3 text-[12px] leading-relaxed text-steel">Fotografias reais de uma armação da linha {brand.name}.</p>
           </Reveal>

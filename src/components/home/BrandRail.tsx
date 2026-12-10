@@ -13,7 +13,9 @@ const ease = [0.16, 1, 0.3, 1] as const;
 
 /**
  * "Compre por marca" — referência: seção de cores da Warby Parker.
- * Cada recorte mostra apenas o cantinho real da armação de uma das 17 marcas.
+ * Cada recorte mostra o canto real da armação de uma das 17 marcas, todos no
+ * mesmo padrão (de frente, mesma escala e posição), gerados com os pixels
+ * reais das fotos originais por scripts/recortar-marcas.py.
  */
 export function BrandRail() {
   const rail = useRef<HTMLUListElement>(null);
@@ -139,7 +141,8 @@ export function BrandRail() {
                 alt={b.tileAlt}
                 fill
                 draggable={false}
-                sizes="(max-width: 640px) 42vw, (max-width: 768px) 27vw, (max-width: 1024px) 21vw, 240px"
+                sizes="(max-width: 640px) 42vw, (max-width: 768px) 27vw, (max-width: 1024px) 21vw, (max-width: 1920px) 18vw, 270px"
+                quality={90}
                 className="object-cover transition-transform duration-[1100ms] ease-[var(--ease-expo)] will-change-transform group-hover:scale-[1.12] group-focus-visible:scale-[1.12]"
                 style={{ transformOrigin: "40% 40%" }}
               />

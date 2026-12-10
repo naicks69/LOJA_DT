@@ -35,6 +35,7 @@ export default function MarcasPage() {
                       alt={b.tileAlt}
                       fill
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                      quality={90}
                       className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-expo)] group-hover/b:scale-110"
                     />
                     <span className="tabular absolute left-3 top-3 text-[11px] font-[600] text-graphite">{pad2(b.order)}</span>

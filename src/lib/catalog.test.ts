@@ -47,7 +47,7 @@ describe("marcas", () => {
       "VDT TITANIO", "ÓCULOS DE SEGURANÇA",
     ]);
     for (const b of brands) {
-      expect(b.tile).toBe(`/media/marcas/${b.slug}.webp`);
+      expect(b.tile).toBe(`/media/marcas/cantos/${b.slug}.webp`);
       expect(b.photo).toBe(`/media/marcas/${b.slug}-completa.webp`);
     }
   });

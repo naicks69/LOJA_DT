@@ -88,34 +88,46 @@ porcentagem, nível de proteção UV ou outra especificação técnica foi criad
 ### 2.3 `Fotos cantinho de peças.zip` — 33 fotos, 17 marcas
 
 Todas as 17 marcas têm foto (VDT TEENS tem apenas uma versão). Fundos uniformes
-(#F0F0F0 ou branco). Para cada marca foi escolhida a foto e o recorte que mostram o
-detalhe mais característico — o recorte é só um corte 4:5, sem redesenho ou distorção.
-O fundo foi normalizado para #F0F0F0 com um ganho linear único (só altera as 3 fotos de
-fundo branco, em ~6%). Configuração reproduzível: `scripts/recortes-marcas.json`.
+(#F0F0F0 ou branco). O fundo foi normalizado para #F0F0F0 com um ganho linear único
+(só altera as 3 fotos de fundo branco, em ~6%).
 
-| Marca | Foto usada no recorte | Detalhe valorizado | Foto inteira (página da marca) |
+**Padrão único (desde 2026-12-10, a pedido da DT Log, como a referência "Shop by
+color" da Warby Parker).** Antes cada marca tinha um recorte diferente (dobradiça,
+haste, logo, ângulos e zooms variados), o que deixava a vitrine sem unidade. Agora
+todas aparecem do mesmo jeito: o canto esquerdo da frente da armação, visto de frente,
+na mesma escala e posição — o quadro tem 35% da largura da frente da armação (medida
+na própria foto), o canto encosta à esquerda (3% de folga) e o aro superior fica a 19%
+do topo. É só um corte 4:5 com redimensionamento proporcional, sem redesenho ou
+distorção, e usa os pixels reais da foto (sem ampliar) — cerca de 670×835 px nas fotos
+de 2000 px. Configuração reproduzível: `scripts/recortes-marcas.json` e
+`scripts/recortar-marcas.py` (`npm run media:marcas`); os arquivos ficam em
+`public/media/marcas/cantos/` (pasta nova, porque `/media` é servido com cache de 1 ano).
+
+| Marca | Foto usada no recorte | Observação | Foto inteira (página da marca) |
 |---|---|---|---|
-| DT EYEWEAR | DT EYEWEAR2.0 | Rebite em diamante + logo "DT" na haste | DT EYEWEAR |
-| VDT | VDT | Dobradiça metálica + haste bordô | VDT2.0 |
-| ICON | ICON2 | Haste trançada metálica + logo Icon | ICON |
-| VDT GOLD | VDT GOLD2 | Browline preto + haste com frisos vermelhos | VDT GOLD1 |
-| ICON CLIPON | ICON CLIPON2 | Clip solar sobre a armação + placa rosa "Icon" | ICON CLIPON1 |
-| VDT GOLD CLIPON | VDT GOLD CLIPON2 | Clip com gravação "VdT GOLD" + dobradiça | VDT GOLD CLIPON1 |
-| BEE | BEE2 | Logo "Bee" na haste com textura | BEE1 |
-| VDT KIDS | VDT KIDS2 | Ponteira de silicone rosa | VDT KIDS1 |
-| MAIARA E MAIARISA | MAIARA E MAIARISA1 | Canto com fio bordô no aro superior | MAIARA E MAIARISA2 |
-| RIO | RIO2 | Barras douradas + logo "Rio" | RIO1 |
-| VDT SOLAR | VDT SOLAR2 | Ornamento dourado/cravejado da haste | VDT SOLAR1 |
-| VDT+ | VDT+1 | Rebites duplos + adesivo "+2.00" | VDT+2 |
-| VDT KIDS SOLAR | VDT KIDS SOLAR2 | Emblema redondo da haste | VDT KIDS SOLAR1 |
-| DTRACK | DTRACK2 | Lente espelhada azul + logo DTRACK | DTRACK1 |
-| VDT TEENS | VDT TEENS2 | Dobradiça metálica fina | VDT TEENS2 |
-| VDT TITANIO | VDT TITANIO2 | Frente tartaruga + haste metálica | VDT TITANIO1 |
-| ÓCULOS DE SEGURANÇA | OCULOS DE SEGURANÇA2 | Protetor lateral transparente + haste | OCULOS DE SEGURANÇA1 |
+| DT EYEWEAR | DT EYEWEAR | | DT EYEWEAR |
+| VDT | VDT2.0 | | VDT2.0 |
+| ICON | ICON | | ICON |
+| VDT GOLD | VDT GOLD1 | | VDT GOLD1 |
+| ICON CLIPON | ICON CLIPON1 | Na foto de frente o clip está erguido acima da armação; o recorte mostra o canto do clip (canto e largura fixados no JSON) | ICON CLIPON1 |
+| VDT GOLD CLIPON | VDT GOLD CLIPON2 | Única foto com o clip encaixado na armação | VDT GOLD CLIPON1 |
+| BEE | BEE1 | | BEE1 |
+| VDT KIDS | VDT KIDS1 | | VDT KIDS1 |
+| MAIARA E MAIARISA | MAIARA E MAIARISA1 | Foto de 1080 px | MAIARA E MAIARISA2 |
+| RIO | RIO1 | Foto de 1080 px | RIO1 |
+| VDT SOLAR | VDT SOLAR1 | | VDT SOLAR1 |
+| VDT+ | VDT+1 | | VDT+2 |
+| VDT KIDS SOLAR | VDT KIDS SOLAR1 | | VDT KIDS SOLAR1 |
+| DTRACK | DTRACK1 | Foto de 1080 px | DTRACK1 |
+| VDT TEENS | VDT TEENS2 | Única foto, em ângulo: zoom 0,85 para compensar a frente encurtada | VDT TEENS2 |
+| VDT TITANIO | VDT TITANIO1 | | VDT TITANIO1 |
+| ÓCULOS DE SEGURANÇA | OCULOS DE SEGURANÇA1 | | OCULOS DE SEGURANÇA1 |
 
-Observação: DTRACK, MAIARA E MAIARISA e RIO vieram em 1080 px (as demais em 2000 px),
-então seus recortes têm menos resolução nativa. Fotos maiores dessas marcas melhoram o
-resultado sem mudar código (basta rodar `npm run media:marcas`).
+Observação: DTRACK, MAIARA E MAIARISA e RIO vieram em 1080 px (as demais em 2000 px)
+e a armação ocupa menos da foto, então o canto delas tem só ~265–300 px reais (levados a
+600 px com Lanczos e nitidez leve) e fica mais suave que as demais. Fotos maiores
+dessas marcas, no mesmo enquadramento de frente, melhoram o resultado sem mudar código
+(basta rodar `npm run media:marcas`).
 
 ### 2.4 Tina — `Tina - Essencia.webp`
 

@@ -9,12 +9,22 @@ import { useHydrated, usePortrait, usePrefersReducedMotion } from "@/hooks/useMe
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
+/** Frases que se alternam no título — perguntas e sugestões, sem afirmar nada sobre vendas. */
+const SLOGANS = [
+  "Qual delas é a sua?",
+  "Talvez seja esta.",
+  "Você ainda não sabe, mas já escolheu.",
+  "Uma delas já é sua.",
+] as const;
+const SLOGAN_MS = 4200; // tempo de cada frase na tela
+
 /**
  * Primeira dobra: um único filme contínuo (montado por scripts/montar-hero.mjs) em tela
  * cheia — passa por trás do menu e da legenda mínima, centralizada sobre a parte de baixo.
  */
 export function Hero() {
   const [paused, setPaused] = useState(false);
+  const [slogan, setSlogan] = useState(0);
   const reduced = usePrefersReducedMotion();
   const portrait = usePortrait();
   const hydrated = useHydrated();
@@ -50,6 +60,14 @@ export function Hero() {
     pausedRef.current = paused;
     sync();
   }, [paused, sync]);
+
+  // O título troca de frase junto com o filme: para quando o visitante pausa (e com movimento
+  // reduzido, em que o filme já começa pausado).
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(() => setSlogan((i) => (i + 1) % SLOGANS.length), SLOGAN_MS);
+    return () => window.clearInterval(id);
+  }, [paused]);
 
   // Fora da tela, o filme pausa (economia de bateria e dados).
   useEffect(() => {
@@ -99,8 +117,27 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.1, ease, delay: 0.35 }}
         >
-          <h1 className="stretch-semi text-[clamp(1.3rem,2.1vw,1.85rem)] font-[640] uppercase leading-none tracking-[0.015em] text-ink">
-            Qual delas é a sua?
+          {/* Todas as frases ocupam a mesma célula da grade: a altura é a da mais longa, então a
+              troca não empurra o resto da legenda. Leitores de tela ouvem só a primeira, fixa. */}
+          <h1 className="stretch-semi grid items-end justify-items-center text-[clamp(1.3rem,2.1vw,1.85rem)] font-[640] uppercase leading-[1.08] tracking-[0.015em] text-ink">
+            <span className="sr-only">{SLOGANS[0]}</span>
+            {SLOGANS.map((frase, i) => {
+              const ativa = i === slogan;
+              const saindo = i === (slogan - 1 + SLOGANS.length) % SLOGANS.length;
+              return (
+                <span
+                  key={frase}
+                  aria-hidden="true"
+                  className="col-start-1 row-start-1 text-balance transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+                  style={{
+                    opacity: ativa ? 1 : 0,
+                    transform: ativa ? "none" : `translateY(${saindo ? "-0.4em" : "0.4em"})`,
+                  }}
+                >
+                  {frase}
+                </span>
+              );
+            })}
           </h1>
           <p className="mt-3.5 flex items-center justify-center gap-3 text-[11px] font-[540] uppercase tracking-[0.18em] text-ink/65 md:text-[12px]">
             <span>Grau</span>

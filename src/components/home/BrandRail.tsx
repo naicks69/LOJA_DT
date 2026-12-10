@@ -146,11 +146,14 @@ export function BrandRail() {
                 className="object-cover transition-transform duration-[1100ms] ease-[var(--ease-expo)] will-change-transform group-hover:scale-[1.12] group-focus-visible:scale-[1.12]"
                 style={{ transformOrigin: "40% 40%" }}
               />
+              {/* O nome aparece sempre inteiro: se não couber numa linha, a pílula quebra em duas.
+                  No hover a largura não muda (o texto desliza e a seta entra no espaço do recuo),
+                  para nenhum nome ser cortado nem a pílula pular de tamanho. */}
               <span className="absolute inset-x-0 bottom-[11%] flex justify-center px-2">
-                <span className="relative inline-flex h-10 max-w-full items-center gap-0 overflow-hidden rounded-full bg-paper px-4 text-[12px] font-[600] tracking-[0.01em] shadow-[0_6px_20px_-12px_rgba(0,0,0,0.35)] transition-[background-color,color,padding,gap] duration-500 ease-[var(--ease-expo)] group-hover:gap-2 group-hover:bg-ink group-hover:pr-3 group-hover:text-paper sm:text-[13px]">
-                  <span className="truncate">{b.name}</span>
-                  <span className="grid w-0 place-items-center overflow-hidden transition-[width] duration-500 ease-[var(--ease-expo)] group-hover:w-4">
-                    <IconArrowRight size={14} />
+                <span className="relative inline-flex min-h-10 max-w-full items-center overflow-hidden rounded-full bg-paper px-4 py-2 text-center text-[12px] font-[600] leading-[1.15] tracking-[0.01em] shadow-[0_6px_20px_-12px_rgba(0,0,0,0.35)] transition-[background-color,color,padding] duration-500 ease-[var(--ease-expo)] group-hover:bg-ink group-hover:pl-2 group-hover:pr-6 group-hover:text-paper group-focus-visible:bg-ink group-focus-visible:pl-2 group-focus-visible:pr-6 group-focus-visible:text-paper sm:text-[13px]">
+                  <span className="text-balance">{b.name}</span>
+                  <span className="absolute right-2 top-1/2 -translate-x-1 -translate-y-1/2 opacity-0 transition-[opacity,translate] duration-500 ease-[var(--ease-expo)] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
+                    <IconArrowRight size={12} />
                   </span>
                 </span>
               </span>

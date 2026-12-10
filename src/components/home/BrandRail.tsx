@@ -166,13 +166,11 @@ export function BrandRail() {
         <li className="w-1 shrink-0" aria-hidden="true" />
       </ul>
 
-      <div className="container-dt mt-8 flex items-center gap-6">
-        <div className="relative h-[2px] flex-1 overflow-hidden bg-ink/10">
+      {/* Só a barra de progresso: a vitrine já mostra as 17 marcas, então não há "ver todas". */}
+      <div className="container-dt mt-8">
+        <div className="relative h-[2px] overflow-hidden bg-ink/10">
           <motion.span className="absolute inset-0 origin-left bg-ink" style={{ scaleX: smooth }} />
         </div>
-        <Link href="/marcas" className="link-line shrink-0 text-[13px] font-[560]">
-          Ver todas as marcas
-        </Link>
       </div>
     </section>
   );

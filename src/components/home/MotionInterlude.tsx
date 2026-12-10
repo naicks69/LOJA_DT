@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { interludeReel } from "@/data/media";
-import { brands } from "@/data/brands";
 import { SmartVideo } from "@/components/media/SmartVideo";
 import { RevealWords, Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
@@ -23,7 +22,6 @@ export function MotionInterlude() {
   const yB = useTransform(scrollYProgress, [0, 1], ["18%", "-14%"]);
   const scaleA = useTransform(scrollYProgress, [0.1, 0.5], [0.92, 1]);
   const [a, b] = interludeReel;
-  const names = brands.map((x) => x.name);
 
   return (
     <section ref={ref} aria-labelledby="movimento-title" className="relative overflow-hidden bg-ink py-24 text-paper md:py-36">
@@ -83,18 +81,6 @@ export function MotionInterlude() {
           <ButtonLink href="/armacoes" variant="paper">Ver todas as armações</ButtonLink>
           <ButtonLink href="/lancamentos" variant="outline-paper">Lançamentos</ButtonLink>
         </Reveal>
-      </div>
-
-      {/* Faixa tipográfica com as 17 marcas */}
-      <div className="mt-24 border-y border-paper/10 py-6 md:mt-32" aria-hidden="true">
-        <div className="flex w-max animate-marquee gap-12 whitespace-nowrap pr-12">
-          {[...names, ...names].map((n, i) => (
-            <span key={i} className="stretch-wide flex items-center gap-12 text-[clamp(1.4rem,3vw,2.6rem)] font-[600] tracking-[-0.03em] text-paper/80">
-              {n}
-              <span className="h-2 w-2 rounded-full bg-signal" />
-            </span>
-          ))}
-        </div>
       </div>
     </section>
   );

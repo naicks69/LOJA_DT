@@ -141,7 +141,9 @@ Desde 2026-12-10 a apresentação usa `Personagem 3D DT LOG Acenando.png` (envia
 DT Log dentro de um .rar; guardada sem alteração em `assets-originais/tina/`): a Tina de
 corpo inteiro, acenando, com a camisa polo da DT Log e fundo transparente. A DT Log a
 definiu como **a garota-propaganda da marca**, responsável por uma comunicação mais
-didática e bem-humorada com os clientes — "a cara da marca e da empresa". Na seção de
+didática e bem-humorada com os clientes — "a cara da marca e da empresa". Ela apresenta
+os lançamentos e também as notícias e as promoções do site (informado em 2026-12-10;
+nenhuma notícia ou promoção foi criada — entram só com conteúdo real da DT Log). Na seção de
 lançamentos ela aparece em pé no quadro, com o balão "Oi! Eu sou a Tina.", sem selo nem
 legenda de "imagem de referência" (pedido da DT Log). Nesta imagem ela não usa óculos,
 então continua **não** sendo exibida como se usasse os lançamentos; as imagens dela com

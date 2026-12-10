@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
 import type { Product } from "@/types/catalog";
 import {
   activeFilterCount,
@@ -47,8 +48,10 @@ describe("marcas", () => {
       "VDT TITANIO", "ÓCULOS DE SEGURANÇA",
     ]);
     for (const b of brands) {
-      expect(b.tile).toBe(`/media/marcas/cantos/${b.slug}.webp`);
-      expect(b.photo).toBe(`/media/marcas/${b.slug}-completa.webp`);
+      expect(b.tile).toMatch(new RegExp(`^/media/marcas/cantos/${b.slug}-[0-9a-f]{8}\\.webp$`));
+      expect(b.photo).toMatch(new RegExp(`^/media/marcas/${b.slug}-completa-[0-9a-f]{8}\\.webp$`));
+      expect(existsSync(`public${b.tile}`)).toBe(true);
+      expect(existsSync(`public${b.photo}`)).toBe(true);
     }
   });
   it("busca marca ignorando acentos", () => {

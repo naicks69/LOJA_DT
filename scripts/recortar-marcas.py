@@ -21,7 +21,7 @@ direita e por baixo).
 
 Uso: python3 scripts/recortar-marcas.py [--preview pasta]
 """
-import json, os, sys
+import glob, hashlib, io, json, os, re, sys
 from PIL import Image, ImageChops, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -75,11 +75,47 @@ def tile_for(c: dict):
     return tile, round(cw)
 
 
+def save_hashed(im: Image.Image, folder: str, base: str, quality: int) -> str:
+    """Salva com um hash do conteúdo no nome e apaga as versões anteriores.
+
+    /media é servido com cache de 1 ano (imutável): um arquivo novo precisa de
+    nome novo, senão quem já visitou o site continua vendo a imagem antiga.
+    """
+    buf = io.BytesIO()
+    im.save(buf, "WEBP", quality=quality, method=6)
+    data = buf.getvalue()
+    name = f"{base}-{hashlib.sha1(data).hexdigest()[:8]}.webp"
+    for old in glob.glob(os.path.join(folder, f"{glob.escape(base)}*.webp")):
+        rest = os.path.basename(old)[len(base):]
+        if re.fullmatch(r"(-[0-9a-f]{8})?\.webp", rest) and os.path.basename(old) != name:
+            os.remove(old)
+    with open(os.path.join(folder, name), "wb") as f:
+        f.write(data)
+    return name
+
+
+def write_index(files: dict) -> None:
+    lines = [
+        "// Gerado por scripts/recortar-marcas.py — não editar à mão.",
+        "// O nome de cada arquivo leva um hash do conteúdo: /media tem cache de 1 ano,",
+        "// então uma foto nova ganha um endereço novo e aparece para todos na hora.",
+        'import type { BrandSlug } from "@/types/catalog";',
+        "",
+        "export const brandFiles: Record<BrandSlug, { tile: string; photo: string }> = {",
+    ]
+    for slug, f in files.items():
+        lines.append(f'  "{slug}": {{ tile: "{f["tile"]}", photo: "{f["photo"]}" }},')
+    lines.append("};")
+    with open(os.path.join(ROOT, "src", "data", "brand-files.ts"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+
+
 def main():
     cfg = json.load(open(os.path.join(ROOT, "scripts", "recortes-marcas.json"), encoding="utf-8"))
     preview = sys.argv[sys.argv.index("--preview") + 1] if "--preview" in sys.argv else None
     os.makedirs(OUT_TILES, exist_ok=True)
     tiles = []
+    files = {}
     for slug, c in cfg.items():
         if slug.startswith("_"):
             continue
@@ -88,10 +124,14 @@ def main():
         print(f"{slug}: {tile.size[0]}x{tile.size[1]} (pixels reais da foto: {native} de largura)")
         if preview:
             continue
-        tile.save(os.path.join(OUT_TILES, f"{slug}.webp"), "WEBP", quality=92, method=6)
         full = normalize(Image.open(os.path.join(SRC, c["completa"])))
         full = full.resize((1400, 1400), Image.LANCZOS) if full.size[0] > 1400 else full
-        full.save(os.path.join(OUT, f"{slug}-completa.webp"), "WEBP", quality=86, method=6)
+        files[slug] = {
+            "tile": "/media/marcas/cantos/" + save_hashed(tile, OUT_TILES, slug, 92),
+            "photo": "/media/marcas/" + save_hashed(full, OUT, f"{slug}-completa", 86),
+        }
+    if not preview:
+        write_index(files)
     if preview:
         from PIL import ImageDraw
 

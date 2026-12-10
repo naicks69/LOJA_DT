@@ -1,4 +1,5 @@
 import type { Brand, BrandSlug } from "@/types/catalog";
+import { brandFiles } from "./brand-files";
 
 /**
  * As 17 marcas da DT Log, na ordem definida pela gerência.
@@ -15,12 +16,12 @@ const raw: Array<Omit<Brand, "order" | "tile" | "photo">> = [
   { slug: "vdt-gold-clipon", name: "VDT GOLD CLIPON", tileAlt: "Canto da armação VDT Gold Clipon com o clip solar marrom encaixado", photoAlt: "Armação VDT Gold Clipon com clip solar marrom" },
   { slug: "bee", name: "BEE", tileAlt: "Canto da armação Bee preta, vista de frente", photoAlt: "Armação Bee preta, vista frontal" },
   { slug: "vdt-kids", name: "VDT KIDS", tileAlt: "Canto da armação infantil VDT Kids translúcida rosada, com a ponteira rosa ao fundo", photoAlt: "Armação VDT Kids translúcida rosada, vista frontal" },
-  { slug: "maiara-e-maiarisa", name: "MAIARA E MAIARISA", tileAlt: "Canto da armação metálica Maiara e Maiarisa com fio bordô no aro superior", photoAlt: "Armação Maiara e Maiarisa metálica, vista lateral" },
-  { slug: "rio", name: "RIO", tileAlt: "Canto dos óculos Rio pretos com rebites e lente escura, vista de frente", photoAlt: "Óculos Rio em acetato preto com lentes escuras, vista frontal" },
+  { slug: "maiara-e-maiarisa", name: "MAIARA E MAIARISA", tileAlt: "Canto da armação metálica dourada Maiara e Maiarisa, vista de frente", photoAlt: "Armação Maiara e Maiarisa metálica dourada, vista frontal" },
+  { slug: "rio", name: "RIO", tileAlt: "Canto dos óculos Rio pretos com lente degradê azul, vista de frente", photoAlt: "Óculos Rio pretos com lentes degradê azuis, vista frontal" },
   { slug: "vdt-solar", name: "VDT SOLAR", tileAlt: "Canto dos óculos VDT Solar rosados translúcidos com lente escura, vista de frente", photoAlt: "Óculos VDT Solar em acetato rosado translúcido com lentes escuras" },
   { slug: "vdt-plus", name: "VDT+", tileAlt: "Canto da armação VDT+ marrom escura com rebites duplos, vista de frente", photoAlt: "Armação VDT+ marrom escura, vista lateral" },
   { slug: "vdt-kids-solar", name: "VDT KIDS SOLAR", tileAlt: "Canto dos óculos VDT Kids Solar prateados com lente única espelhada", photoAlt: "Óculos VDT Kids Solar com lente única espelhada" },
-  { slug: "dtrack", name: "DTRACK", tileAlt: "Canto dos óculos esportivos DTRACK com lente espelhada azul", photoAlt: "Óculos esportivos DTRACK com lentes espelhadas azuis" },
+  { slug: "dtrack", name: "DTRACK", tileAlt: "Canto dos óculos esportivos DTRACK brancos com lente espelhada prata", photoAlt: "Óculos esportivos DTRACK brancos com lente espelhada prata, vista frontal" },
   { slug: "vdt-teens", name: "VDT TEENS", tileAlt: "Aro e ponte da armação VDT Teens metálica dourada", photoAlt: "Armação VDT Teens metálica dourada, vista lateral" },
   { slug: "vdt-titanio", name: "VDT TITANIO", tileAlt: "Canto da armação VDT Titanio tartaruga com detalhe metálico, vista de frente", photoAlt: "Armação VDT Titanio tartaruga, vista frontal" },
   { slug: "oculos-de-seguranca", name: "ÓCULOS DE SEGURANÇA", tileAlt: "Canto dos óculos de segurança transparentes, vista de frente", photoAlt: "Óculos de segurança transparentes, vista frontal" },
@@ -29,8 +30,8 @@ const raw: Array<Omit<Brand, "order" | "tile" | "photo">> = [
 export const brands: Brand[] = raw.map((b, i) => ({
   ...b,
   order: i + 1,
-  tile: `/media/marcas/cantos/${b.slug}.webp`,
-  photo: `/media/marcas/${b.slug}-completa.webp`,
+  tile: brandFiles[b.slug].tile,
+  photo: brandFiles[b.slug].photo,
 }));
 
 const bySlug = new Map(brands.map((b) => [b.slug, b]));

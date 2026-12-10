@@ -101,7 +101,9 @@ do topo. É só um corte 4:5 com redimensionamento proporcional, sem redesenho o
 distorção, e usa os pixels reais da foto (sem ampliar) — cerca de 670×835 px nas fotos
 de 2000 px. Configuração reproduzível: `scripts/recortes-marcas.json` e
 `scripts/recortar-marcas.py` (`npm run media:marcas`); os arquivos ficam em
-`public/media/marcas/cantos/` (pasta nova, porque `/media` é servido com cache de 1 ano).
+`public/media/marcas/cantos/`. Como `/media` é servido com cache de 1 ano, o script põe um
+hash do conteúdo no nome de cada arquivo e gera `src/data/brand-files.ts` com os endereços:
+uma foto trocada ganha endereço novo e aparece para todos sem precisar limpar o cache.
 
 | Marca | Foto usada no recorte | Observação | Foto inteira (página da marca) |
 |---|---|---|---|
@@ -113,21 +115,25 @@ de 2000 px. Configuração reproduzível: `scripts/recortes-marcas.json` e
 | VDT GOLD CLIPON | VDT GOLD CLIPON2 | Única foto com o clip encaixado na armação | VDT GOLD CLIPON1 |
 | BEE | BEE1 | | BEE1 |
 | VDT KIDS | VDT KIDS1 | | VDT KIDS1 |
-| MAIARA E MAIARISA | MAIARA E MAIARISA1 | Foto de 1080 px | MAIARA E MAIARISA2 |
-| RIO | RIO1 | Foto de 1080 px | RIO1 |
+| MAIARA E MAIARISA | MAIARA E MAIARISA3 | Foto nova (2026-12-10), ainda de 1080 px | MAIARA E MAIARISA3 |
+| RIO | RIO3 | Foto nova (2026-12-10), 2000 px | RIO3 |
 | VDT SOLAR | VDT SOLAR1 | | VDT SOLAR1 |
 | VDT+ | VDT+1 | | VDT+2 |
 | VDT KIDS SOLAR | VDT KIDS SOLAR1 | | VDT KIDS SOLAR1 |
-| DTRACK | DTRACK1 | Foto de 1080 px | DTRACK1 |
+| DTRACK | DTRACK3 | Foto nova (2026-12-10), ainda de 1080 px | DTRACK3 |
 | VDT TEENS | VDT TEENS2 | Única foto, em ângulo: zoom 0,85 para compensar a frente encurtada | VDT TEENS2 |
 | VDT TITANIO | VDT TITANIO1 | | VDT TITANIO1 |
 | ÓCULOS DE SEGURANÇA | OCULOS DE SEGURANÇA1 | | OCULOS DE SEGURANÇA1 |
 
-Observação: DTRACK, MAIARA E MAIARISA e RIO vieram em 1080 px (as demais em 2000 px)
-e a armação ocupa menos da foto, então o canto delas tem só ~265–300 px reais (levados a
-600 px com Lanczos e nitidez leve) e fica mais suave que as demais. Fotos maiores
-dessas marcas, no mesmo enquadramento de frente, melhoram o resultado sem mudar código
-(basta rodar `npm run media:marcas`).
+Em 2026-12-10 a DT Log enviou fotos novas de frente para RIO, MAIARA E MAIARISA e
+DTRACK (guardadas sem alteração como RIO3.webp, MAIARA E MAIARISA3.webp e DTRACK3.webp;
+as fotos antigas continuam em assets-originais). São de outros modelos dessas marcas,
+então a foto inteira da página da marca também passou a usar a foto nova, para o recorte
+e a foto inteira mostrarem a mesma armação. A RIO nova tem 2000 px e ficou no nível das
+demais. MAIARA E MAIARISA e DTRACK continuam em 1080 px, então o canto delas tem só
+~300 px reais (levados a 600 px com Lanczos e nitidez leve) e fica mais suave que as
+demais. Fotos de 2000 px dessas duas, no mesmo enquadramento de frente, melhoram o
+resultado sem mudar código (basta rodar `npm run media:marcas`).
 
 ### 2.4 Tina — `Tina - Essencia.webp`
 

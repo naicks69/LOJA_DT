@@ -110,11 +110,12 @@ export const monoColors: MonoColor[] = [
     label: "Creme",
     piece: "Sem aro, hastes creme com emblema; as lentes fotocromáticas escurecem quando a luz do sol entra",
     swatch: "/media/monocromatica/cor-creme.webp",
-    src: "/media/monocromatica/lentes-filme.mp4",
-    srcMobile: "/media/monocromatica/lentes-filme-mobile.mp4",
-    poster: "/media/monocromatica/lentes-filme-poster.webp",
-    duration: 15,
-    original: "WhatsApp Video 2026-12-08 at 17.00.44.mp4",
+    // Versão Full HD (1920×1080) enviada em 2026-12-10; antes era o 17.00.44, em 1280×720.
+    src: "/media/monocromatica/lentes-fotocromaticas.mp4",
+    srcMobile: "/media/monocromatica/lentes-fotocromaticas-mobile.mp4",
+    poster: "/media/monocromatica/lentes-fotocromaticas-poster.webp",
+    duration: 14.92,
+    original: "Commercial_for_photochromic_glasses_974c33ea_1080p.mp4",
   },
   {
     id: "dourada",

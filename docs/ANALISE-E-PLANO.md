@@ -75,7 +75,7 @@ Os rótulos ficam em `src/data/media.ts` para ajuste.
 
 | Vídeo original | Conteúdo | Experiência |
 |---|---|---|
-| `17.00.44` (15 s) | Armação sem aro, hastes creme com emblema. **Entre 2,42 s e 3,92 s a câmera fica parada e as lentes passam do bege claro ao escuro quando a luz do sol entra na cena.** Depois: closes do emblema, haste texturizada e ponteiras. | Vitrine Monocromática, cor **Creme** (padrão): o filme inteiro roda sozinho e mostra a lente escurecendo. Até 2026-12-10 era a opção "Tecnologia das lentes", com um controle "Sem sol ↔ Sob o sol" feito com os 37 quadros da transição. |
+| `17.00.44` (15 s) | Armação sem aro, hastes creme com emblema. **Entre 2,42 s e 3,92 s a câmera fica parada e as lentes passam do bege claro ao escuro quando a luz do sol entra na cena.** Depois: closes do emblema, haste texturizada e ponteiras. | Vitrine Monocromática, cor **Creme** (padrão): o filme inteiro roda sozinho e mostra a lente escurecendo. Desde 2026-12-10 o site usa a versão Full HD do mesmo filme (`Commercial_for_photochromic_glasses_974c33ea_1080p.mp4`, em `assets-originais/videos-monocromatica-fullhd/`). Até 2026-12-10 era a opção "Tecnologia das lentes", com um controle "Sem sol ↔ Sob o sol" feito com os 37 quadros da transição. |
 | `16.24.54` (10,8 s) | Armação dourada geométrica sem aro, lentes cinza: lente sem aro, haste com textura geométrica, fixação da lente e ponte, placa pentagonal em relevo, ponteira, vista completa | Vitrine Monocromática, cor **Dourada** |
 | `16.56.20` (6,4 s) | Armação sem aro com hastes marrons e emblema metálico: ponte e plaquetas, emblema na dobradiça, ponteiras, vista completa | Vitrine Monocromática, cor **Marrom** |
 

@@ -60,15 +60,17 @@ export const SmartVideo = forwardRef<
 
   const source = isMobile && srcMobile ? srcMobile : src;
 
+  // `hydrated` entra nas dependências: antes dele o vídeo ainda não tem `src`, e um play() nesse
+  // momento falha sem nova tentativa (o filme ficava parado no pôster).
   useEffect(() => {
     const el = v.current;
-    if (!el || !near) return;
+    if (!el || !near || !hydrated) return;
     if (active && visible && autoPlay && !reduced) {
       el.play().catch(() => {});
     } else {
       el.pause();
     }
-  }, [active, visible, near, autoPlay, reduced, source]);
+  }, [active, visible, near, autoPlay, reduced, source, hydrated]);
 
   return (
     <div className={cn("relative", className)}>

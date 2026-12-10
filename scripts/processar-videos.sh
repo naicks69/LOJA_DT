@@ -37,7 +37,6 @@ done
 declare -A MONO=(
   ["16.24.54"]="construcao-dourado-geometrico"
   ["16.56.20"]="construcao-marrom-emblema"
-  ["17.00.44"]="lentes-filme"
 )
 for k in "${!MONO[@]}"; do
   in="$SRC_M/WhatsApp Video 2026-12-08 at $k.mp4"; s="${MONO[$k]}"
@@ -47,9 +46,17 @@ for k in "${!MONO[@]}"; do
   echo "monocromatica: $s"
 done
 
+# Lentes fotocromáticas (cor Creme): versão Full HD enviada em 2026-12-10, no lugar do 17.00.44
+# (1280×720). Mesmo filme, quadro a quadro; o original fica em videos-monocromatica-fullhd/.
+LENS="$ROOT/assets-originais/videos-monocromatica-fullhd/Commercial_for_photochromic_glasses_974c33ea_1080p.mp4"
+enc "$LENS" "$OUT_M/lentes-fotocromaticas.mp4" 1920 21
+enc "$LENS" "$OUT_M/lentes-fotocromaticas-mobile.mp4" 1280 23
+poster "$LENS" "$OUT_M/lentes-fotocromaticas-poster.webp" 1920 0
+echo "monocromatica: lentes-fotocromaticas (1920×1080)"
+
 # Amostras de cor da vitrine Monocromática: recortes reais da haste de cada filme (96×96).
 cor() { ffmpeg -v error -y -ss "$2" -i "$OUT_M/$1.mp4" -frames:v 1 -vf "crop=$3,scale=96:96:flags=lanczos" -c:v libwebp -quality 86 "$OUT_M/cor-$4.webp"; }
-cor lentes-filme 1.6 24:24:1080:308 creme
+cor lentes-fotocromaticas 1.6 36:36:1620:462 creme
 cor construcao-dourado-geometrico 8.5 180:180:430:290 dourada
 cor construcao-marrom-emblema 5.0 76:76:640:248 marrom
 

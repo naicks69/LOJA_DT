@@ -150,6 +150,31 @@ então continua **não** sendo exibida como se usasse os lançamentos; as imagen
 cada modelo entram nos cards da vitrine. A imagem anterior (`Tina - Essencia.webp`,
 apresentando o spray "Essências") continua guardada, mas saiu do site.
 
+**Segunda imagem (2026-12-10):** `tina_acenando_site01.png` (de `tina_acenando_site01.rar`;
+dentro dele o arquivo se chamava `785ef9b8-be01-4908-897d-ad78eaf8dabe.png`), 1024×1536,
+fundo transparente — a Tina da cintura para cima, acenando, sem óculos. Guardada sem
+alteração em `assets-originais/tina/`. A foto termina no quadril e corta o cotovelo na
+borda direita, então no site ela fica sempre encostada no canto inferior direito do quadro.
+`scripts/recortar-tina-rosto.py` gera dela `tina-meio-corpo.webp` e o avatar redondo
+`tina-rosto.webp`.
+
+#### Novidades com a Tina (notícias e promoções)
+
+- Home: seção "Novidades com a Tina", logo depois de Lançamentos, com as 3 mais recentes.
+  Página completa em `/novidades` (link no rodapé) e uma página por item em `/novidades/[slug]`.
+- **Lista vazia de propósito** (`src/data/news.ts`): nenhuma notícia ou promoção foi
+  inventada. Enquanto estiver vazia, a Tina (meio corpo) avisa num balão: "Psiu! Ainda não
+  tenho novidade nem promoção para contar. Quando tiver, você fica sabendo primeiro — aqui mesmo."
+- Cada item: tipo (notícia ou promoção), data de início, título, resumo, fala da Tina
+  (com o avatar dela), texto completo, imagem e link opcionais. Promoção exige "válida até".
+- Regras automáticas: item com data futura só aparece a partir do dia marcado (horário
+  de Brasília); promoção some da home e da lista no dia seguinte ao último dia válido, e a
+  página dela passa a dizer "Promoção encerrada em …". As páginas se regeram a cada hora
+  e o navegador confere a validade de novo, para uma promoção vencida nunca aparecer como ativa.
+- Para publicar, a DT Log envia: título, texto, imagem (se houver), a data em que entra e,
+  nas promoções, o que vale e até quando. A fala da Tina pode vir pronta ou ser sugerida
+  e aprovada antes de ir ao ar.
+
 ### 2.5 Logo DT LOG
 
 Wordmark geométrico pesado com o "sorriso" em pincel. **O nome da loja é DT Log.**

@@ -8,6 +8,7 @@ const shop = [
   { href: "/lancamentos", label: "Lançamentos" },
   { href: "/colecao-monocromatica", label: "Coleção Monocromática" },
   { href: "/marcas", label: "Marcas" },
+  { href: "/novidades", label: "Novidades" },
 ];
 const account = [
   { href: "/conta", label: "Conta do cliente" },

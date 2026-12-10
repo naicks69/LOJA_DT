@@ -3,6 +3,7 @@ import { MonochromeSection } from "@/components/home/MonochromeSection";
 import { BrandRail } from "@/components/home/BrandRail";
 import { MotionInterlude } from "@/components/home/MotionInterlude";
 import { LaunchShowcase } from "@/components/home/LaunchShowcase";
+import { TinaNews } from "@/components/home/TinaNews";
 import { CategoryIndex } from "@/components/home/CategoryIndex";
 import { Reveal, RevealWords } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
@@ -37,7 +38,10 @@ const jsonLd = {
   ],
 };
 
-/** Ordem da experiência: impacto → tecnologia → marcas → lançamentos → catálogo → compra. */
+/** Regera a cada hora, para as Novidades (agendadas/vencidas) se atualizarem sem novo deploy. */
+export const revalidate = 3600;
+
+/** Ordem da experiência: impacto → tecnologia → marcas → lançamentos → novidades → catálogo → compra. */
 export default function HomePage() {
   return (
     <>
@@ -47,6 +51,7 @@ export default function HomePage() {
       <BrandRail />
       <MotionInterlude />
       <LaunchShowcase />
+      <TinaNews />
       <CategoryIndex />
 
       <section aria-labelledby="final-title" className="relative overflow-hidden bg-mist py-24 md:py-32">

@@ -15,6 +15,7 @@ export function PageHeader({
   accent,
   children,
   className,
+  size = "lg",
 }: {
   crumbs: Crumb[];
   eyebrow?: string;
@@ -23,6 +24,8 @@ export function PageHeader({
   accent?: string;
   children?: ReactNode;
   className?: string;
+  /** "md" para títulos longos (ex.: uma notícia). */
+  size?: "lg" | "md";
 }) {
   return (
     <header className={cn("container-dt pb-10 pt-28 md:pb-14 md:pt-36", className)}>
@@ -49,7 +52,15 @@ export function PageHeader({
           <span className="h-1.5 w-1.5 rounded-full bg-signal" /> {eyebrow}
         </p>
       )}
-      <h1 className={cn("stretch-semi text-[clamp(2.6rem,7vw,6.4rem)] font-[600] leading-[0.92] tracking-[-0.05em]", eyebrow ? "mt-4" : "mt-8")}>
+      <h1
+        className={cn(
+          "stretch-semi font-[600]",
+          size === "lg"
+            ? "text-[clamp(2.6rem,7vw,6.4rem)] leading-[0.92] tracking-[-0.05em]"
+            : "max-w-[22ch] text-[clamp(2.1rem,4.6vw,4.2rem)] leading-[0.98] tracking-[-0.04em]",
+          eyebrow ? "mt-4" : "mt-8",
+        )}
+      >
         {title}
         {accent && (
           <>

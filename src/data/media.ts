@@ -152,3 +152,18 @@ export const tinaPortrait = {
   height: 1672,
   original: "Personagem 3D DT LOG Acenando.png",
 };
+
+/**
+ * Tina da cintura para cima, acenando (fundo transparente). O original termina
+ * no quadril e corta o cotovelo direito na borda: deve ficar encostada no canto
+ * inferior direito do quadro. Sem óculos. Usada em "Novidades com a Tina".
+ */
+export const tinaHalf = {
+  src: "/media/tina/tina-meio-corpo.webp",
+  width: 1024,
+  height: 1536,
+  original: "tina_acenando_site01.png (de tina_acenando_site01.rar)",
+};
+
+/** Rosto da Tina, recortado de tinaHalf (scripts/recortar-tina-rosto.py): avatar ao lado das falas. */
+export const tinaFace = { src: "/media/tina/tina-rosto.webp", width: 320, height: 320 };

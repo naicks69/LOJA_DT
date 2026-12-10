@@ -37,9 +37,9 @@ export function CategoryIndex() {
   const brand = hover && preview[hover] ? getBrand(preview[hover]!) : undefined;
 
   return (
-    <section aria-labelledby="categorias-title" className="relative bg-paper pb-24 md:pb-36">
+    <section aria-labelledby="categorias-title" className="relative bg-paper pb-24 pt-20 md:pb-36 md:pt-28">
       <div className="container-dt">
-        <div className="grid gap-6 border-t border-ink/10 pt-16 md:grid-cols-12 md:pt-24">
+        <div className="grid gap-6 md:grid-cols-12">
           <div className="md:col-span-4">
             <Reveal>
               <p className="label flex items-center gap-2 text-steel">

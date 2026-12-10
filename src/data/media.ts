@@ -50,9 +50,12 @@ export const heroFilm = {
     "ICON laranja e tartaruga",
     "solar gatinho ICON preta",
     "solar gatinho rosa com hastes lilás",
+    "solar infantil azul-marinho com hastes amarelas",
     "solar tartaruga com medalhão dourado",
     "bordô com pingente de coração",
+    "preta com hastes de corrente dourada",
     "sem aro com hastes pretas",
+    "óculos de segurança transparente com hastes pretas",
     "esportivo DTRACK vermelho com lente espelhada",
   ],
   /** Vídeos Full HD de origem, em assets-originais/videos-apresentacao-fullhd/. */
@@ -65,6 +68,9 @@ export const heroFilm = {
     "4.mp4",
     "Eyewear_commercial_video_production_98d69e6d_1080p.mp4",
     "DTRACK_sports_eyewear_commercial_5ff1e781_1080p.mp4",
+    "Eyewear_commercial_production_pr__7be67548_1080p.mp4",
+    "Children_sunglasses_commercial_p__8d502d75_1080p.mp4",
+    "Safety_eyewear_commercial_produc__f0c132d6_1080p.mp4",
   ],
 };
 

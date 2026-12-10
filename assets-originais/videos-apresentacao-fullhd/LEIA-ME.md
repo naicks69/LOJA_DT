@@ -16,6 +16,14 @@ Recebidos em 2026-12-09 no arquivo `videos full hd-…zip`. Cópias byte a byte 
 | `Eyewear_commercial_video_production_98d69e6d_1080p.mp4` | (mesmo nome) | Sem aro, hastes pretas | — | 87992eda62c14d04f39a417881d48bbd |
 | `DTRACK_sports_eyewear_commercial_5ff1e781_1080p.mp4` | `DTRACK_sports_eyewear_commercial#U2026_5ff1e781_1080p.mp4` | Esportivo DTRACK vermelho, lente espelhada | — | 217c9540274950ca37c4cc1528162f95 |
 
+Recebidos depois, no mesmo dia, como arquivos avulsos (nomes originais, sem alteração):
+
+| Arquivo | Conteúdo | MD5 |
+|---|---|---|
+| `Eyewear_commercial_production_pr__7be67548_1080p.mp4` | Preta com hastes de corrente dourada | af1ec84d8996591cceb738b992bed1b2 |
+| `Children_sunglasses_commercial_p__8d502d75_1080p.mp4` | Solar infantil azul-marinho com hastes amarelas | 404932d283ee2b7acbfaf0ac36a6030b |
+| `Safety_eyewear_commercial_produc__f0c132d6_1080p.mp4` | Óculos de segurança transparente com hastes pretas | 7461411ffdf50e9231209b87227a2478 |
+
 Ficaram fora do filme da primeira dobra (e não foram copiados):
 
 - `1.mp4`: é o vídeo de exemplo com "GENTLE MONSTER" na haste — marca de terceiros.

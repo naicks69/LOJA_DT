@@ -65,6 +65,9 @@ const VIDEOS = {
   bordo: "4.mp4",
   semaro: "Eyewear_commercial_video_production_98d69e6d_1080p.mp4",
   dtrack: "DTRACK_sports_eyewear_commercial_5ff1e781_1080p.mp4",
+  corrente: "Eyewear_commercial_production_pr__7be67548_1080p.mp4",
+  infantil: "Children_sunglasses_commercial_p__8d502d75_1080p.mp4",
+  seguranca: "Safety_eyewear_commercial_produc__f0c132d6_1080p.mp4",
 };
 const file = (k) => join(SRC, VIDEOS[k]);
 
@@ -98,6 +101,10 @@ const CLIPS = [
   { id: "rosa-lilas", src: "rosa", from: 12.4, to: 14.9, speed: 0.7, s: 0.58, cx: 0.49, cy: 0.51, box: [0.11, 0.85, 0.28, 0.74], flat: [219.0, -9.1, 20.5, -51.2, -27.8, 10.1], ring: [207, 208, 202], feather: { l: 70, r: 100, t: 100, b: 100 } },
   { id: "rosa-lilas-frente", perto: true, src: "rosa", from: 2.0, to: 3.92, speed: 0.6, flat: [213.1, -8.3, 14.1, -17.2, -9.4, 3.8], ring: [213, 212, 206], mx: 0.55 },
   { id: "rosa-lilas-hastes", perto: true, src: "rosa", from: 8.5, to: 10.5, speed: 0.65, flat: [218.6, -14.4, 6.5, -11.6, -7.3, 1.2], ring: [212, 212, 206], mx: 0.62, fadeIn: FADE_CLOSE },
+  // Solar infantil azul-marinho com hastes amarelas (fundo com vinheta: corrigida pelo `flat`)
+  { id: "infantil-giro", perto: true, src: "infantil", from: 0.5, to: 4.4, speed: 1, flat: [151.0, 195.8, 34.5, -200.8, -9.8, -4.4], ring: [212, 212, 212], mx: 0.5, inteiro: 1920 },
+  { id: "infantil-frente", perto: true, src: "infantil", from: 4.55, to: 6.5, speed: 0.8, flat: [155.5, 140.6, 40.0, -94.1, -17.6, -24.4], ring: [212, 212, 211], mx: 0.66 },
+  { id: "infantil-ponteira", perto: true, src: "infantil", from: 10.6, to: 12.45, speed: 0.8, flat: [140.2, 149.1, 43.6, -88.4, -20.1, -22.9], ring: [204, 204, 203], mx: 0.8, fadeIn: FADE_CLOSE },
   // Solar tartaruga com medalhão dourado
   { id: "medalhao", src: "medalhao", from: 0.6, to: 1.98, speed: 0.42, s: 0.68, cx: 0.57, cy: 0.61, box: [0.15, 0.93, 0.31, 0.86], flat: [205.8, 30.6, 20.1, -24.6, -26.8, 9.9], ring: [215, 215, 210], feather: { l: 110, r: 50, t: 110, b: 55 } },
   { id: "medalhao-traseira", perto: true, src: "medalhao", from: 6.03, to: 7.88, speed: 0.6, flat: [203.4, 44.1, 2.5, -33.0, -13.7, 7.7], ring: [219, 219, 213], mx: 0.48 },
@@ -106,10 +113,18 @@ const CLIPS = [
   { id: "bordo-coracao", src: "bordo", from: 12.0, to: 14.9, speed: 0.7, s: 0.64, cx: 0.49, cy: 0.48, box: [0.16, 0.85, 0.25, 0.7], flat: [165.7, 106.0, 32.5, -50.2, -13.8, -55.2], ring: [202, 201, 193] },
   { id: "bordo-pingente", perto: true, src: "bordo", from: 4.03, to: 5.75, speed: 0.55, flat: [172.6, 87.6, 40.2, -43.6, -24.4, -31.2], ring: [215, 214, 206], mx: 0.62 },
   { id: "bordo-haste", perto: true, src: "bordo", from: 8.6, to: 10.9, speed: 0.65, flat: [143.5, 133.6, 55.4, -60.7, -29.8, -39.7], ring: [209, 208, 200], mx: 0.62, fadeIn: FADE_CLOSE },
+  // Preta com hastes de corrente dourada (luz de janela no fundo: só o tom é igualado)
+  { id: "corrente-giro", perto: true, src: "corrente", from: 0.05, to: 2.95, speed: 1, ring: [194, 194, 194], mx: 0.5, inteiro: 1920 },
+  { id: "corrente-haste", perto: true, src: "corrente", from: 3.05, to: 5.85, speed: 1, ring: [188, 188, 188], mx: 0.58 },
+  { id: "corrente-frente", perto: true, src: "corrente", from: 9.0, to: 11.5, speed: 1, ring: [195, 195, 195], mx: 0.5, inteiro: 1920 },
   // Sem aro, hastes pretas
   { id: "sem-aro-giro", perto: true, src: "semaro", from: 2.6, to: 5.6, speed: 1, ring: [195, 201, 201], mx: 0.5, inteiro: 1920 },
   { id: "sem-aro-haste", perto: true, src: "semaro", from: 6.05, to: 8.4, speed: 0.8, flat: [171.8, 56.1, 26.0, -12.8, -2.6, -26.0], ring: [199, 205, 204], mx: 0.5 },
   { id: "sem-aro-ponte", perto: true, src: "semaro", from: 8.6, to: 10.9, speed: 0.8, flat: [165.6, 80.2, -5.1, -30.5, 39.7, -29.4], ring: [195, 201, 200], mx: 0.45, fadeIn: FADE_CLOSE },
+  // Óculos de segurança transparente com hastes pretas (luz de janela no fundo: só o tom)
+  { id: "seguranca-giro", perto: true, src: "seguranca", from: 0.5, to: 4.4, speed: 1, ring: [188, 195, 196], mx: 0.5, inteiro: 1920 },
+  { id: "seguranca-lateral", perto: true, src: "seguranca", from: 4.55, to: 6.95, speed: 1, ring: [191, 198, 198], mx: 0.55 },
+  { id: "seguranca-perfil", perto: true, src: "seguranca", from: 7.1, to: 9.6, speed: 1, ring: [192, 198, 198], mx: 0.5, inteiro: 1920 },
   // Esportivo DTRACK vermelho
   { id: "dtrack-giro", perto: true, src: "dtrack", from: 4.0, to: 7.9, speed: 1, ring: [198, 208, 211], mx: 0.5, inteiro: 1920 },
   { id: "dtrack-frente", perto: true, src: "dtrack", from: 12.05, to: 13.35, speed: 0.6, flat: [197.0, 69.8, -11.7, -111.8, 7.3, 14.0], ring: [196, 204, 208], mx: 0.5 },
@@ -227,7 +242,7 @@ function frameClip(c, i, slow) {
     `[ext2][fa]overlay=${px}:${py}:format=gbrp:shortest=1[comp];` +
     `[2:v]format=gray[g];[comp][g]alphamerge[compa];` +
     `[st2][compa]overlay=0:0:format=gbrp:shortest=1,format=yuv420p[v]`;
-  const out = join(TMP, `quadro-${i}.mp4`);
+  const out = join(TMP, `quadro-${c.id}.mp4`);
   const loop = (f) => ["-loop", "1", "-framerate", "24", "-i", f];
   run([
     "-i", slow, ...loop(mask), ...loop(shape), ...loop(reach),
@@ -242,12 +257,12 @@ function frameClip(c, i, slow) {
  */
 function closeClip(c, i, slow) {
   const tone = toneOf(c, 0.5, 0.5, FLAT_MAX.perto);
-  const out = join(TMP, `quadro-${i}.mp4`);
+  const out = join(TMP, `quadro-${c.id}.mp4`);
   run(["-i", slow, "-vf", `format=gbrp,geq=${tone},scale=${W}:${H}:flags=lanczos,format=yuv420p`, ...mezzanine, out]);
   return out;
 }
 
-// --testar=id1,id2: só gera esses trechos (em TMP/quadro-<n>.mp4) para conferência, sem montar o filme.
+// --testar=id1,id2: só gera esses trechos (em TMP/quadro-<id>.mp4) para conferência, sem montar o filme.
 const teste = process.argv.find((a) => a.startsWith("--testar="))?.slice(9).split(",");
 if (teste) {
   CLIPS.forEach((c, i) => {
@@ -258,12 +273,14 @@ if (teste) {
   process.exit(0);
 }
 
-// --reusar: aproveita os trechos e o master de paisagem já gerados em TMP — só quando nada mudou
-// neles (por exemplo, ao ajustar apenas o corte para retrato).
-const reusar = process.argv.includes("--reusar");
+// --reusar: aproveita os trechos já gerados em TMP (quadro-<id>.mp4) e gera só os que faltam — use
+// apenas quando os parâmetros desses trechos não mudaram. --so-retrato: além disso, reaproveita o
+// master de paisagem (quando só o corte para retrato mudou).
+const soRetrato = process.argv.includes("--so-retrato");
+const reusar = soRetrato || process.argv.includes("--reusar");
 const parts = CLIPS.map((c, i) => {
   process.stdout.write(`trecho ${i + 1}/${CLIPS.length} (${c.id})…\n`);
-  const pronto = join(TMP, `quadro-${i}.mp4`);
+  const pronto = join(TMP, `quadro-${c.id}.mp4`);
   const f = reusar && existsSync(pronto) ? pronto : (c.perto ? closeClip : frameClip)(c, i, slowClip(c));
   return { ...c, file: f, dur: probe(f) };
 });
@@ -325,7 +342,7 @@ function combine(out, crop = () => "") {
 }
 
 const master =
-  reusar && existsSync(join(TMP, "master.mp4"))
+  soRetrato && existsSync(join(TMP, "master.mp4"))
     ? { file: join(TMP, "master.mp4") }
     : combine("master.mp4");
 const mobileX = (p, w) => Math.min(W - w, Math.max(0, Math.round((p.mx ?? TARGET.x) * W - w / 2)));

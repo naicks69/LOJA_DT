@@ -39,14 +39,18 @@ continuam guardados; ICON laranja, medalhão, bordô e rosa-lilás têm versão 
 (mesmos cortes, nos mesmos tempos), então os trechos indicados na tabela valem para elas.
 Entraram três peças novas: solar gatinho ICON preta (vídeos 3 e 6), sem aro com hastes pretas e
 esportivo DTRACK vermelho. Preto-cristal e ICON havana saíram por enquanto: só existem em HD e
-voltam quando chegarem em Full HD.
+voltam quando chegarem em Full HD. Depois chegaram mais três vídeos Full HD avulsos, cada um com
+giro, close e plano médio: solar infantil azul-marinho com hastes amarelas, preta com hastes de
+corrente dourada e óculos de segurança transparente com hastes pretas.
 
 Para cada armação, o filme mostra a peça inteira e depois dois ou três ângulos de perto (frente
 e aros, ponte, dobradiça por dentro, hastes e ponteiras, ornamentos), sempre em trechos sem
 cortes internos. Os trechos de longe são reenquadrados com escala uniforme (sem distorcer a
 peça) para que todas ocupem o mesmo ponto do quadro; os de perto usam o quadro original
-inteiro, sem esfumado. Sem aro e DTRACK aparecem girando em quadro inteiro, como foto de
-estúdio: a parede atrás delas tem sombra marcada, e clarear essa sombra clarearia a peça junto.
+inteiro, sem esfumado. Sem aro, DTRACK, infantil, corrente dourada e segurança aparecem
+girando em quadro inteiro, como foto de estúdio: a parede atrás delas tem sombra marcada ou luz
+de janela, e clarear essa sombra clarearia a peça junto (só o tom é igualado ao cinza do filme;
+no infantil, a vinheta do fundo é corrigida).
 No site, o filme ocupa a primeira dobra inteira e passa por trás do menu e da legenda (como na
 referência). O tom do fundo é igualado ao cinza da página; a câmera só é desacelerada (por
 interpolação de movimento) onde o plano original é curto demais. A passagem de um trecho ao

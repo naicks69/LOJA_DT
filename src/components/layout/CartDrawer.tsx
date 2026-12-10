@@ -37,7 +37,7 @@ export function CartDrawer() {
             type="button"
             tabIndex={-1}
             aria-label="Fechar sacola"
-            className="absolute inset-0 bg-ink/40 backdrop-blur-[3px]"
+            className="absolute inset-0 bg-ink/45"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

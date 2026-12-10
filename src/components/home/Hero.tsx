@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
 import { motion, useScroll, useTransform } from "motion/react";
 import { heroFilm } from "@/data/media";
-import { IconPause, IconPlay } from "@/components/icons/Icons";
 import { useHydrated, usePortrait, usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -61,8 +60,8 @@ export function Hero() {
     sync();
   }, [paused, sync]);
 
-  // O título troca de frase junto com o filme: para quando o visitante pausa (e com movimento
-  // reduzido, em que o filme já começa pausado).
+  // O título troca de frase junto com o filme; com movimento reduzido (filme parado no primeiro
+  // quadro) fica só a primeira frase.
   useEffect(() => {
     if (paused) return;
     const id = window.setInterval(() => setSlogan((i) => (i + 1) % SLOGANS.length), SLOGAN_MS);
@@ -147,17 +146,6 @@ export function Hero() {
         </motion.div>
       </motion.div>
 
-      {/* Único controle: pausar o movimento (acessibilidade) */}
-      <div className="container-dt pointer-events-none absolute inset-x-0 bottom-5 z-10 flex justify-end md:bottom-8">
-        <button
-          type="button"
-          onClick={() => setPaused((p) => !p)}
-          aria-label={paused ? "Reproduzir vídeo" : "Pausar vídeo"}
-          className="pointer-events-auto grid h-8 w-8 place-items-center rounded-full border border-ink/15 text-ink/55 transition-colors duration-300 hover:border-ink/40 hover:text-ink"
-        >
-          {paused ? <IconPlay size={11} /> : <IconPause size={11} />}
-        </button>
-      </div>
     </section>
   );
 }

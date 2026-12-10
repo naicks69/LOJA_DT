@@ -88,11 +88,14 @@ const file = (k) => join(SRC, VIDEOS[k]);
  * inteiro: largura (px do original) que aparece inteira no retrato, em vez do recorte 1:1 — para
  *   os giros em que a armação ocupa quase toda a largura do quadro.
  * O primeiro trecho é dividido em `split` para fechar o loop sem costura.
+ * from/to nunca atravessam um corte de cena nem uma emenda forte da geração do vídeo (salto de um
+ * quadro, que a câmera lenta transforma em tranco visível): p. ex. 9.mp4 em 5,15 s e o corte de
+ * 2.mp4 em 9,08 s. Para conferir um original: diferença de 2ª ordem entre quadros reduzidos a 96×54.
  */
 const CLIPS = [
   // ICON laranja e tartaruga
   { id: "icon-laranja", perto: true, src: "laranja", from: 0.0, to: 3.9, speed: 0.7, flat: [189.8, 89.0, -21.8, -92.5, 33.6, -0.2], ring: [213, 212, 206], mx: 0.51, inteiro: 1920, split: 2.8 },
-  { id: "icon-laranja-aros", perto: true, src: "laranja", from: 4.6, to: 6.6, speed: 0.65, flat: [213.9, -3.5, -13.3, -27.6, 10.6, 18.3], ring: [208, 207, 202], mx: 0.5 },
+  { id: "icon-laranja-aros", perto: true, src: "laranja", from: 5.21, to: 6.42, speed: 0.4, flat: [213.9, -3.5, -13.3, -27.6, 10.6, 18.3], ring: [208, 207, 202], mx: 0.5 },
   { id: "icon-laranja-haste-interna", perto: true, src: "laranja", from: 12.05, to: 13.95, speed: 0.6, flat: [211.3, 6.1, -15.0, -20.0, 16.4, 14.4], ring: [212, 212, 205], mx: 0.55, fadeIn: FADE_CLOSE },
   // Solar gatinho ICON preta (a mesma peça em dois vídeos)
   { id: "icon-preto", perto: true, src: "preto", from: 6.1, to: 10.1, speed: 1, flat: [190.1, 88.7, 29.3, -89.9, -28.8, 1.3], ring: [216, 222, 221], mx: 0.49, inteiro: 1920 },
@@ -101,7 +104,7 @@ const CLIPS = [
   // Solar gatinho rosa com hastes lilás
   { id: "rosa-lilas", perto: true, src: "rosa", from: 12.4, to: 14.9, speed: 0.7, flat: [219.0, -9.1, 20.5, -51.2, -27.8, 10.1], ring: [207, 208, 202], mx: 0.49, inteiro: 1920 },
   { id: "rosa-lilas-frente", perto: true, src: "rosa", from: 2.0, to: 3.92, speed: 0.6, flat: [213.1, -8.3, 14.1, -17.2, -9.4, 3.8], ring: [213, 212, 206], mx: 0.55 },
-  { id: "rosa-lilas-hastes", perto: true, src: "rosa", from: 8.5, to: 10.5, speed: 0.65, flat: [218.6, -14.4, 6.5, -11.6, -7.3, 1.2], ring: [212, 212, 206], mx: 0.62, fadeIn: FADE_CLOSE },
+  { id: "rosa-lilas-hastes", perto: true, src: "rosa", from: 6.25, to: 8.4, speed: 0.65, flat: [217.5, -9.6, 7.9, -19.2, -8.7, 2.4], ring: [211, 210, 204], mx: 0.75, fadeIn: FADE_CLOSE },
   // Solar infantil azul-marinho com hastes amarelas (fundo com vinheta: corrigida pelo `flat`)
   { id: "infantil-giro", perto: true, src: "infantil", from: 0.5, to: 4.4, speed: 1, flat: [151.0, 195.8, 34.5, -200.8, -9.8, -4.4], ring: [212, 212, 212], mx: 0.5, inteiro: 1920 },
   { id: "infantil-frente", perto: true, src: "infantil", from: 4.55, to: 6.5, speed: 0.8, flat: [155.5, 140.6, 40.0, -94.1, -17.6, -24.4], ring: [212, 212, 211], mx: 0.66 },

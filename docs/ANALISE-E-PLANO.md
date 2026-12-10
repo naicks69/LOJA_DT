@@ -28,9 +28,9 @@ design e arquitetura tomadas a partir deles.
 | `15.50.42` | ICON — acetato havana rajado, formato gatinho/quadrado (logo "Icon." na haste) | Flutuando de frente → 3/4 → close no logo da haste | **Primeira dobra** — longe 0–1,8 s (frente flutuando) · perto 2,4–4,3 s (frente e aros) e 11,0–13,6 s (traseira girando, logo na haste) |
 | `17.25.40` | Bicolor preto + cristal, hastes tartaruga | Frente flutuando com rotação contínua, quase sem cortes | **Primeira dobra** — longe 6,0–8,2 s (3/4 flutuando) · perto 2,02–2,94 s (ponte), 2,98–3,94 s (dobradiça por dentro) e 5,02–5,94 s (ponteira) |
 | `16.03.06` | Solar tartaruga octogonal com medalhão dourado, lente degradê marrom | Frente, dobradiça, medalhão em macro, luz de janela | **Primeira dobra** — longe 0,6–1,98 s (3/4) · perto 6,03–7,88 s (dobradiça vista por trás) e 12,03–13,95 s (medalhão em macro) |
-| `15.57.38` | ICON — bicolor laranja + tartaruga ("ITALY DESIGN / CE" na haste interna) | Frente, 3/4, close no logo, dobradiça metálica | **Primeira dobra** — longe 0–3,9 s (3/4 flutuando, abre o filme) · perto 4,6–6,6 s (frente e aros) e 12,05–13,95 s (dobradiça e haste interna) |
+| `15.57.38` | ICON — bicolor laranja + tartaruga ("ITALY DESIGN / CE" na haste interna) | Frente, 3/4, close no logo, dobradiça metálica | **Primeira dobra** — longe 0–3,9 s (3/4 flutuando, abre o filme) · perto 5,21–6,42 s (frente e aros) e 12,05–13,95 s (dobradiça e haste interna) |
 | `16.08.07` | Bordô com pingente de coração dourado na haste metálica | 3/4, canto da lente, pingente em macro, ponteira | **Primeira dobra** — longe 12,0–14,95 s (frente) · perto 4,03–5,75 s (pingente na dobradiça) e 8,6–10,9 s (haste e ponteira por trás) · **Interlúdio "Em movimento"** (detalhes) |
-| `15.00.53` | Solar gatinho rosa com hastes lilás (estilo infantil/teen) | 3/4, canto com rebite, ponteiras, perfil | **Primeira dobra** — longe 12,4–14,95 s (3/4) · perto 2,0–3,92 s (frente e aros) e 8,5–10,5 s (hastes e ponteiras) · **Interlúdio "Em movimento"** |
+| `15.00.53` | Solar gatinho rosa com hastes lilás (estilo infantil/teen) | 3/4, canto com rebite, ponteiras, perfil | **Primeira dobra** — longe 12,4–14,95 s (3/4) · perto 2,0–3,92 s (frente e aros) e 6,25–8,4 s (hastes e ponteiras) · **Interlúdio "Em movimento"** |
 
 **Filme da primeira dobra** (`scripts/montar-hero.mjs` → `public/media/apresentacao/hero-continuo*`):
 desde 2026-12-09 é montado com os vídeos **Full HD** (1920×1080) de
@@ -45,7 +45,9 @@ corrente dourada e óculos de segurança transparente com hastes pretas.
 
 Para cada armação, o filme mostra a peça inteira e depois dois ou três ângulos de perto (frente
 e aros, ponte, dobradiça por dentro, hastes e ponteiras, ornamentos), sempre em trechos sem
-cortes internos. Todos os trechos, de longe e de perto, usam o quadro original inteiro, na
+cortes internos nem emendas da geração do vídeo (em 2026-12-10 saíram duas que davam um
+tranco visível: o salto de um quadro aos 5,15 s do vídeo laranja, nos aros, e o corte aos
+9,08 s do vídeo rosa, nas hastes). Todos os trechos, de longe e de perto, usam o quadro original inteiro, na
 resolução do vídeo (sem reduzir nem esfumar): até 2026-12-10 os de longe eram reduzidos a
 cerca de metade e recolocados no centro, o que tirava nitidez da peça e deixava uma mancha
 clara em volta dela. A vinheta do fundo é corrigida e o tom igualado ao cinza do filme; nos

@@ -135,12 +135,18 @@ demais. MAIARA E MAIARISA e DTRACK continuam em 1080 px, então o canto delas te
 demais. Fotos de 2000 px dessas duas, no mesmo enquadramento de frente, melhoram o
 resultado sem mudar código (basta rodar `npm run media:marcas`).
 
-### 2.4 Tina — `Tina - Essencia.webp`
+### 2.4 Tina — garota-propaganda da DT Log
 
-Personagem 3D (loira, rabo de cavalo) apresentando outro produto do ecossistema (spray
-"Essências"). Usada apenas como **referência de identidade da modelo**: aparece na
-seção de lançamentos como apresentação ("Conheça a Tina"), com legenda deixando claro
-que é uma imagem de referência. Ela **não** é exibida como se usasse os lançamentos.
+Desde 2026-12-10 a apresentação usa `Personagem 3D DT LOG Acenando.png` (enviada pela
+DT Log dentro de um .rar; guardada sem alteração em `assets-originais/tina/`): a Tina de
+corpo inteiro, acenando, com a camisa polo da DT Log e fundo transparente. A DT Log a
+definiu como **a garota-propaganda da marca**, responsável por uma comunicação mais
+didática e bem-humorada com os clientes — "a cara da marca e da empresa". Na seção de
+lançamentos ela aparece em pé no quadro, com o balão "Oi! Eu sou a Tina.", sem selo nem
+legenda de "imagem de referência" (pedido da DT Log). Nesta imagem ela não usa óculos,
+então continua **não** sendo exibida como se usasse os lançamentos; as imagens dela com
+cada modelo entram nos cards da vitrine. A imagem anterior (`Tina - Essencia.webp`,
+apresentando o spray "Essências") continua guardada, mas saiu do site.
 
 ### 2.5 Logo DT LOG
 

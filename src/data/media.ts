@@ -141,9 +141,14 @@ export const monoColors: MonoColor[] = [
   },
 ];
 
-export const tinaReference = {
-  src: "/media/tina/tina-referencia.webp",
-  width: 1023,
-  height: 1537,
-  original: "Tina - Essencia.webp",
+/**
+ * Tina, garota-propaganda da DT Log (enviada pela DT Log em 2026-12-10, de corpo
+ * inteiro, acenando, com fundo transparente). Ela não usa óculos nesta imagem:
+ * as imagens dela com cada lançamento entram nos cards da vitrine.
+ */
+export const tinaPortrait = {
+  src: "/media/tina/tina-acenando.webp",
+  width: 941,
+  height: 1672,
+  original: "Personagem 3D DT LOG Acenando.png",
 };

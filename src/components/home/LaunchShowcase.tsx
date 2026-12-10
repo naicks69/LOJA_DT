@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { launchSlots } from "@/data/launches";
-import { tinaReference } from "@/data/media";
+import { tinaPortrait } from "@/data/media";
 import { getProductBySlug } from "@/lib/catalog";
 import { LaunchCard } from "@/components/product/LaunchCard";
 import { Reveal, RevealWords } from "@/components/ui/Reveal";
@@ -13,9 +13,9 @@ const steps = [
 ];
 
 /**
- * Lançamentos com a modelo Tina (referências: Nike para a campanha, Warby Parker
- * para a troca produto → pessoa). A foto de referência da Tina só aparece na
- * apresentação dela — nunca como se já estivesse usando um lançamento.
+ * Lançamentos com a Tina, garota-propaganda da DT Log (referências: Nike para a
+ * campanha, Warby Parker para a troca produto → pessoa). A imagem de apresentação
+ * dela é sem óculos — nunca aparece como se já estivesse usando um lançamento.
  */
 export function LaunchShowcase({ showIntro = true }: { showIntro?: boolean }) {
   const slots = launchSlots.map((s) => ({ ...s, product: s.productSlug ? getProductBySlug(s.productSlug) : undefined }));
@@ -48,32 +48,36 @@ export function LaunchShowcase({ showIntro = true }: { showIntro?: boolean }) {
         {showIntro && (
           <div className="mt-14 grid gap-8 md:mt-20 md:grid-cols-12 md:gap-10">
             <Reveal className="md:col-span-5" amount={0.15}>
-              <figure>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-mist md:aspect-[2/2.6] md:rounded-[28px]">
+              <figure className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-mist md:aspect-[2/2.6] md:rounded-[28px]">
+                {/* Tina de corpo inteiro, em pé dentro do quadro (a imagem tem fundo transparente) */}
+                <div className="absolute bottom-6 left-1/2 aspect-[941/1672] h-[calc(100%-4.5rem)] -translate-x-1/2">
+                  <span aria-hidden="true" className="absolute bottom-0 left-[61%] h-[2.2%] w-[42%] -translate-x-1/2 translate-y-1/2 rounded-[50%] bg-ink/15 blur-[6px]" />
                   <Image
-                    src={tinaReference.src}
-                    alt="Tina, modelo da DT Log — imagem de referência"
+                    src={tinaPortrait.src}
+                    alt="Tina, a garota-propaganda da DT Log, acenando, de camisa polo com o logo DT Log"
                     fill
-                    sizes="(max-width: 768px) 92vw, 40vw"
-                    className="object-cover object-[50%_18%]"
+                    sizes="(max-width: 768px) 60vw, 26vw"
+                    quality={90}
+                    className="object-contain object-bottom"
                   />
-                  <span className="label absolute left-4 top-4 rounded-full bg-paper/85 px-3 py-2 text-[10px] text-graphite backdrop-blur">
-                    Imagem de referência
-                  </span>
                 </div>
-                <figcaption className="mt-3 text-[12px] leading-relaxed text-steel">
-                  Imagem de referência da modelo. As fotografias da Tina com cada lançamento estão em produção.
-                </figcaption>
+                <p className="absolute left-5 top-5 rounded-[18px] rounded-bl-[6px] bg-paper px-4 py-2.5 text-[14px] font-[600] shadow-[0_10px_30px_-18px_rgba(0,0,0,0.45)] md:left-6 md:top-6 md:text-[15px]">
+                  Oi! Eu sou a Tina.
+                </p>
               </figure>
             </Reveal>
 
             <div className="flex flex-col justify-center md:col-span-6 md:col-start-7">
               <Reveal>
-                <p className="label text-steel">Quem apresenta</p>
+                <p className="label text-steel">A cara da DT Log</p>
                 <h3 className="mt-4 font-serif text-[clamp(3rem,7vw,6.5rem)] italic leading-[0.9]">Tina</h3>
                 <p className="mt-6 max-w-[42ch] text-[17px] leading-relaxed text-graphite">
-                  A modelo que apresenta os lançamentos da DT Log. Cada novidade vem acompanhada de uma fotografia
-                  dela usando aquele mesmo modelo, para você ver a armação no rosto antes de escolher.
+                  A garota-propaganda da DT Log. É ela quem apresenta as novidades e explica cada detalhe de um jeito
+                  simples, didático e bem-humorado — porque escolher óculos também pode ser divertido.
+                </p>
+                <p className="mt-4 max-w-[42ch] text-[17px] leading-relaxed text-graphite">
+                  Nos lançamentos, a Tina aparece usando cada modelo, para você ver a armação no rosto antes de
+                  escolher.
                 </p>
               </Reveal>
               <ol className="mt-10 divide-y divide-ink/10 border-y border-ink/10">

@@ -15,7 +15,7 @@ const SLOGANS = [
   "Você ainda não sabe, mas já escolheu.",
   "Uma delas já é sua.",
 ] as const;
-const SLOGAN_MS = 4200; // tempo de cada frase na tela
+const SLOGAN_MS = 7000; // tempo de cada frase na tela — calmo, para sugerir sem pressionar
 
 /**
  * Primeira dobra: um único filme contínuo (montado por scripts/montar-hero.mjs) em tela
@@ -118,7 +118,7 @@ export function Hero() {
         >
           {/* Todas as frases ocupam a mesma célula da grade: a altura é a da mais longa, então a
               troca não empurra o resto da legenda. Leitores de tela ouvem só a primeira, fixa. */}
-          <h1 className="stretch-semi grid items-end justify-items-center text-[clamp(1.3rem,2.1vw,1.85rem)] font-[640] uppercase leading-[1.08] tracking-[0.015em] text-ink">
+          <h1 className="stretch-semi grid items-end justify-items-center text-[clamp(1.1rem,1.6vw,1.5rem)] font-[640] uppercase leading-[1.08] tracking-[0.015em] text-ink">
             <span className="sr-only">{SLOGANS[0]}</span>
             {SLOGANS.map((frase, i) => {
               const ativa = i === slogan;
@@ -127,10 +127,14 @@ export function Hero() {
                 <span
                   key={frase}
                   aria-hidden="true"
-                  className="col-start-1 row-start-1 text-balance transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+                  className={`col-start-1 row-start-1 text-balance transition-[opacity,transform] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
+                    // A que sai some depressa; a próxima entra devagar, logo depois — sem duas frases
+                    // legíveis ao mesmo tempo.
+                    ativa ? "duration-[1100ms] delay-[350ms]" : "duration-[450ms]"
+                  }`}
                   style={{
                     opacity: ativa ? 1 : 0,
-                    transform: ativa ? "none" : `translateY(${saindo ? "-0.4em" : "0.4em"})`,
+                    transform: ativa ? "none" : `translateY(${saindo ? "-0.3em" : "0.3em"})`,
                   }}
                 >
                   {frase}

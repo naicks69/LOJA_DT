@@ -24,7 +24,7 @@ export function MotionInterlude() {
   const [a, b] = interludeReel;
 
   return (
-    <section ref={ref} aria-labelledby="movimento-title" className="relative overflow-hidden bg-ink py-24 text-paper md:py-36">
+    <section ref={ref} aria-labelledby="movimento-title" className="relative overflow-hidden bg-ink pb-16 pt-24 text-paper md:pb-20 md:pt-36">
       <div className="container-dt">
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">

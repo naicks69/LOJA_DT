@@ -6,12 +6,6 @@ import { LaunchCard } from "@/components/product/LaunchCard";
 import { Reveal, RevealWords } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 
-const steps = [
-  { n: "01", t: "A armação em destaque", d: "Cada lançamento aparece primeiro sozinho, com a fotografia real do modelo." },
-  { n: "02", t: "Passe o cursor ou toque", d: "No computador, passe o mouse sobre o card. No celular, toque em “Ver na Tina”." },
-  { n: "03", t: "A Tina com o mesmo óculos", d: "A apresentação muda e revela a Tina usando exatamente aquela armação." },
-];
-
 /**
  * Lançamentos com a Tina, garota-propaganda da DT Log (referências: Nike para a
  * campanha, Warby Parker para a troca produto → pessoa). A imagem de apresentação
@@ -22,7 +16,7 @@ export function LaunchShowcase({ showIntro = true }: { showIntro?: boolean }) {
   const ready = slots.filter((s) => s.product).length;
 
   return (
-    <section id="lancamentos" aria-labelledby="lancamentos-title" className="relative bg-paper py-24 md:py-36">
+    <section id="lancamentos" aria-labelledby="lancamentos-title" className="relative bg-paper pb-24 pt-20 md:pb-36 md:pt-24">
       <div className="container-dt">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -81,17 +75,6 @@ export function LaunchShowcase({ showIntro = true }: { showIntro?: boolean }) {
                   escolher.
                 </p>
               </Reveal>
-              <ol className="mt-10 divide-y divide-ink/10 border-y border-ink/10">
-                {steps.map((s, i) => (
-                  <Reveal as="li" key={s.n} delay={0.08 * i} className="grid grid-cols-[3rem_1fr] gap-4 py-5">
-                    <span className="tabular text-[13px] font-[600] text-signal">{s.n}</span>
-                    <span>
-                      <span className="block text-[16px] font-[600]">{s.t}</span>
-                      <span className="mt-1 block text-[14px] leading-relaxed text-steel">{s.d}</span>
-                    </span>
-                  </Reveal>
-                ))}
-              </ol>
             </div>
           </div>
         )}

@@ -80,7 +80,10 @@ Os rótulos ficam em `src/data/media.ts` para ajuste.
 | `16.56.20` (6,4 s) | Armação sem aro com hastes marrons e emblema metálico: ponte e plaquetas, emblema na dobradiça, ponteiras, vista completa | Vitrine Monocromática, cor **Marrom** |
 
 Os textos descrevem apenas o que os vídeos mostram (mudança de tonalidade com o sol,
-detalhes visíveis). Nenhuma porcentagem, proteção UV ou especificação técnica foi criada.
+detalhes visíveis) e o que a DT Log informou. Em 2026-12-10 a DT Log confirmou: as lentes são
+fotossensíveis nas três cores (creme, dourada e marrom), do tipo fotocromático — em contato com
+raios ultravioleta (UV) escurecem; em ambientes fechados ou sem UV, clareiam de volta. Nenhuma
+porcentagem, nível de proteção UV ou outra especificação técnica foi criada.
 
 ### 2.3 `Fotos cantinho de peças.zip` — 33 fotos, 17 marcas
 

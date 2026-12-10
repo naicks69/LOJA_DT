@@ -10,7 +10,7 @@ import { ButtonLink } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "Coleção Monocromática",
-  description: "Lançamento especial DT Log: lentes que escurecem sob o sol e armações com construção à vista.",
+  description: "Lançamento especial DT Log: lentes fotocromáticas, que escurecem com os raios UV e clareiam de volta em ambientes fechados, em armações sem aro.",
   alternates: { canonical: "/colecao-monocromatica" },
   openGraph: { images: [{ url: monoColors[0].poster }] },
 };
@@ -42,12 +42,12 @@ export default function MonocromaticaPage() {
             srcMobile={monoColors[0].srcMobile}
             poster={monoColors[0].poster}
             eager
-            label="Filme da Coleção Monocromática: lentes que escurecem sob a luz do sol"
+            label="Filme da Coleção Monocromática: lentes fotocromáticas escurecendo sob a luz do sol"
             className="aspect-video overflow-hidden rounded-[22px] bg-mist md:rounded-[32px]"
           />
           <p className="mt-3 flex flex-wrap justify-between gap-2 text-[12px] text-steel">
             <span>Filme da coleção · sem áudio</span>
-            <span>Lentes que saem do tom claro e escurecem sob o sol</span>
+            <span>Lentes fotocromáticas: escurecem com os raios UV e clareiam de volta sem eles</span>
           </p>
         </Reveal>
       </section>

@@ -85,6 +85,8 @@ export const interludeReel: ReelItem[] = [
 /**
  * As cores da vitrine Monocromática: cada uma com o seu filme real (sem áudio). Trocar de cor
  * mantém o segundo do filme (módulo a duração de cada um), então os filmes não recomeçam.
+ * Lentes (informado pela DT Log em 2026-12-10): fotocromáticas nas três cores — escurecem em
+ * contato com raios UV e clareiam de volta em ambientes fechados ou sem UV.
  */
 export interface MonoColor {
   id: string;
@@ -106,7 +108,7 @@ export const monoColors: MonoColor[] = [
   {
     id: "creme",
     label: "Creme",
-    piece: "Sem aro, hastes creme com emblema; as lentes escurecem quando a luz do sol entra",
+    piece: "Sem aro, hastes creme com emblema; as lentes fotocromáticas escurecem quando a luz do sol entra",
     swatch: "/media/monocromatica/cor-creme.webp",
     src: "/media/monocromatica/lentes-filme.mp4",
     srcMobile: "/media/monocromatica/lentes-filme-mobile.mp4",

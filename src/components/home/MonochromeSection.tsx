@@ -166,9 +166,9 @@ export function MonochromeExplorer({
         </div>
 
         <p className="mt-8 max-w-[42ch] text-pretty text-[15.5px] leading-relaxed text-graphite md:text-[16px]">
-          Longe do sol, a lente fica clara e deixa o olhar à mostra. Quando a luz do sol chega, ela escurece sozinha,
-          sem você precisar trocar de óculos. Na armação, nada de aro: hastes trabalhadas e detalhes em metal, feitos
-          para serem vistos de perto.
+          Lentes fotocromáticas, nas três cores: em contato com os raios ultravioleta (UV), escurecem; em ambientes
+          fechados ou sem UV, clareiam de volta. Os mesmos óculos servem dentro e fora, sem precisar trocar. Na armação,
+          nada de aro: hastes trabalhadas e detalhes em metal.
         </p>
         <p className="mt-5 text-[16px] font-[600] text-ink">A cor, você escolhe. A luz, a lente resolve.</p>
 

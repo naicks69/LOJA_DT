@@ -100,7 +100,7 @@ export function Hero() {
           transition={{ duration: 1.1, ease, delay: 0.35 }}
         >
           <h1 className="stretch-semi text-[clamp(1.3rem,2.1vw,1.85rem)] font-[640] uppercase leading-none tracking-[0.015em] text-ink">
-            Armações em movimento
+            Qual delas é a sua?
           </h1>
           <p className="mt-3.5 flex items-center justify-center gap-3 text-[11px] font-[540] uppercase tracking-[0.18em] text-ink/65 md:text-[12px]">
             <span>Grau</span>

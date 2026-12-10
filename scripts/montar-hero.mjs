@@ -84,21 +84,22 @@ const file = (k) => join(SRC, VIDEOS[k]);
  * perto: quadro inteiro (sem reenquadrar nem esfumar), cor corrigida pelo fundo — detalhes de perto e
  *   os giros em que a parede do estúdio não é lisa; o ajuste `flat` é normalizado no centro do quadro.
  * mx: centro (fração da largura) do recorte usado nas telas em retrato (padrão 0,5).
+ * sobe: px que o quadro inteiro sobe (a peça de longe fica acima da legenda do site).
  * inteiro: largura (px do original) que aparece inteira no retrato, em vez do recorte 1:1 — para
  *   os giros em que a armação ocupa quase toda a largura do quadro.
  * O primeiro trecho é dividido em `split` para fechar o loop sem costura.
  */
 const CLIPS = [
   // ICON laranja e tartaruga
-  { id: "icon-laranja", src: "laranja", from: 0.0, to: 3.9, speed: 0.7, s: 0.65, cx: 0.51, cy: 0.5, box: [0.14, 0.88, 0.28, 0.76], flat: [189.8, 89.0, -21.8, -92.5, 33.6, -0.2], ring: [213, 212, 206], feather: { l: 100, r: 90, t: 110, b: 110 }, split: 2.8 },
+  { id: "icon-laranja", perto: true, src: "laranja", from: 0.0, to: 3.9, speed: 0.7, flat: [189.8, 89.0, -21.8, -92.5, 33.6, -0.2], ring: [213, 212, 206], mx: 0.51, inteiro: 1920, split: 2.8 },
   { id: "icon-laranja-aros", perto: true, src: "laranja", from: 4.6, to: 6.6, speed: 0.65, flat: [213.9, -3.5, -13.3, -27.6, 10.6, 18.3], ring: [208, 207, 202], mx: 0.5 },
   { id: "icon-laranja-haste-interna", perto: true, src: "laranja", from: 12.05, to: 13.95, speed: 0.6, flat: [211.3, 6.1, -15.0, -20.0, 16.4, 14.4], ring: [212, 212, 205], mx: 0.55, fadeIn: FADE_CLOSE },
   // Solar gatinho ICON preta (a mesma peça em dois vídeos)
-  { id: "icon-preto", src: "preto", from: 6.1, to: 10.1, speed: 1, s: 0.66, cx: 0.49, cy: 0.53, box: [0.14, 0.85, 0.27, 0.78], flat: [190.1, 88.7, 29.3, -89.9, -28.8, 1.3], ring: [216, 222, 221] },
+  { id: "icon-preto", perto: true, src: "preto", from: 6.1, to: 10.1, speed: 1, flat: [190.1, 88.7, 29.3, -89.9, -28.8, 1.3], ring: [216, 222, 221], mx: 0.49, inteiro: 1920 },
   { id: "icon-preto-haste", perto: true, src: "preto2", from: 2.0, to: 3.9, speed: 0.8, flat: [141.3, 116.4, 40.3, -73.8, -28.5, 14.1], ring: [195, 199, 199], mx: 0.6 },
   { id: "icon-preto-haste-interna", perto: true, src: "preto", from: 13.05, to: 14.9, speed: 0.8, flat: [194.9, 74.3, 23.2, -74.7, -23.6, 1.0], ring: [215, 222, 220], mx: 0.45, fadeIn: FADE_CLOSE },
   // Solar gatinho rosa com hastes lilás
-  { id: "rosa-lilas", src: "rosa", from: 12.4, to: 14.9, speed: 0.7, s: 0.58, cx: 0.49, cy: 0.51, box: [0.11, 0.85, 0.28, 0.74], flat: [219.0, -9.1, 20.5, -51.2, -27.8, 10.1], ring: [207, 208, 202], feather: { l: 70, r: 100, t: 100, b: 100 } },
+  { id: "rosa-lilas", perto: true, src: "rosa", from: 12.4, to: 14.9, speed: 0.7, flat: [219.0, -9.1, 20.5, -51.2, -27.8, 10.1], ring: [207, 208, 202], mx: 0.49, inteiro: 1920 },
   { id: "rosa-lilas-frente", perto: true, src: "rosa", from: 2.0, to: 3.92, speed: 0.6, flat: [213.1, -8.3, 14.1, -17.2, -9.4, 3.8], ring: [213, 212, 206], mx: 0.55 },
   { id: "rosa-lilas-hastes", perto: true, src: "rosa", from: 8.5, to: 10.5, speed: 0.65, flat: [218.6, -14.4, 6.5, -11.6, -7.3, 1.2], ring: [212, 212, 206], mx: 0.62, fadeIn: FADE_CLOSE },
   // Solar infantil azul-marinho com hastes amarelas (fundo com vinheta: corrigida pelo `flat`)
@@ -106,11 +107,11 @@ const CLIPS = [
   { id: "infantil-frente", perto: true, src: "infantil", from: 4.55, to: 6.5, speed: 0.8, flat: [155.5, 140.6, 40.0, -94.1, -17.6, -24.4], ring: [212, 212, 211], mx: 0.66 },
   { id: "infantil-ponteira", perto: true, src: "infantil", from: 10.6, to: 12.45, speed: 0.8, flat: [140.2, 149.1, 43.6, -88.4, -20.1, -22.9], ring: [204, 204, 203], mx: 0.8, fadeIn: FADE_CLOSE },
   // Solar tartaruga com medalhão dourado
-  { id: "medalhao", src: "medalhao", from: 0.6, to: 1.98, speed: 0.42, s: 0.68, cx: 0.57, cy: 0.61, box: [0.15, 0.93, 0.31, 0.86], flat: [205.8, 30.6, 20.1, -24.6, -26.8, 9.9], ring: [215, 215, 210], feather: { l: 110, r: 50, t: 110, b: 55 } },
+  { id: "medalhao", perto: true, src: "medalhao", from: 0.6, to: 1.98, speed: 0.42, flat: [205.8, 30.6, 20.1, -24.6, -26.8, 9.9], ring: [215, 215, 210], mx: 0.54, inteiro: 1920, sobe: 110 },
   { id: "medalhao-traseira", perto: true, src: "medalhao", from: 6.03, to: 7.88, speed: 0.6, flat: [203.4, 44.1, 2.5, -33.0, -13.7, 7.7], ring: [219, 219, 213], mx: 0.48 },
   { id: "medalhao-ornamento", perto: true, src: "medalhao", from: 12.03, to: 13.95, speed: 0.6, flat: [207.6, 26.2, 14.2, -20.5, -25.8, 6.4], ring: [221, 221, 215], mx: 0.45, fadeIn: FADE_CLOSE },
   // Bordô com pingente de coração
-  { id: "bordo-coracao", src: "bordo", from: 12.0, to: 14.9, speed: 0.7, s: 0.64, cx: 0.49, cy: 0.48, box: [0.16, 0.85, 0.25, 0.7], flat: [165.7, 106.0, 32.5, -50.2, -13.8, -55.2], ring: [202, 201, 193] },
+  { id: "bordo-coracao", perto: true, src: "bordo", from: 12.0, to: 14.9, speed: 0.7, flat: [165.7, 106.0, 32.5, -50.2, -13.8, -55.2], ring: [202, 201, 193], mx: 0.49, inteiro: 1920 },
   { id: "bordo-pingente", perto: true, src: "bordo", from: 4.03, to: 5.75, speed: 0.55, flat: [172.6, 87.6, 40.2, -43.6, -24.4, -31.2], ring: [215, 214, 206], mx: 0.62 },
   { id: "bordo-haste", perto: true, src: "bordo", from: 8.6, to: 10.9, speed: 0.65, flat: [143.5, 133.6, 55.4, -60.7, -29.8, -39.7], ring: [209, 208, 200], mx: 0.62, fadeIn: FADE_CLOSE },
   // Preta com hastes de corrente dourada (luz de janela no fundo: só o tom é igualado)
@@ -258,7 +259,16 @@ function frameClip(c, i, slow) {
 function closeClip(c, i, slow) {
   const tone = toneOf(c, 0.5, 0.5, FLAT_MAX.perto);
   const out = join(TMP, `quadro-${c.id}.mp4`);
-  run(["-i", slow, "-vf", `format=gbrp,geq=${tone},scale=${W}:${H}:flags=lanczos,format=yuv420p`, ...mezzanine, out]);
+  // `sobe`: desloca o quadro para cima (px), longe da legenda; a faixa de baixo é o chão do próprio
+  // estúdio estendido (última linha repetida, desfocada só na horizontal), com a emenda esfumada.
+  const sobe = (c.sobe ?? 0) & ~1;
+  const desloca = sobe
+    ? `,crop=${W}:${H - sobe}:0:${sobe},split[fg0][bg0];` +
+      `[bg0]pad=${W}:${H}:0:0,fillborders=bottom=${sobe}:mode=smear,gblur=sigma=40:sigmaV=0[bg];` +
+      `[fg0]format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*clip((H-1-Y)/80,0,1)'[fg];` +
+      `[bg][fg]overlay=0:0:format=yuv420,format=yuv420p`
+    : "";
+  run(["-i", slow, "-vf", `format=gbrp,geq=${tone},scale=${W}:${H}:flags=lanczos,format=yuv420p${desloca}`, ...mezzanine, out]);
   return out;
 }
 
@@ -349,8 +359,9 @@ const mobileX = (p, w) => Math.min(W - w, Math.max(0, Math.round((p.mx ?? TARGET
 const retrato = (p) => {
   if (p.inteiro) {
     // Giro inteiro: reduz a largura `inteiro` ao retrato e estende acima e abaixo a parede e o chão
-    // do próprio estúdio (última linha repetida, desfocada só na horizontal para não riscar),
-    // com a imagem nítida esfumada nas bordas de cima e de baixo.
+    // do próprio estúdio (última linha repetida, desfocada só na horizontal para não riscar), que
+    // se dissolve no cinza comum à medida que se afasta da imagem; a imagem nítida tem as bordas
+    // de cima e de baixo esfumadas.
     const w = p.inteiro;
     const h = Math.round((H * RETRATO.w) / w) & ~1;
     const top = ((RETRATO.h - h) / 2) & ~1;
@@ -359,7 +370,10 @@ const retrato = (p) => {
     return (
       `,crop=${w}:${H}:${mobileX(p, w)}:0,scale=${RETRATO.w}:${h}:flags=lanczos+accurate_rnd,split[${L}a][${L}b];` +
       `[${L}a]pad=${RETRATO.w}:${RETRATO.h}:0:${top},fillborders=top=${top}:bottom=${bottom}:mode=smear,` +
-      `gblur=sigma=28:sigmaV=0[${L}f];` +
+      `gblur=sigma=28:sigmaV=0[${L}e];` +
+      `color=c=0x${hex}:s=${RETRATO.w}x${RETRATO.h}:r=24,format=yuva420p,` +
+      `geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*clip((max(${top}-Y,Y-${top + h})-24)/240,0,1)'[${L}c];` +
+      `[${L}e][${L}c]overlay=0:0:shortest=1:format=yuv420[${L}f];` +
       `[${L}b]format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*clip(min(Y,H-1-Y)/56,0,1)'[${L}p];` +
       `[${L}f][${L}p]overlay=0:${top}:format=yuv420,format=yuv420p`
     );

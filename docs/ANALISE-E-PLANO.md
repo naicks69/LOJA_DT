@@ -45,20 +45,20 @@ corrente dourada e óculos de segurança transparente com hastes pretas.
 
 Para cada armação, o filme mostra a peça inteira e depois dois ou três ângulos de perto (frente
 e aros, ponte, dobradiça por dentro, hastes e ponteiras, ornamentos), sempre em trechos sem
-cortes internos. Os trechos de longe são reenquadrados com escala uniforme (sem distorcer a
-peça) para que todas ocupem o mesmo ponto do quadro; os de perto usam o quadro original
-inteiro, sem esfumado. Sem aro, DTRACK, infantil, corrente dourada e segurança aparecem
-girando em quadro inteiro, como foto de estúdio: a parede atrás delas tem sombra marcada ou luz
-de janela, e clarear essa sombra clarearia a peça junto (só o tom é igualado ao cinza do filme;
-no infantil, a vinheta do fundo é corrigida).
+cortes internos. Todos os trechos, de longe e de perto, usam o quadro original inteiro, na
+resolução do vídeo (sem reduzir nem esfumar): até 2026-12-10 os de longe eram reduzidos a
+cerca de metade e recolocados no centro, o que tirava nitidez da peça e deixava uma mancha
+clara em volta dela. A vinheta do fundo é corrigida e o tom igualado ao cinza do filme; nos
+vídeos com sombra marcada ou luz de janela na parede (sem aro, DTRACK, corrente dourada e
+segurança) só o tom é igualado, porque clarear a sombra clarearia a peça junto.
 No site, o filme ocupa a primeira dobra inteira e passa por trás do menu e da legenda (como na
 referência). O tom do fundo é igualado ao cinza da página; a câmera só é desacelerada (por
 interpolação de movimento) onde o plano original é curto demais. A passagem de um trecho ao
 outro é pelo cinza do fundo: a peça que sai se dissolve no fundo e a próxima surge dele, sem
 sobrepor duas imagens. Nas telas em retrato, cada trecho tem o próprio recorte (720×1080),
-centrado no detalhe, com os closes em resolução nativa; nos giros do sem aro e do DTRACK, que
-ocupam quase toda a largura, a armação aparece inteira, reduzida, com a parede e o chão do
-próprio estúdio estendidos acima e abaixo. O fim do filme emenda no começo, então
+centrado no detalhe, com os closes em resolução nativa; nos planos em que a armação ocupa
+quase toda a largura (giros e vistas de longe), ela aparece inteira, reduzida, com a parede e o
+chão do próprio estúdio estendidos acima e abaixo. O fim do filme emenda no começo, então
 o loop não tem costura. Entrega: 1920×1080 (paisagem) e 720×1080 (retrato), sem ampliação.
 
 Ficaram fora: o vídeo com "GENTLE MONSTER" na haste (marca de terceiros), dois vídeos de fundo

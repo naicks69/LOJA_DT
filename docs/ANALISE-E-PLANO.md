@@ -75,9 +75,9 @@ Os rótulos ficam em `src/data/media.ts` para ajuste.
 
 | Vídeo original | Conteúdo | Experiência |
 |---|---|---|
-| `17.00.44` (15 s) | Armação sem aro, hastes creme com emblema. **Entre 2,42 s e 3,92 s a câmera fica parada e as lentes passam do bege claro ao escuro quando a luz do sol entra na cena.** Depois: closes do emblema, haste texturizada e ponteiras. | **Opção 1 — Tecnologia das lentes**: os 37 quadros reais da transição viram um controle interativo "Sem sol ↔ Sob o sol" (reversível, em canvas). O filme completo também pode ser assistido. |
-| `16.24.54` (10,8 s) | Armação dourada geométrica sem aro, lentes cinza: lente sem aro, haste com textura geométrica, fixação da lente e ponte, placa pentagonal em relevo, ponteira, vista completa | **Opção 2 — Qualidade e construção** (peça A, com capítulos navegáveis) |
-| `16.56.20` (6,4 s) | Armação sem aro com hastes marrons e emblema metálico: ponte e plaquetas, emblema na dobradiça, ponteiras, vista completa | **Opção 2 — Qualidade e construção** (peça B, com capítulos navegáveis) |
+| `17.00.44` (15 s) | Armação sem aro, hastes creme com emblema. **Entre 2,42 s e 3,92 s a câmera fica parada e as lentes passam do bege claro ao escuro quando a luz do sol entra na cena.** Depois: closes do emblema, haste texturizada e ponteiras. | Vitrine Monocromática, cor **Creme** (padrão): o filme inteiro roda sozinho e mostra a lente escurecendo. Até 2026-12-10 era a opção "Tecnologia das lentes", com um controle "Sem sol ↔ Sob o sol" feito com os 37 quadros da transição. |
+| `16.24.54` (10,8 s) | Armação dourada geométrica sem aro, lentes cinza: lente sem aro, haste com textura geométrica, fixação da lente e ponte, placa pentagonal em relevo, ponteira, vista completa | Vitrine Monocromática, cor **Dourada** |
+| `16.56.20` (6,4 s) | Armação sem aro com hastes marrons e emblema metálico: ponte e plaquetas, emblema na dobradiça, ponteiras, vista completa | Vitrine Monocromática, cor **Marrom** |
 
 Os textos descrevem apenas o que os vídeos mostram (mudança de tonalidade com o sol,
 detalhes visíveis). Nenhuma porcentagem, proteção UV ou especificação técnica foi criada.
@@ -137,7 +137,7 @@ mesmas letras e mesma pincelada, com o sorriso no vermelho da loja. A assinatura
 | Print | O que demonstra | Onde é aplicado |
 |---|---|---|
 | 1. Gentle Monster (primeira dobra) | Produto gigante flutuando em fundo claro, navegação mínima, nome do produto + CTA centralizados embaixo | Primeira dobra: filme contínuo em tela cheia, por trás do menu e da legenda; armações trocam sozinhas passando pelo cinza do fundo, alternando a peça inteira e detalhes de perto em vários ângulos; título curto centralizado embaixo, sobre o filme |
-| 2. Gentle Monster (Explore the Tech) | Imagem grande arredondada à esquerda; à direita título, seletor em pílula e texto curto | Seção Monocromática: mídia à esquerda, seletor de **duas** opções à direita |
+| 2. Gentle Monster (Explore the Tech) | Imagem grande arredondada à esquerda; à direita título, seletor em pílula e texto curto | Seção Monocromática: filme à esquerda; à direita título curto, seletor de cor com amostras redondas (recortes reais da haste), texto sobre a lente e um gancho. Trocar a cor mantém o segundo do filme; sem controles de vídeo. Até 2026-12-10 eram duas abas ("Tecnologia das lentes" e "Qualidade e construção"), com título enorme acima |
 | 3. Warby Parker (Shop by color) | Recortes de cantinhos das armações, rótulo em pílula branca, setas no canto, fundo contínuo | Vitrine "Compre por marca" com as 17 marcas |
 | 4. Warby Parker (recém-chegados) | Cards com foto, nome, preço, cores; favorito e "Experimentar"; ao passar o mouse aparece a pessoa usando o produto | Vitrine de lançamentos com troca para a Tina usando o mesmo óculos |
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { lensExperience, constructionPieces } from "@/data/media";
+import { monoColors } from "@/data/media";
 import { getAllProducts } from "@/lib/catalog";
 import { MonochromeExplorer } from "@/components/home/MonochromeSection";
 import { SmartVideo } from "@/components/media/SmartVideo";
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "Coleção Monocromática",
   description: "Lançamento especial DT Log: lentes que escurecem sob o sol e armações com construção à vista.",
   alternates: { canonical: "/colecao-monocromatica" },
-  openGraph: { images: [{ url: lensExperience.film.poster }] },
+  openGraph: { images: [{ url: monoColors[0].poster }] },
 };
 
 export default function MonocromaticaPage() {
@@ -38,9 +38,9 @@ export default function MonocromaticaPage() {
       <section aria-label="Filme da coleção" className="container-dt">
         <Reveal y={40} amount={0.1}>
           <SmartVideo
-            src={lensExperience.film.src}
-            srcMobile={lensExperience.film.srcMobile}
-            poster={lensExperience.film.poster}
+            src={monoColors[0].src}
+            srcMobile={monoColors[0].srcMobile}
+            poster={monoColors[0].poster}
             eager
             label="Filme da Coleção Monocromática: lentes que escurecem sob a luz do sol"
             className="aspect-video overflow-hidden rounded-[22px] bg-mist md:rounded-[32px]"
@@ -52,22 +52,8 @@ export default function MonocromaticaPage() {
         </Reveal>
       </section>
 
-      <section aria-labelledby="explorar" className="container-dt py-24 md:py-36">
-        <div className="mb-14 grid gap-6 md:mb-20 md:grid-cols-12 md:items-end">
-          <RevealWords
-            id="explorar"
-            text="Duas formas de explorar."
-            accent={["explorar"]}
-            className="stretch-semi text-[clamp(2.2rem,5.6vw,5rem)] font-[600] leading-[0.94] tracking-[-0.045em] md:col-span-7"
-          />
-          <Reveal className="md:col-span-4 md:col-start-9" delay={0.1}>
-            <p className="max-w-[38ch] text-[16px] leading-relaxed text-graphite">
-              Controle a luz e veja a lente mudar quadro a quadro. Ou percorra, capítulo por capítulo, os detalhes de
-              construção das armações.
-            </p>
-          </Reveal>
-        </div>
-        <MonochromeExplorer compactIntro />
+      <section aria-labelledby="mono-title" className="container-dt py-24 md:py-36">
+        <MonochromeExplorer cta={{ href: "#modelos-mono", label: "Ver os modelos" }} />
       </section>
 
       <section aria-labelledby="pecas" className="bg-ink py-24 text-paper md:py-32">
@@ -79,19 +65,19 @@ export default function MonocromaticaPage() {
             className="stretch-semi text-[clamp(2.2rem,5.6vw,5rem)] font-[600] leading-[0.94] tracking-[-0.045em]"
           />
           <div className="mt-14 grid gap-5 md:grid-cols-2">
-            {constructionPieces.map((p, i) => (
+            {monoColors.slice(1).map((p, i) => (
               <Reveal key={p.id} delay={i * 0.1} amount={0.15}>
                 <figure>
                   <SmartVideo
                     src={p.src}
                     srcMobile={p.srcMobile}
                     poster={p.poster}
-                    label={`Armação ${p.label.toLowerCase()} da Coleção Monocromática em detalhe`}
+                    label={`Armação ${p.label.toLowerCase()} da Coleção Monocromática em detalhe: ${p.piece}`}
                     className="aspect-video overflow-hidden rounded-[22px] bg-ink-2 md:rounded-[28px]"
                   />
                   <figcaption className="mt-4 flex items-baseline justify-between gap-4 text-[13px] text-paper/60">
                     <span className="text-paper">{p.label}</span>
-                    <span>{p.chapters.filter((c) => c.label !== "Vista completa").map((c) => c.label).slice(0, 2).join(" · ")}</span>
+                    <span className="text-right">{p.piece}</span>
                   </figcaption>
                 </figure>
               </Reveal>

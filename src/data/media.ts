@@ -82,71 +82,59 @@ export const interludeReel: ReelItem[] = [
 
 /* ───────────── Coleção Monocromática ───────────── */
 
-export const lensExperience = {
-  /** 37 quadros reais (2,40 s → 3,92 s do vídeo 17.00.44): lente clara → escura. */
-  frameCount: 37,
-  frame: (i: number) => `/media/monocromatica/lentes-sequencia/${String(i).padStart(2, "0")}.webp`,
-  before: "/media/monocromatica/lentes-antes.webp",
-  after: "/media/monocromatica/lentes-depois.webp",
-  film: {
-    src: "/media/monocromatica/lentes-filme.mp4",
-    srcMobile: "/media/monocromatica/lentes-filme-mobile.mp4",
-    poster: "/media/monocromatica/lentes-filme-poster.webp",
-  },
-  original: "WhatsApp Video 2026-12-08 at 17.00.44.mp4",
-};
-
-export interface Chapter {
-  label: string;
-  /** Início do trecho, em segundos. */
-  at: number;
-}
-
-export interface ConstructionPiece {
+/**
+ * As cores da vitrine Monocromática: cada uma com o seu filme real (sem áudio). Trocar de cor
+ * mantém o segundo do filme (módulo a duração de cada um), então os filmes não recomeçam.
+ */
+export interface MonoColor {
   id: string;
+  /** Nome da cor, como aparece no seletor. */
   label: string;
+  /** O que se vê da peça no filme (sem especificações). */
+  piece: string;
+  /** Miniatura redonda: recorte real da haste, tirado do próprio filme. */
+  swatch: string;
   src: string;
   srcMobile: string;
   poster: string;
+  /** Duração do filme, em segundos. */
   duration: number;
-  chapters: Chapter[];
   original: string;
 }
 
-/** Capítulos marcados assistindo aos vídeos quadro a quadro. */
-export const constructionPieces: ConstructionPiece[] = [
+export const monoColors: MonoColor[] = [
+  {
+    id: "creme",
+    label: "Creme",
+    piece: "Sem aro, hastes creme com emblema; as lentes escurecem quando a luz do sol entra",
+    swatch: "/media/monocromatica/cor-creme.webp",
+    src: "/media/monocromatica/lentes-filme.mp4",
+    srcMobile: "/media/monocromatica/lentes-filme-mobile.mp4",
+    poster: "/media/monocromatica/lentes-filme-poster.webp",
+    duration: 15,
+    original: "WhatsApp Video 2026-12-08 at 17.00.44.mp4",
+  },
   {
     id: "dourada",
-    label: "Dourada geométrica",
+    label: "Dourada",
+    piece: "Sem aro, haste dourada com textura geométrica e placa pentagonal em relevo",
+    swatch: "/media/monocromatica/cor-dourada.webp",
     src: "/media/monocromatica/construcao-dourado-geometrico.mp4",
     srcMobile: "/media/monocromatica/construcao-dourado-geometrico-mobile.mp4",
     poster: "/media/monocromatica/construcao-dourado-geometrico-poster.webp",
     duration: 10.79,
     original: "WhatsApp Video 2026-12-08 at 16.24.54.mp4",
-    chapters: [
-      { label: "Lente sem aro", at: 0 },
-      { label: "Haste com textura geométrica", at: 1.6 },
-      { label: "Fixação da lente e ponte", at: 3.9 },
-      { label: "Placa pentagonal em relevo", at: 5.9 },
-      { label: "Haste e ponteira", at: 8.0 },
-      { label: "Vista completa", at: 9.4 },
-    ],
   },
   {
-    id: "emblema",
-    label: "Marrom com emblema",
+    id: "marrom",
+    label: "Marrom",
+    piece: "Sem aro, hastes marrons com emblema metálico na dobradiça",
+    swatch: "/media/monocromatica/cor-marrom.webp",
     src: "/media/monocromatica/construcao-marrom-emblema.mp4",
     srcMobile: "/media/monocromatica/construcao-marrom-emblema-mobile.mp4",
     poster: "/media/monocromatica/construcao-marrom-emblema-poster.webp",
     duration: 6.42,
     original: "WhatsApp Video 2026-12-08 at 16.56.20.mp4",
-    chapters: [
-      { label: "Vista flutuante", at: 0 },
-      { label: "Ponte e plaquetas", at: 0.65 },
-      { label: "Emblema metálico na dobradiça", at: 2.35 },
-      { label: "Ponteiras", at: 4.45 },
-      { label: "Vista completa", at: 5.15 },
-    ],
   },
 ];
 

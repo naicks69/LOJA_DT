@@ -1,161 +1,192 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useInView } from "motion/react";
-import { LensPanel, LensStage, useLensState } from "./LensExperience";
-import { ConstructionPanel, ConstructionStage, useConstructionState } from "./ConstructionExperience";
-import { RevealWords, Reveal } from "@/components/ui/Reveal";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { monoColors } from "@/data/media";
+import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
+import { useHydrated, useIsMobile, usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/cn";
 
-const ease = [0.16, 1, 0.3, 1] as const;
-
-const OPTIONS = [
-  { id: "lentes", label: "Tecnologia das lentes", short: "Lentes", title: "A luz muda a lente." },
-  { id: "construcao", label: "Qualidade e construção", short: "Construção", title: "Cada encaixe, à vista." },
-] as const;
-type OptionId = (typeof OPTIONS)[number]["id"];
+const CROSSFADE_MS = 700;
 
 /**
- * Lançamento especial — Coleção Monocromática.
- * Somente DUAS formas de exploração, alternadas sem recarregar a página.
+ * Coleção Monocromática — uma só vitrine (referência: "Explore the Tech" da Gentle Monster):
+ * filme grande à esquerda; à direita, título curto, as cores e um texto sobre a lente.
+ *
+ * Os filmes das três cores ficam empilhados. Trocar a cor leva o filme novo para o MESMO segundo
+ * do anterior (módulo a duração dele) e cruza as imagens: nada recomeça. Sem controles de vídeo.
+ * Fora da tela, o filme pausa; com movimento reduzido, fica parado no primeiro quadro.
  */
-export function MonochromeExplorer({ compactIntro = false }: { compactIntro?: boolean }) {
-  const [option, setOption] = useState<OptionId>("lentes");
-  const stageRef = useRef<HTMLDivElement>(null);
-  const near = useInView(stageRef, { margin: "400px 0px", once: true });
-  const visible = useInView(stageRef, { amount: 0.35 });
-  const lens = useLensState();
-  const build = useConstructionState();
-  const current = OPTIONS.find((o) => o.id === option)!;
+export function MonochromeExplorer({
+  cta = { href: "/colecao-monocromatica", label: "Conhecer a coleção" },
+}: {
+  cta?: { href: string; label: string };
+}) {
+  const [active, setActive] = useState(0);
+  const [near, setNear] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
+  const videos = useRef<(HTMLVideoElement | null)[]>([]);
+  const swatches = useRef<(HTMLButtonElement | null)[]>([]);
+  const visible = useRef(false);
+  const activeRef = useRef(0);
+  const reduced = usePrefersReducedMotion();
+  const isMobile = useIsMobile();
+  const hydrated = useHydrated();
 
-  const onKeyTabs = (e: React.KeyboardEvent) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    e.preventDefault();
-    const next = option === "lentes" ? "construcao" : "lentes";
-    setOption(next);
-    document.getElementById(`mono-tab-${next}`)?.focus();
+  /** Toca só o filme da cor escolhida, e só com a vitrine na tela. */
+  const sync = useCallback(() => {
+    const v = videos.current[activeRef.current];
+    if (!v) return;
+    if (visible.current && !reduced) v.play().catch(() => {});
+    else v.pause();
+  }, [reduced]);
+
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) setNear(true);
+        visible.current = e.intersectionRatio > 0.1;
+        sync();
+      },
+      { rootMargin: "400px 0px", threshold: [0, 0.1, 0.3] },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [sync]);
+
+  const choose = (i: number) => {
+    if (i === activeRef.current) return;
+    const from = videos.current[activeRef.current];
+    const to = videos.current[i];
+    const t = from?.currentTime ?? 0;
+    if (to) {
+      const seek = () => {
+        to.currentTime = to.duration ? t % to.duration : t;
+      };
+      if (to.readyState >= 1) seek();
+      else to.addEventListener("loadedmetadata", seek, { once: true });
+    }
+    activeRef.current = i;
+    setActive(i);
+    sync();
+    // O anterior para depois da fusão (se o visitante não voltou para ele).
+    window.setTimeout(() => {
+      if (activeRef.current !== i) return;
+      videos.current.forEach((v, k) => k !== i && v?.pause());
+    }, CROSSFADE_MS);
   };
 
+  const onKey = (e: React.KeyboardEvent) => {
+    const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = (active + step + monoColors.length) % monoColors.length;
+    choose(next);
+    swatches.current[next]?.focus();
+  };
+
+  const color = monoColors[active];
+
   return (
-    <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
-      {/* Mídia (referência: imagem grande arredondada à esquerda) */}
+    <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+      {/* Filme (referência: imagem grande arredondada à esquerda) */}
       <Reveal className="lg:col-span-7" y={40}>
         <div
-          ref={stageRef}
-          id="mono-panel"
-          role="tabpanel"
-          aria-labelledby={`mono-tab-${option}`}
+          ref={stage}
+          role="img"
+          aria-label={`Filme da Coleção Monocromática, cor ${color.label.toLowerCase()}: ${color.piece}`}
           className="relative aspect-[4/3.4] overflow-hidden rounded-[22px] bg-mist sm:aspect-[16/11] md:rounded-[28px]"
         >
-          <AnimatePresence initial={false} mode="popLayout">
-            <motion.div
-              key={option}
-              className="absolute inset-0"
-              initial={{ clipPath: "inset(0 0 0 100% round 28px)", scale: 1.04 }}
-              animate={{ clipPath: "inset(0 0 0 0% round 28px)", scale: 1 }}
-              exit={{ opacity: 0, transition: { duration: 0.5, delay: 0.35 } }}
-              transition={{ duration: 1.05, ease }}
-            >
-              {option === "lentes" ? (
-                <LensStage state={lens} inView={near} />
-              ) : (
-                <ConstructionStage state={build} inView={visible} />
+          {monoColors.map((c, i) => (
+            <video
+              key={c.id}
+              ref={(el) => {
+                videos.current[i] = el;
+              }}
+              className={cn(
+                "absolute inset-0 h-full w-full object-cover transition-opacity ease-out motion-reduce:transition-none",
+                i === active ? "opacity-100" : "opacity-0",
               )}
-            </motion.div>
-          </AnimatePresence>
+              style={{ transitionDuration: `${CROSSFADE_MS}ms` }}
+              muted
+              loop
+              playsInline
+              disablePictureInPicture
+              preload={near ? "auto" : "none"}
+              poster={c.poster}
+              src={hydrated && near ? (isMobile ? c.srcMobile : c.src) : undefined}
+              onLoadedData={i === active ? sync : undefined}
+              aria-hidden="true"
+            />
+          ))}
         </div>
       </Reveal>
 
-      {/* Painel (referência: título + seletor em pílula + texto curto) */}
-      <div className="lg:col-span-5">
-        <Reveal y={20}>
-          <p className="label text-steel">Explore a coleção</p>
-          <div
-            role="tablist"
-            aria-label="Formas de explorar a Coleção Monocromática"
-            onKeyDown={onKeyTabs}
-            className="mt-5 inline-flex rounded-full bg-mist p-1"
-          >
-            {OPTIONS.map((o) => (
-              <button
-                key={o.id}
-                id={`mono-tab-${o.id}`}
-                role="tab"
-                type="button"
-                aria-selected={option === o.id}
-                aria-controls="mono-panel"
-                tabIndex={option === o.id ? 0 : -1}
-                onClick={() => setOption(o.id)}
-                className={cn(
-                  "relative h-11 rounded-full px-5 text-[13px] font-[560] transition-colors duration-300 sm:px-6 sm:text-[14px]",
-                  option === o.id ? "text-paper" : "text-graphite hover:text-ink",
-                )}
-              >
-                {option === o.id && (
-                  <motion.span layoutId="mono-pill" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 420, damping: 36 }} />
-                )}
-                <span className="relative hidden sm:inline">{o.label}</span>
-                <span className="relative sm:hidden">{o.short}</span>
-              </button>
-            ))}
-          </div>
-        </Reveal>
+      {/* Painel (referência: título curto, seletor e texto, centralizados) */}
+      <Reveal className="flex flex-col items-center text-center lg:col-span-5" y={20}>
+        <p className="label flex items-center gap-2 text-signal">
+          <span className="h-1.5 w-1.5 rounded-full bg-signal" /> Coleção Monocromática
+        </p>
+        <h2 id="mono-title" className="stretch-semi mt-4 text-balance text-[clamp(1.6rem,2.5vw,2.15rem)] font-[600] leading-[1.05] tracking-[-0.03em]">
+          A lente que acompanha a luz.
+        </h2>
 
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={option}
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.55, ease }}
-            className="mt-8"
-          >
-            <h3 className="stretch-semi text-[28px] font-[600] leading-[1] tracking-[-0.03em] md:text-[36px]">{current.title}</h3>
-            <div className="mt-5">{option === "lentes" ? <LensPanel state={lens} /> : <ConstructionPanel state={build} />}</div>
-          </motion.div>
-        </AnimatePresence>
-        {!compactIntro && (
-          <div className="mt-10">
-            <ButtonLink href="/colecao-monocromatica" variant="outline">Conhecer a coleção</ButtonLink>
-          </div>
-        )}
-      </div>
+        {/* Cores (referência: nome + amostras redondas) */}
+        <p className="mt-8 font-serif text-[22px] italic leading-none">
+          {color.label}
+        </p>
+        <div role="radiogroup" aria-label="Cor" onKeyDown={onKey} className="mt-3 flex items-center gap-2">
+          {monoColors.map((c, i) => (
+            <button
+              key={c.id}
+              ref={(el) => {
+                swatches.current[i] = el;
+              }}
+              type="button"
+              role="radio"
+              aria-checked={i === active}
+              aria-label={c.label}
+              tabIndex={i === active ? 0 : -1}
+              onClick={() => choose(i)}
+              className="group relative grid h-10 w-10 place-items-center rounded-full"
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "absolute inset-[3px] rounded-full border transition-colors duration-300",
+                  i === active ? "border-ink" : "border-transparent group-hover:border-ink/25",
+                )}
+              />
+              <Image src={c.swatch} alt="" width={26} height={26} unoptimized className="h-[26px] w-[26px] rounded-full object-cover" />
+            </button>
+          ))}
+        </div>
+
+        <p className="mt-8 max-w-[42ch] text-pretty text-[15.5px] leading-relaxed text-graphite md:text-[16px]">
+          Longe do sol, a lente fica clara e deixa o olhar à mostra. Quando a luz do sol chega, ela escurece sozinha,
+          sem você precisar trocar de óculos. Na armação, nada de aro: hastes trabalhadas e detalhes em metal, feitos
+          para serem vistos de perto.
+        </p>
+        <p className="mt-5 text-[16px] font-[600] text-ink">A cor, você escolhe. A luz, a lente resolve.</p>
+
+        <div className="mt-8">
+          <ButtonLink href={cta.href} variant="outline">
+            {cta.label}
+          </ButtonLink>
+        </div>
+      </Reveal>
     </div>
   );
 }
 
 export function MonochromeSection() {
   return (
-    <section id="monocromatica" aria-labelledby="mono-title" className="relative z-10 bg-paper pb-24 pt-20 md:pb-36 md:pt-32">
+    <section id="monocromatica" aria-labelledby="mono-title" className="relative z-10 bg-paper py-20 md:py-32">
       <div className="container-dt">
-        <div className="grid gap-6 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-12">
-            <Reveal>
-              <p className="label flex items-center gap-2 text-signal">
-                <span className="h-1.5 w-1.5 rounded-full bg-signal" /> Lançamento especial
-              </p>
-            </Reveal>
-            <h2 id="mono-title" className="mt-5">
-              <RevealWords as="p" text="Coleção" className="font-serif text-[clamp(2.2rem,5vw,4.5rem)] italic leading-[0.9] text-graphite" />
-              <RevealWords
-                as="p"
-                text="Monocromática"
-                delay={0.12}
-                className="stretch-wide text-[clamp(2.6rem,9.6vw,9.6rem)] font-[640] leading-[0.86] tracking-[-0.055em]"
-              />
-            </h2>
-          </div>
-          <Reveal className="md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9" delay={0.2}>
-            <p className="max-w-[38ch] text-[16px] leading-relaxed text-graphite">
-              Duas formas de explorar a nova coleção: a luz que transforma as lentes e os detalhes que constroem cada
-              armação.
-            </p>
-          </Reveal>
-        </div>
-        <div className="mt-14 md:mt-20">
-          <MonochromeExplorer />
-        </div>
+        <MonochromeExplorer />
       </div>
     </section>
   );

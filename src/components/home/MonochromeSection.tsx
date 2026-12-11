@@ -11,7 +11,7 @@ import { cn } from "@/lib/cn";
 const CROSSFADE_MS = 700;
 
 /**
- * Coleção Monocromática — uma só vitrine (referência: "Explore the Tech" da Gentle Monster):
+ * Coleção Fotossensível (até 2026-12-11 chamada "Monocromática") — uma só vitrine (referência: "Explore the Tech" da Gentle Monster):
  * filme grande à esquerda; à direita, título curto, as cores e um texto sobre a lente.
  *
  * Os filmes das três cores ficam empilhados. Trocar a cor leva o filme novo para o MESMO segundo
@@ -19,7 +19,7 @@ const CROSSFADE_MS = 700;
  * Fora da tela, o filme pausa; com movimento reduzido, fica parado no primeiro quadro.
  */
 export function MonochromeExplorer({
-  cta = { href: "/colecao-monocromatica", label: "Conhecer a coleção" },
+  cta = { href: "/colecao-fotossensivel", label: "Conhecer a coleção" },
 }: {
   cta?: { href: string; label: string };
 }) {
@@ -97,7 +97,7 @@ export function MonochromeExplorer({
         <div
           ref={stage}
           role="img"
-          aria-label={`Filme da Coleção Monocromática, cor ${color.label.toLowerCase()}: ${color.piece}`}
+          aria-label={`Filme da Coleção Fotossensível, cor ${color.label.toLowerCase()}: ${color.piece}`}
           className="relative h-[min(calc(100svh-7rem),85cqw)] overflow-hidden rounded-[22px] bg-mist sm:h-[min(calc(100svh-7rem),68.75cqw)] md:rounded-[28px]"
         >
           {monoColors.map((c, i) => (
@@ -128,7 +128,7 @@ export function MonochromeExplorer({
       {/* Painel (referência: título curto, seletor e texto, centralizados) */}
       <Reveal className="flex flex-col items-center text-center lg:col-span-5" y={20}>
         <p className="label flex items-center gap-2 text-signal">
-          <span className="h-1.5 w-1.5 rounded-full bg-signal" /> Coleção Monocromática
+          <span className="h-1.5 w-1.5 rounded-full bg-signal" /> Coleção Fotossensível
         </p>
         <h2 id="mono-title" className="stretch-semi mt-4 text-balance text-[clamp(1.6rem,2.5vw,2.15rem)] font-[600] leading-[1.05] tracking-[-0.03em]">
           A lente que acompanha a luz.
@@ -184,7 +184,7 @@ export function MonochromeExplorer({
 
 export function MonochromeSection() {
   return (
-    <section id="monocromatica" aria-labelledby="mono-title" className="relative z-10 bg-paper py-16 md:py-20">
+    <section id="fotossensivel" aria-labelledby="mono-title" className="relative z-10 bg-paper py-16 md:py-20">
       <div className="container-dt">
         <MonochromeExplorer />
       </div>

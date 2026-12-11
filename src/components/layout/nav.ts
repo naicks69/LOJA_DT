@@ -3,5 +3,5 @@ export const mainNav = [
   { href: "/armacoes", label: "Armações" },
   { href: "/marcas", label: "Marcas", mega: true },
   { href: "/lancamentos", label: "Lançamentos" },
-  { href: "/colecao-monocromatica", label: "Monocromática" },
+  { href: "/colecao-fotossensivel", label: "Fotossensível" },
 ] as const;

@@ -80,10 +80,10 @@ export const interludeReel: ReelItem[] = [
   { id: "rosa-lilas", label: "Rosa e lilás", detail: "Solar gatinho com hastes lilás", stage: "#d1d1cb", original: "WhatsApp Video 2026-12-08 at 15.00.53.mp4", ...v("gatinho-rosa-lilas") },
 ];
 
-/* ───────────── Coleção Monocromática ───────────── */
+/* ───────────── Coleção Fotossensível (antes "Monocromática"; os arquivos seguem em /media/monocromatica) ───────────── */
 
 /**
- * As cores da vitrine Monocromática: cada uma com o seu filme real (sem áudio). Trocar de cor
+ * As cores da vitrine Fotossensível: cada uma com o seu filme real (sem áudio). Trocar de cor
  * mantém o segundo do filme (módulo a duração de cada um), então os filmes não recomeçam.
  * Lentes (informado pela DT Log em 2026-12-10): fotocromáticas nas três cores — escurecem em
  * contato com raios UV e clareiam de volta em ambientes fechados ou sem UV.

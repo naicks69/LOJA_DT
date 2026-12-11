@@ -6,7 +6,7 @@ import { categories } from "@/data/categories";
 const shop = [
   { href: "/armacoes", label: "Todas as armações" },
   { href: "/lancamentos", label: "Lançamentos" },
-  { href: "/colecao-monocromatica", label: "Coleção Monocromática" },
+  { href: "/colecao-fotossensivel", label: "Coleção Fotossensível" },
   { href: "/marcas", label: "Marcas" },
   { href: "/novidades", label: "Novidades" },
 ];

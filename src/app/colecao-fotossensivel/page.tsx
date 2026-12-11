@@ -9,14 +9,14 @@ import { Reveal, RevealWords } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
-  title: "Coleção Monocromática",
+  title: "Coleção Fotossensível",
   description: "Lançamento especial DT Log: lentes fotocromáticas, que escurecem com os raios UV e clareiam de volta em ambientes fechados, em armações sem aro.",
-  alternates: { canonical: "/colecao-monocromatica" },
+  alternates: { canonical: "/colecao-fotossensivel" },
   openGraph: { images: [{ url: monoColors[0].poster }] },
 };
 
-export default function MonocromaticaPage() {
-  const products = getAllProducts().filter((p) => p.collection === "monocromatica");
+export default function FotossensivelPage() {
+  const products = getAllProducts().filter((p) => p.collection === "fotossensivel");
 
   return (
     <>
@@ -24,14 +24,14 @@ export default function MonocromaticaPage() {
         <nav aria-label="Trilha de navegação" className="text-[12px] text-steel">
           <Link href="/" className="link-line hover:text-ink">Início</Link>
           <span aria-hidden="true"> / </span>
-          <span aria-current="page" className="text-graphite">Coleção Monocromática</span>
+          <span aria-current="page" className="text-graphite">Coleção Fotossensível</span>
         </nav>
         <p className="label mt-8 flex items-center gap-2 text-signal">
           <span className="h-1.5 w-1.5 rounded-full bg-signal" /> Lançamento especial
         </p>
         <h1 className="mt-4">
           <span className="block font-serif text-[clamp(2.2rem,5vw,4.5rem)] italic leading-[0.9] text-graphite">Coleção</span>
-          <span className="stretch-wide block text-[clamp(2.6rem,10vw,10rem)] font-[640] leading-[0.86] tracking-[-0.055em]">Monocromática</span>
+          <span className="stretch-wide block text-[clamp(2.6rem,10vw,10rem)] font-[640] leading-[0.86] tracking-[-0.055em]">Fotossensível</span>
         </h1>
       </header>
 
@@ -42,7 +42,7 @@ export default function MonocromaticaPage() {
             srcMobile={monoColors[0].srcMobile}
             poster={monoColors[0].poster}
             eager
-            label="Filme da Coleção Monocromática: lentes fotocromáticas escurecendo sob a luz do sol"
+            label="Filme da Coleção Fotossensível: lentes fotocromáticas escurecendo sob a luz do sol"
             className="h-[min(calc(100svh-8rem),56.25cqw)] overflow-hidden rounded-[22px] bg-mist md:rounded-[32px]"
           />
           <p className="mt-3 flex flex-wrap justify-between gap-2 text-[12px] text-steel">
@@ -72,7 +72,7 @@ export default function MonocromaticaPage() {
                     src={p.src}
                     srcMobile={p.srcMobile}
                     poster={p.poster}
-                    label={`Armação ${p.label.toLowerCase()} da Coleção Monocromática em detalhe: ${p.piece}`}
+                    label={`Armação ${p.label.toLowerCase()} da Coleção Fotossensível em detalhe: ${p.piece}`}
                     className="h-[min(calc(100svh-10rem),56.25cqw)] overflow-hidden rounded-[22px] bg-ink-2 md:rounded-[28px]"
                   />
                   <figcaption className="mt-4 flex items-baseline justify-between gap-4 text-[13px] text-paper/60">
@@ -103,7 +103,7 @@ export default function MonocromaticaPage() {
           <div className="mt-8 flex flex-col items-start gap-4 rounded-[22px] bg-mist p-8 md:p-12">
             <p className="font-serif text-[clamp(1.8rem,3.6vw,2.8rem)] italic leading-none">Em breve na loja.</p>
             <p className="max-w-[52ch] text-[15px] leading-relaxed text-graphite">
-              Os modelos da Coleção Monocromática aparecem aqui, com fotos, cores e preços reais, assim que forem
+              Os modelos da Coleção Fotossensível aparecem aqui, com fotos, cores e preços reais, assim que forem
               cadastrados.
             </p>
             <ButtonLink href="/armacoes" variant="outline" size="sm">Ver o catálogo</ButtonLink>

@@ -1,6 +1,6 @@
 # DT Log — e-commerce (fase 1: estrutura)
 
-Loja DT Log: home cinematográfica, Coleção Monocromática, as 17
+Loja DT Log: home cinematográfica, Coleção Fotossensível, as 17
 marcas, vitrine de lançamentos com a Tina, catálogo com filtros, página de produto,
 sacola, checkout, busca, favoritos e conta.
 
@@ -40,7 +40,7 @@ Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion, Zu
 3. Lançamentos: em `src/data/launches.ts`, informe o `productSlug` e a foto da Tina
    usando **exatamente aquele óculos** (`public/media/tina/`). Sem foto, o card mostra
    "fotografia em produção" — nunca outra imagem no lugar.
-4. Coleção Monocromática: produtos com `"collection": "monocromatica"` aparecem na página da coleção.
+4. Coleção Fotossensível (antes "Monocromática"): produtos com `"collection": "fotossensivel"` aparecem em `/colecao-fotossensivel` (o endereço antigo `/colecao-monocromatica` redireciona).
 
 ## O que ainda não está ativo (e não é simulado)
 

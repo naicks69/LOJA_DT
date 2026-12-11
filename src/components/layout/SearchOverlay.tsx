@@ -104,7 +104,7 @@ export function SearchOverlay() {
                   </ul>
                   <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[14px] font-[560]">
                     <Link href="/lancamentos" onClick={close} className="link-line">Lançamentos</Link>
-                    <Link href="/colecao-monocromatica" onClick={close} className="link-line">Coleção Monocromática</Link>
+                    <Link href="/colecao-fotossensivel" onClick={close} className="link-line">Coleção Fotossensível</Link>
                     <Link href="/armacoes" onClick={close} className="link-line">Todas as armações</Link>
                   </div>
                 </div>

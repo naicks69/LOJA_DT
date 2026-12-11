@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { SearchOverlay } from "@/components/layout/SearchOverlay";
 import { CartDrawer } from "@/components/layout/CartDrawer";
+import { BackToTop } from "@/components/layout/BackToTop";
 import { Toasts } from "@/components/ui/Toasts";
 import { SITE } from "@/lib/site";
 import { heroFilm } from "@/data/media";
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <MobileMenu />
           <SearchOverlay />
           <CartDrawer />
+          <BackToTop />
           <Toasts />
         </Providers>
       </body>

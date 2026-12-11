@@ -294,6 +294,11 @@ além da planilha e dos links enviados.
 - **Espaços e alturas (2026-12-11)**: seções com respiro menor (80–96 px no computador) e mídias
   com altura tirada da largura da própria coluna, limitada à área útil da tela (descontado o cabeçalho).
   Assim vídeos, fotos e a Tina aparecem inteiros durante a rolagem, mesmo em telas baixas (ex.: 1268×602).
+- **Voltar ao topo (2026-12-11)**: botão redondo no canto inferior direito de todas as páginas
+  (`src/components/layout/BackToTop.tsx`). Aparece depois de descer ~560 px e some com menu, busca ou sacola
+  abertos; o anel vermelho mostra quanto da página já foi rolado. A subida é animada quadro a quadro com curva
+  suave (começa e termina devagar, 0,6–1,4 s conforme a distância), sem o salto do scroll nativo; qualquer rolagem,
+  toque ou tecla no meio do caminho interrompe a animação. Com movimento reduzido, a volta é direta.
 - **Tipografia**: Archivo variável (eixos de largura e peso) — títulos expandidos, rótulos
   condensados em caixa alta; Instrument Serif itálico para acentos editoriais.
 - **Movimento**: curvas `expo-out`, revelações de 0,8–1,2 s, microinterações de 200–300 ms,

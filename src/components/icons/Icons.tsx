@@ -52,6 +52,9 @@ export const IconArrowRight = (p: P) => (
 export const IconArrowLeft = (p: P) => (
   <Svg {...p}><path d="M20 12H5M10 7l-5 5 5 5" /></Svg>
 );
+export const IconArrowUp = (p: P) => (
+  <Svg {...p}><path d="M12 20V5M7 10l5-5 5 5" /></Svg>
+);
 export const IconArrowUpRight = (p: P) => (
   <Svg {...p}><path d="M7 17 17 7M8 7h9v9" /></Svg>
 );

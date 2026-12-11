@@ -55,7 +55,7 @@ export function RevealWords({
   delay?: number;
   stagger?: number;
   as?: "h1" | "h2" | "h3" | "p";
-  /** Palavra(s) em destaque, na Archivo itálica. */
+  /** Palavra(s) em destaque (hoje no mesmo estilo do título; veja a classe "destaque"). */
   accent?: string[];
 }) {
   const Tag = motion[as] as typeof motion.h2;

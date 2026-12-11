@@ -35,12 +35,10 @@
 }
 
 /* Larguras do eixo variável da Archivo */
-/* Destaque dentro de títulos e frases de efeito: Archivo itálica, largura normal (2026-12-11). */
+/* Destaques ("história.", "Tina", "chegando."): desde 2026-12-11, a pedido da DT Log, são a mesma Archivo
+   do resto do texto, sem itálico nem outra fonte. A classe fica como ponto único para mudar esse estilo. */
 @utility destaque {
-  font-style: italic;
-  font-weight: 500;
-  font-stretch: 100%;
-  letter-spacing: -0.03em;
+  font-style: normal;
 }
 
 @utility stretch-wide { font-stretch: 125%; }

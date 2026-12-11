@@ -20,7 +20,7 @@ export function PageHeader({
   crumbs: Crumb[];
   eyebrow?: string;
   title: string;
-  /** Trecho final do título em destaque (Archivo itálica). */
+  /** Trecho final do título (mesmo estilo do título; a classe "destaque" permite mudar depois). */
   accent?: string;
   children?: ReactNode;
   className?: string;

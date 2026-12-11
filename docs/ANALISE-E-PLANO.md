@@ -351,9 +351,10 @@ além da planilha e dos links enviados.
   (Essência, Acessórios) foi escolhida pelo site; ajustar em `src/data/categories.ts` se a marca for escrita de
   outro jeito.
 - **Tipografia**: Archivo variável (eixos de largura e peso) — títulos expandidos, rótulos
-  condensados em caixa alta; a própria Archivo em itálico nos destaques ("história.", "Tina"). Até
-  2026-12-11 os destaques usavam a Instrument Serif itálica; a DT Log pediu uma fonte mais comercial, de loja,
-  e escolheu a Archivo itálica entre seis opções, com o site inteiro numa fonte só.
+  condensados em caixa alta. O site inteiro usa só a Archivo, **sem itálico**, inclusive nos destaques
+  ("história.", "Tina", "chegando."), que seguem o estilo do texto em volta. Histórico de 2026-12-11: os
+  destaques usavam a Instrument Serif itálica; a DT Log pediu uma fonte mais comercial, de loja, escolheu a
+  Archivo itálica entre seis opções e, no mesmo dia, pediu para tirar o itálico.
 - **Movimento**: curvas `expo-out`, revelações de 0,8–1,2 s, microinterações de 200–300 ms,
   respeito total a `prefers-reduced-motion` (vídeos não iniciam sozinhos e animações de
   transformação são desligadas).

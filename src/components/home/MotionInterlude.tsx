@@ -27,7 +27,7 @@ export function MotionInterlude() {
     <section ref={ref} aria-labelledby="movimento-title" className="relative overflow-hidden bg-ink pb-16 pt-20 text-paper md:pb-20 md:pt-24">
       <div className="container-dt">
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-7">
+          <div className="md:col-span-8">
             <Reveal>
               <p className="label flex items-center gap-2 text-paper/60">
                 <span className="h-1.5 w-1.5 rounded-full bg-signal" /> Em movimento

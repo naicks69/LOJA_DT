@@ -11,6 +11,8 @@ const variants = {
   /** Home: armações que estão vendendo bastante (pedido da DT Log). */
   destaques: {
     id: "destaques",
+    /** Sem título visível na home (pedido da DT Log, 2026-12-11): a seção abre direto na Tina. */
+    heading: false,
     eyebrow: "Destaques",
     title: "As mais vendidas.",
     accent: ["vendidas"],
@@ -23,6 +25,7 @@ const variants = {
   /** Página /lancamentos. */
   lancamentos: {
     id: "lancamentos",
+    heading: true,
     eyebrow: "Lançamentos",
     title: "Recém-chegados, vistos na Tina.",
     accent: ["Tina"],
@@ -54,29 +57,35 @@ export function LaunchShowcase({
   return (
     <section id={v.id} aria-labelledby={`${v.id}-title`} className="relative bg-paper py-16 md:py-20">
       <div className="container-dt">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <Reveal>
-              <p className="label flex items-center gap-2 text-steel">
-                <span className="h-1.5 w-1.5 rounded-full bg-signal" /> {v.eyebrow}
-              </p>
+        {v.heading ? (
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Reveal>
+                <p className="label flex items-center gap-2 text-steel">
+                  <span className="h-1.5 w-1.5 rounded-full bg-signal" /> {v.eyebrow}
+                </p>
+              </Reveal>
+              <RevealWords
+                id={`${v.id}-title`}
+                text={v.title}
+                accent={[...v.accent]}
+                className="stretch-semi mt-5 max-w-[14ch] text-[clamp(2.3rem,6vw,5.4rem)] font-[600] leading-[0.94] tracking-[-0.045em]"
+              />
+            </div>
+            <Reveal delay={0.1}>
+              <ButtonLink href={v.cta.href} variant="outline" size="sm">
+                {v.cta.label}
+              </ButtonLink>
             </Reveal>
-            <RevealWords
-              id={`${v.id}-title`}
-              text={v.title}
-              accent={[...v.accent]}
-              className="stretch-semi mt-5 max-w-[14ch] text-[clamp(2.3rem,6vw,5.4rem)] font-[600] leading-[0.94] tracking-[-0.045em]"
-            />
           </div>
-          <Reveal delay={0.1}>
-            <ButtonLink href={v.cta.href} variant="outline" size="sm">
-              {v.cta.label}
-            </ButtonLink>
-          </Reveal>
-        </div>
+        ) : (
+          <h2 id={`${v.id}-title`} className="sr-only">
+            {v.eyebrow}
+          </h2>
+        )}
 
         {showIntro && (
-          <div className="mt-10 grid gap-8 md:mt-12 md:grid-cols-12 md:items-center md:gap-10">
+          <div className={`grid gap-8 md:grid-cols-12 md:items-center md:gap-10 ${v.heading ? "mt-10 md:mt-12" : ""}`}>
             <Reveal className="@container md:col-span-5" amount={0.15}>
               <figure className="relative h-[min(calc(100svh-7rem),125cqw)] overflow-hidden rounded-[22px] bg-mist md:h-[min(calc(100svh-7rem),130cqw)] md:rounded-[28px]">
                 {/* Tina de corpo inteiro, em pé dentro do quadro (a imagem tem fundo transparente) */}

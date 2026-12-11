@@ -186,10 +186,14 @@ copia a da Tina byte a byte.
 
 | Vitrine | Armação | Foto da Tina | Como foi conferido |
 | --- | --- | --- | --- |
-| Destaque 01 | Gatinho cinza translúcida, cantos superiores pretos (frente) | Ajeitando os óculos | Única cinza translúcida com cantos pretos — par certo |
-| Destaque 02 | Óculos de sol gatinho preto, haste com filete dourado e logo "icon." (lado) | Apontando | Aro preto mais grosso e pontas mais marcadas; **na foto da Tina as lentes estão claras** — confirmar com a DT Log |
-| Destaque 03 | Gatinho preta brilhante (frente) | Mão no queixo | Aro preto mais fino e arredondado embaixo |
-| Destaque 04 | Metal fino dourado com plaquetas transparentes (frente) | Mão no queixo | Única de metal; **na foto da Tina o metal parece mais prateado** |
+| Destaque 01 | Gatinho cinza translúcida, cantos superiores pretos (frente) | Ajeitando os óculos | Única cinza translúcida com cantos pretos |
+| Destaque 02 | Gatinho preta brilhante (frente) | Mão no queixo | Aro preto, arredondado embaixo |
+| Destaque 03 | Metal fino dourado com plaquetas transparentes (frente) | Mão no queixo | Única de metal; na foto da Tina o metal parece mais prateado |
+
+A quarta foto de armação (óculos de sol gatinho preto de lente escura, logo "icon." na
+haste) é **a mesma armação do Destaque 02**, segundo a DT Log, que pediu (2026-12-11) para
+tirá-la da vitrine junto com a foto da Tina apontando. As duas ficam guardadas em
+`assets-originais/destaques/fora-do-site/` e não entram no site.
 
 Nome, marca e preço ainda não foram informados: os cards mostram "Destaque 0N",
 "Preço a definir" e "Detalhes em breve" (sem página de produto), com o selo "Mais vendida".

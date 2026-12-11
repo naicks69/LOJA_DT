@@ -7,6 +7,8 @@ Lê os originais preservados em assets-originais/destaques/ (não os altera):
 - destaque-N-tina.jpg: a Tina usando essa armação. Vai para o site byte a byte
   (sem recompressão); o card mostra a parte de cima da foto (rosto e óculos).
 
+Fotos guardadas em assets-originais/destaques/fora-do-site/ não entram no site.
+
 Grava em public/media/destaques/ com o hash do conteúdo no nome (/media tem
 cache de 1 ano) e gera src/data/highlight-files.ts.
 
@@ -50,6 +52,9 @@ def enquadrar(im: Image.Image) -> Image.Image:
 
 def main() -> None:
     os.makedirs(OUT, exist_ok=True)
+    # recomeça do zero: destaque que saiu da vitrine não deixa arquivo para trás
+    for antigo in glob.glob(f"{OUT}/destaque-*"):
+        os.remove(antigo)
     linhas = []
     n = 1
     while os.path.exists(f"{ORIG}/destaque-{n}-armacao.webp"):

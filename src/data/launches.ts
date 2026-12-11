@@ -15,6 +15,8 @@ import type { ProductImage } from "@/types/catalog";
 export interface LaunchSlot {
   id: string;
   productSlug?: string;
+  /** Foto real da armação quando o produto ainda não está cadastrado (ex.: destaques). */
+  frame?: ProductImage;
   tina?: ProductImage;
 }
 

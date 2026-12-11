@@ -30,6 +30,10 @@ interface LaunchCardProps {
   index: number;
   /** Nome do espaço enquanto não há produto: "lançamento" ou "destaque". */
   label?: string;
+  /** Selo do canto quando há foto da armação mas o produto ainda não está cadastrado. */
+  tag?: string;
+  /** Foto real da armação, usada enquanto o produto não está cadastrado. */
+  frame?: ProductImage;
   product?: Product;
   tina?: ProductImage;
 }
@@ -39,10 +43,10 @@ interface LaunchCardProps {
  * Hover (ou toque em "Ver na Tina") troca a foto da armação pela Tina usando
  * EXATAMENTE o mesmo óculos. Sem produto/foto, mostra a estrutura sinalizada.
  */
-export function LaunchCard({ index, label = "lançamento", product, tina }: LaunchCardProps) {
+export function LaunchCard({ index, label = "lançamento", tag, product, frame, tina }: LaunchCardProps) {
   const [touchOn, setTouchOn] = useState(false);
   const n = pad2(index + 1);
-  const pack = product?.images.find((i) => i.kind !== "modelo") ?? product?.images[0];
+  const pack = product?.images.find((i) => i.kind !== "modelo") ?? product?.images[0] ?? frame;
   const model = tina ?? product?.tina;
   const href = product ? `/produto/${product.slug}` : undefined;
   const name = product?.name ?? `${label.charAt(0).toUpperCase()}${label.slice(1)} ${n}`;
@@ -75,7 +79,7 @@ export function LaunchCard({ index, label = "lançamento", product, tina }: Laun
               alt={model.alt}
               fill
               sizes="(max-width: 768px) 80vw, 25vw"
-              className="scale-110 object-cover transition-transform duration-[1400ms] ease-[var(--ease-expo)] group-hover/card:scale-100 group-[.is-tina]/card:scale-100"
+              className="scale-110 object-cover object-top transition-transform duration-[1400ms] ease-[var(--ease-expo)] group-hover/card:scale-100 group-[.is-tina]/card:scale-100"
             />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-ink px-6 text-center text-paper">
@@ -91,7 +95,9 @@ export function LaunchCard({ index, label = "lançamento", product, tina }: Laun
           {product ? (
             <FavoriteButton slug={product.slug} name={product.name} className="h-9 w-9" />
           ) : (
-            <span className="label rounded-full bg-paper/80 px-3 py-2 text-[10px] text-graphite backdrop-blur">Estrutura</span>
+            <span className="label rounded-full bg-paper/80 px-3 py-2 text-[10px] text-graphite backdrop-blur">
+              {frame && tag ? tag : "Estrutura"}
+            </span>
           )}
           <button
             type="button"
@@ -107,7 +113,7 @@ export function LaunchCard({ index, label = "lançamento", product, tina }: Laun
 
       {/* Informações */}
       <div className="flex flex-1 flex-col px-5 pb-5 pt-4 md:px-6 md:pb-6">
-        <div className="flex items-baseline justify-between gap-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <div className="min-w-0">
             {product && <p className="label mb-1.5 text-steel">{brandName(product.brand)}</p>}
             <h3 className="truncate font-serif text-[26px] leading-none">
@@ -131,7 +137,7 @@ export function LaunchCard({ index, label = "lançamento", product, tina }: Laun
             </Link>
           ) : (
             <span className="flex h-11 w-full items-center justify-center rounded-full border border-ink/15 text-[13px] font-[560] text-steel">
-              Em breve
+              {frame ? "Detalhes em breve" : "Em breve"}
             </span>
           )}
         </div>

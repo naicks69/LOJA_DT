@@ -17,6 +17,7 @@ const variants = {
     cta: { href: "/armacoes", label: "Ver todas as armações" },
     shelf: "Vitrine de destaques",
     item: "destaque",
+    tag: "Mais vendida",
     slots: highlightSlots,
   },
   /** Página /lancamentos. */
@@ -28,6 +29,7 @@ const variants = {
     cta: { href: "/lancamentos", label: "Ver todos os lançamentos" },
     shelf: "Vitrine de lançamentos",
     item: "lançamento",
+    tag: "Lançamento",
     slots: launchSlots,
   },
 } as const;
@@ -47,7 +49,7 @@ export function LaunchShowcase({
 }) {
   const v = variants[kind];
   const slots = v.slots.map((s) => ({ ...s, product: s.productSlug ? getProductBySlug(s.productSlug) : undefined }));
-  const ready = slots.filter((s) => s.product).length;
+  const ready = slots.filter((s) => s.product || s.frame).length;
 
   return (
     <section id={v.id} aria-labelledby={`${v.id}-title`} className="relative bg-paper pb-24 pt-20 md:pb-36 md:pt-24">
@@ -117,13 +119,24 @@ export function LaunchShowcase({
           <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-ink/10 pb-4">
             <p className="text-[15px] font-[600]">{v.shelf}</p>
             <p className="label text-steel">
-              {ready > 0 ? `${ready} de ${slots.length} publicados` : "Estrutura pronta · produtos em cadastro"}
+              {ready === slots.length ? (
+                <>
+                  <span className="md:hidden">Toque em “Ver na Tina”</span>
+                  <span className="hidden md:inline">Passe o cursor ou toque em “Ver na Tina”</span>
+                </>
+              ) : ready > 0
+                  ? `${ready} de ${slots.length} publicados`
+                  : "Estrutura pronta · produtos em cadastro"}
             </p>
           </div>
-          <ul className="no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-3 overflow-x-auto px-[var(--gutter)] pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
+          <ul
+            className={`no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-3 overflow-x-auto px-[var(--gutter)] pb-2 md:mx-0 md:grid md:gap-5 md:overflow-visible md:px-0 ${
+              slots.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"
+            }`}
+          >
             {slots.map((s, i) => (
               <Reveal as="li" key={s.id} delay={0.08 * i} className="w-[80vw] shrink-0 snap-start xs:w-[70vw] md:w-auto">
-                <LaunchCard index={i} label={v.item} product={s.product} tina={s.tina} />
+                <LaunchCard index={i} label={v.item} tag={v.tag} product={s.product} frame={s.frame} tina={s.tina} />
               </Reveal>
             ))}
           </ul>

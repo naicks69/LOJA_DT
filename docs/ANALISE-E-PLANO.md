@@ -175,6 +175,25 @@ borda direita, então no site ela fica sempre encostada no canto inferior direit
   nas promoções, o que vale e até quando. A fala da Tina pode vir pronta ou ser sugerida
   e aprovada antes de ir ao ar.
 
+#### Destaques — as mais vendidas (2026-12-11)
+
+A DT Log enviou 4 fotos de armações (2000×2000, fundo #F0F0F0) e 4 da Tina usando
+armações, pedindo para casar cada armação com a foto certa da Tina. Originais guardados
+sem alteração em `assets-originais/destaques/` (as imagens vieram coladas na conversa,
+sem nome de arquivo; foram nomeadas pela ordem da vitrine). `scripts/preparar-destaques.py`
+só enquadra a foto da armação no formato do card (sem redimensionar nem mexer na cor) e
+copia a da Tina byte a byte.
+
+| Vitrine | Armação | Foto da Tina | Como foi conferido |
+| --- | --- | --- | --- |
+| Destaque 01 | Gatinho cinza translúcida, cantos superiores pretos (frente) | Ajeitando os óculos | Única cinza translúcida com cantos pretos — par certo |
+| Destaque 02 | Óculos de sol gatinho preto, haste com filete dourado e logo "icon." (lado) | Apontando | Aro preto mais grosso e pontas mais marcadas; **na foto da Tina as lentes estão claras** — confirmar com a DT Log |
+| Destaque 03 | Gatinho preta brilhante (frente) | Mão no queixo | Aro preto mais fino e arredondado embaixo |
+| Destaque 04 | Metal fino dourado com plaquetas transparentes (frente) | Mão no queixo | Única de metal; **na foto da Tina o metal parece mais prateado** |
+
+Nome, marca e preço ainda não foram informados: os cards mostram "Destaque 0N",
+"Preço a definir" e "Detalhes em breve" (sem página de produto), com o selo "Mais vendida".
+
 ### 2.5 Logo DT LOG
 
 Wordmark geométrico pesado com o "sorriso" em pincel. **O nome da loja é DT Log.**

@@ -168,12 +168,6 @@ export function MonochromeExplorer({
     };
   }, [testing, touched, reduced, allLoaded, light]);
 
-  useEffect(() => {
-    if (!testing) return;
-    const id = requestAnimationFrame(() => slider.current?.focus({ preventScroll: true }));
-    return () => cancelAnimationFrame(id);
-  }, [testing, isDesktop]);
-
   const warmUp = () => preloadFrames(frameSet);
 
   const startTest = () => {

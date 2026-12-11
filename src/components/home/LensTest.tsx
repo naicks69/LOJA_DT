@@ -270,6 +270,11 @@ export function LensControl({
   className?: string;
 }) {
   const dragging = useRef(false);
+  // A linha recebe o foco assim que aparece: quem abriu o teste pelo teclado já usa as setas.
+  // No computador ela entra depois que o texto do painel sai, por isso o foco fica aqui e não em quem abre o teste.
+  useEffect(() => {
+    sliderRef.current?.focus({ preventScroll: true });
+  }, [sliderRef]);
   const knobLeft = useTransform(light, (v) => `calc(${KNOB / 2}px + (100% - ${KNOB}px) * ${v})`);
   const clip = useTransform(light, (v) => `inset(0 ${((1 - v) * 100).toFixed(3)}% 0 0)`);
   const fillScale = light;

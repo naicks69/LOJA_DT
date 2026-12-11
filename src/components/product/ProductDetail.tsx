@@ -4,8 +4,7 @@ import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { Product } from "@/types/catalog";
-import { getBrand } from "@/data/brands";
-import { categories } from "@/data/categories";
+import { getCategory } from "@/data/categories";
 import { ProductGallery } from "./ProductGallery";
 import { FrameMeasures } from "./FrameMeasures";
 import { FavoriteButton } from "@/components/ui/FavoriteButton";
@@ -70,7 +69,8 @@ const availabilityText: Record<Product["availability"], string> = {
 };
 
 export function ProductDetail({ product }: { product: Product }) {
-  const brand = getBrand(product.brand);
+  const category = getCategory(product.category);
+  const categoryHref = category?.brand ? `/marcas/${category.brand}` : `/armacoes?categoria=${product.category}`;
   const [colorId, setColorId] = useState(product.colors[0]?.id);
   const color = product.colors.find((c) => c.id === colorId);
   const variantsForColor = useMemo(() => product.variants.filter((v) => !colorId || v.colorId === colorId), [product.variants, colorId]);
@@ -94,7 +94,7 @@ export function ProductDetail({ product }: { product: Product }) {
         slug: product.slug,
         sku: variant.sku,
         name: product.name,
-        brand: brand?.name ?? product.brand,
+        brand: category?.name ?? product.category,
         colorName: color?.name,
         colorHex: color?.hex,
         image: images[0]?.src,
@@ -111,7 +111,6 @@ export function ProductDetail({ product }: { product: Product }) {
     setCart(true);
   };
 
-  const cats = product.categories.map((c) => categories.find((x) => x.slug === c)?.name).filter(Boolean).join(" · ");
   const f = product.frame;
   const l = product.lens;
 
@@ -131,15 +130,14 @@ export function ProductDetail({ product }: { product: Product }) {
 
         <div className="flex items-start justify-between gap-4">
           <div>
-            {brand && (
-              <Link href={`/marcas/${brand.slug}`} className="label link-line text-steel hover:text-ink">
-                {brand.name}
+            {category && (
+              <Link href={categoryHref} className="label link-line text-steel hover:text-ink">
+                {category.name}
               </Link>
             )}
             <h1 className="stretch-semi mt-3 text-[clamp(2rem,4vw,3.4rem)] font-[600] leading-[0.95] tracking-[-0.04em]">{product.name}</h1>
             <p className="mt-3 text-[12px] text-steel">
               Ref. {product.code}
-              {cats && <> · {cats}</>}
             </p>
           </div>
           <FavoriteButton slug={product.slug} name={product.name} className="h-11 w-11 shrink-0 border border-ink/10" />

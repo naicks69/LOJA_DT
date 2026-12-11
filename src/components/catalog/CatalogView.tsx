@@ -14,7 +14,6 @@ import {
   serializeQuery,
 } from "@/lib/catalog";
 import { demoProducts } from "@/data/demo";
-import { brandName } from "@/data/brands";
 import { categories, colorFamilies } from "@/data/categories";
 import { FilterPanel } from "./FilterPanel";
 import { ProductCard } from "@/components/product/ProductCard";
@@ -33,8 +32,9 @@ const SORT_LABELS: Record<SortKey, string> = {
 };
 
 /**
- * Catálogo (referência Ray-Ban): filtros reais por marca, categoria, cor, preço
- * e disponibilidade, ordenação e busca — tudo sincronizado com a URL.
+ * Catálogo (referência Ray-Ban): filtros reais por categoria, cor, preço e disponibilidade,
+ * ordenação e busca, tudo sincronizado com a URL. As categorias são as marcas da DT Log,
+ * mais Essência, Acessórios, Elo e Vew (pedido de 2026-12-11).
  */
 export function CatalogView() {
   const sp = useSearchParams();
@@ -71,8 +71,7 @@ export function CatalogView() {
   }, [text]);
 
   const singleCat = query.categories?.length === 1 ? categories.find((c) => c.slug === query.categories![0]) : undefined;
-  const singleBrand = query.brands?.length === 1 ? brandName(query.brands[0]) : undefined;
-  const title = singleCat?.name ?? singleBrand ?? "Armações";
+  const title = singleCat?.name ?? "Armações";
 
   const chips: { key: string; label: string; next: CatalogQuery }[] = [
     ...(query.q ? [{ key: "q", label: `“${query.q}”`, next: { ...query, q: undefined } }] : []),
@@ -81,7 +80,6 @@ export function CatalogView() {
       label: categories.find((x) => x.slug === c)?.name ?? c,
       next: { ...query, categories: query.categories!.filter((x) => x !== c) },
     })),
-    ...(query.brands ?? []).map((b) => ({ key: `b-${b}`, label: brandName(b), next: { ...query, brands: query.brands!.filter((x) => x !== b) } })),
     ...(query.colors ?? []).map((c) => ({
       key: `k-${c}`,
       label: colorFamilies.find((x) => x.slug === c)?.name ?? c,
@@ -145,8 +143,8 @@ export function CatalogView() {
           </form>
         </div>
 
-        {/* Categorias rápidas */}
-        <div className="no-scrollbar -mx-[var(--gutter)] mt-8 flex gap-2 overflow-x-auto overflow-y-hidden px-[var(--gutter)]">
+        {/* Categorias rápidas: no celular rolam de lado; a partir do tablet aparecem todas, em linhas. */}
+        <div className="no-scrollbar -mx-[var(--gutter)] mt-8 flex gap-2 overflow-x-auto overflow-y-hidden px-[var(--gutter)] md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
           <button
             type="button"
             aria-pressed={!query.categories?.length}
@@ -365,7 +363,7 @@ function CatalogEmpty({ onDemo }: { onDemo: () => void }) {
           As armações estão <span className="stretch-normal font-serif font-normal italic tracking-normal">chegando.</span>
         </p>
         <p className="max-w-[48ch] text-[15px] leading-relaxed text-graphite">
-          Os modelos das 17 marcas estão sendo cadastrados com fotos, cores e preços reais. A busca, os filtros e a
+          Os modelos de cada categoria estão sendo cadastrados com fotos, cores e preços reais. A busca, os filtros e a
           ordenação já funcionam e passam a mostrar resultados assim que os produtos forem publicados.
         </p>
         <div className="mt-2 flex flex-wrap gap-3">

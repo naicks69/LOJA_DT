@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import type { Product } from "@/types/catalog";
-import { brandName } from "@/data/brands";
+import { categoryName } from "@/data/categories";
 import { FavoriteButton } from "@/components/ui/FavoriteButton";
 import { Swatch } from "@/components/ui/Swatches";
 import { IconGlasses } from "@/components/icons/Icons";
@@ -78,7 +78,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
       </div>
 
       <div className="flex flex-1 flex-col pt-4">
-        <p className="label text-[10px] text-steel">{brandName(product.brand)}</p>
+        <p className="label text-[10px] text-steel">{categoryName(product.category)}</p>
         <h3 className="mt-1.5 text-[15px] font-[560] leading-snug">
           <Link href={href} className="after:absolute after:inset-0 after:z-0 focus-visible:outline-none">
             {product.name}

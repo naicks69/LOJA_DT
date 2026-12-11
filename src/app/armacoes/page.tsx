@@ -4,7 +4,8 @@ import { CatalogView } from "@/components/catalog/CatalogView";
 
 export const metadata: Metadata = {
   title: "Armações",
-  description: "Catálogo DT Log: armações de grau, óculos de sol, clip-on, infantil e mais, com filtros por marca, cor e preço.",
+  description:
+    "Catálogo DT Log por categoria: DT Eyewear, VDT, ICON e as demais marcas da casa, além de Essência, Acessórios, Elo e Vew. Filtros por cor e preço.",
   alternates: { canonical: "/armacoes" },
 };
 

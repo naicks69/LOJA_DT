@@ -292,7 +292,7 @@ além da planilha e dos links enviados.
 |---|---|---|
 | 1. Primeira dobra | GM: um produto, enorme, sem ruído. Apple: produto protagonista | Filme real em tela cheia (desktop e mobile); legenda mínima centralizada sobre o filme, sem seletor nem arraste |
 | 2. Vídeo e animação | Nike: vídeo como campanha. Apple: animação guiada pela rolagem | Hero com parallax leve na rolagem; interlúdio em vídeo com parallax |
-| 3. Catálogos grandes | Ray-Ban: filtros laterais, ordenação, contagem de resultados | Catálogo com filtros reais por marca/categoria/cor/preço/disponibilidade, busca e ordenação refletidas na URL |
+| 3. Catálogos grandes | Ray-Ban: filtros laterais, ordenação, contagem de resultados | Catálogo com filtros reais por categoria/cor/preço/disponibilidade, busca e ordenação refletidas na URL. Desde 2026-12-11 as categorias são as marcas da DT Log (mais Essência, Acessórios, Elo e Vew) |
 | 4. Marcas e coleções | Warby: navegação visual por recortes | Vitrine horizontal de 17 recortes, setas, arraste e barra de progresso |
 | 5. Hover e transições | Warby: produto → pessoa usando. GM: transições suaves | Hover troca para Tina (toque no mobile); zoom suave nos recortes |
 | 6. Página de produto | Ray-Ban/Oakley: galeria grande, cores, detalhes técnicos em blocos | Galeria + seletor de cor + blocos "Armação" e "Lentes" exibidos apenas quando houver dado |
@@ -335,6 +335,15 @@ além da planilha e dos links enviados.
   versão pronta, servida como arquivo estático com cache de um ano. Os originais não mudam. Na home, as
   fotos da vitrine de destaques (inclusive a da Tina no hover), da faixa de marcas e da Tina carregam junto
   com a página. **Ao trocar ou incluir uma foto em `public/media`, rodar o script de novo.**
+- **Categorias do catálogo (2026-12-11)**: a pedido da DT Log, saíram as categorias genéricas ("Armações de
+  grau", "Óculos de sol", "Clip-on", "Infantil", "Teens", "Esportivo", "Leitura", "Segurança") e o filtro
+  "Marca". Em `/armacoes`, tanto os botões do topo quanto o filtro "Categoria" listam as 17 marcas, na ordem da
+  vitrine, e depois **Essência, Acessórios, Elo e Vew** (`src/data/categories.ts`). Essas quatro ainda não têm
+  fotos nem produtos: já aparecem para receber o cadastro. Cada produto tem uma categoria só, no campo
+  `category` de `src/data/catalog/products.json` (ex.: `"category": "vdt-gold"` ou `"category": "elo"`). Os
+  endereços antigos com `?marca=` continuam funcionando e viram `?categoria=`. A grafia com acento
+  (Essência, Acessórios) foi escolhida pelo site; ajustar em `src/data/categories.ts` se a marca for escrita de
+  outro jeito.
 - **Tipografia**: Archivo variável (eixos de largura e peso) — títulos expandidos, rótulos
   condensados em caixa alta; Instrument Serif itálico para acentos editoriais.
 - **Movimento**: curvas `expo-out`, revelações de 0,8–1,2 s, microinterações de 200–300 ms,

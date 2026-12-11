@@ -8,11 +8,13 @@ import {
   parseQuery,
   queryProducts,
   searchBrands,
+  searchCategories,
   serializeQuery,
   sortProducts,
 } from "./catalog";
 import { validateProducts } from "./validate";
 import { brands } from "@/data/brands";
+import { categories, getCategory } from "@/data/categories";
 import { cartCount, cartHasUnpriced, cartSubtotal } from "./cart-math";
 
 /** Fixtures de TESTE (não fazem parte da loja). */
@@ -21,8 +23,7 @@ const base = (o: Partial<Product>): Product => ({
   code: o.slug!.toUpperCase(),
   slug: o.slug!,
   name: o.slug!,
-  brand: "vdt",
-  categories: ["grau"],
+  category: "vdt",
   price: 100,
   colors: [{ id: "c", name: "Preto", hex: "#000", family: "preto" }],
   images: [],
@@ -32,10 +33,10 @@ const base = (o: Partial<Product>): Product => ({
 });
 
 const fx: Product[] = [
-  base({ slug: "a", name: "Armação Aurora", brand: "icon", price: 300, colors: [{ id: "t", name: "Havana", hex: "#432", family: "tartaruga" }] }),
-  base({ slug: "b", name: "Solar Brisa", brand: "vdt-solar", categories: ["solar"], price: 150, isLaunch: true, launchedAt: "2026-11-01" }),
-  base({ slug: "c", name: "Clip Cometa", brand: "icon-clipon", categories: ["clip-on", "grau"], price: null }),
-  base({ slug: "d", name: "Kids Dália", brand: "vdt-kids", categories: ["infantil"], price: 90, availability: "indisponivel" }),
+  base({ slug: "a", name: "Armação Aurora", category: "icon", price: 300, colors: [{ id: "t", name: "Havana", hex: "#432", family: "tartaruga" }] }),
+  base({ slug: "b", name: "Solar Brisa", category: "vdt-solar", price: 150, isLaunch: true, launchedAt: "2026-11-01" }),
+  base({ slug: "c", name: "Clip Cometa", category: "icon", price: null }),
+  base({ slug: "d", name: "Kids Dália", category: "essencia", price: 90, availability: "indisponivel" }),
 ];
 
 describe("marcas", () => {
@@ -60,13 +61,33 @@ describe("marcas", () => {
   });
 });
 
+describe("categorias", () => {
+  it("são as 17 marcas, na ordem da vitrine, e depois Essência, Acessórios, Elo e Vew", () => {
+    expect(categories.map((c) => c.name)).toEqual([...brands.map((b) => b.name), "ESSÊNCIA", "ACESSÓRIOS", "ELO", "VEW"]);
+    expect(new Set(categories.map((c) => c.slug)).size).toBe(categories.length);
+    expect(categories.filter((c) => c.brand).map((c) => c.slug)).toEqual(brands.map((b) => b.slug));
+    expect(getCategory("vew")?.brand).toBeUndefined();
+  });
+  it("nenhuma das categorias antigas sobrou", () => {
+    for (const old of ["grau", "solar", "clip-on", "infantil", "teens", "esportivo", "leitura", "seguranca"]) {
+      expect(getCategory(old)).toBeUndefined();
+    }
+  });
+  it("busca de categoria mostra só as que não são marca (as marcas aparecem com foto)", () => {
+    expect(searchCategories("essencia").map((c) => c.slug)).toEqual(["essencia"]);
+    expect(searchCategories("acessorio").map((c) => c.slug)).toEqual(["acessorios"]);
+    expect(searchCategories("vdt")).toEqual([]);
+  });
+});
+
 describe("catálogo", () => {
   it("fase 1: catálogo real vazio", () => {
     expect(getAllProducts()).toEqual([]);
   });
-  it("filtra por marca, categoria, cor e preço", () => {
-    expect(queryProducts(fx, { brands: ["icon"] }).map((p) => p.slug)).toEqual(["a"]);
-    expect(queryProducts(fx, { categories: ["grau"] }).map((p) => p.slug)).toEqual(["a", "c"]);
+  it("filtra por categoria, cor e preço", () => {
+    expect(queryProducts(fx, { categories: ["icon"] }).map((p) => p.slug)).toEqual(["a", "c"]);
+    expect(queryProducts(fx, { categories: ["icon", "essencia"] }).map((p) => p.slug)).toEqual(["a", "c", "d"]);
+    expect(queryProducts(fx, { categories: ["vew"] })).toEqual([]);
     expect(queryProducts(fx, { colors: ["tartaruga"] }).map((p) => p.slug)).toEqual(["a"]);
     expect(queryProducts(fx, { priceMin: 100, priceMax: 200 }).map((p) => p.slug)).toEqual(["b"]);
     expect(queryProducts(fx, { onlyAvailable: true }).map((p) => p.slug)).toEqual(["a", "b"]);
@@ -81,22 +102,27 @@ describe("catálogo", () => {
     expect(sortProducts(fx, "lancamentos")[0].slug).toBe("b");
   });
   it("facetas ignoram o próprio filtro", () => {
-    const f = computeFacets(fx, { brands: ["icon"] });
-    expect(f.brands.find((b) => b.value === "vdt-solar")?.count).toBe(1);
-    expect(f.categories.find((c) => c.value === "solar")?.count).toBe(0);
+    const f = computeFacets(fx, { categories: ["icon"], colors: ["preto"] });
+    expect(f.categories.find((c) => c.value === "vdt-solar")?.count).toBe(1);
+    expect(f.categories.find((c) => c.value === "icon")?.count).toBe(1);
+    expect(f.colors.find((c) => c.value === "tartaruga")?.count).toBe(1);
     expect(f.priceRange).toEqual({ min: 90, max: 300 });
   });
   it("URL ida e volta", () => {
-    const q = parseQuery({ marca: "icon,xxx", categoria: "solar", cor: "preto", ordem: "menor-preco", q: "aurora", disponivel: "1", min: "10" });
-    expect(q).toMatchObject({ brands: ["icon"], categories: ["solar"], colors: ["preto"], sort: "menor-preco", q: "aurora", onlyAvailable: true, priceMin: 10 });
+    const q = parseQuery({ categoria: "vdt-solar,solar,elo", cor: "preto", ordem: "menor-preco", q: "aurora", disponivel: "1", min: "10" });
+    expect(q).toMatchObject({ categories: ["vdt-solar", "elo"], colors: ["preto"], sort: "menor-preco", q: "aurora", onlyAvailable: true, priceMin: 10 });
     expect(activeFilterCount(q)).toBe(5);
     expect(parseQuery(Object.fromEntries(new URLSearchParams(serializeQuery(q).slice(1))))).toEqual(q);
+  });
+  it("endereço antigo com ?marca= vira categoria", () => {
+    expect(parseQuery({ marca: "icon,xxx" }).categories).toEqual(["icon"]);
+    expect(parseQuery({ marca: "icon", categoria: "icon,vew" }).categories).toEqual(["icon", "vew"]);
   });
 });
 
 describe("validação", () => {
   it("descarta itens inválidos sem quebrar", () => {
-    const { products, issues } = validateProducts([fx[0], { ...fx[1], brand: "xyz" }, { ...fx[0] }, { ...fx[2], demo: true }]);
+    const { products, issues } = validateProducts([fx[0], { ...fx[1], category: "grau" as never }, { ...fx[0] }, { ...fx[2], demo: true }]);
     expect(products.map((p) => p.slug)).toEqual(["a"]);
     expect(issues).toHaveLength(3);
   });

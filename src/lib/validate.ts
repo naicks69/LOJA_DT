@@ -1,9 +1,7 @@
 import type { Product } from "@/types/catalog";
-import { brandSlugs } from "@/data/brands";
 import { categories } from "@/data/categories";
 
-const catSet = new Set(categories.map((c) => c.slug));
-const brandSet = new Set<string>(brandSlugs);
+const catSet = new Set<string>(categories.map((c) => c.slug));
 
 export interface ValidationIssue {
   index: number;
@@ -30,8 +28,7 @@ export function validateProducts(input: unknown): { products: Product[]; issues:
     }
     if (!/^[a-z0-9-]+$/.test(p.slug!)) return fail("slug deve conter apenas letras minúsculas, números e hífens");
     if (seen.has(p.slug!)) return fail(`slug duplicado: ${p.slug}`);
-    if (!p.brand || !brandSet.has(p.brand)) return fail(`marca desconhecida: ${String(p.brand)}`);
-    if (!Array.isArray(p.categories) || p.categories.some((c) => !catSet.has(c))) return fail("categorias inválidas");
+    if (!p.category || !catSet.has(p.category)) return fail(`categoria desconhecida: ${String(p.category)}`);
     if (p.price !== null && (typeof p.price !== "number" || p.price < 0)) return fail("preço deve ser número ≥ 0 ou null");
     if (!Array.isArray(p.colors) || !Array.isArray(p.images) || !Array.isArray(p.variants)) return fail("colors, images e variants devem ser listas");
     if (!["disponivel", "sob-encomenda", "indisponivel"].includes(p.availability as string)) return fail("availability inválido");

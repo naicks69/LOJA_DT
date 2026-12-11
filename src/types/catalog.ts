@@ -41,19 +41,23 @@ export interface Brand {
   photoAlt: string;
 }
 
-export type CategorySlug =
-  | "grau"
-  | "solar"
-  | "clip-on"
-  | "infantil"
-  | "teens"
-  | "esportivo"
-  | "leitura"
-  | "seguranca";
+/**
+ * Categorias que ainda não têm marca, fotos nem produtos (pedido da DT Log, 2026-12-11).
+ * Já aparecem no catálogo para receber os produtos quando o material chegar.
+ */
+export type NewCategorySlug = "essencia" | "acessorios" | "elo" | "vew";
+
+/**
+ * Categoria do catálogo. Desde 2026-12-11 as categorias são as próprias marcas da DT Log
+ * (em vez de "Armações de grau", "Óculos de sol" etc.), mais Essência, Acessórios, Elo e Vew.
+ */
+export type CategorySlug = BrandSlug | NewCategorySlug;
 
 export interface Category {
   slug: CategorySlug;
   name: string;
+  /** Página da marca (/marcas/...), quando a categoria é uma das 17 marcas. */
+  brand?: BrandSlug;
 }
 
 export type ColorFamily =
@@ -135,8 +139,8 @@ export interface Product {
   code: string;
   slug: string;
   name: string;
-  brand: BrandSlug;
-  categories: CategorySlug[];
+  /** Categoria do produto: uma das 17 marcas ou Essência, Acessórios, Elo e Vew. */
+  category: CategorySlug;
   collection?: string;
   gender?: "feminino" | "masculino" | "unissex" | "infantil";
   /** Preço em reais. `null` enquanto não houver preço definido. */
@@ -164,7 +168,6 @@ export type SortKey = "relevancia" | "lancamentos" | "menor-preco" | "maior-prec
 
 export interface CatalogQuery {
   q?: string;
-  brands?: BrandSlug[];
   categories?: CategorySlug[];
   colors?: ColorFamily[];
   priceMin?: number;

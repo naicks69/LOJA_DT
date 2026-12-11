@@ -8,8 +8,8 @@ import type {
   SortKey,
 } from "@/types/catalog";
 import rawProducts from "@/data/catalog/products.json";
-import { brands, brandName } from "@/data/brands";
-import { categories, colorFamilies } from "@/data/categories";
+import { brands } from "@/data/brands";
+import { categories, categoryName, colorFamilies } from "@/data/categories";
 import { normalizeText } from "./format";
 import { validateProducts } from "./validate";
 
@@ -28,7 +28,7 @@ export function getProductBySlug(slug: string): Product | undefined {
 }
 
 export function getProductsByBrand(brand: BrandSlug): Product[] {
-  return catalog.filter((p) => p.brand === brand);
+  return catalog.filter((p) => p.category === brand);
 }
 
 export function getLaunches(): Product[] {
@@ -40,9 +40,7 @@ export function getRelated(product: Product, list: Product[] = catalog, limit = 
     .filter((p) => p.slug !== product.slug)
     .map((p) => ({
       p,
-      score:
-        (p.brand === product.brand ? 2 : 0) +
-        p.categories.filter((c) => product.categories.includes(c)).length,
+      score: (p.category === product.category ? 2 : 0) + p.colors.filter((c) => product.colors.some((x) => x.family === c.family)).length,
     }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score)
@@ -63,7 +61,7 @@ export function isPurchasable(p: Product): boolean {
 
 function haystack(p: Product): string {
   return normalizeText(
-    [p.name, p.code, brandName(p.brand), p.description ?? "", ...(p.tags ?? []), ...p.colors.map((c) => c.name)].join(" "),
+    [p.name, p.code, categoryName(p.category), p.description ?? "", ...(p.tags ?? []), ...p.colors.map((c) => c.name)].join(" "),
   );
 }
 
@@ -108,12 +106,11 @@ export function sortProducts(list: Product[], sort: SortKey = "relevancia"): Pro
   }
 }
 
-type Dim = "brands" | "categories" | "colors" | "price" | "available" | "q";
+type Dim = "categories" | "colors" | "price" | "available" | "q";
 
 function passes(p: Product, query: CatalogQuery, skip?: Dim): boolean {
   if (skip !== "q" && query.q && !matchesQuery(p, query.q)) return false;
-  if (skip !== "brands" && query.brands?.length && !query.brands.includes(p.brand)) return false;
-  if (skip !== "categories" && query.categories?.length && !p.categories.some((c) => query.categories!.includes(c))) return false;
+  if (skip !== "categories" && query.categories?.length && !query.categories.includes(p.category)) return false;
   if (skip !== "colors" && query.colors?.length && !p.colors.some((c) => query.colors!.includes(c.family))) return false;
   if (skip !== "price" && (query.priceMin != null || query.priceMax != null)) {
     const price = effectivePrice(p);
@@ -130,7 +127,6 @@ export function queryProducts(list: Product[], query: CatalogQuery): Product[] {
 }
 
 export interface Facets {
-  brands: FacetCount<BrandSlug>[];
   categories: FacetCount<CategorySlug>[];
   colors: FacetCount<ColorFamily>[];
   priceRange: { min: number; max: number } | null;
@@ -138,13 +134,11 @@ export interface Facets {
 
 /** Contagens por faceta considerando os demais filtros ativos (padrão de e-commerce). */
 export function computeFacets(list: Product[], query: CatalogQuery): Facets {
-  const forBrands = list.filter((p) => passes(p, query, "brands"));
   const forCats = list.filter((p) => passes(p, query, "categories"));
   const forColors = list.filter((p) => passes(p, query, "colors"));
   const prices = list.map(effectivePrice).filter((x): x is number => x != null);
   return {
-    brands: brands.map((b) => ({ value: b.slug, count: forBrands.filter((p) => p.brand === b.slug).length })),
-    categories: categories.map((c) => ({ value: c.slug, count: forCats.filter((p) => p.categories.includes(c.slug)).length })),
+    categories: categories.map((c) => ({ value: c.slug, count: forCats.filter((p) => p.category === c.slug).length })),
     colors: colorFamilies.map((c) => ({ value: c.slug, count: forColors.filter((p) => p.colors.some((x) => x.family === c.slug)).length })),
     priceRange: prices.length ? { min: Math.floor(Math.min(...prices)), max: Math.ceil(Math.max(...prices)) } : null,
   };
@@ -163,7 +157,6 @@ function list(v: string | string[] | undefined | null): string[] {
 export type SearchParamsLike = Record<string, string | string[] | undefined>;
 
 export function parseQuery(sp: SearchParamsLike): CatalogQuery {
-  const brandSet = new Set<string>(brands.map((b) => b.slug));
   const catSet = new Set<string>(categories.map((c) => c.slug));
   const colorSet = new Set<string>(colorFamilies.map((c) => c.slug));
   const num = (v: unknown) => {
@@ -174,8 +167,8 @@ export function parseQuery(sp: SearchParamsLike): CatalogQuery {
   const q = (Array.isArray(sp.q) ? sp.q[0] : sp.q)?.slice(0, 80);
   return {
     q: q || undefined,
-    brands: list(sp.marca).filter((x) => brandSet.has(x)) as BrandSlug[],
-    categories: list(sp.categoria).filter((x) => catSet.has(x)) as CategorySlug[],
+    // "marca" é o endereço antigo (antes de 2026-12-11 marca e categoria eram filtros separados).
+    categories: [...new Set([...list(sp.categoria), ...list(sp.marca)])].filter((x) => catSet.has(x)) as CategorySlug[],
     colors: list(sp.cor).filter((x) => colorSet.has(x)) as ColorFamily[],
     priceMin: num(sp.min),
     priceMax: num(sp.max),
@@ -187,7 +180,6 @@ export function parseQuery(sp: SearchParamsLike): CatalogQuery {
 export function serializeQuery(query: CatalogQuery, extra: Record<string, string | undefined> = {}): string {
   const sp = new URLSearchParams();
   if (query.q) sp.set("q", query.q);
-  if (query.brands?.length) sp.set("marca", query.brands.join(","));
   if (query.categories?.length) sp.set("categoria", query.categories.join(","));
   if (query.colors?.length) sp.set("cor", query.colors.join(","));
   if (query.priceMin != null) sp.set("min", String(query.priceMin));
@@ -201,7 +193,6 @@ export function serializeQuery(query: CatalogQuery, extra: Record<string, string
 
 export function activeFilterCount(q: CatalogQuery): number {
   return (
-    (q.brands?.length ?? 0) +
     (q.categories?.length ?? 0) +
     (q.colors?.length ?? 0) +
     (q.priceMin != null || q.priceMax != null ? 1 : 0) +
@@ -220,5 +211,6 @@ export function searchBrands(q: string) {
 export function searchCategories(q: string) {
   const t = normalizeText(q);
   if (!t) return [];
-  return categories.filter((c) => normalizeText(c.name).includes(t));
+  // As categorias que são marcas já aparecem em "Marcas" (searchBrands), com a foto.
+  return categories.filter((c) => !c.brand && normalizeText(c.name).includes(t));
 }

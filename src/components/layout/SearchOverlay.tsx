@@ -10,7 +10,7 @@ import { brands } from "@/data/brands";
 import { getAllProducts, matchesQuery, searchBrands, searchCategories } from "@/lib/catalog";
 import { useFocusTrap, useLockBody } from "@/hooks/useOverlay";
 import { useUI } from "@/store/ui";
-import { brandName } from "@/data/brands";
+import { categoryName } from "@/data/categories";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -151,7 +151,7 @@ export function SearchOverlay() {
                           <li key={p.slug}>
                             <Link href={`/produto/${p.slug}`} onClick={close} className="flex items-center gap-3 border-b border-ink/[0.08] py-3 hover:text-signal">
                               <span className="text-[14px] font-[560]">{p.name}</span>
-                              <span className="text-[12px] text-steel">{brandName(p.brand)}</span>
+                              <span className="text-[12px] text-steel">{categoryName(p.category)}</span>
                             </Link>
                           </li>
                         ))}

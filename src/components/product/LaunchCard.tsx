@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import type { Product, ProductImage } from "@/types/catalog";
-import { brandName } from "@/data/brands";
+import { categoryName } from "@/data/categories";
 import { FavoriteButton } from "@/components/ui/FavoriteButton";
 import { SwatchRow } from "@/components/ui/Swatches";
 import { IconGlasses, IconUser } from "@/components/icons/Icons";
@@ -118,7 +118,7 @@ export function LaunchCard({ index, label = "lançamento", tag, product, frame, 
       <div className="flex flex-1 flex-col px-5 pb-5 pt-4 md:px-6 md:pb-6">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <div className="min-w-0">
-            {product && <p className="label mb-1.5 text-steel">{brandName(product.brand)}</p>}
+            {product && <p className="label mb-1.5 text-steel">{categoryName(product.category)}</p>}
             <h3 className="truncate font-serif text-[26px] leading-none">
               {href ? (
                 <Link href={href} className="after:absolute after:inset-0 after:z-0">{name}</Link>

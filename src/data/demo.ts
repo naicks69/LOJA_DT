@@ -1,4 +1,4 @@
-import type { BrandSlug, CategorySlug, ColorFamily, Product } from "@/types/catalog";
+import type { CategorySlug, ColorFamily, Product } from "@/types/catalog";
 import { colorFamilies } from "./categories";
 
 /**
@@ -8,32 +8,31 @@ import { colorFamilies } from "./categories";
  * ser comprados. Servem para visualizar grade, filtros e página de produto
  * antes da chegada do catálogo real (fase 2).
  */
-const plan: Array<[BrandSlug, CategorySlug[], ColorFamily[]]> = [
-  ["dt-eyewear", ["grau"], ["verde", "cristal"]],
-  ["icon", ["grau"], ["tartaruga", "nude"]],
-  ["vdt-solar", ["solar"], ["nude", "preto"]],
-  ["icon-clipon", ["clip-on", "grau"], ["tartaruga"]],
-  ["vdt-kids", ["infantil", "grau"], ["rosa", "cristal"]],
-  ["dtrack", ["esportivo", "solar"], ["preto", "azul"]],
-  ["vdt-gold", ["grau"], ["preto", "dourado"]],
-  ["vdt-teens", ["teens", "grau"], ["dourado"]],
-  ["vdt-plus", ["leitura"], ["marrom"]],
-  ["oculos-de-seguranca", ["seguranca"], ["cristal"]],
-  ["rio", ["solar"], ["preto"]],
-  ["vdt-titanio", ["grau"], ["tartaruga", "dourado"]],
+const plan: Array<[CategorySlug, ColorFamily[]]> = [
+  ["dt-eyewear", ["verde", "cristal"]],
+  ["icon", ["tartaruga", "nude"]],
+  ["vdt-solar", ["nude", "preto"]],
+  ["icon-clipon", ["tartaruga"]],
+  ["vdt-kids", ["rosa", "cristal"]],
+  ["dtrack", ["preto", "azul"]],
+  ["vdt-gold", ["preto", "dourado"]],
+  ["vdt-teens", ["dourado"]],
+  ["vdt-plus", ["marrom"]],
+  ["oculos-de-seguranca", ["cristal"]],
+  ["rio", ["preto"]],
+  ["vdt-titanio", ["tartaruga", "dourado"]],
 ];
 
 const swatch = (f: ColorFamily) => colorFamilies.find((c) => c.slug === f)?.swatch ?? "#999";
 
-export const demoProducts: Product[] = plan.map(([brand, cats, fams], i) => {
+export const demoProducts: Product[] = plan.map(([category, fams], i) => {
   const n = String(i + 1).padStart(2, "0");
   return {
     id: `demo-${n}`,
     code: `DEMO-${n}`,
     slug: `demonstracao-${n}`,
     name: `Item de demonstração ${n}`,
-    brand,
-    categories: cats,
+    category,
     price: null,
     description:
       "Texto de demonstração. Nesta área entra a descrição real do produto, enviada junto com a relação de produtos na fase 2.",

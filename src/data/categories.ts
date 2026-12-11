@@ -1,16 +1,29 @@
-import type { Category, ColorFamilyInfo } from "@/types/catalog";
+import type { Category, CategorySlug, ColorFamilyInfo } from "@/types/catalog";
+import { brands } from "./brands";
 
-/** Categorias de navegação do catálogo (estrutura — produtos chegam na fase 2). */
+/**
+ * Categorias do catálogo (pedido da DT Log, 2026-12-11): as 17 marcas, na ordem da vitrine,
+ * e depois Essência, Acessórios, Elo e Vew. Essas quatro ainda não têm fotos nem produtos;
+ * para cadastrar um produto nelas, use `"category": "essencia"` (ou "acessorios", "elo", "vew")
+ * em src/data/catalog/products.json.
+ */
 export const categories: Category[] = [
-  { slug: "grau", name: "Armações de grau" },
-  { slug: "solar", name: "Óculos de sol" },
-  { slug: "clip-on", name: "Clip-on" },
-  { slug: "infantil", name: "Infantil" },
-  { slug: "teens", name: "Teens" },
-  { slug: "esportivo", name: "Esportivo" },
-  { slug: "leitura", name: "Leitura" },
-  { slug: "seguranca", name: "Segurança" },
+  ...brands.map((b) => ({ slug: b.slug, name: b.name, brand: b.slug })),
+  { slug: "essencia", name: "ESSÊNCIA" },
+  { slug: "acessorios", name: "ACESSÓRIOS" },
+  { slug: "elo", name: "ELO" },
+  { slug: "vew", name: "VEW" },
 ];
+
+const bySlug = new Map(categories.map((c) => [c.slug, c]));
+
+export function getCategory(slug: string): Category | undefined {
+  return bySlug.get(slug as CategorySlug);
+}
+
+export function categoryName(slug: CategorySlug): string {
+  return bySlug.get(slug)?.name ?? slug;
+}
 
 /** Famílias de cor usadas no filtro. A amostra é apenas referência visual. */
 export const colorFamilies: ColorFamilyInfo[] = [

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllProducts, getProductBySlug, getRelated, effectivePrice, isPurchasable } from "@/lib/catalog";
 import { demoProducts, getDemoProduct } from "@/data/demo";
-import { brandName } from "@/data/brands";
+import { categoryName, getCategory } from "@/data/categories";
 import { ProductDetail } from "@/components/product/ProductDetail";
 import { ProductCard } from "@/components/product/ProductCard";
 import { SITE } from "@/lib/site";
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   const image = p.images[0]?.src;
   return {
-    title: p.demo ? `${p.name} (demonstração)` : `${p.name} · ${brandName(p.brand)}`,
+    title: p.demo ? `${p.name} (demonstração)` : `${p.name} · ${categoryName(p.category)}`,
     description: p.demo ? "Página de demonstração da estrutura de produto DT Log." : p.description,
     alternates: { canonical: `/produto/${p.slug}` },
     robots: p.demo ? { index: false, follow: false } : undefined,
@@ -42,6 +42,9 @@ export default async function ProductPage({ params }: Props) {
   const pool = product.demo ? demoProducts : getAllProducts();
   const related = getRelated(product, pool, 4);
   const price = effectivePrice(product);
+  const category = getCategory(product.category);
+  // Categoria que é marca leva à página da marca; as demais (Essência, Acessórios, Elo, Vew) ao catálogo filtrado.
+  const categoryHref = category?.brand ? `/marcas/${category.brand}` : `/armacoes?categoria=${product.category}`;
 
   const jsonLd =
     !product.demo && price != null
@@ -50,7 +53,7 @@ export default async function ProductPage({ params }: Props) {
           "@type": "Product",
           name: product.name,
           sku: product.code,
-          brand: { "@type": "Brand", name: brandName(product.brand) },
+          ...(category?.brand ? { brand: { "@type": "Brand", name: category.name } } : {}),
           image: product.images.map((i) => `${SITE.url}${i.src}`),
           description: product.description,
           offers: {
@@ -71,7 +74,7 @@ export default async function ProductPage({ params }: Props) {
         <span aria-hidden="true"> / </span>
         <Link href={product.demo ? "/armacoes?demonstracao=1" : "/armacoes"} className="link-line hover:text-ink">Armações</Link>
         <span aria-hidden="true"> / </span>
-        <Link href={`/marcas/${product.brand}`} className="link-line hover:text-ink">{brandName(product.brand)}</Link>
+        <Link href={categoryHref} className="link-line hover:text-ink">{categoryName(product.category)}</Link>
         <span aria-hidden="true"> / </span>
         <span aria-current="page" className="text-graphite">{product.name}</span>
       </nav>

@@ -2,9 +2,8 @@
 
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import type { BrandSlug, CatalogQuery, CategorySlug, ColorFamily } from "@/types/catalog";
+import type { CatalogQuery, CategorySlug, ColorFamily } from "@/types/catalog";
 import type { Facets } from "@/lib/catalog";
-import { brands } from "@/data/brands";
 import { categories, colorFamilies } from "@/data/categories";
 import { IconCheck, IconChevronDown } from "@/components/icons/Icons";
 import { formatPrice } from "@/lib/format";
@@ -99,6 +98,7 @@ export function FilterPanel({
 
   return (
     <div>
+      {/* As marcas são as categorias do catálogo (pedido da DT Log, 2026-12-11). */}
       <Group title="Categoria" count={query.categories?.length}>
         {categories.map((c) => (
           <CheckRow
@@ -109,20 +109,6 @@ export function FilterPanel({
             onChange={() => onChange({ ...query, categories: toggle<CategorySlug>(query.categories, c.slug) })}
           />
         ))}
-      </Group>
-
-      <Group title="Marca" count={query.brands?.length}>
-        <div className="max-h-[22rem] overflow-y-auto pr-1">
-          {brands.map((b) => (
-            <CheckRow
-              key={b.slug}
-              label={b.name}
-              checked={!!query.brands?.includes(b.slug)}
-              count={count(facets.brands, b.slug)}
-              onChange={() => onChange({ ...query, brands: toggle<BrandSlug>(query.brands, b.slug) })}
-            />
-          ))}
-        </div>
       </Group>
 
       <Group title="Cor" count={query.colors?.length}>

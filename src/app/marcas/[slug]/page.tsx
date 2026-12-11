@@ -60,7 +60,7 @@ export default async function BrandPage({ params }: Props) {
             </h1>
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-            <ButtonLink href={`/armacoes?marca=${brand.slug}`} variant="outline" size="sm">
+            <ButtonLink href={`/armacoes?categoria=${brand.slug}`} variant="outline" size="sm">
               Ver no catálogo
             </ButtonLink>
           </div>

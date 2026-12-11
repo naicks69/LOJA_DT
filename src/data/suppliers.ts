@@ -5,8 +5,9 @@ import { supplierLogos } from "./supplier-logos";
  *
  * Grifes, forma de pedido, pedido mínimo e parcelamento vêm da planilha
  * "Resumo de Grifes por Fornecedor" enviada pela DT Log em 2026-12-11 — não invente nada aqui.
- * Fornecedor com plataforma própria tem `site`; os demais são pedidos pelo catálogo,
- * através da DT Log, pelo WhatsApp.
+ * Fornecedor com plataforma própria tem `site`: a loja só entra depois que a DT Log faz
+ * o cadastro dela, então o primeiro passo é pedir esse cadastro pelo WhatsApp
+ * (`site.signupMessage`). Os demais são pedidos pelo catálogo, através da DT Log.
  */
 export interface Supplier {
   slug: string;
@@ -20,8 +21,10 @@ export interface Supplier {
   howToOrder: string;
   minimumOrder: string;
   payment: string;
-  site?: { href: string; label: string; note?: string };
-  whatsapp: { label: string; message: string };
+  /** Plataforma do fornecedor; o cadastro da loja nela é pedido à DT Log. */
+  site?: { href: string; label: string; signupMessage: string };
+  /** Pedido pelo catálogo, via WhatsApp da DT Log (na Luxottica, para grifes fora da plataforma). */
+  whatsapp?: { label: string; message: string };
 }
 
 const logo = (key: keyof typeof supplierLogos, alt: string) => ({ ...supplierLogos[key], alt });
@@ -50,11 +53,15 @@ export const suppliers: Supplier[] = [
       "Emporio Armani",
     ],
     howToOrder:
-      "Pelo myEssilorLuxottica, para as grifes liberadas. Se alguma grife não estiver na plataforma, o pedido é feito pelo catálogo, através da DT Log.",
+      "Peça à DT Log o cadastro da sua loja no myEssilorLuxottica. Com o cadastro feito, as grifes liberadas são pedidas na plataforma; se alguma grife não estiver lá, o pedido é feito pelo catálogo, através da DT Log.",
     minimumOrder:
       "Pedido inicial: Ray-Ban, 60 peças; Oakley, 45. As demais grifes são mais flexíveis, em torno de 25 peças cada. Depois do primeiro pedido, a grife é liberada para compra unitária no myEssilorLuxottica.",
     payment: "Conforme análise financeira do CNPJ.",
-    site: { href: "https://my.essilorluxottica.com/", label: "Acessar o myEssilorLuxottica" },
+    site: {
+      href: "https://my.essilorluxottica.com/",
+      label: "Acessar o myEssilorLuxottica",
+      signupMessage: "Olá! Quero pedir o cadastro da minha loja no myEssilorLuxottica.",
+    },
     whatsapp: {
       label: "Grife fora da plataforma? Peça à DT Log",
       message: "Olá! Quero fazer um pedido pelo catálogo da Luxottica, de uma grife que não está no myEssilorLuxottica.",
@@ -80,17 +87,13 @@ export const suppliers: Supplier[] = [
     logo: logo("marchon", "Logo Marchon, a VSP Vision company"),
     logoHeight: 42,
     grifes: ["Lacoste", "Calvin Klein Jeans", "DKNY", "Converse", "Marchon NYC", "Reserva"],
-    howToOrder: "Pela plataforma da Marchon, com acesso liberado pela DT Log.",
+    howToOrder: "Peça à DT Log o cadastro da sua loja na plataforma da Marchon. Com o cadastro feito, o pedido é feito na plataforma.",
     minimumOrder: "25 armações de cada grife.",
     payment: "Parcelado em 5x no boleto.",
     site: {
       href: "https://mvp.marchon.com.br",
       label: "Acessar a plataforma Marchon",
-      note: "O acesso é liberado pela DT Log.",
-    },
-    whatsapp: {
-      label: "Ainda não tem acesso? Peça à DT Log",
-      message: "Olá! Quero pedir acesso à plataforma da Marchon.",
+      signupMessage: "Olá! Quero pedir o cadastro da minha loja na plataforma da Marchon.",
     },
   },
   {
@@ -99,18 +102,14 @@ export const suppliers: Supplier[] = [
     logo: logo("hb", "Logo HB Hot Buttered"),
     logoHeight: 42,
     grifes: ["HB"],
-    howToOrder: "Pelo catálogo virtual, liberado pela DT Log.",
+    howToOrder: "Peça à DT Log o cadastro da sua loja no catálogo virtual da HB. Com o cadastro feito, o pedido é feito pelo catálogo.",
     // A planilha traz só "1000", sem unidade: fica "consulte" até a DT Log confirmar.
     minimumOrder: "Consulte a DT Log.",
     payment: "Parcelado em 5x no boleto.",
     site: {
       href: "https://catalogo.hb.com.br/whats/home/solicitar_info",
-      label: "Abrir o catálogo HB",
-      note: "O catálogo pede CNPJ e nome para liberar o acesso.",
-    },
-    whatsapp: {
-      label: "Dúvidas? Fale com a DT Log",
-      message: "Olá! Tenho uma dúvida sobre o catálogo da HB.",
+      label: "Acessar o catálogo HB",
+      signupMessage: "Olá! Quero pedir o cadastro da minha loja no catálogo da HB.",
     },
   },
   {

@@ -219,10 +219,10 @@ além da planilha e dos links enviados.
 
 | Fornecedor | Acesso | Observação |
 | --- | --- | --- |
-| Luxottica | myEssilorLuxottica (`https://my.essilorluxottica.com/`) + WhatsApp da DT para grifes fora da plataforma | O link enviado era uma tela de login com códigos de sessão (expiram); usamos o endereço de entrada, que leva ao mesmo login. |
+| Luxottica | Pedir cadastro à DT Log (WhatsApp) → myEssilorLuxottica (`https://my.essilorluxottica.com/`); WhatsApp da DT para grifes fora da plataforma | O link enviado era uma tela de login com códigos de sessão (expiram); usamos o endereço de entrada, que leva ao mesmo login. |
 | RobSol | WhatsApp da DT Log | — |
-| Marchon | `https://mvp.marchon.com.br` (acesso liberado pela DT) + WhatsApp | O endereço redireciona para um IP sem HTTPS; o navegador pode avisar. |
-| HB | Catálogo `catalogo.hb.com.br` (pede CNPJ e nome) + WhatsApp | Pedido mínimo na planilha: "1000", sem unidade — aparece "Consulte a DT Log" até o cliente confirmar. |
+| Marchon | Pedir cadastro à DT Log (WhatsApp) → `https://mvp.marchon.com.br` | O endereço redireciona para um IP sem HTTPS; o navegador pode avisar. |
+| HB | Pedir cadastro à DT Log (WhatsApp) → catálogo `catalogo.hb.com.br` | Pedido mínimo na planilha: "1000", sem unidade — aparece "Consulte a DT Log" até o cliente confirmar. |
 | GO Eyewear | WhatsApp da DT Log | — |
 | Safilo | WhatsApp da DT Log | — |
 
@@ -231,6 +231,9 @@ além da planilha e dos links enviados.
   `src/data/supplier-logos.ts`). Origem: site de cada fornecedor (Marchon, RobSol, Safilo,
   HB, GO Eyewear) e Wikimedia Commons (EssilorLuxottica — luxottica.com hoje redireciona
   para o grupo). O uso das logos depende de autorização dos fornecedores.
+- **Cadastro**: nas três plataformas (Luxottica, Marchon e HB) a loja só entra depois que a DT Log
+  faz o cadastro dela (informado pelo cliente em 2026-12-11). Por isso o botão principal desses cartões é
+  "Pedir cadastro à DT Log" e o link da plataforma vem em segundo.
 - **WhatsApp**: todos os botões abrem `wa.me/5511915652523` com uma mensagem pronta
   citando o fornecedor (`whatsappLink` em `src/lib/site.ts`).
 - **Menu**: "Fornecedores" entrou no cabeçalho e no rodapé. No computador o item "Início"

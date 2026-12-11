@@ -13,6 +13,10 @@ export const metadata: Metadata = {
 };
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
+const primaryButton =
+  "inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-[14px] font-[560] text-paper transition-colors duration-300 hover:bg-graphite";
+const secondaryButton =
+  "inline-flex items-center justify-center gap-2 rounded-full border border-ink/15 bg-paper px-5 py-3 text-[14px] font-[560] text-ink transition-colors duration-300 hover:border-ink/40";
 
 function SupplierCard({ s }: { s: Supplier }) {
   const facts = [
@@ -65,20 +69,26 @@ function SupplierCard({ s }: { s: Supplier }) {
         ))}
       </dl>
 
-      {/* Acesso: plataforma do fornecedor (se houver) e WhatsApp da DT Log */}
+      {/* Acesso. Com plataforma: 1º pedir o cadastro da loja à DT Log, 2º entrar na plataforma.
+          Sem plataforma: pedir o catálogo à DT Log. Tudo pelo WhatsApp da DT Log. */}
       <div className="mt-auto flex flex-col gap-3 pt-6">
-        {s.site ? (
+        {s.site && (
           <>
-            <a
-              href={s.site.href}
-              {...external}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-[14px] font-[560] text-paper transition-colors duration-300 hover:bg-graphite"
-            >
+            <a href={whatsappLink(s.site.signupMessage)} {...external} className={primaryButton}>
+              <IconChat size={18} />
+              Pedir cadastro à DT Log
+              <span className="sr-only">(abre o WhatsApp da DT Log em nova aba)</span>
+            </a>
+            <a href={s.site.href} {...external} className={secondaryButton}>
               {s.site.label}
               <IconArrowUpRight size={16} />
               <span className="sr-only">(abre o site do fornecedor em nova aba)</span>
             </a>
-            {s.site.note && <p className="text-center text-[12px] text-graphite">{s.site.note}</p>}
+            <p className="text-center text-[12px] text-graphite">O acesso funciona depois do cadastro feito pela DT Log.</p>
+          </>
+        )}
+        {s.whatsapp &&
+          (s.site ? (
             <a
               href={whatsappLink(s.whatsapp.message)}
               {...external}
@@ -88,18 +98,13 @@ function SupplierCard({ s }: { s: Supplier }) {
               {s.whatsapp.label}
               <span className="sr-only">(abre o WhatsApp da DT Log em nova aba)</span>
             </a>
-          </>
-        ) : (
-          <a
-            href={whatsappLink(s.whatsapp.message)}
-            {...external}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-[14px] font-[560] text-paper transition-colors duration-300 hover:bg-graphite"
-          >
-            <IconChat size={18} />
-            {s.whatsapp.label}
-            <span className="sr-only">(abre o WhatsApp da DT Log em nova aba)</span>
-          </a>
-        )}
+          ) : (
+            <a href={whatsappLink(s.whatsapp.message)} {...external} className={primaryButton}>
+              <IconChat size={18} />
+              {s.whatsapp.label}
+              <span className="sr-only">(abre o WhatsApp da DT Log em nova aba)</span>
+            </a>
+          ))}
       </div>
     </article>
   );
@@ -107,8 +112,8 @@ function SupplierCard({ s }: { s: Supplier }) {
 
 /**
  * Fornecedores homologados: um cartão por fornecedor, com o logo oficial, as grifes e as
- * condições da planilha da DT Log. Quem tem plataforma própria ganha o link para ela;
- * os demais são pedidos pelo catálogo, através do WhatsApp da DT Log.
+ * condições da planilha da DT Log. Nos que têm plataforma própria, a loja pede o cadastro
+ * à DT Log e depois entra pelo link; os demais são pedidos pelo catálogo, pelo WhatsApp da DT Log.
  */
 export default function FornecedoresPage() {
   return (
@@ -120,8 +125,9 @@ export default function FornecedoresPage() {
         accent="parceiros."
       >
         <p className="mt-6 max-w-[56ch] text-[16px] leading-relaxed text-graphite md:text-[17px]">
-          Além das 17 marcas da DT Log, você pode pedir as grifes de {suppliers.length} fornecedores homologados. Acesse
-          a plataforma de quem tem uma ou peça o catálogo à DT Log pelo WhatsApp.
+          Além das 17 marcas da DT Log, você pode pedir as grifes de {suppliers.length} fornecedores homologados.
+          Luxottica, Marchon e HB têm plataforma própria: peça à DT Log o cadastro da sua loja para acessar. Nos
+          demais, peça o catálogo à DT Log pelo WhatsApp.
         </p>
       </PageHeader>
 

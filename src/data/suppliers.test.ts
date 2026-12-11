@@ -20,8 +20,13 @@ describe("fornecedores homologados", () => {
     for (const s of suppliers) {
       expect(s.grifes.length).toBeGreaterThan(0);
       expect(s.howToOrder && s.minimumOrder && s.payment).toBeTruthy();
-      expect(s.whatsapp.message.length).toBeGreaterThan(10);
-      if (s.site) expect(s.site.href).toMatch(/^https:\/\//);
+      // Ou a loja pede o cadastro na plataforma, ou pede o catálogo — sempre pela DT Log
+      expect(s.site || s.whatsapp).toBeTruthy();
+      if (s.site) {
+        expect(s.site.href).toMatch(/^https:\/\//);
+        expect(s.site.signupMessage).toMatch(/cadastro da minha loja/);
+      }
+      if (s.whatsapp) expect(s.whatsapp.message.length).toBeGreaterThan(10);
     }
   });
 

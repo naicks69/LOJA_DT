@@ -38,7 +38,7 @@ export function NewsEmpty({ surface = "paper", className }: { surface?: "paper" 
       <div className="relative ml-auto mt-6 aspect-[1024/1536] h-[320px] md:mt-10 md:h-[min(400px,calc(100svh-11rem))] md:self-end lg:h-[min(460px,calc(100svh-11rem))]">
         <Image
           src={tinaHalf.src}
-          alt="Tina, a garota-propaganda da DT Log, acenando"
+          alt="Tina, a embaixadora digital da DT Log, acenando"
           fill
           loading="eager"
           sizes="(max-width: 768px) 214px, 360px"

@@ -85,6 +85,14 @@ imutável de `/media`, em `public/media/fotossensivel/`. Do `FOTOCR_2` sai só o
 piscaria a cada volta do filme). Os arquivos antigos de `public/media/monocromatica/` foram removidos; os
 originais antigos seguem em `assets-originais/`.
 
+**Teste virtual (2026-12-11)**: ao lado de "Conhecer a coleção" (na home e na página da coleção) fica o botão
+"Testar virtualmente". Ele para o filme e põe uma linha sobre ele; arrastar a linha para a direita percorre o
+trecho em que a lente escurece (`lensTest` em `src/data/media.ts`, escolhido quadro a quadro) — são os quadros
+reais do filme, nada é pintado por cima. Trechos: Creme 6,2–9,6 s e Marrom 3,45–6,4 s (uma só tomada, a lente
+escurece aos poucos); Dourada 4,6–7,6 s (nesse filme a lente escurece de uma vez, num corte de câmera aos
+6,45 s — com um filme de tomada única o teste fica gradual também nessa cor). Mouse, toque (a rolagem vertical
+continua livre), teclado (setas, Home/End, Esc para sair); as cores trocam no meio do teste mantendo a posição.
+
 Filmes anteriores (até 2026-12-11):
 
 | Vídeo original | Conteúdo | Experiência |
@@ -149,12 +157,13 @@ demais. MAIARA E MAIARISA e DTRACK continuam em 1080 px, então o canto delas te
 demais. Fotos de 2000 px dessas duas, no mesmo enquadramento de frente, melhoram o
 resultado sem mudar código (basta rodar `npm run media:marcas`).
 
-### 2.4 Tina — garota-propaganda da DT Log
+### 2.4 Tina — embaixadora digital da DT Log
 
 Desde 2026-12-10 a apresentação usa `Personagem 3D DT LOG Acenando.png` (enviada pela
 DT Log dentro de um .rar; guardada sem alteração em `assets-originais/tina/`): a Tina de
 corpo inteiro, acenando, com a camisa polo da DT Log e fundo transparente. A DT Log a
-definiu como **a garota-propaganda da marca**, responsável por uma comunicação mais
+definiu como **a embaixadora digital da marca** (em 2026-12-10 o termo era "garota-propaganda";
+em 2026-12-11 a DT Log pediu "embaixadora digital"), responsável por uma comunicação mais
 didática e bem-humorada com os clientes — "a cara da marca e da empresa". Ela apresenta
 os lançamentos e também as notícias e as promoções do site (informado em 2026-12-10;
 nenhuma notícia ou promoção foi criada — entram só com conteúdo real da DT Log). Na seção de

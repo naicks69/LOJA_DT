@@ -1,7 +1,7 @@
 import type { ProductImage } from "@/types/catalog";
 
 /**
- * Vitrine de lançamentos com a Tina, garota-propaganda da DT Log.
+ * Vitrine de lançamentos com a Tina, embaixadora digital da DT Log.
  *
  * Cada espaço recebe:
  *  - `productSlug`: o slug do produto cadastrado em products.json (fase 2);

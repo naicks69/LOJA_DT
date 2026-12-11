@@ -26,7 +26,7 @@ export const highlightSlots: LaunchSlot[] = [
   slot(
     "destaque-01",
     "Armação estilo gatinho cinza translúcida com os cantos superiores pretos, vista de frente",
-    "Tina, a garota-propaganda da DT Log, ajeitando no rosto a armação cinza translúcida com os cantos pretos",
+    "Tina, a embaixadora digital da DT Log, ajeitando no rosto a armação cinza translúcida com os cantos pretos",
   ),
   slot(
     "destaque-02",

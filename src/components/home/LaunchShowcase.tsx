@@ -38,7 +38,7 @@ const variants = {
 } as const;
 
 /**
- * Vitrine com a Tina, garota-propaganda da DT Log (referências: Nike para a
+ * Vitrine com a Tina, embaixadora digital da DT Log (referências: Nike para a
  * campanha, Warby Parker para a troca produto → pessoa). Na home mostra os
  * destaques (mais vendidas); em /lancamentos, os lançamentos. A imagem de
  * apresentação dela é sem óculos — nunca aparece como se já usasse um modelo.
@@ -93,7 +93,7 @@ export function LaunchShowcase({
                   <span aria-hidden="true" className="absolute bottom-0 left-[61%] h-[2.2%] w-[42%] -translate-x-1/2 translate-y-1/2 rounded-[50%] bg-ink/15 blur-[6px]" />
                   <Image
                     src={tinaPortrait.src}
-                    alt="Tina, a garota-propaganda da DT Log, acenando, de camisa polo com o logo DT Log"
+                    alt="Tina, a embaixadora digital da DT Log, acenando, de camisa polo com o logo DT Log"
                     fill
                     loading="eager"
                     sizes="(max-width: 768px) 60vw, 26vw"
@@ -112,7 +112,7 @@ export function LaunchShowcase({
                 <p className="label text-steel">A cara da DT Log</p>
                 <h3 className="mt-4 font-serif text-[clamp(3rem,7vw,6.5rem)] italic leading-[0.9]">Tina</h3>
                 <p className="mt-6 max-w-[42ch] text-[17px] leading-relaxed text-graphite">
-                  A garota-propaganda da DT Log. É ela quem apresenta os lançamentos, as notícias e as promoções da
+                  A embaixadora digital da DT Log. É ela quem apresenta os lançamentos, as notícias e as promoções da
                   marca, explicando cada detalhe de um jeito simples, didático e bem-humorado — porque escolher óculos
                   também pode ser divertido.
                 </p>

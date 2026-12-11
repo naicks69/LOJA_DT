@@ -9,7 +9,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Novidades",
-  description: "Notícias e promoções da DT Log, apresentadas pela Tina, nossa garota-propaganda.",
+  description: "Notícias e promoções da DT Log, apresentadas pela Tina, nossa embaixadora digital.",
   alternates: { canonical: "/novidades" },
 };
 

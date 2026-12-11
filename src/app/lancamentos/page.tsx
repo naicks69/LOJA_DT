@@ -6,7 +6,7 @@ import { ProductCard } from "@/components/product/ProductCard";
 
 export const metadata: Metadata = {
   title: "Lançamentos",
-  description: "Lançamentos da DT Log apresentados pela Tina, nossa garota-propaganda.",
+  description: "Lançamentos da DT Log apresentados pela Tina, nossa embaixadora digital.",
   alternates: { canonical: "/lancamentos" },
 };
 

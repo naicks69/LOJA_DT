@@ -105,6 +105,11 @@ export interface MonoColor {
   /** Duração do filme, em segundos. */
   duration: number;
   original: string;
+  /**
+   * Trecho do filme usado no teste virtual (segundos): começa com a lente clara e termina com
+   * ela escura. Escolhido quadro a quadro em 2026-12-11; arrastar a linha percorre esse trecho.
+   */
+  lensTest: { from: number; to: number };
 }
 
 export const monoColors: MonoColor[] = [
@@ -113,23 +118,29 @@ export const monoColors: MonoColor[] = [
     label: "Creme",
     piece: "Sem aro, hastes creme com emblema; as lentes fotocromáticas escurecem quando a luz do sol entra",
     ...photoFilms.creme,
+    // Uma só tomada (3,5–11,5 s): a câmera se afasta e a lente vai escurecendo aos poucos
+    lensTest: { from: 6.2, to: 9.6 },
   },
   {
     id: "dourada",
     label: "Dourada",
     piece: "Sem aro, haste dourada com textura geométrica e placa pentagonal em relevo",
     ...photoFilms.dourada,
+    // De frente com a lente clara até 6,45 s; ali ela escurece de uma vez e o ângulo muda um pouco
+    lensTest: { from: 4.6, to: 7.6 },
   },
   {
     id: "marrom",
     label: "Marrom",
     piece: "Sem aro, hastes marrons com emblema metálico na dobradiça",
     ...photoFilms.marrom,
+    // Uma só tomada de frente (3,42–6,45 s): a lente escurece aos poucos, sob a faixa de sol
+    lensTest: { from: 3.45, to: 6.4 },
   },
 ];
 
 /**
- * Tina, garota-propaganda da DT Log (enviada pela DT Log em 2026-12-10, de corpo
+ * Tina, embaixadora digital da DT Log (enviada pela DT Log em 2026-12-10, de corpo
  * inteiro, acenando, com fundo transparente). Ela não usa óculos nesta imagem:
  * as imagens dela com cada lançamento entram nos cards da vitrine.
  */

@@ -13,6 +13,8 @@ import { formatPrice } from "@/lib/format";
 import { isValidCEP, isValidCPF, isValidEmail, isValidPhone, maskCEP, maskCPF, maskPhone, UFS } from "@/lib/masks";
 import { cn } from "@/lib/cn";
 
+const UF_OPTIONS = UFS.map((u) => ({ value: u, label: u }));
+
 type Contact = { nome: string; email: string; telefone: string; cpf: string };
 type Address = { cep: string; rua: string; numero: string; complemento: string; bairro: string; cidade: string; uf: string };
 type Errors = Partial<Record<string, string>>;
@@ -136,7 +138,7 @@ export function CheckoutView() {
     name: k,
     value: address[k],
     error: errors[k],
-    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
       const v = e.target.value;
       setAddress((s) => ({ ...s, [k]: k === "cep" ? maskCEP(v) : v }));
     },
@@ -233,14 +235,16 @@ export function CheckoutView() {
             <Field label="Complemento" autoComplete="address-line2" className="sm:col-span-3" {...a("complemento")} />
             <Field label="Bairro" required className="sm:col-span-3" {...a("bairro")} />
             <Field label="Cidade" autoComplete="address-level2" required className="sm:col-span-4" {...a("cidade")} />
-            <SelectField label="Estado" required className="sm:col-span-2" {...a("uf")}>
-              <option value="">Selecione</option>
-              {UFS.map((u) => (
-                <option key={u} value={u}>
-                  {u}
-                </option>
-              ))}
-            </SelectField>
+            <SelectField
+              label="Estado"
+              required
+              className="sm:col-span-2"
+              name="uf"
+              value={address.uf}
+              error={errors.uf}
+              options={UF_OPTIONS}
+              onChange={(uf) => setAddress((s) => ({ ...s, uf }))}
+            />
             <div className="sm:col-span-6">
               <Button type="submit" size="lg" arrow>
                 Continuar para frete

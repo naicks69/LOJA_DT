@@ -18,6 +18,7 @@ import { categories, colorFamilies } from "@/data/categories";
 import { FilterPanel } from "./FilterPanel";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ButtonLink, Button } from "@/components/ui/Button";
+import { Select } from "@/components/ui/Select";
 import { IconClose, IconSearch, IconSliders } from "@/components/icons/Icons";
 import { useFocusTrap, useLockBody } from "@/hooks/useOverlay";
 import { formatPrice } from "@/lib/format";
@@ -30,6 +31,7 @@ const SORT_LABELS: Record<SortKey, string> = {
   "maior-preco": "Maior preço",
   nome: "Nome (A–Z)",
 };
+const SORT_OPTIONS = (Object.keys(SORT_LABELS) as SortKey[]).map((k) => ({ value: k, label: SORT_LABELS[k] }));
 
 /**
  * Catálogo (referência Ray-Ban): filtros reais por categoria, cor, preço e disponibilidade,
@@ -224,19 +226,14 @@ export function CatalogView() {
             {pending && " · atualizando…"}
           </span>
         </div>
-        <div className="flex items-center gap-2">
-          <label htmlFor="ordem" className="hidden text-[13px] text-steel sm:block">Ordenar por</label>
-          <select
-            id="ordem"
-            value={query.sort ?? "relevancia"}
-            onChange={(e) => go({ ...query, sort: e.target.value as SortKey })}
-            className="h-10 cursor-pointer rounded-full border border-ink/15 bg-paper pl-4 pr-9 text-[13px] font-[560] outline-none focus:border-ink"
-          >
-            {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => (
-              <option key={k} value={k}>{SORT_LABELS[k]}</option>
-            ))}
-          </select>
-        </div>
+        <Select
+          label="Ordenar por"
+          labelClassName="hidden sm:block"
+          align="end"
+          value={query.sort ?? "relevancia"}
+          options={SORT_OPTIONS}
+          onChange={(sort) => go({ ...query, sort })}
+        />
       </div>
 
       {/* Filtros ativos */}

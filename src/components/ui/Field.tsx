@@ -1,7 +1,8 @@
 "use client";
 
-import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
+import { useId, type InputHTMLAttributes, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { Select, type SelectOption } from "./Select";
 
 const control =
   "peer h-14 w-full rounded-[14px] border bg-paper px-4 pt-4 text-[15px] text-ink outline-none transition-colors duration-200 placeholder:text-transparent focus:border-ink disabled:cursor-not-allowed disabled:bg-mist";
@@ -44,39 +45,17 @@ export function Field({
   );
 }
 
-export function SelectField({
-  label,
-  error,
-  className,
-  children,
-  ...rest
-}: { label: string; error?: string; children: ReactNode } & SelectHTMLAttributes<HTMLSelectElement>) {
-  const id = useId();
-  return (
-    <div className={className}>
-      <div className="relative">
-        <select
-          id={id}
-          aria-invalid={!!error || undefined}
-          aria-describedby={error ? `${id}-msg` : undefined}
-          className={cn(control, "cursor-pointer appearance-none pr-10", error ? "border-signal" : "border-ink/15")}
-          {...rest}
-        >
-          {children}
-        </select>
-        <label htmlFor={id} className="pointer-events-none absolute left-4 top-2 text-[11px] text-steel">
-          {label}
-          {rest.required && <span aria-hidden="true"> *</span>}
-        </label>
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <path d="m6 9 6 6 6-6" />
-        </svg>
-      </div>
-      {error && (
-        <p id={`${id}-msg`} className="mt-1.5 px-1 text-[12px] text-signal" role="alert">
-          {error}
-        </p>
-      )}
-    </div>
-  );
+/** Campo de escolha do formulário, no visual do site (substitui a lista nativa; veja Select). */
+export function SelectField<T extends string>(props: {
+  label: string;
+  value: T | "";
+  options: SelectOption<T>[];
+  onChange: (value: T) => void;
+  name?: string;
+  required?: boolean;
+  error?: string;
+  placeholder?: string;
+  className?: string;
+}) {
+  return <Select variant="field" {...props} />;
 }

@@ -335,6 +335,12 @@ além da planilha e dos links enviados.
   versão pronta, servida como arquivo estático com cache de um ano. Os originais não mudam. Na home, as
   fotos da vitrine de destaques (inclusive a da Tina no hover), da faixa de marcas e da Tina carregam junto
   com a página. **Ao trocar ou incluir uma foto em `public/media`, rodar o script de novo.**
+- **Seletores (2026-12-11)**: as listas de escolha nativas do navegador (azul do sistema) deram lugar a um
+  seletor próprio, `src/components/ui/Select.tsx`, usado no "Ordenar por" do catálogo e no "Estado" do
+  checkout (`SelectField`). Painel branco com cantos arredondados, título em caixa alta com o ponto vermelho,
+  item escolhido com o círculo preto de "ok" e destaque cinza no item em foco; abre para cima quando falta
+  espaço. Funciona com mouse, toque e teclado (setas, Home/End, Enter, Esc e letra inicial), como a lista
+  nativa. Qualquer nova lista de escolha do site deve usar esse componente.
 - **Categorias do catálogo (2026-12-11)**: a pedido da DT Log, saíram as categorias genéricas ("Armações de
   grau", "Óculos de sol", "Clip-on", "Infantil", "Teens", "Esportivo", "Leitura", "Segurança") e o filtro
   "Marca". Em `/armacoes`, tanto os botões do topo quanto o filtro "Categoria" listam as 17 marcas, na ordem da

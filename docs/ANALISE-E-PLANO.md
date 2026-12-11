@@ -236,6 +236,13 @@ além da planilha e dos links enviados.
   "Pedir cadastro à DT Log" e o link da plataforma vem em segundo.
 - **WhatsApp**: todos os botões abrem `wa.me/5511915652523` com uma mensagem pronta
   citando o fornecedor (`whatsappLink` em `src/lib/site.ts`).
+- **Modelos em avaliação (2026-12-11)**: o cliente pediu a aba mais bonita e com mais animação. Três
+  modelos foram publicados fora do menu, do sitemap e da busca (`noindex`), com uma barra para alternar entre eles:
+  `/fornecedores/modelo-1` (busca por grife: mural com as 31 grifes que destaca o fornecedor e abre os detalhes),
+  `/fornecedores/modelo-2` (capítulos: palco fixo com o logo que troca na rolagem + passo a passo do cadastro) e
+  `/fornecedores/modelo-3` (vitrine: painel preto com logos correndo + lista com filtro que abre no lugar).
+  Código em `src/components/suppliers/exemplos/`; quando o cliente escolher, o modelo vira a página
+  `/fornecedores` e as rotas `modelo-*` saem.
 - **Menu**: "Fornecedores" entrou no cabeçalho e no rodapé. No computador o item "Início"
   saiu do cabeçalho (a logo já leva à página inicial) para os seis itens caberem sem
   encostar na logo entre 1024 e 1280 px; no menu do celular "Início" continua.

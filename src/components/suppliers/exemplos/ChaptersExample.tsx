@@ -1,0 +1,282 @@
+"use client";
+
+import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { suppliers, type Supplier } from "@/data/suppliers";
+import { SupplierActions, SupplierHelp, SupplierLogo, accessLabel, supplierFacts } from "@/components/suppliers/SupplierParts";
+import { cn } from "@/lib/cn";
+
+const ease = [0.16, 1, 0.3, 1] as const;
+
+/** O cadastro nas plataformas é uma sequência de verdade: por isso leva números. */
+const steps = [
+  { title: "Peça o cadastro", text: "Chame a DT Log no WhatsApp e diga em qual plataforma quer entrar." },
+  { title: "A DT Log cadastra sua loja", text: "O cadastro na plataforma do fornecedor é feito pela DT Log." },
+  { title: "Entre e faça o pedido", text: "Com o cadastro feito, os pedidos são feitos direto na plataforma." },
+];
+
+function Steps() {
+  return (
+    <section aria-labelledby="cadastro-titulo" className="container-dt pb-20 md:pb-28">
+      <div className="grid gap-8 md:grid-cols-12">
+        <div className="md:col-span-4">
+          <h2 id="cadastro-titulo" className="text-[24px] font-[600] tracking-[-0.02em] md:text-[28px]">
+            Como funciona o cadastro
+          </h2>
+          <p className="mt-3 max-w-[38ch] text-[15px] leading-relaxed text-graphite">
+            Vale para Luxottica, Marchon e HB. Na RobSol, GO Eyewear e Safilo, peça o catálogo à DT Log.
+          </p>
+        </div>
+        <motion.ol
+          className="relative grid gap-8 md:col-span-8 md:grid-cols-3 md:gap-6"
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ staggerChildren: 0.35 }}
+        >
+          {/* Linha que se desenha de um passo ao outro */}
+          <motion.span
+            aria-hidden="true"
+            className="absolute left-[19px] top-5 h-[calc(100%-2.5rem)] w-px origin-top bg-signal md:left-5 md:right-[calc(33%-1.25rem)] md:h-px md:w-auto md:origin-left"
+            variants={{ hidden: { scaleX: 0, scaleY: 0 }, show: { scaleX: 1, scaleY: 1, transition: { duration: 1.4, ease } } }}
+          />
+          {steps.map((s, i) => (
+            <motion.li
+              key={s.title}
+              className="relative pl-14 md:pl-0"
+              variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.6 } } }}
+            >
+              <motion.span
+                className="tabular absolute left-0 top-0 grid h-10 w-10 place-items-center rounded-full bg-ink text-[15px] font-[600] text-paper md:static"
+                variants={{ hidden: { scale: 0.4 }, show: { scale: 1, transition: { type: "spring", stiffness: 420, damping: 18 } } }}
+              >
+                {i + 1}
+              </motion.span>
+              <h3 className="text-[17px] font-[600] md:mt-5">{s.title}</h3>
+              <p className="mt-1.5 max-w-[30ch] text-[14px] leading-relaxed text-graphite">{s.text}</p>
+            </motion.li>
+          ))}
+        </motion.ol>
+      </div>
+    </section>
+  );
+}
+
+/** Grifes em texto grande, surgindo uma a uma quando o capítulo entra na tela. */
+function GrifeLine({ grifes }: { grifes: string[] }) {
+  return (
+    <motion.ul
+      className="flex flex-wrap gap-x-3 gap-y-1"
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.4 }}
+      transition={{ staggerChildren: 0.05 }}
+    >
+      {grifes.map((g, i) => (
+        <li key={g} className="flex items-baseline gap-3 overflow-hidden pb-[0.06em]">
+          <motion.span
+            className="stretch-semi inline-block text-[clamp(1.45rem,2.6vw,2.3rem)] font-[600] leading-[1.1] tracking-[-0.03em]"
+            variants={{ hidden: { y: "105%" }, show: { y: "0%", transition: { duration: 0.85, ease } } }}
+          >
+            {g}
+          </motion.span>
+          {i < grifes.length - 1 && (
+            <span aria-hidden="true" className="text-[clamp(1.45rem,2.6vw,2.3rem)] font-[300] leading-[1.1] text-silver">
+              /
+            </span>
+          )}
+        </li>
+      ))}
+    </motion.ul>
+  );
+}
+
+function Chapter({ s, register }: { s: Supplier; register: (el: HTMLElement | null) => void }) {
+  return (
+    <article
+      ref={register}
+      id={`fornecedor-${s.slug}`}
+      data-slug={s.slug}
+      aria-labelledby={`fornecedor-${s.slug}-nome`}
+      className="scroll-mt-24 border-b border-ink/10 py-14 last:border-b-0 md:py-20 lg:flex lg:min-h-[66svh] lg:flex-col lg:justify-center"
+    >
+      {/* No celular o logo vem dentro do capítulo; no computador ele fica no palco fixo */}
+      <motion.div
+        className="mb-8 grid h-32 place-items-center rounded-[22px] bg-paper lg:hidden"
+        initial={{ opacity: 0, scale: 0.96 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true, amount: 0.6 }}
+        transition={{ duration: 0.8, ease }}
+      >
+        <SupplierLogo s={s} scale={1.1} />
+      </motion.div>
+
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h2 id={`fornecedor-${s.slug}-nome`} className="stretch-semi text-[clamp(2.2rem,4.4vw,3.6rem)] font-[600] leading-none tracking-[-0.045em]">
+          {s.name}
+        </h2>
+        <p className="text-[14px] text-graphite">
+          {accessLabel(s)}
+          {s.group && <span className="block text-right text-steel max-sm:text-left">{s.group}</span>}
+        </p>
+      </div>
+
+      <div className="mt-8">
+        <h3 className="sr-only">Grifes</h3>
+        <GrifeLine grifes={s.grifes} />
+      </div>
+
+      <dl className="mt-10 grid gap-6 border-t border-ink/10 pt-6 text-[14px] leading-relaxed sm:grid-cols-3">
+        {supplierFacts(s).map((f) => (
+          <div key={f.label}>
+            <dt className="text-[12px] font-[600] text-graphite">{f.label}</dt>
+            <dd className="mt-1">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="mt-8">
+        <SupplierActions s={s} layout="row" />
+      </div>
+    </article>
+  );
+}
+
+/**
+ * Modelo 2 — "Capítulos".
+ * No computador, um palco fixo à esquerda troca o logo conforme a rolagem passa por cada
+ * fornecedor; à direita, cada fornecedor é um capítulo com as grifes em letras grandes.
+ */
+export function ChaptersExample() {
+  const [active, setActive] = useState(suppliers[0].slug);
+  const nodes = useRef(new Map<string, HTMLElement>());
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive((e.target as HTMLElement).dataset.slug!);
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    nodes.current.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  const current = suppliers.find((s) => s.slug === active)!;
+  const index = suppliers.indexOf(current);
+
+  return (
+    <>
+      <header className="container-dt pb-14 pt-28 md:pb-20 md:pt-32">
+        <nav aria-label="Trilha de navegação">
+          <ol className="flex items-center gap-2 text-[12px] text-steel">
+            <li>
+              <Link href="/" className="link-line hover:text-ink">
+                Início
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-graphite">
+              Fornecedores
+            </li>
+          </ol>
+        </nav>
+        <motion.h1
+          className="stretch-semi mt-8 max-w-[16ch] text-[clamp(2.6rem,7vw,6.2rem)] font-[600] leading-[0.92] tracking-[-0.05em]"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease }}
+        >
+          Seis fornecedores, um só contato.
+        </motion.h1>
+        <motion.p
+          className="mt-6 max-w-[54ch] text-[16px] leading-relaxed text-graphite md:text-[17px]"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.3 }}
+        >
+          Grifes, condições e acesso de cada fornecedor homologado. Em todos eles, o caminho começa na DT Log.
+        </motion.p>
+      </header>
+
+      <Steps />
+
+      <section aria-label="Fornecedores" className="bg-mist">
+        <div className="container-dt grid lg:grid-cols-12 lg:gap-14">
+          {/* Palco fixo (computador) */}
+          <div className="hidden lg:col-span-5 lg:block">
+            <div className="sticky top-24 flex h-[calc(100svh-7rem)] flex-col justify-center py-10">
+              <div className="relative grid aspect-[5/4] place-items-center overflow-hidden rounded-[28px] bg-paper">
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.div
+                    key={current.slug}
+                    className="px-12"
+                    initial={{ opacity: 0, y: 60, scale: 0.94 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -60, scale: 0.94 }}
+                    transition={{ duration: 0.7, ease }}
+                  >
+                    <SupplierLogo s={current} scale={1.7} eager />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              <div className="mt-6 flex items-center justify-between gap-6">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.p
+                    key={current.slug}
+                    className="text-[15px] font-[560]"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    {current.name} <span className="font-[400] text-graphite">· {accessLabel(current)}</span>
+                  </motion.p>
+                </AnimatePresence>
+                {/* Marcadores: posição na lista e atalho para cada fornecedor */}
+                <ol className="flex items-center gap-1.5" aria-label="Ir para o fornecedor">
+                  {suppliers.map((s, i) => (
+                    <li key={s.slug}>
+                      <a
+                        href={`#fornecedor-${s.slug}`}
+                        aria-label={s.name}
+                        aria-current={i === index ? "true" : undefined}
+                        className="block py-3"
+                      >
+                        <motion.span
+                          className={cn("block h-1 rounded-full", i === index ? "bg-signal" : "bg-silver")}
+                          animate={{ width: i === index ? 28 : 10 }}
+                          transition={{ duration: 0.5, ease }}
+                        />
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          {/* Capítulos */}
+          <div className="lg:col-span-7">
+            {suppliers.map((s) => (
+              <Chapter
+                key={s.slug}
+                s={s}
+                register={(el) => {
+                  if (el) nodes.current.set(s.slug, el);
+                  else nodes.current.delete(s.slug);
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="container-dt pb-28 pt-16 md:pb-32 md:pt-20">
+        <SupplierHelp />
+      </div>
+    </>
+  );
+}

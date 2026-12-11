@@ -31,6 +31,12 @@
     0%, 100% { transform: translate3d(0, -0.6%, 0); }
     50% { transform: translate3d(0, 0.6%, 0); }
   }
+
+  /* Faixa contínua de logos (modelo 3 de /fornecedores): a lista vai duplicada, anda metade e recomeça */
+  --animate-marquee: marquee 50s linear infinite;
+  @keyframes marquee {
+    to { transform: translate3d(-50%, 0, 0); }
+  }
 }
 
 /* Larguras do eixo variável da Archivo */

@@ -211,6 +211,32 @@ mesmas letras e mesma pincelada, com o sorriso no vermelho da loja. A assinatura
 
 "DT EYEWEAR" continua apenas como uma das 17 marcas/linhas do catálogo.
 
+### 2.6 Fornecedores homologados (2026-12-11) — página `/fornecedores`
+
+Fonte: planilha do cliente "Resumo de Grifes por Fornecedor" (grifes, como pedir, pedido
+mínimo e pagamento de cada um). Dados em `src/data/suppliers.ts`; nada foi acrescentado
+além da planilha e dos links enviados.
+
+| Fornecedor | Acesso | Observação |
+| --- | --- | --- |
+| Luxottica | myEssilorLuxottica (`https://my.essilorluxottica.com/`) + WhatsApp da DT para grifes fora da plataforma | O link enviado era uma tela de login com códigos de sessão (expiram); usamos o endereço de entrada, que leva ao mesmo login. |
+| RobSol | WhatsApp da DT Log | — |
+| Marchon | `https://mvp.marchon.com.br` (acesso liberado pela DT) + WhatsApp | O endereço redireciona para um IP sem HTTPS; o navegador pode avisar. |
+| HB | Catálogo `catalogo.hb.com.br` (pede CNPJ e nome) + WhatsApp | Pedido mínimo na planilha: "1000", sem unidade — aparece "Consulte a DT Log" até o cliente confirmar. |
+| GO Eyewear | WhatsApp da DT Log | — |
+| Safilo | WhatsApp da DT Log | — |
+
+- **Logos**: arquivos oficiais, sem alteração, guardados em `assets-originais/fornecedores/`
+  e copiados com hash no nome por `scripts/preparar-fornecedores.py` (gera
+  `src/data/supplier-logos.ts`). Origem: site de cada fornecedor (Marchon, RobSol, Safilo,
+  HB, GO Eyewear) e Wikimedia Commons (EssilorLuxottica — luxottica.com hoje redireciona
+  para o grupo). O uso das logos depende de autorização dos fornecedores.
+- **WhatsApp**: todos os botões abrem `wa.me/5511915652523` com uma mensagem pronta
+  citando o fornecedor (`whatsappLink` em `src/lib/site.ts`).
+- **Menu**: "Fornecedores" entrou no cabeçalho e no rodapé. No computador o item "Início"
+  saiu do cabeçalho (a logo já leva à página inicial) para os seis itens caberem sem
+  encostar na logo entre 1024 e 1280 px; no menu do celular "Início" continua.
+
 ---
 
 ## 3. Prints de referência
@@ -273,9 +299,10 @@ assets-originais/        materiais originais, intocados
 public/media/            versões otimizadas (vídeos sem áudio, pôsteres, recortes)
 scripts/                 geração reproduzível das mídias
 src/app/                 rotas (home, armacoes, produto/[slug], marcas, marcas/[slug],
-                         lancamentos, colecao-fotossensivel, favoritos, checkout, conta)
+                         lancamentos, colecao-fotossensivel, fornecedores, favoritos,
+                         checkout, conta)
 src/components/          brand, layout, home, catalog, product, checkout, ui, media
-src/data/                marcas, mídia, lançamentos, categorias, cores, produtos (JSON)
+src/data/                marcas, mídia, lançamentos, categorias, cores, fornecedores, produtos (JSON)
 src/lib/                 catálogo (filtros/ordenação/busca), validação, formatação
 src/store/               carrinho, favoritos e estado de interface
 ```

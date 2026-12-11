@@ -19,3 +19,8 @@ export const CONTACT = {
 
 /** Formas de pagamento informadas pela DT Log. */
 export const PAYMENT_METHODS = ["Crédito", "Débito", "Boleto à vista"] as const;
+
+/** Link do WhatsApp da DT Log com uma mensagem já escrita (o visitante só confere e envia). */
+export function whatsappLink(message?: string): string {
+  return message ? `${CONTACT.whatsappHref}?text=${encodeURIComponent(message)}` : CONTACT.whatsappHref;
+}

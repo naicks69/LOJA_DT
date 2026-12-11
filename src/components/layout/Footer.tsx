@@ -19,6 +19,7 @@ const shop = [
   { href: "/colecao-fotossensivel", label: "Coleção Fotossensível" },
   { href: "/marcas", label: "Marcas" },
   { href: "/novidades", label: "Novidades" },
+  { href: "/fornecedores", label: "Fornecedores" },
 ];
 const account = [
   { href: "/conta", label: "Conta do cliente" },

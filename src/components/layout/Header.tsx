@@ -101,8 +101,8 @@ export function Header() {
               <IconMenu size={22} />
             </button>
             <nav aria-label="Principal" className="hidden lg:block">
-              <ul className="flex items-center gap-7">
-                {mainNav.map((item) => {
+              <ul className="flex items-center gap-3.5 xl:gap-6">
+                {mainNav.filter((item) => !("mobileOnly" in item && item.mobileOnly)).map((item) => {
                   const current = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
                   const isMega = "mega" in item && item.mega;
                   return (
@@ -112,7 +112,7 @@ export function Header() {
                         aria-current={current ? "page" : undefined}
                         aria-expanded={isMega ? mega : undefined}
                         onFocus={isMega ? openMega : undefined}
-                        className="group relative py-2 text-[13px] font-[500] tracking-[0.01em]"
+                        className="group relative whitespace-nowrap py-2 text-[12.5px] font-[500] tracking-[0.01em] xl:text-[13px]"
                       >
                         {item.label}
                         <span

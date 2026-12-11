@@ -2,18 +2,18 @@
 
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { suppliers, type Supplier } from "@/data/suppliers";
-import { SupplierActions, SupplierHelp, SupplierLogo, accessLabel, supplierFacts } from "@/components/suppliers/SupplierParts";
+import { SupplierActions, SupplierHelp, SupplierLogo, accessLabel } from "@/components/suppliers/SupplierParts";
 import { cn } from "@/lib/cn";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 /** O cadastro nas plataformas é uma sequência de verdade: por isso leva números. */
 const steps = [
-  { title: "Peça o cadastro", text: "Chame a DT Log no WhatsApp e diga em qual plataforma quer entrar." },
-  { title: "A DT Log cadastra sua loja", text: "O cadastro na plataforma do fornecedor é feito pela DT Log." },
-  { title: "Entre e faça o pedido", text: "Com o cadastro feito, os pedidos são feitos direto na plataforma." },
+  { title: "Solicite o cadastro", text: "Peça o cadastro à DT Log pelo WhatsApp, informando a plataforma desejada." },
+  { title: "A DT Log cadastra sua loja", text: "A DT Log realiza o cadastro da sua loja na plataforma do fornecedor." },
+  { title: "Faça seus pedidos", text: "Com o cadastro liberado, os pedidos são feitos diretamente na plataforma." },
 ];
 
 function Steps() {
@@ -25,7 +25,7 @@ function Steps() {
             Como funciona o cadastro
           </h2>
           <p className="mt-3 max-w-[38ch] text-[15px] leading-relaxed text-graphite">
-            Vale para Luxottica, Marchon e HB. Na RobSol, GO Eyewear e Safilo, peça o catálogo à DT Log.
+            Válido para Luxottica, Marchon e HB. Para RobSol, GO Eyewear e Safilo, solicite o catálogo à DT Log.
           </p>
         </div>
         <motion.ol
@@ -92,6 +92,73 @@ function GrifeLine({ grifes }: { grifes: string[] }) {
   );
 }
 
+/** Uma linha da ficha: rótulo à esquerda (em cima, no celular) e conteúdo à direita. */
+function TermRow({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="grid gap-3 border-t border-ink/10 py-6 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-8">
+      <dt className="text-[13px] font-[600] tracking-[0.01em] text-graphite sm:pt-[3px]">{label}</dt>
+      <dd>{children}</dd>
+    </div>
+  );
+}
+
+const rowIn = {
+  hidden: { opacity: 0, y: 10 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } },
+};
+
+/** Ficha de condições do fornecedor: como pedir (passos), pedido mínimo (grife a grife) e pagamento. */
+function Terms({ s }: { s: Supplier }) {
+  const { items, note } = s.minimumOrder;
+  return (
+    <dl className="mt-10 border-b border-ink/10 text-[15px] leading-relaxed">
+      <TermRow label="Como pedir">
+        <motion.ol
+          className="space-y-3"
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ staggerChildren: 0.12 }}
+        >
+          {s.howToOrder.map((step, i) => (
+            <motion.li key={step} variants={rowIn} className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline">
+              <span className="tabular text-[13px] font-[600] text-signal">{i + 1}.</span>
+              <span>{step}</span>
+            </motion.li>
+          ))}
+        </motion.ol>
+      </TermRow>
+
+      <TermRow label="Pedido mínimo">
+        <motion.ul
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ staggerChildren: 0.06 }}
+          className="max-w-[30rem]"
+        >
+          {items.map((item) => (
+            <motion.li
+              key={item.label}
+              variants={rowIn}
+              className="flex items-baseline gap-3 border-b border-dotted border-ink/15 py-2 first:pt-0 last:border-b-0 last:pb-0"
+            >
+              <span className="font-[560]">{item.label}</span>
+              <span aria-hidden="true" className="flex-1" />
+              <span className="tabular text-right">{item.value}</span>
+            </motion.li>
+          ))}
+        </motion.ul>
+        {note && <p className="mt-3 max-w-[30rem] text-[13px] leading-relaxed text-graphite">{note}</p>}
+      </TermRow>
+
+      <TermRow label="Pagamento">
+        <p>{s.payment}</p>
+      </TermRow>
+    </dl>
+  );
+}
+
 function Chapter({ s, register }: { s: Supplier; register: (el: HTMLElement | null) => void }) {
   return (
     <article
@@ -127,14 +194,7 @@ function Chapter({ s, register }: { s: Supplier; register: (el: HTMLElement | nu
         <GrifeLine grifes={s.grifes} />
       </div>
 
-      <dl className="mt-10 grid gap-6 border-t border-ink/10 pt-6 text-[14px] leading-relaxed sm:grid-cols-3">
-        {supplierFacts(s).map((f) => (
-          <div key={f.label}>
-            <dt className="text-[12px] font-[600] text-graphite">{f.label}</dt>
-            <dd className="mt-1">{f.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <Terms s={s} />
 
       <div className="mt-8">
         <SupplierActions s={s} layout="row" />
@@ -144,11 +204,12 @@ function Chapter({ s, register }: { s: Supplier; register: (el: HTMLElement | nu
 }
 
 /**
- * Modelo 2 — "Capítulos".
+ * Página de fornecedores homologados, em "capítulos" (modelo escolhido pelo cliente em 2026-12-11).
  * No computador, um palco fixo à esquerda troca o logo conforme a rolagem passa por cada
- * fornecedor; à direita, cada fornecedor é um capítulo com as grifes em letras grandes.
+ * fornecedor; à direita, cada fornecedor é um capítulo com as grifes em letras grandes e a
+ * ficha de condições (como pedir, pedido mínimo grife a grife e pagamento).
  */
-export function ChaptersExample() {
+export function SupplierChapters() {
   const [active, setActive] = useState(suppliers[0].slug);
   const nodes = useRef(new Map<string, HTMLElement>());
 

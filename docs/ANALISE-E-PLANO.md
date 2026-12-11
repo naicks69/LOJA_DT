@@ -219,10 +219,10 @@ além da planilha e dos links enviados.
 
 | Fornecedor | Acesso | Observação |
 | --- | --- | --- |
-| Luxottica | Pedir cadastro à DT Log (WhatsApp) → myEssilorLuxottica (`https://my.essilorluxottica.com/`); WhatsApp da DT para grifes fora da plataforma | O link enviado era uma tela de login com códigos de sessão (expiram); usamos o endereço de entrada, que leva ao mesmo login. |
+| Luxottica | Solicitar cadastro à DT Log (WhatsApp) → myEssilorLuxottica (`https://my.essilorluxottica.com/`); WhatsApp da DT para grifes fora da plataforma | O link enviado era uma tela de login com códigos de sessão (expiram); usamos o endereço de entrada, que leva ao mesmo login. |
 | RobSol | WhatsApp da DT Log | — |
-| Marchon | Pedir cadastro à DT Log (WhatsApp) → `https://mvp.marchon.com.br` | O endereço redireciona para um IP sem HTTPS; o navegador pode avisar. |
-| HB | Pedir cadastro à DT Log (WhatsApp) → catálogo `catalogo.hb.com.br` | Pedido mínimo na planilha: "1000", sem unidade — aparece "Consulte a DT Log" até o cliente confirmar. |
+| Marchon | Solicitar cadastro à DT Log (WhatsApp) → `https://mvp.marchon.com.br` | O endereço redireciona para um IP sem HTTPS; o navegador pode avisar. |
+| HB | Solicitar cadastro à DT Log (WhatsApp) → catálogo `catalogo.hb.com.br` | Pedido mínimo na planilha: "1000", sem unidade — aparece "Consulte a DT Log" até o cliente confirmar. |
 | GO Eyewear | WhatsApp da DT Log | — |
 | Safilo | WhatsApp da DT Log | — |
 
@@ -233,16 +233,16 @@ além da planilha e dos links enviados.
   para o grupo). O uso das logos depende de autorização dos fornecedores.
 - **Cadastro**: nas três plataformas (Luxottica, Marchon e HB) a loja só entra depois que a DT Log
   faz o cadastro dela (informado pelo cliente em 2026-12-11). Por isso o botão principal desses cartões é
-  "Pedir cadastro à DT Log" e o link da plataforma vem em segundo.
+  "Solicitar cadastro à DT Log" e o link da plataforma vem em segundo.
 - **WhatsApp**: todos os botões abrem `wa.me/5511915652523` com uma mensagem pronta
   citando o fornecedor (`whatsappLink` em `src/lib/site.ts`).
-- **Modelos em avaliação (2026-12-11)**: o cliente pediu a aba mais bonita e com mais animação. Três
-  modelos foram publicados fora do menu, do sitemap e da busca (`noindex`), com uma barra para alternar entre eles:
-  `/fornecedores/modelo-1` (busca por grife: mural com as 31 grifes que destaca o fornecedor e abre os detalhes),
-  `/fornecedores/modelo-2` (capítulos: palco fixo com o logo que troca na rolagem + passo a passo do cadastro) e
-  `/fornecedores/modelo-3` (vitrine: painel preto com logos correndo + lista com filtro que abre no lugar).
-  Código em `src/components/suppliers/exemplos/`; quando o cliente escolher, o modelo vira a página
-  `/fornecedores` e as rotas `modelo-*` saem.
+- **Layout (2026-12-11)**: o cliente pediu a aba mais bonita e com mais animação. Foram mostrados três modelos
+  (busca por grife, capítulos e vitrine); o escolhido foi **capítulos** (`src/components/suppliers/SupplierChapters.tsx`):
+  passo a passo do cadastro com linha que se desenha, palco fixo com o logo que troca conforme a rolagem (computador)
+  e um capítulo por fornecedor com as grifes em letras grandes. Os endereços `/fornecedores/modelo-*` levam à página.
+- **Ficha de condições**: texto formal, em três linhas — *Como pedir* (passos numerados), *Pedido mínimo*
+  (uma linha por grife, ex.: "Ray-Ban — 60 peças") e *Pagamento*. Na Luxottica, "Demais grifes: cerca de 25 peças
+  cada", com a observação de que após o primeiro pedido a compra passa a ser unitária na plataforma.
 - **Menu**: "Fornecedores" entrou no cabeçalho e no rodapé. No computador o item "Início"
   saiu do cabeçalho (a logo já leva à página inicial) para os seis itens caberem sem
   encostar na logo entre 1024 e 1280 px; no menu do celular "Início" continua.

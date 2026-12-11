@@ -19,7 +19,10 @@ describe("fornecedores homologados", () => {
   it("todo fornecedor tem grifes, condições e um jeito de pedir", () => {
     for (const s of suppliers) {
       expect(s.grifes.length).toBeGreaterThan(0);
-      expect(s.howToOrder && s.minimumOrder && s.payment).toBeTruthy();
+      expect(s.howToOrder.length).toBeGreaterThan(0);
+      expect(s.howToOrder.every((step) => step.endsWith("."))).toBe(true);
+      expect(s.minimumOrder.items.length).toBeGreaterThan(0);
+      expect(s.payment).toBeTruthy();
       // Ou a loja pede o cadastro na plataforma, ou pede o catálogo — sempre pela DT Log
       expect(s.site || s.whatsapp).toBeTruthy();
       if (s.site) {
@@ -27,6 +30,20 @@ describe("fornecedores homologados", () => {
         expect(s.site.signupMessage).toMatch(/cadastro da minha loja/);
       }
       if (s.whatsapp) expect(s.whatsapp.message.length).toBeGreaterThan(10);
+    }
+  });
+
+  it("pedido mínimo grife a grife: cada linha é uma grife do fornecedor (fora o grupo 'Demais grifes')", () => {
+    for (const s of suppliers) {
+      for (const item of s.minimumOrder.items) {
+        if (item.label === "Demais grifes") continue;
+        expect(s.grifes).toContain(item.label);
+      }
+    }
+    // Onde o mínimo é igual para todas, todas as grifes aparecem
+    for (const slug of ["robsol", "marchon", "go-eyewear", "safilo"]) {
+      const s = suppliers.find((x) => x.slug === slug)!;
+      expect(s.minimumOrder.items.map((i) => i.label)).toEqual(s.grifes);
     }
   });
 

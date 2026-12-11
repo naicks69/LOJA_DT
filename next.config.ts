@@ -10,7 +10,11 @@ const nextConfig: NextConfig = {
   },
   /** A coleção mudou de nome (Monocromática → Fotossensível): o endereço antigo leva ao novo. */
   async redirects() {
-    return [{ source: "/colecao-monocromatica", destination: "/colecao-fotossensivel", permanent: true }];
+    return [
+      { source: "/colecao-monocromatica", destination: "/colecao-fotossensivel", permanent: true },
+      // Modelos da aba Fornecedores mostrados ao cliente; o escolhido (capítulos) virou a página
+      { source: "/fornecedores/modelo-:n", destination: "/fornecedores", permanent: false },
+    ];
   },
   async headers() {
     return [

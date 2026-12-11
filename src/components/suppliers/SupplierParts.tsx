@@ -3,17 +3,11 @@ import { IconArrowUpRight, IconChat } from "@/components/icons/Icons";
 import { CONTACT, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
-/** Peças comuns dos cartões de fornecedor (página /fornecedores e modelos em avaliação). */
+/** Peças comuns da página /fornecedores: logo, ações de acesso e fecho de dúvidas. */
 
 export const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 export const accessLabel = (s: Supplier) => (s.site ? "Plataforma online" : "Catálogo pela DT Log");
-
-export const supplierFacts = (s: Supplier) => [
-  { label: "Como pedir", value: s.howToOrder },
-  { label: "Pedido mínimo", value: s.minimumOrder },
-  { label: "Pagamento", value: s.payment },
-];
 
 /** Logo oficial, sem alteração. `scale` ajusta a altura definida em `logoHeight`. */
 export function SupplierLogo({
@@ -64,7 +58,7 @@ export function SupplierActions({ s, layout = "stack" }: { s: Supplier; layout?:
         <>
           <a href={whatsappLink(s.site.signupMessage)} {...external} className={primaryButton}>
             <IconChat size={18} />
-            Pedir cadastro à DT Log
+            Solicitar cadastro à DT Log
             <span className="sr-only">(abre o WhatsApp da DT Log em nova aba)</span>
           </a>
           <a href={s.site.href} {...external} className={secondaryButton}>
@@ -73,7 +67,7 @@ export function SupplierActions({ s, layout = "stack" }: { s: Supplier; layout?:
             <span className="sr-only">(abre o site do fornecedor em nova aba)</span>
           </a>
           <p className={cn("text-[12px] text-graphite", row ? "sm:basis-full" : "text-center")}>
-            O acesso funciona depois do cadastro feito pela DT Log.
+            Acesso disponível após o cadastro realizado pela DT Log.
           </p>
         </>
       )}

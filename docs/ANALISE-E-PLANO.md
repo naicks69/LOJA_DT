@@ -306,9 +306,19 @@ além da planilha e dos links enviados.
   Assim vídeos, fotos e a Tina aparecem inteiros durante a rolagem, mesmo em telas baixas (ex.: 1268×602).
 - **Voltar ao topo (2026-12-11)**: botão redondo no canto inferior direito de todas as páginas
   (`src/components/layout/BackToTop.tsx`). Aparece depois de descer ~560 px e some com menu, busca ou sacola
-  abertos; o anel vermelho mostra quanto da página já foi rolado. A subida é animada quadro a quadro com curva
+  abertos. Visual mínimo, a pedido da DT Log: círculo preto pequeno (44 px, o mínimo confortável para o
+  toque) com a seta branca, sem o anel vermelho de progresso da primeira versão. A subida é animada quadro a quadro com curva
   suave (começa e termina devagar, 0,6–1,4 s conforme a distância), sem o salto do scroll nativo; qualquer rolagem,
   toque ou tecla no meio do caminho interrompe a animação. Com movimento reduzido, a volta é direta.
+- **Fotos instantâneas (2026-12-11)**: o next/image deixou de otimizar as fotos no servidor a cada pedido
+  (no Render, a conversão para AVIF levava 6–13 s por foto ainda não pedida e chegava a derrubar o site com
+  erro 502). `scripts/gerar-variantes-imagens.py` gera, para cada foto de `public/media`, versões WebP em
+  96/256/384/640/1080/1600 px (só as menores que o original; JPG/PNG ganham também um WebP no tamanho
+  original) em `_v/` dentro da mesma pasta, com hash no nome, e o manifesto `src/data/image-variants.ts`.
+  O loader `src/lib/image-loader.ts` (configurado em `next.config.ts`) aponta cada largura pedida para a
+  versão pronta, servida como arquivo estático com cache de um ano. Os originais não mudam. Na home, as
+  fotos da vitrine de destaques (inclusive a da Tina no hover), da faixa de marcas e da Tina carregam junto
+  com a página. **Ao trocar ou incluir uma foto em `public/media`, rodar o script de novo.**
 - **Tipografia**: Archivo variável (eixos de largura e peso) — títulos expandidos, rótulos
   condensados em caixa alta; Instrument Serif itálico para acentos editoriais.
 - **Movimento**: curvas `expo-out`, revelações de 0,8–1,2 s, microinterações de 200–300 ms,

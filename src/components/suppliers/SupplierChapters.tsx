@@ -278,7 +278,7 @@ export function SupplierChapters() {
                     exit={{ opacity: 0, y: -60, scale: 0.94 }}
                     transition={{ duration: 0.7, ease }}
                   >
-                    <SupplierLogo s={current} scale={1.7} eager />
+                    <SupplierLogo s={current} scale={1.7} />
                   </motion.div>
                 </AnimatePresence>
               </div>

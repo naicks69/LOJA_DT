@@ -15,7 +15,8 @@ const durationFor = (distance: number) => Math.min(1400, Math.max(600, 450 + dis
 
 /**
  * Botão "voltar ao topo", no canto inferior direito de todas as páginas.
- * Aparece depois de descer um pouco; o anel vermelho mostra quanto da página já foi rolado.
+ * Aparece depois de descer um pouco. Visual mínimo (pedido da DT Log, 2026-12-11): círculo
+ * preto pequeno com a seta branca, sem anel nem detalhe de cor.
  *
  * A subida é animada quadro a quadro (requestAnimationFrame) com curva suave, em vez do
  * scroll "smooth" do navegador, que em páginas longas costuma saltar. Se a pessoa rolar,
@@ -24,7 +25,7 @@ const durationFor = (distance: number) => Math.min(1400, Math.max(600, 450 + dis
  */
 export function BackToTop() {
   const reduce = useReducedMotion();
-  const { scrollY, scrollYProgress } = useScroll();
+  const { scrollY } = useScroll();
   const [visible, setVisible] = useState(false);
   const frame = useRef<number | null>(null);
   const overlayOpen = useUI((s) => s.menuOpen || s.cartOpen || s.searchOpen);
@@ -96,25 +97,12 @@ export function BackToTop() {
           transition={{ duration: 0.45, ease }}
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.94 }}
-          className="group fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-ink text-paper shadow-[0_12px_32px_-12px_rgba(11,11,12,0.55)] md:bottom-8 md:right-8"
+          className="group fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-40 grid h-11 w-11 place-items-center rounded-full bg-ink text-paper shadow-[0_8px_24px_-12px_rgba(11,11,12,0.5)] ring-1 ring-white/10 md:bottom-7 md:right-7"
         >
-          {/* Anel de progresso da rolagem */}
-          <svg aria-hidden="true" viewBox="0 0 56 56" className="absolute inset-0 -rotate-90">
-            <circle cx="28" cy="28" r="25" fill="none" stroke="currentColor" strokeOpacity={0.16} strokeWidth={2} />
-            <motion.circle
-              cx="28"
-              cy="28"
-              r="25"
-              fill="none"
-              stroke="var(--color-signal)"
-              strokeWidth={2}
-              strokeLinecap="round"
-              style={{ pathLength: scrollYProgress }}
-            />
-          </svg>
+          {/* O contorno branco quase invisível só aparece sobre fundos pretos (como o rodapé) */}
           <IconArrowUp
-            size={20}
-            className="relative transition-transform duration-300 ease-[var(--ease-expo)] group-hover:-translate-y-0.5"
+            size={17}
+            className="transition-transform duration-300 ease-[var(--ease-expo)] group-hover:-translate-y-0.5"
           />
         </motion.button>
       )}

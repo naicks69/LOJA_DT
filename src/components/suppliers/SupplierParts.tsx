@@ -14,24 +14,23 @@ export function SupplierLogo({
   s,
   scale = 1,
   className,
-  eager,
   decorative,
 }: {
   s: Supplier;
   scale?: number;
   className?: string;
-  eager?: boolean;
   /** Quando o nome do fornecedor já aparece ao lado (ex.: dentro de um botão), o logo não é lido de novo. */
   decorative?: boolean;
 }) {
   return (
-    // <img> simples: logos de terceiros vão como estão (SVG/PNG/WebP), sem recompressão
+    // <img> simples: logos de terceiros vão como estão (SVG/PNG/WebP), sem recompressão.
+    // São poucos e leves: carregam junto com a página, para já estarem lá na rolagem.
     <img
       src={s.logo.src}
       alt={decorative ? "" : s.logo.alt}
       width={s.logo.width}
       height={s.logo.height}
-      loading={eager ? "eager" : "lazy"}
+      loading="eager"
       decoding="async"
       draggable={false}
       className={cn("w-auto max-w-full select-none object-contain", className)}

@@ -42,6 +42,8 @@ interface LaunchCardProps {
  * Card de lançamento (referência: Warby Parker "recém-chegados").
  * Hover (ou toque em "Ver na Tina") troca a foto da armação pela Tina usando
  * EXATAMENTE o mesmo óculos. Sem produto/foto, mostra a estrutura sinalizada.
+ * As duas fotos carregam junto com a página (arquivos pequenos, já prontos): quando a
+ * pessoa chega à vitrine ou passa o cursor, a imagem já está lá.
  */
 export function LaunchCard({ index, label = "lançamento", tag, product, frame, tina }: LaunchCardProps) {
   const [touchOn, setTouchOn] = useState(false);
@@ -62,7 +64,7 @@ export function LaunchCard({ index, label = "lançamento", tag, product, frame, 
         {/* 1. Armação */}
         <div className="absolute inset-0 grid place-items-center p-8 transition-[transform,opacity] duration-[900ms] ease-[var(--ease-expo)] group-hover/card:scale-95 group-hover/card:opacity-0 group-[.is-tina]/card:scale-95 group-[.is-tina]/card:opacity-0">
           {pack ? (
-            <Image src={pack.src} alt={pack.alt} fill sizes="(max-width: 768px) 80vw, 25vw" className="object-contain p-6" />
+            <Image src={pack.src} alt={pack.alt} fill loading="eager" sizes="(max-width: 768px) 80vw, 25vw" className="object-contain p-6" />
           ) : (
             <span className="flex flex-col items-center gap-3 text-silver">
               <IconGlasses size={88} strokeWidth={0.9} />
@@ -78,6 +80,7 @@ export function LaunchCard({ index, label = "lançamento", tag, product, frame, 
               src={model.src}
               alt={model.alt}
               fill
+              loading="eager"
               sizes="(max-width: 768px) 80vw, 25vw"
               className="scale-110 object-cover object-top transition-transform duration-[1400ms] ease-[var(--ease-expo)] group-hover/card:scale-100 group-[.is-tina]/card:scale-100"
             />

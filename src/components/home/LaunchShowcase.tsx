@@ -95,6 +95,7 @@ export function LaunchShowcase({
                     src={tinaPortrait.src}
                     alt="Tina, a garota-propaganda da DT Log, acenando, de camisa polo com o logo DT Log"
                     fill
+                    loading="eager"
                     sizes="(max-width: 768px) 60vw, 26vw"
                     quality={90}
                     className="object-contain object-bottom"

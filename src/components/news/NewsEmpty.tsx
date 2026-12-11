@@ -40,6 +40,7 @@ export function NewsEmpty({ surface = "paper", className }: { surface?: "paper" 
           src={tinaHalf.src}
           alt="Tina, a garota-propaganda da DT Log, acenando"
           fill
+          loading="eager"
           sizes="(max-width: 768px) 214px, 360px"
           quality={90}
           className="object-contain object-right-bottom"

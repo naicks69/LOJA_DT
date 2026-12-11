@@ -144,6 +144,7 @@ export function BrandRail() {
                 src={b.tile}
                 alt={b.tileAlt}
                 fill
+                loading="eager"
                 draggable={false}
                 sizes="(max-width: 640px) 42vw, (max-width: 768px) 27vw, (max-width: 1024px) 21vw, (max-width: 1920px) 18vw, 270px"
                 quality={90}

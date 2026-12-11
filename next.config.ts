@@ -3,10 +3,16 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  /**
+   * Fotos servidas como arquivos estáticos já prontos (WebP em várias larguras), sem
+   * otimizar no servidor a cada pedido — no Render isso levava de 6 a 13 s por foto.
+   * As larguras abaixo são as mesmas que scripts/gerar-variantes-imagens.py gera.
+   */
   images: {
-    formats: ["image/avif", "image/webp"],
-    qualities: [75, 85, 90],
-    deviceSizes: [390, 640, 828, 1080, 1280, 1600, 1920],
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    imageSizes: [96, 256, 384],
+    deviceSizes: [640, 1080, 1600, 1920],
   },
   /** A coleção mudou de nome (Monocromática → Fotossensível): o endereço antigo leva ao novo. */
   async redirects() {

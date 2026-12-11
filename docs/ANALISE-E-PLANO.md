@@ -215,7 +215,7 @@ mesmas letras e mesma pincelada, com o sorriso no vermelho da loja. A assinatura
 |---|---|---|
 | 1. Gentle Monster (primeira dobra) | Produto gigante flutuando em fundo claro, navegação mínima, nome do produto + CTA centralizados embaixo | Primeira dobra: filme contínuo em tela cheia, por trás do menu e da legenda; armações trocam sozinhas passando pelo cinza do fundo, alternando a peça inteira e detalhes de perto em vários ângulos; título curto centralizado embaixo, sobre o filme |
 | 2. Gentle Monster (Explore the Tech) | Imagem grande arredondada à esquerda; à direita título, seletor em pílula e texto curto | Seção Monocromática: filme à esquerda; à direita título curto, seletor de cor com amostras redondas (recortes reais da haste), texto sobre a lente e um gancho. Trocar a cor mantém o segundo do filme; sem controles de vídeo. Até 2026-12-10 eram duas abas ("Tecnologia das lentes" e "Qualidade e construção"), com título enorme acima |
-| 3. Warby Parker (Shop by color) | Recortes de cantinhos das armações, rótulo em pílula branca, setas no canto, fundo contínuo | Vitrine "Compre por marca" com as 17 marcas |
+| 3. Warby Parker (Shop by color) | Recortes de cantinhos das armações, rótulo em pílula branca, setas no canto, fundo contínuo | "Compre por marca" com as 17 marcas. Desde 2026-12-11 é uma grade estática (3 por linha no celular, 5–6 no tablet, 9 no computador), sem rolagem lateral, para a rolagem da página nunca prender ali |
 | 4. Warby Parker (recém-chegados) | Cards com foto, nome, preço, cores; favorito e "Experimentar"; ao passar o mouse aparece a pessoa usando o produto | Vitrine com troca para a Tina usando o mesmo óculos. Desde 2026-12-10, na home ela mostra **Destaques** ("As mais vendidas": armações que estão vendendo bastante, segundo a DT Log; `src/data/highlights.ts`); os lançamentos ficam em `/lancamentos` |
 
 ---
@@ -242,7 +242,11 @@ mesmas letras e mesma pincelada, com o sorriso no vermelho da loja. A assinatura
 - **Paleta**: preto `#0B0B0C`, branco `#FFFFFF`, cinzas `#F0F0F0 / #D4D4D2 / #8A8A87 / #3A3A38`,
   vermelho `#E3141B` (somente destaques, progresso, estados ativos e foco).
 - **Ritmo de fundos**: hero (estúdio cinza) → Monocromática (branco) → Marcas (#F0F0F0)
-  → Em movimento (preto) → Lançamentos (branco) → Categorias (#F0F0F0) → Rodapé (preto).
+  → Em movimento (preto) → Destaques (branco) → Novidades com a Tina (#F0F0F0) → chamada final (branco)
+  → Rodapé (preto). A seção "Explore / Para cada rosto, um caminho" (categorias) saiu da home em 2026-12-11.
+- **Espaços e alturas (2026-12-11)**: seções com respiro menor (80–96 px no computador) e mídias
+  com altura tirada da largura da própria coluna, limitada à área útil da tela (descontado o cabeçalho).
+  Assim vídeos, fotos e a Tina aparecem inteiros durante a rolagem, mesmo em telas baixas (ex.: 1268×602).
 - **Tipografia**: Archivo variável (eixos de largura e peso) — títulos expandidos, rótulos
   condensados em caixa alta; Instrument Serif itálico para acentos editoriais.
 - **Movimento**: curvas `expo-out`, revelações de 0,8–1,2 s, microinterações de 200–300 ms,

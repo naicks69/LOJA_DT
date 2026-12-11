@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 function CatalogFallback() {
   return (
-    <div className="container-dt pb-24 pt-28 md:pt-36" aria-busy="true">
+    <div className="container-dt pb-24 pt-28 md:pt-32" aria-busy="true">
       <div className="h-4 w-40 rounded bg-mist" />
       <div className="mt-8 h-20 w-2/3 max-w-xl rounded-2xl bg-mist" />
       <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">

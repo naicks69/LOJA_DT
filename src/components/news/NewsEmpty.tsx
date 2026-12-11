@@ -35,7 +35,7 @@ export function NewsEmpty({ surface = "paper", className }: { surface?: "paper" 
         </div>
       </div>
       {/* A foto termina no quadril e corta o cotovelo na borda direita: fica encostada no canto inferior direito */}
-      <div className="relative ml-auto mt-6 aspect-[1024/1536] h-[320px] md:mt-10 md:h-[400px] md:self-end lg:h-[460px]">
+      <div className="relative ml-auto mt-6 aspect-[1024/1536] h-[320px] md:mt-10 md:h-[min(400px,calc(100svh-11rem))] md:self-end lg:h-[min(460px,calc(100svh-11rem))]">
         <Image
           src={tinaHalf.src}
           alt="Tina, a garota-propaganda da DT Log, acenando"

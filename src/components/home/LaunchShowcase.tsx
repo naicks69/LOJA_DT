@@ -52,7 +52,7 @@ export function LaunchShowcase({
   const ready = slots.filter((s) => s.product || s.frame).length;
 
   return (
-    <section id={v.id} aria-labelledby={`${v.id}-title`} className="relative bg-paper pb-24 pt-20 md:pb-36 md:pt-24">
+    <section id={v.id} aria-labelledby={`${v.id}-title`} className="relative bg-paper py-16 md:py-20">
       <div className="container-dt">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -76,9 +76,9 @@ export function LaunchShowcase({
         </div>
 
         {showIntro && (
-          <div className="mt-14 grid gap-8 md:mt-20 md:grid-cols-12 md:gap-10">
-            <Reveal className="md:col-span-5" amount={0.15}>
-              <figure className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-mist md:aspect-[2/2.6] md:rounded-[28px]">
+          <div className="mt-10 grid gap-8 md:mt-12 md:grid-cols-12 md:items-center md:gap-10">
+            <Reveal className="@container md:col-span-5" amount={0.15}>
+              <figure className="relative h-[min(calc(100svh-7rem),125cqw)] overflow-hidden rounded-[22px] bg-mist md:h-[min(calc(100svh-7rem),130cqw)] md:rounded-[28px]">
                 {/* Tina de corpo inteiro, em pé dentro do quadro (a imagem tem fundo transparente) */}
                 <div className="absolute bottom-6 left-1/2 aspect-[941/1672] h-[calc(100%-4.5rem)] -translate-x-1/2">
                   <span aria-hidden="true" className="absolute bottom-0 left-[61%] h-[2.2%] w-[42%] -translate-x-1/2 translate-y-1/2 rounded-[50%] bg-ink/15 blur-[6px]" />
@@ -115,7 +115,7 @@ export function LaunchShowcase({
           </div>
         )}
 
-        <div className="mt-16 md:mt-24">
+        <div className="mt-14 md:mt-16">
           <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-ink/10 pb-4">
             <p className="text-[15px] font-[600]">{v.shelf}</p>
             <p className="label text-steel">

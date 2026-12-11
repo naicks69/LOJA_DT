@@ -103,7 +103,7 @@ export function CatalogView() {
   return (
     <div className="container-dt pb-24 md:pb-32">
       {/* Cabeçalho */}
-      <div className="pt-28 md:pt-36">
+      <div className="pt-28 md:pt-32">
         <nav aria-label="Trilha de navegação" className="text-[12px] text-steel">
           <Link href="/" className="link-line hover:text-ink">Início</Link>
           <span aria-hidden="true"> / </span>

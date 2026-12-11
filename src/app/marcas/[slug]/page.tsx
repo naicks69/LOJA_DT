@@ -67,13 +67,15 @@ export default async function BrandPage({ params }: Props) {
         </div>
 
         <div className="mt-10 grid gap-3 md:mt-14 md:grid-cols-12 md:gap-5">
-          <Reveal className="md:col-span-7" amount={0.1}>
-            <figure className="relative aspect-square overflow-hidden rounded-[22px] bg-mist md:rounded-[28px]">
+          <Reveal className="@container md:col-span-7" amount={0.1}>
+            {/* Quadrada, mas nunca mais alta que a tela; e nunca mais baixa que 75% da largura, para a armação
+                continuar inteira à vista (os clip-ons ocupam mais altura na foto). */}
+            <figure className="relative h-[max(min(calc(100svh-8rem),100cqw),75cqw)] overflow-hidden rounded-[22px] bg-mist md:rounded-[28px]">
               <Image src={brand.photo} alt={brand.photoAlt} fill priority sizes="(max-width: 768px) 100vw, 58vw" className="object-cover" />
             </figure>
           </Reveal>
-          <Reveal className="md:col-span-5" delay={0.1} amount={0.1}>
-            <figure className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-mist md:rounded-[28px]">
+          <Reveal className="@container md:col-span-5" delay={0.1} amount={0.1}>
+            <figure className="relative h-[min(calc(100svh-9rem),125cqw)] overflow-hidden rounded-[22px] bg-mist md:rounded-[28px]">
               <Image src={brand.tile} alt={brand.tileAlt} fill sizes="(max-width: 768px) 100vw, 42vw" quality={90} className="object-cover" />
             </figure>
             <p className="mt-3 text-[12px] leading-relaxed text-steel">Fotografias reais de uma armação da linha {brand.name}.</p>

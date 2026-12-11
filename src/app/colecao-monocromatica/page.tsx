@@ -20,7 +20,7 @@ export default function MonocromaticaPage() {
 
   return (
     <>
-      <header className="container-dt pb-12 pt-28 md:pb-16 md:pt-36">
+      <header className="container-dt pb-10 pt-28 md:pb-12 md:pt-32">
         <nav aria-label="Trilha de navegação" className="text-[12px] text-steel">
           <Link href="/" className="link-line hover:text-ink">Início</Link>
           <span aria-hidden="true"> / </span>
@@ -36,14 +36,14 @@ export default function MonocromaticaPage() {
       </header>
 
       <section aria-label="Filme da coleção" className="container-dt">
-        <Reveal y={40} amount={0.1}>
+        <Reveal y={40} amount={0.1} className="@container">
           <SmartVideo
             src={monoColors[0].src}
             srcMobile={monoColors[0].srcMobile}
             poster={monoColors[0].poster}
             eager
             label="Filme da Coleção Monocromática: lentes fotocromáticas escurecendo sob a luz do sol"
-            className="aspect-video overflow-hidden rounded-[22px] bg-mist md:rounded-[32px]"
+            className="h-[min(calc(100svh-8rem),56.25cqw)] overflow-hidden rounded-[22px] bg-mist md:rounded-[32px]"
           />
           <p className="mt-3 flex flex-wrap justify-between gap-2 text-[12px] text-steel">
             <span>Filme da coleção · sem áudio</span>
@@ -52,11 +52,11 @@ export default function MonocromaticaPage() {
         </Reveal>
       </section>
 
-      <section aria-labelledby="mono-title" className="container-dt py-24 md:py-36">
+      <section aria-labelledby="mono-title" className="container-dt py-16 md:py-24">
         <MonochromeExplorer cta={{ href: "#modelos-mono", label: "Ver os modelos" }} />
       </section>
 
-      <section aria-labelledby="pecas" className="bg-ink py-24 text-paper md:py-32">
+      <section aria-labelledby="pecas" className="bg-ink py-16 text-paper md:py-24">
         <div className="container-dt">
           <RevealWords
             id="pecas"
@@ -67,13 +67,13 @@ export default function MonocromaticaPage() {
           <div className="mt-14 grid gap-5 md:grid-cols-2">
             {monoColors.slice(1).map((p, i) => (
               <Reveal key={p.id} delay={i * 0.1} amount={0.15}>
-                <figure>
+                <figure className="@container">
                   <SmartVideo
                     src={p.src}
                     srcMobile={p.srcMobile}
                     poster={p.poster}
                     label={`Armação ${p.label.toLowerCase()} da Coleção Monocromática em detalhe: ${p.piece}`}
-                    className="aspect-video overflow-hidden rounded-[22px] bg-ink-2 md:rounded-[28px]"
+                    className="h-[min(calc(100svh-10rem),56.25cqw)] overflow-hidden rounded-[22px] bg-ink-2 md:rounded-[28px]"
                   />
                   <figcaption className="mt-4 flex items-baseline justify-between gap-4 text-[13px] text-paper/60">
                     <span className="text-paper">{p.label}</span>
@@ -86,7 +86,7 @@ export default function MonocromaticaPage() {
         </div>
       </section>
 
-      <section aria-labelledby="modelos-mono" className="container-dt py-24 md:py-32">
+      <section aria-labelledby="modelos-mono" className="container-dt py-16 md:py-24">
         <div className="flex items-baseline justify-between gap-4 border-b border-ink/10 pb-4">
           <h2 id="modelos-mono" className="text-[18px] font-[600]">Modelos da coleção</h2>
           <p className="tabular text-[13px] text-steel">{products.length}</p>

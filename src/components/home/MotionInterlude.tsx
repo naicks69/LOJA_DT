@@ -24,7 +24,7 @@ export function MotionInterlude() {
   const [a, b] = interludeReel;
 
   return (
-    <section ref={ref} aria-labelledby="movimento-title" className="relative overflow-hidden bg-ink pb-16 pt-24 text-paper md:pb-20 md:pt-36">
+    <section ref={ref} aria-labelledby="movimento-title" className="relative overflow-hidden bg-ink pb-16 pt-20 text-paper md:pb-20 md:pt-24">
       <div className="container-dt">
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
@@ -48,27 +48,27 @@ export function MotionInterlude() {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid grid-cols-12 gap-3 md:mt-20 md:gap-5">
-          <motion.figure className="col-span-12 md:col-span-7" style={still ? undefined : { y: yA, scale: scaleA }}>
+        <div className="mt-12 grid grid-cols-12 gap-3 md:mt-14 md:gap-5">
+          <motion.figure className="@container col-span-12 md:col-span-7" style={still ? undefined : { y: yA, scale: scaleA }}>
             <SmartVideo
               src={a.src}
               srcMobile={a.srcMobile}
               poster={a.poster}
               label={`${a.label}: ${a.detail}`}
-              className="aspect-[16/11] overflow-hidden rounded-[22px] bg-ink-2 md:aspect-[16/12] md:rounded-[28px]"
+              className="h-[min(calc(100svh-10rem),68.75cqw)] overflow-hidden rounded-[22px] bg-ink-2 md:h-[min(calc(100svh-10rem),75cqw)] md:rounded-[28px]"
             />
             <figcaption className="mt-4 flex items-baseline justify-between gap-4 text-[13px] text-paper/60">
               <span className="text-paper">{a.label}</span>
               <span>{a.detail}</span>
             </figcaption>
           </motion.figure>
-          <motion.figure className="col-span-12 md:col-span-5 md:mt-40" style={still ? undefined : { y: yB }}>
+          <motion.figure className="@container col-span-12 md:col-span-5 md:mt-10" style={still ? undefined : { y: yB }}>
             <SmartVideo
               src={b.src}
               srcMobile={b.srcMobile}
               poster={b.poster}
               label={`${b.label}: ${b.detail}`}
-              className="aspect-[4/5] overflow-hidden rounded-[22px] bg-ink-2 md:rounded-[28px] [&_video]:object-[50%_50%]"
+              className="h-[min(calc(100svh-10rem),125cqw)] overflow-hidden rounded-[22px] bg-ink-2 md:rounded-[28px] [&_video]:object-[50%_50%]"
             />
             <figcaption className="mt-4 flex items-baseline justify-between gap-4 text-[13px] text-paper/60">
               <span className="text-paper">{b.label}</span>
@@ -77,7 +77,7 @@ export function MotionInterlude() {
           </motion.figure>
         </div>
 
-        <Reveal className="mt-16 flex flex-wrap items-center gap-4 md:mt-8">
+        <Reveal className="mt-12 flex flex-wrap items-center gap-4 md:mt-10">
           <ButtonLink href="/armacoes" variant="paper">Ver todas as armações</ButtonLink>
           <ButtonLink href="/lancamentos" variant="outline-paper">Lançamentos</ButtonLink>
         </Reveal>

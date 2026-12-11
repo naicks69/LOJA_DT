@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function CheckoutPage() {
   return (
-    <div className="container-dt pb-24 pt-28 md:pb-32 md:pt-36">
+    <div className="container-dt pb-24 pt-28 md:pb-24 md:pt-32">
       <nav aria-label="Trilha de navegação" className="text-[12px] text-steel">
         <Link href="/" className="link-line hover:text-ink">Início</Link>
         <span aria-hidden="true"> / </span>

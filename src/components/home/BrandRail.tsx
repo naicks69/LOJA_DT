@@ -2,12 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useSpring } from "motion/react";
+import { motion } from "motion/react";
 import { brands } from "@/data/brands";
-import { IconArrowLeft, IconArrowRight } from "@/components/icons/Icons";
+import { IconArrowRight } from "@/components/icons/Icons";
 import { RevealWords, Reveal } from "@/components/ui/Reveal";
-import { cn } from "@/lib/cn";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -16,161 +14,70 @@ const ease = [0.16, 1, 0.3, 1] as const;
  * Cada recorte mostra o canto real da armação de uma das 17 marcas, todos no
  * mesmo padrão (de frente, mesma escala e posição), gerados com os pixels
  * reais das fotos originais por scripts/recortar-marcas.py.
+ *
+ * Grade estática (sem rolagem lateral): as 17 marcas ficam à vista e a rolagem
+ * da página nunca "prende" aqui. 3 por linha no celular, 5–6 no tablet e 9 no computador
+ * (duas linhas, que cabem inteiras na tela); a última linha fica centralizada.
  */
 export function BrandRail() {
-  const rail = useRef<HTMLUListElement>(null);
-  const [atStart, setAtStart] = useState(true);
-  const [atEnd, setAtEnd] = useState(false);
-  const progress = useMotionValue(0);
-  const smooth = useSpring(progress, { stiffness: 200, damping: 30 });
-  const dragState = useRef<{ x: number; left: number; moved: boolean } | null>(null);
-  const [dragging, setDragging] = useState(false);
-
-  const update = useCallback(() => {
-    const el = rail.current;
-    if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    setAtStart(el.scrollLeft <= 4);
-    setAtEnd(el.scrollLeft >= max - 4);
-    progress.set(max > 0 ? el.scrollLeft / max : 1);
-  }, [progress]);
-
-  useEffect(() => {
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, [update]);
-
-  const page = (dir: 1 | -1) => {
-    const el = rail.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-
-  // Arrastar com o mouse (no toque, a rolagem nativa já funciona)
-  const onPointerDown = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse" || e.button !== 0 || !rail.current) return;
-    dragState.current = { x: e.clientX, left: rail.current.scrollLeft, moved: false };
-  };
-  const onPointerMove = (e: React.PointerEvent) => {
-    const d = dragState.current;
-    if (!d || !rail.current) return;
-    const dx = e.clientX - d.x;
-    if (!d.moved && Math.abs(dx) > 5) {
-      d.moved = true;
-      setDragging(true);
-    }
-    if (d.moved) rail.current.scrollLeft = d.left - dx;
-  };
-  const endDrag = () => {
-    const d = dragState.current;
-    dragState.current = null;
-    if (d?.moved) window.setTimeout(() => setDragging(false), 0);
-  };
-
   return (
-    <section id="marcas" aria-labelledby="marcas-title" className="relative overflow-hidden bg-mist py-20 md:py-28">
+    <section id="marcas" aria-labelledby="marcas-title" className="relative bg-mist py-16 md:py-20">
       <div className="container-dt">
-        <div className="flex items-end justify-between gap-6">
-          <div>
-            <Reveal>
-              <p className="label text-steel">17 marcas · uma curadoria DT</p>
-            </Reveal>
-            <RevealWords
-              as="h2"
-              id="marcas-title"
-              text="Compre por marca"
-              className="stretch-semi mt-4 text-[clamp(2rem,4.6vw,3.6rem)] font-[600] leading-[0.95] tracking-[-0.04em]"
-            />
-          </div>
-          <div className="hidden shrink-0 items-center gap-2 sm:flex">
-            <button
-              type="button"
-              onClick={() => page(-1)}
-              disabled={atStart}
-              aria-label="Marcas anteriores"
-              className="grid h-12 w-12 place-items-center rounded-full border border-ink/15 bg-paper/0 transition-[background-color,border-color,opacity] duration-300 hover:border-ink hover:bg-paper disabled:opacity-30"
-            >
-              <IconArrowLeft size={18} />
-            </button>
-            <button
-              type="button"
-              onClick={() => page(1)}
-              disabled={atEnd}
-              aria-label="Próximas marcas"
-              className="grid h-12 w-12 place-items-center rounded-full border border-ink/15 transition-[background-color,border-color,opacity] duration-300 hover:border-ink hover:bg-paper disabled:opacity-30"
-            >
-              <IconArrowRight size={18} />
-            </button>
-          </div>
-        </div>
-      </div>
+        <Reveal>
+          <p className="label text-steel">17 marcas · uma curadoria DT</p>
+        </Reveal>
+        <RevealWords
+          as="h2"
+          id="marcas-title"
+          text="Compre por marca"
+          className="stretch-semi mt-4 text-[clamp(2rem,4.6vw,3.6rem)] font-[600] leading-[0.95] tracking-[-0.04em]"
+        />
 
-      <ul
-        ref={rail}
-        onScroll={update}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
-        onPointerLeave={endDrag}
-        className={cn(
-          "no-scrollbar mt-10 flex gap-2.5 overflow-x-auto overscroll-x-contain px-5 md:mt-14 md:gap-3 md:px-10 xl:px-14",
-          "scroll-px-5 md:scroll-px-10 xl:scroll-px-14",
-          dragging ? "cursor-grabbing select-none" : "snap-x snap-mandatory",
-        )}
-        aria-label="Marcas da DT Log"
-      >
-        {brands.map((b, i) => (
-          <motion.li
-            key={b.slug}
-            className="w-[42vw] shrink-0 snap-start xs:w-[38vw] sm:w-[27vw] md:w-[21vw] lg:w-[15.6vw] 3xl:w-[236px]"
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.9, ease, delay: Math.min(i, 7) * 0.05 }}
-          >
-            <Link
-              href={`/marcas/${b.slug}`}
-              draggable={false}
-              onClick={(e) => dragging && e.preventDefault()}
-              className="group relative block aspect-[4/5] overflow-hidden bg-mist"
-              aria-label={`${b.name} — ver produtos da marca`}
+        <ul
+          className="mt-8 flex flex-wrap justify-center gap-2 sm:gap-2.5 md:mt-10 md:gap-3"
+          aria-label="Marcas da DT Log"
+        >
+          {brands.map((b, i) => (
+            <motion.li
+              key={b.slug}
+              className="w-[calc((100%-1rem)/3)] sm:w-[calc((100%-2.5rem)/5)] md:w-[calc((100%-3.75rem)/6)] lg:w-[calc((100%-6rem)/9)]"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.8, ease, delay: (i % 9) * 0.035 }}
             >
-              <Image
-                src={b.tile}
-                alt={b.tileAlt}
-                fill
-                draggable={false}
-                sizes="(max-width: 640px) 42vw, (max-width: 768px) 27vw, (max-width: 1024px) 21vw, (max-width: 1920px) 18vw, 270px"
-                quality={90}
-                className="object-cover transition-transform duration-[1100ms] ease-[var(--ease-expo)] will-change-transform group-hover:scale-[1.12] group-focus-visible:scale-[1.12]"
-                style={{ transformOrigin: "40% 40%" }}
-              />
-              {/* O nome aparece sempre inteiro: se não couber numa linha, a pílula quebra em duas.
-                  No hover a largura não muda (o texto desliza e a seta entra no espaço do recuo),
-                  para nenhum nome ser cortado nem a pílula pular de tamanho. */}
-              <span className="absolute inset-x-0 bottom-[11%] flex justify-center px-2">
-                <span className="relative inline-flex min-h-10 max-w-full items-center overflow-hidden rounded-full bg-paper px-4 py-2 text-center text-[12px] font-[600] leading-[1.15] tracking-[0.01em] shadow-[0_6px_20px_-12px_rgba(0,0,0,0.35)] transition-[background-color,color,padding] duration-500 ease-[var(--ease-expo)] group-hover:bg-ink group-hover:pl-2 group-hover:pr-6 group-hover:text-paper group-focus-visible:bg-ink group-focus-visible:pl-2 group-focus-visible:pr-6 group-focus-visible:text-paper sm:text-[13px]">
-                  <span className="text-balance">{b.name}</span>
-                  <span className="absolute right-2 top-1/2 -translate-x-1 -translate-y-1/2 opacity-0 transition-[opacity,translate] duration-500 ease-[var(--ease-expo)] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
-                    <IconArrowRight size={12} />
+              <Link
+                href={`/marcas/${b.slug}`}
+                className="group relative block aspect-[4/5] overflow-hidden bg-mist"
+                aria-label={`${b.name} — ver produtos da marca`}
+              >
+                <Image
+                  src={b.tile}
+                  alt={b.tileAlt}
+                  fill
+                  sizes="(max-width: 640px) 32vw, (max-width: 768px) 19vw, (max-width: 1024px) 16vw, (max-width: 1792px) 10vw, 190px"
+                  quality={90}
+                  className="object-cover transition-transform duration-[1100ms] ease-[var(--ease-expo)] will-change-transform group-hover:scale-[1.12] group-focus-visible:scale-[1.12]"
+                  style={{ transformOrigin: "40% 40%" }}
+                />
+                {/* O nome aparece sempre inteiro: se não couber numa linha, a pílula quebra em duas.
+                    No hover a largura não muda (o texto desliza e a seta entra no espaço do recuo),
+                    para nenhum nome ser cortado nem a pílula pular de tamanho. */}
+                <span className="absolute inset-x-0 bottom-[9%] flex justify-center px-1.5 sm:px-2">
+                  <span className="relative inline-flex min-h-8 max-w-full items-center overflow-hidden rounded-full bg-paper px-2.5 py-1.5 text-center text-[10px] font-[600] leading-[1.15] tracking-[0.01em] shadow-[0_6px_20px_-12px_rgba(0,0,0,0.35)] transition-[background-color,color,padding] duration-500 ease-[var(--ease-expo)] group-hover:bg-ink group-hover:pl-1.5 group-hover:pr-5 group-hover:text-paper group-focus-visible:bg-ink group-focus-visible:pl-1.5 group-focus-visible:pr-5 group-focus-visible:text-paper sm:px-3 sm:text-[11px] xl:min-h-10 xl:px-4 xl:py-2 xl:text-[12px] xl:group-hover:pl-2 xl:group-hover:pr-6 xl:group-focus-visible:pl-2 xl:group-focus-visible:pr-6 2xl:text-[13px]">
+                    <span className="text-balance">{b.name}</span>
+                    <span className="absolute right-1.5 top-1/2 -translate-x-1 -translate-y-1/2 opacity-0 transition-[opacity,translate] duration-500 ease-[var(--ease-expo)] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 xl:right-2">
+                      <IconArrowRight size={12} />
+                    </span>
                   </span>
                 </span>
-              </span>
-              <span className="label tabular absolute left-3 top-3 text-ink/40 transition-colors group-hover:text-signal">
-                {String(b.order).padStart(2, "0")}
-              </span>
-            </Link>
-          </motion.li>
-        ))}
-        <li className="w-1 shrink-0" aria-hidden="true" />
-      </ul>
-
-      {/* Só a barra de progresso: a vitrine já mostra as 17 marcas, então não há "ver todas". */}
-      <div className="container-dt mt-8">
-        <div className="relative h-[2px] overflow-hidden bg-ink/10">
-          <motion.span className="absolute inset-0 origin-left bg-ink" style={{ scaleX: smooth }} />
-        </div>
+                <span className="label tabular absolute left-2 top-2 text-ink/40 transition-colors group-hover:text-signal sm:left-3 sm:top-3">
+                  {String(b.order).padStart(2, "0")}
+                </span>
+              </Link>
+            </motion.li>
+          ))}
+        </ul>
       </div>
     </section>
   );

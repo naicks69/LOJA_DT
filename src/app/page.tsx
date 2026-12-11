@@ -4,7 +4,6 @@ import { BrandRail } from "@/components/home/BrandRail";
 import { MotionInterlude } from "@/components/home/MotionInterlude";
 import { LaunchShowcase } from "@/components/home/LaunchShowcase";
 import { TinaNews } from "@/components/home/TinaNews";
-import { CategoryIndex } from "@/components/home/CategoryIndex";
 import { Reveal, RevealWords } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { Smile } from "@/components/brand/Logo";
@@ -41,7 +40,7 @@ const jsonLd = {
 /** Regera a cada hora, para as Novidades (agendadas/vencidas) se atualizarem sem novo deploy. */
 export const revalidate = 3600;
 
-/** Ordem da experiência: impacto → tecnologia → marcas → destaques (mais vendidas) → novidades → catálogo → compra. */
+/** Ordem da experiência: impacto → tecnologia → marcas → destaques (mais vendidas) → novidades → compra. */
 export default function HomePage() {
   return (
     <>
@@ -52,9 +51,8 @@ export default function HomePage() {
       <MotionInterlude />
       <LaunchShowcase kind="destaques" />
       <TinaNews />
-      <CategoryIndex />
 
-      <section aria-labelledby="final-title" className="relative overflow-hidden bg-mist py-24 md:py-32">
+      <section aria-labelledby="final-title" className="relative overflow-hidden bg-paper py-20 md:py-24">
         <div className="container-dt flex flex-col items-center text-center">
           <Reveal>
             <Smile className="h-6 w-16 text-signal" />

@@ -14,8 +14,8 @@ export function ProductGallery({ images, name, demo }: { images: ProductImage[];
 
   if (!images.length) {
     return (
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div className="relative aspect-[4/3.6] overflow-hidden rounded-[22px] bg-mist sm:col-span-2">
+      <div className="@container grid gap-3 sm:grid-cols-2">
+        <div className="relative h-[min(calc(100svh-8rem),90cqw)] overflow-hidden rounded-[22px] bg-mist sm:col-span-2">
           <ProductImagePlaceholder label={demo ? "Fotografias reais entram aqui · demonstração" : "Fotografias em breve"} />
         </div>
         {["Vista lateral", "Detalhe"].map((t) => (
@@ -29,26 +29,28 @@ export function ProductGallery({ images, name, demo }: { images: ProductImage[];
 
   return (
     <div className="flex flex-col gap-3 md:flex-row-reverse">
-      <div className="relative aspect-[4/3.6] flex-1 overflow-hidden rounded-[22px] bg-mist">
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.div
-            key={current.src}
-            className="absolute inset-0"
-            initial={{ opacity: 0, scale: 1.03 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <Image
-              src={current.src}
-              alt={current.alt}
-              fill
-              priority={i === 0}
-              sizes="(max-width: 1024px) 100vw, 55vw"
-              className={current.kind === "modelo" ? "object-cover" : "object-contain p-8"}
-            />
-          </motion.div>
-        </AnimatePresence>
+      <div className="@container flex-1">
+        <div className="relative h-[min(calc(100svh-8rem),90cqw)] overflow-hidden rounded-[22px] bg-mist">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.div
+              key={current.src}
+              className="absolute inset-0"
+              initial={{ opacity: 0, scale: 1.03 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <Image
+                src={current.src}
+                alt={current.alt}
+                fill
+                priority={i === 0}
+                sizes="(max-width: 1024px) 100vw, 55vw"
+                className={current.kind === "modelo" ? "object-cover" : "object-contain p-8"}
+              />
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
       {images.length > 1 && (
         <ul className="no-scrollbar flex gap-2 overflow-x-auto md:w-20 md:flex-col" aria-label={`Fotos de ${name}`}>

@@ -93,12 +93,12 @@ export function MonochromeExplorer({
   return (
     <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
       {/* Filme (referência: imagem grande arredondada à esquerda) */}
-      <Reveal className="lg:col-span-7" y={40}>
+      <Reveal className="@container lg:col-span-7" y={40}>
         <div
           ref={stage}
           role="img"
           aria-label={`Filme da Coleção Monocromática, cor ${color.label.toLowerCase()}: ${color.piece}`}
-          className="relative aspect-[4/3.4] overflow-hidden rounded-[22px] bg-mist sm:aspect-[16/11] md:rounded-[28px]"
+          className="relative h-[min(calc(100svh-7rem),85cqw)] overflow-hidden rounded-[22px] bg-mist sm:h-[min(calc(100svh-7rem),68.75cqw)] md:rounded-[28px]"
         >
           {monoColors.map((c, i) => (
             <video
@@ -184,7 +184,7 @@ export function MonochromeExplorer({
 
 export function MonochromeSection() {
   return (
-    <section id="monocromatica" aria-labelledby="mono-title" className="relative z-10 bg-paper py-20 md:py-32">
+    <section id="monocromatica" aria-labelledby="mono-title" className="relative z-10 bg-paper py-16 md:py-20">
       <div className="container-dt">
         <MonochromeExplorer />
       </div>

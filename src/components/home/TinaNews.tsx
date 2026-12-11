@@ -10,7 +10,7 @@ export function TinaNews() {
   const latest = items.slice(0, 3);
 
   return (
-    <section id="novidades" aria-labelledby="novidades-title" className="relative bg-mist py-20 md:py-28">
+    <section id="novidades" aria-labelledby="novidades-title" className="relative bg-mist py-16 md:py-20">
       <div className="container-dt">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -38,7 +38,7 @@ export function TinaNews() {
           </Reveal>
         </div>
 
-        <div className="mt-12 md:mt-16">
+        <div className="mt-10 md:mt-12">
           {latest.length > 0 ? (
             <NewsList items={latest} surface="paper" />
           ) : (

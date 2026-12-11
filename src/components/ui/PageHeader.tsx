@@ -28,7 +28,7 @@ export function PageHeader({
   size?: "lg" | "md";
 }) {
   return (
-    <header className={cn("container-dt pb-10 pt-28 md:pb-14 md:pt-36", className)}>
+    <header className={cn("container-dt pb-10 pt-28 md:pb-12 md:pt-32", className)}>
       <nav aria-label="Trilha de navegação">
         <ol className="flex flex-wrap items-center gap-2 text-[12px] text-steel">
           {crumbs.map((c, i) => (

@@ -86,12 +86,19 @@ piscaria a cada volta do filme). Os arquivos antigos de `public/media/monocromat
 originais antigos seguem em `assets-originais/`.
 
 **Teste virtual (2026-12-11)**: ao lado de "Conhecer a coleção" (na home e na página da coleção) fica o botão
-"Testar virtualmente". Ele para o filme e põe uma linha sobre ele; arrastar a linha para a direita percorre o
-trecho em que a lente escurece (`lensTest` em `src/data/media.ts`, escolhido quadro a quadro) — são os quadros
-reais do filme, nada é pintado por cima. Trechos: Creme 6,2–9,6 s e Marrom 3,45–6,4 s (uma só tomada, a lente
-escurece aos poucos); Dourada 4,6–7,6 s (nesse filme a lente escurece de uma vez, num corte de câmera aos
-6,45 s — com um filme de tomada única o teste fica gradual também nessa cor). Mouse, toque (a rolagem vertical
-continua livre), teclado (setas, Home/End, Esc para sair); as cores trocam no meio do teste mantendo a posição.
+"Testar virtualmente". Na primeira versão a linha ficava sobre o filme e o vídeo buscava cada ponto — no computador
+da DT Log a resposta não acompanhava o arraste. Versão atual (`src/components/home/LensTest.tsx`), no estilo do
+primeiro controle "Sem sol / Sob o sol": o trecho em que a lente escurece virou **quadros reais** do filme (12 por
+segundo, WebP 1440 px no computador e 860 px no celular, ~0,4–0,9 MB por cor, gerados por
+`scripts/preparar-fotossensivel.py`) desenhados num canvas sobre o filme, com fusão entre quadros vizinhos — a
+imagem responde na hora. A linha fica **fora do filme**: no painel ao lado (computador) ou logo abaixo dele
+(celular/tablet), com estado ao centro (Sem sol / Escurecendo / Clareando / Sob o sol), marcas, puxador cujo miolo
+escurece com a lente, atalhos "Sem sol" e "Sob o sol" e um selo sobre o filme. Ao abrir, uma demonstração leva a
+lente do claro ao escuro e de volta (para no primeiro toque; não roda com movimento reduzido). Teclado: setas,
+Shift+setas, Home/End, Esc. No celular o "voltar ao topo" sai durante o teste para não cobrir o controle.
+Trechos: Creme 6,2–9,6 s e Marrom 3,45–6,4 s (uma só tomada, a lente escurece aos poucos); Dourada 4,6–7,6 s (nesse
+filme a lente escurece de uma vez, num corte de câmera aos 6,45 s — com um filme de tomada única o teste fica
+gradual também nessa cor).
 
 Filmes anteriores (até 2026-12-11):
 

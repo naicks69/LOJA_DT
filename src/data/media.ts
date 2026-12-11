@@ -106,10 +106,16 @@ export interface MonoColor {
   duration: number;
   original: string;
   /**
-   * Trecho do filme usado no teste virtual (segundos): começa com a lente clara e termina com
-   * ela escura. Escolhido quadro a quadro em 2026-12-11; arrastar a linha percorre esse trecho.
+   * Teste virtual: trecho do filme (segundos) que vai da lente clara à escura, escolhido quadro a
+   * quadro em 2026-12-11 (scripts/preparar-fotossensivel.py), e os quadros reais desse trecho
+   * (12 por segundo) para o computador e para o celular: <base>/00.webp … <base>/<count-1>.webp.
    */
-  lensTest: { from: number; to: number };
+  lensTest: {
+    from: number;
+    to: number;
+    frames: { base: string; count: number };
+    framesMobile: { base: string; count: number };
+  };
 }
 
 export const monoColors: MonoColor[] = [
@@ -118,24 +124,18 @@ export const monoColors: MonoColor[] = [
     label: "Creme",
     piece: "Sem aro, hastes creme com emblema; as lentes fotocromáticas escurecem quando a luz do sol entra",
     ...photoFilms.creme,
-    // Uma só tomada (3,5–11,5 s): a câmera se afasta e a lente vai escurecendo aos poucos
-    lensTest: { from: 6.2, to: 9.6 },
   },
   {
     id: "dourada",
     label: "Dourada",
     piece: "Sem aro, haste dourada com textura geométrica e placa pentagonal em relevo",
     ...photoFilms.dourada,
-    // De frente com a lente clara até 6,45 s; ali ela escurece de uma vez e o ângulo muda um pouco
-    lensTest: { from: 4.6, to: 7.6 },
   },
   {
     id: "marrom",
     label: "Marrom",
     piece: "Sem aro, hastes marrons com emblema metálico na dobradiça",
     ...photoFilms.marrom,
-    // Uma só tomada de frente (3,42–6,45 s): a lente escurece aos poucos, sob a faixa de sol
-    lensTest: { from: 3.45, to: 6.4 },
   },
 ];
 

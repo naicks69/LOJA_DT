@@ -28,7 +28,7 @@ export function BackToTop() {
   const { scrollY } = useScroll();
   const [visible, setVisible] = useState(false);
   const frame = useRef<number | null>(null);
-  const overlayOpen = useUI((s) => s.menuOpen || s.cartOpen || s.searchOpen);
+  const overlayOpen = useUI((s) => s.menuOpen || s.cartOpen || s.searchOpen || s.lensTestOpen);
 
   useMotionValueEvent(scrollY, "change", (y) => setVisible(y > 560));
 

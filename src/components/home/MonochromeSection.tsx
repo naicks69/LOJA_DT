@@ -2,29 +2,29 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
-import { monoColors } from "@/data/media";
+import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, type AnimationPlaybackControls } from "motion/react";
+import { monoColors, type MonoColor } from "@/data/media";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button, ButtonLink } from "@/components/ui/Button";
-import { IconClose, IconDrag, IconSun } from "@/components/icons/Icons";
-import { useHydrated, useIsMobile, usePrefersReducedMotion } from "@/hooks/useMediaQuery";
+import { IconSun } from "@/components/icons/Icons";
+import { LensBadge, LensCanvas, LensControl, preloadFrames, statusOf, useFramesLoaded, type LensStatus } from "@/components/home/LensTest";
+import { useHydrated, useIsMobile, useMediaQuery, usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/cn";
+import { useUI } from "@/store/ui";
 
 const CROSSFADE_MS = 700;
-/** Margem da linha até a borda do filme, para o puxador nunca ficar cortado. */
-const EDGE = 28;
 const ease = [0.16, 1, 0.3, 1] as const;
+const inOut = [0.65, 0, 0.35, 1] as const;
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
-/** Segundo do filme da cor `i` para a posição `p` (0 = lente clara, 1 = lente escura) da linha. */
+/** Segundo do filme da cor `i` para a posição `p` (0 = lente clara, 1 = lente escura) do teste. */
 const timeAt = (i: number, p: number) => {
   const { from, to } = monoColors[i].lensTest;
   return from + (to - from) * p;
 };
 
-const valueText = (p: number) =>
-  p <= 0.04 ? "Lente clara, sem raios UV" : p >= 0.96 ? "Lente escura, com raios UV" : `Lente escurecendo: ${Math.round(p * 100)}%`;
+const framesFor = (c: MonoColor, mobile: boolean) => (mobile ? c.lensTest.framesMobile : c.lensTest.frames);
 
 /**
  * Coleção Fotossensível (até 2026-12-11 chamada "Monocromática") — uma só vitrine (referência: "Explore the Tech" da Gentle Monster):
@@ -34,11 +34,11 @@ const valueText = (p: number) =>
  * do anterior (módulo a duração dele) e cruza as imagens: nada recomeça. Sem controles de vídeo.
  * Fora da tela, o filme pausa; com movimento reduzido, fica parado no primeiro quadro.
  *
- * Teste virtual (pedido da DT Log, 2026-12-11): o botão "Testar virtualmente" para o filme e põe
- * uma linha sobre ele. Arrastar a linha para a direita percorre o trecho do filme em que a lente
- * escurece (`lensTest` em media.ts) — são os quadros reais do filme, nada é pintado por cima.
- * Funciona com mouse, toque (a rolagem vertical da página continua livre) e teclado (setas,
- * Home/End). As cores continuam trocáveis no teste, mantendo a posição da linha.
+ * Teste virtual (pedido da DT Log, 2026-12-11; ver LensTest.tsx): "Testar virtualmente" para o filme
+ * e mostra, sobre ele, os quadros reais do trecho em que a lente escurece. A linha que se arrasta
+ * fica FORA do filme — no painel ao lado (computador) ou logo abaixo dele (celular/tablet).
+ * Ao abrir, uma demonstração leva a lente do claro ao escuro e de volta (some ao primeiro toque;
+ * não roda com movimento reduzido). As cores trocam no meio do teste, mantendo a posição.
  */
 export function MonochromeExplorer({
   cta = { href: "/colecao-fotossensivel", label: "Conhecer a coleção" },
@@ -48,23 +48,31 @@ export function MonochromeExplorer({
   const [active, setActive] = useState(0);
   const [near, setNear] = useState(false);
   const [testing, setTesting] = useState(false);
-  const [progress, setProgress] = useState(0);
   const [touched, setTouched] = useState(false);
+  const [pct, setPct] = useState(0);
+  const [status, setStatus] = useState<LensStatus>("sem-sol");
+  const light = useMotionValue(0);
   const stage = useRef<HTMLDivElement>(null);
-  const area = useRef<HTMLDivElement>(null);
   const slider = useRef<HTMLDivElement>(null);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
-  const pending = useRef<(number | null)[]>([]);
   const swatches = useRef<(HTMLButtonElement | null)[]>([]);
   const visible = useRef(false);
   const activeRef = useRef(0);
   const testingRef = useRef(false);
-  const progressRef = useRef(0);
-  const dragging = useRef(false);
+  const anim = useRef<AnimationPlaybackControls | null>(null);
+  const lastLight = useRef(0);
+  const rising = useRef(true);
+  const seekTimer = useRef<number | undefined>(undefined);
   const reduced = usePrefersReducedMotion();
   const isMobile = useIsMobile();
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
   const hydrated = useHydrated();
   const stageId = useId();
+  const setLensTest = useUI((s) => s.setLensTest);
+
+  const color = monoColors[active];
+  const frameSet = framesFor(color, isMobile);
+  const loaded = useFramesLoaded(frameSet, testing);
 
   /** Toca só o filme da cor escolhida, e só com a vitrine na tela (no teste, o filme fica parado). */
   const sync = useCallback(() => {
@@ -89,54 +97,124 @@ export function MonochromeExplorer({
     return () => io.disconnect();
   }, [sync]);
 
-  /** Busca o quadro sem enfileirar: enquanto um salto não termina, só o último pedido vale. */
-  const seek = useCallback((i: number, t: number) => {
+  /** Leva o filme (parado, por baixo dos quadros) ao mesmo ponto: ao sair do teste, nada salta. */
+  const alignVideo = useCallback(() => {
+    const i = activeRef.current;
     const v = videos.current[i];
-    if (!v) return;
-    pending.current[i] = t;
-    if (!v.seeking) v.currentTime = t;
-  }, []);
+    if (v) v.currentTime = timeAt(i, light.get());
+  }, [light]);
 
-  const onSeeked = (i: number) => {
-    const v = videos.current[i];
-    const t = pending.current[i];
-    if (!v || t == null || !testingRef.current) return;
-    if (Math.abs(v.currentTime - t) > 0.02) v.currentTime = t;
-    else pending.current[i] = null;
+  useMotionValueEvent(light, "change", (v) => {
+    if (Math.abs(v - lastLight.current) > 0.0005) rising.current = v > lastLight.current;
+    lastLight.current = v;
+    const p = Math.round(v * 100);
+    setPct(p);
+    setStatus(statusOf(p, rising.current));
+    // Um só ajuste do filme quando a linha para (durante o arraste só os quadros mudam)
+    window.clearTimeout(seekTimer.current);
+    seekTimer.current = window.setTimeout(alignVideo, 160);
+  });
+
+  useEffect(() => () => window.clearTimeout(seekTimer.current), []);
+
+  // No celular e no tablet o controle fica embaixo do filme, perto do canto do "voltar ao topo"
+  useEffect(() => {
+    setLensTest(testing && !isDesktop);
+    return () => setLensTest(false);
+  }, [testing, isDesktop, setLensTest]);
+
+  const stopAnim = () => {
+    anim.current?.stop();
+    anim.current = null;
   };
 
-  const setP = useCallback(
-    (p: number) => {
-      const q = clamp01(p);
-      progressRef.current = q;
-      setProgress(q);
-      seek(activeRef.current, timeAt(activeRef.current, q));
-    },
-    [seek],
-  );
+  /** Arraste ou teclado: a posição vai direto para onde a pessoa pôs. */
+  const userSet = (v: number) => {
+    stopAnim();
+    setTouched(true);
+    light.set(clamp01(v));
+  };
+
+  /** Botões "Sem sol" / "Sob o sol": a linha corre até a ponta, passando pelos quadros. */
+  const go = (target: 0 | 1) => {
+    stopAnim();
+    setTouched(true);
+    if (reduced) {
+      light.set(target);
+      return;
+    }
+    anim.current = animate(light, target, { duration: 0.5 + 1.3 * Math.abs(target - light.get()), ease: inOut });
+  };
+
+  // Demonstração ao abrir: claro → escuro → claro, quando todos os quadros da cor chegaram
+  const allLoaded = loaded >= frameSet.count;
+  useEffect(() => {
+    if (!testing || touched || reduced || !allLoaded) return;
+    let cancelled = false;
+    const wait = (ms: number) => new Promise((r) => window.setTimeout(r, ms));
+    (async () => {
+      await wait(450);
+      if (cancelled) return;
+      anim.current = animate(light, 1, { duration: 2.4, ease: inOut });
+      await anim.current;
+      if (cancelled) return;
+      await wait(800);
+      if (cancelled) return;
+      anim.current = animate(light, 0, { duration: 1.8, ease: inOut });
+      await anim.current;
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [testing, touched, reduced, allLoaded, light]);
+
+  useEffect(() => {
+    if (!testing) return;
+    const id = requestAnimationFrame(() => slider.current?.focus({ preventScroll: true }));
+    return () => cancelAnimationFrame(id);
+  }, [testing, isDesktop]);
+
+  const warmUp = () => preloadFrames(frameSet);
 
   const startTest = () => {
+    // Quadros da cor escolhida primeiro; as outras cores vêm logo atrás
+    preloadFrames(frameSet);
+    monoColors.forEach((c) => preloadFrames(framesFor(c, isMobile)));
     testingRef.current = true;
-    setTesting(true);
+    stopAnim();
+    light.set(0);
+    lastLight.current = 0;
     setTouched(false);
+    setTesting(true);
     videos.current.forEach((v) => v?.pause());
-    setP(0);
-    // No celular o filme fica acima do botão: traz o filme para a tela
-    const el = stage.current;
-    if (el) {
-      const r = el.getBoundingClientRect();
-      if (r.top < 64 || r.bottom > window.innerHeight) {
-        el.scrollIntoView({ block: "center", behavior: reduced ? "instant" : "smooth" });
+    alignVideo();
+    // Traz o filme (e, no celular, o controle logo abaixo dele) para a tela. A ancoragem de rolagem
+    // do navegador fica desligada por um instante: senão, ao entrar o controle acima do botão, ela
+    // desce a página para manter o botão no lugar e o filme sai da tela. A rolagem espera o controle
+    // entrar (a animação de altura mede a página e devolve a rolagem ao ponto de antes).
+    const root = document.documentElement;
+    root.style.overflowAnchor = "none";
+    window.setTimeout(() => {
+      const el = stage.current;
+      if (el) {
+        const r = el.getBoundingClientRect();
+        const behavior: ScrollBehavior = reduced ? "instant" : "smooth";
+        if (!isDesktop && (r.top < 64 || r.top > window.innerHeight * 0.3)) {
+          window.scrollTo({ top: window.scrollY + r.top - 84, behavior });
+        } else if (isDesktop && (r.top < 64 || r.bottom > window.innerHeight)) {
+          el.scrollIntoView({ block: "center", behavior });
+        }
       }
-    }
-    requestAnimationFrame(() => slider.current?.focus({ preventScroll: true }));
+      window.setTimeout(() => (root.style.overflowAnchor = ""), 1000);
+    }, 80);
   };
 
   const stopTest = () => {
+    stopAnim();
+    window.clearTimeout(seekTimer.current);
+    alignVideo();
     testingRef.current = false;
-    dragging.current = false;
     setTesting(false);
-    pending.current = [];
     sync(); // o filme segue dali mesmo
   };
 
@@ -145,19 +223,19 @@ export function MonochromeExplorer({
     const from = videos.current[activeRef.current];
     const to = videos.current[i];
     if (testingRef.current) {
-      // No teste, a cor nova aparece no mesmo ponto da linha
+      // No teste, a cor nova aparece no mesmo ponto da linha (os quadros dela cruzam com os da anterior)
       activeRef.current = i;
       setActive(i);
-      seek(i, timeAt(i, progressRef.current));
+      alignVideo();
       return;
     }
     const t = from?.currentTime ?? 0;
     if (to) {
-      const go = () => {
+      const seek = () => {
         to.currentTime = to.duration ? t % to.duration : t;
       };
-      if (to.readyState >= 1) go();
-      else to.addEventListener("loadedmetadata", go, { once: true });
+      if (to.readyState >= 1) seek();
+      else to.addEventListener("loadedmetadata", seek, { once: true });
     }
     activeRef.current = i;
     setActive(i);
@@ -178,65 +256,20 @@ export function MonochromeExplorer({
     swatches.current[next]?.focus();
   };
 
-  /* ── Linha do teste: mouse, toque e teclado ── */
-  const fromClientX = (x: number) => {
-    const r = area.current?.getBoundingClientRect();
-    if (!r) return;
-    setP((x - r.left - EDGE) / Math.max(1, r.width - 2 * EDGE));
-  };
-
-  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return;
-    dragging.current = true;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    setTouched(true);
-    fromClientX(e.clientX);
-  };
-
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (dragging.current) fromClientX(e.clientX);
-  };
-
-  const endDrag = () => {
-    dragging.current = false;
-  };
-
-  const onSliderKey = (e: React.KeyboardEvent) => {
-    let p = progressRef.current;
-    switch (e.key) {
-      case "ArrowRight":
-      case "ArrowUp":
-        p += 0.05;
-        break;
-      case "ArrowLeft":
-      case "ArrowDown":
-        p -= 0.05;
-        break;
-      case "PageUp":
-        p += 0.2;
-        break;
-      case "PageDown":
-        p -= 0.2;
-        break;
-      case "Home":
-        p = 0;
-        break;
-      case "End":
-        p = 1;
-        break;
-      case "Escape":
-        e.preventDefault();
-        stopTest();
-        return;
-      default:
-        return;
-    }
-    e.preventDefault();
-    setTouched(true);
-    setP(p);
-  };
-
-  const color = monoColors[active];
+  const control = (className?: string) => (
+    <LensControl
+      light={light}
+      pct={pct}
+      status={status}
+      loading={Math.min(1, loaded / frameSet.count)}
+      sliderRef={slider}
+      onUserSet={userSet}
+      onGo={go}
+      onExit={stopTest}
+      controls={stageId}
+      className={className}
+    />
+  );
 
   return (
     <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
@@ -249,7 +282,11 @@ export function MonochromeExplorer({
           <div
             ref={stage}
             role="img"
-            aria-label={`Filme da Coleção Fotossensível, cor ${color.label.toLowerCase()}: ${color.piece}`}
+            aria-label={
+              testing
+                ? `Teste virtual da lente, cor ${color.label.toLowerCase()}: ${status === "sob-o-sol" ? "lente escura, sob o sol" : status === "sem-sol" ? "lente clara, sem sol" : "lente em transição"}`
+                : `Filme da Coleção Fotossensível, cor ${color.label.toLowerCase()}: ${color.piece}`
+            }
             className="absolute inset-0"
           >
             {monoColors.map((c, i) => (
@@ -272,93 +309,52 @@ export function MonochromeExplorer({
                 poster={testing ? undefined : c.poster}
                 src={hydrated && near ? (isMobile ? c.srcMobile : c.src) : undefined}
                 onLoadedData={i === active ? sync : undefined}
-                onSeeked={() => onSeeked(i)}
                 aria-hidden="true"
               />
             ))}
+
+            {/* Quadros reais do trecho em que a lente escurece */}
+            <AnimatePresence>
+              {testing && (
+                <motion.div
+                  key="quadros"
+                  className="absolute inset-0"
+                  initial={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.45, ease }}
+                >
+                  {monoColors.map((c, i) => (
+                    <LensCanvas key={c.id} set={framesFor(c, isMobile)} light={light} active={i === active} />
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
-          {/* Teste virtual: a linha que percorre o trecho em que a lente escurece */}
           <AnimatePresence>
             {testing && (
-              <motion.div
-                key="teste"
-                ref={area}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.35, ease }}
-                onPointerDown={onPointerDown}
-                onPointerMove={onPointerMove}
-                onPointerUp={endDrag}
-                onPointerCancel={endDrag}
-                className="absolute inset-0 z-10 cursor-ew-resize touch-pan-y select-none"
-              >
-                <div
-                  className="pointer-events-none absolute inset-y-0 w-0"
-                  style={{ left: `calc(${EDGE}px + (100% - ${2 * EDGE}px) * ${progress})` }}
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-y-0 -left-px w-[2px] bg-paper shadow-[0_0_0_0.5px_rgba(11,11,12,0.12),0_0_22px_rgba(11,11,12,0.28)]"
-                  />
-                  <div
-                    ref={slider}
-                    role="slider"
-                    tabIndex={0}
-                    aria-label="Teste virtual da lente: arraste para a direita para escurecer"
-                    aria-controls={stageId}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={Math.round(progress * 100)}
-                    aria-valuetext={valueText(progress)}
-                    onKeyDown={onSliderKey}
-                    className="pointer-events-auto absolute left-0 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-paper text-ink shadow-[0_10px_30px_-10px_rgba(11,11,12,0.55)] outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2"
-                  >
-                    <motion.span
-                      aria-hidden="true"
-                      className="grid place-items-center"
-                      animate={touched ? { x: 0 } : { x: [0, 5, 0, 5, 0] }}
-                      transition={touched ? { duration: 0.2 } : { duration: 1.6, delay: 0.5, ease: "easeInOut" }}
-                    >
-                      <IconDrag size={20} />
-                    </motion.span>
-                  </div>
-                </div>
-
-                <AnimatePresence>
-                  {!touched && (
-                    <motion.p
-                      key="dica"
-                      initial={{ opacity: 0, y: -6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.35, ease }}
-                      className="pointer-events-none absolute left-4 top-4 rounded-full bg-ink/80 px-3.5 py-2 text-[12.5px] font-[560] text-paper backdrop-blur md:left-5 md:top-5 md:text-[13px]"
-                    >
-                      Arraste a linha para a direita
-                    </motion.p>
-                  )}
-                </AnimatePresence>
-
-                <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 text-[11.5px] font-[600] md:inset-x-5 md:bottom-5 md:text-[12.5px]">
-                  <span className="rounded-full bg-paper/90 px-3 py-1.5 text-ink backdrop-blur">Sem UV · lente clara</span>
-                  <span className="rounded-full bg-ink/80 px-3 py-1.5 text-paper backdrop-blur">Com UV · lente escura</span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={stopTest}
-                  onPointerDown={(e) => e.stopPropagation()}
-                  aria-label="Sair do teste virtual"
-                  className="absolute right-3 top-3 grid h-10 w-10 cursor-pointer place-items-center rounded-full bg-paper/90 text-ink backdrop-blur transition-colors hover:bg-ink hover:text-paper md:right-5 md:top-5"
-                >
-                  <IconClose size={16} />
-                </button>
+              <motion.div key="selo" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.4, ease }}>
+                <LensBadge light={light} label={color.label} />
               </motion.div>
             )}
           </AnimatePresence>
         </div>
+
+        {/* Celular e tablet: o controle fica logo abaixo do filme */}
+        <AnimatePresence initial={false}>
+          {testing && !isDesktop && (
+            <motion.div
+              key="controle-abaixo"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.5, ease }}
+              className="overflow-hidden"
+            >
+              {control("mt-4")}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </Reveal>
 
       {/* Painel (referência: título curto, seletor e texto, centralizados) */}
@@ -401,18 +397,49 @@ export function MonochromeExplorer({
           ))}
         </div>
 
-        <p className="mt-8 max-w-[42ch] text-pretty text-[15.5px] leading-relaxed text-graphite md:text-[16px]">
-          Lentes fotocromáticas, nas três cores: em contato com os raios ultravioleta (UV), escurecem; em ambientes
-          fechados ou sem UV, clareiam de volta. Os mesmos óculos servem dentro e fora, sem precisar trocar. Na armação,
-          nada de aro: hastes trabalhadas e detalhes em metal.
-        </p>
-        <p className="mt-5 text-[16px] font-[600] text-ink">A cor, você escolhe. A luz, a lente resolve.</p>
+        {/* Computador: no teste, o controle ocupa o lugar do texto, ao lado do filme */}
+        <AnimatePresence mode="wait" initial={false}>
+          {testing && isDesktop ? (
+            <motion.div
+              key="controle"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.45, ease }}
+              className="mt-7 w-full max-w-[29rem]"
+            >
+              {control()}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="texto"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.45, ease }}
+              className="flex flex-col items-center"
+            >
+              <p className="mt-8 max-w-[42ch] text-pretty text-[15.5px] leading-relaxed text-graphite md:text-[16px]">
+                Lentes fotocromáticas, nas três cores: em contato com os raios ultravioleta (UV), escurecem; em ambientes
+                fechados ou sem UV, clareiam de volta. Os mesmos óculos servem dentro e fora, sem precisar trocar. Na
+                armação, nada de aro: hastes trabalhadas e detalhes em metal.
+              </p>
+              <p className="mt-5 text-[16px] font-[600] text-ink">A cor, você escolhe. A luz, a lente resolve.</p>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <ButtonLink href={cta.href} variant="outline">
             {cta.label}
           </ButtonLink>
-          <Button variant="solid" onClick={testing ? stopTest : startTest} aria-controls={stageId}>
+          <Button
+            variant="solid"
+            onClick={testing ? stopTest : startTest}
+            onPointerEnter={warmUp}
+            onFocus={warmUp}
+            aria-controls={stageId}
+          >
             {testing ? (
               "Voltar ao filme"
             ) : (

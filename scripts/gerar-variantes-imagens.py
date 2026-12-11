@@ -33,6 +33,9 @@ OUT_TS = ROOT / "src" / "data" / "image-variants.ts"
 
 WIDTHS = (96, 256, 384, 640, 1080, 1600)
 EXTS = {".jpg", ".jpeg", ".png", ".webp"}
+# Pastas de imagens que não passam pelo next/image (ex.: quadros do teste virtual da lente,
+# desenhados direto num canvas): ficam de fora.
+SKIP = ("fotossensivel/teste/",)
 QUALITY = 82
 
 
@@ -51,7 +54,12 @@ def main() -> int:
             shutil.rmtree(old)
 
     sources = sorted(
-        p for p in MEDIA.rglob("*") if p.is_file() and p.suffix.lower() in EXTS and "_v" not in p.parts
+        p
+        for p in MEDIA.rglob("*")
+        if p.is_file()
+        and p.suffix.lower() in EXTS
+        and "_v" not in p.parts
+        and not any(skip in p.relative_to(MEDIA).as_posix() for skip in SKIP)
     )
     manifest: dict[str, list[tuple[int, str]]] = {}
     total_in = total_out = 0

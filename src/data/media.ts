@@ -5,6 +5,7 @@
  * a marca só é citada quando está visível na própria peça.
  */
 import { HERO_VERSAO } from "./hero-versao";
+import { photoFilms } from "./photo-films";
 
 export interface ReelItem {
   id: string;
@@ -80,13 +81,15 @@ export const interludeReel: ReelItem[] = [
   { id: "rosa-lilas", label: "Rosa e lilás", detail: "Solar gatinho com hastes lilás", stage: "#d1d1cb", original: "WhatsApp Video 2026-12-08 at 15.00.53.mp4", ...v("gatinho-rosa-lilas") },
 ];
 
-/* ───────────── Coleção Fotossensível (antes "Monocromática"; os arquivos seguem em /media/monocromatica) ───────────── */
+/* ───────────── Coleção Fotossensível (antes "Monocromática") ───────────── */
 
 /**
  * As cores da vitrine Fotossensível: cada uma com o seu filme real (sem áudio). Trocar de cor
  * mantém o segundo do filme (módulo a duração de cada um), então os filmes não recomeçam.
  * Lentes (informado pela DT Log em 2026-12-10): fotocromáticas nas três cores — escurecem em
  * contato com raios UV e clareiam de volta em ambientes fechados ou sem UV.
+ * Filmes em Full HD (1920×1080) enviados em 2026-12-11, gerados por scripts/preparar-fotossensivel.py
+ * (mapa em photo-films.ts). Antes eram dois filmes em 1280×720 e o da cor Creme de 2026-12-10.
  */
 export interface MonoColor {
   id: string;
@@ -109,35 +112,19 @@ export const monoColors: MonoColor[] = [
     id: "creme",
     label: "Creme",
     piece: "Sem aro, hastes creme com emblema; as lentes fotocromáticas escurecem quando a luz do sol entra",
-    swatch: "/media/monocromatica/cor-creme.webp",
-    // Versão Full HD (1920×1080) enviada em 2026-12-10; antes era o 17.00.44, em 1280×720.
-    src: "/media/monocromatica/lentes-fotocromaticas.mp4",
-    srcMobile: "/media/monocromatica/lentes-fotocromaticas-mobile.mp4",
-    poster: "/media/monocromatica/lentes-fotocromaticas-poster.webp",
-    duration: 14.92,
-    original: "Commercial_for_photochromic_glasses_974c33ea_1080p.mp4",
+    ...photoFilms.creme,
   },
   {
     id: "dourada",
     label: "Dourada",
     piece: "Sem aro, haste dourada com textura geométrica e placa pentagonal em relevo",
-    swatch: "/media/monocromatica/cor-dourada.webp",
-    src: "/media/monocromatica/construcao-dourado-geometrico.mp4",
-    srcMobile: "/media/monocromatica/construcao-dourado-geometrico-mobile.mp4",
-    poster: "/media/monocromatica/construcao-dourado-geometrico-poster.webp",
-    duration: 10.79,
-    original: "WhatsApp Video 2026-12-08 at 16.24.54.mp4",
+    ...photoFilms.dourada,
   },
   {
     id: "marrom",
     label: "Marrom",
     piece: "Sem aro, hastes marrons com emblema metálico na dobradiça",
-    swatch: "/media/monocromatica/cor-marrom.webp",
-    src: "/media/monocromatica/construcao-marrom-emblema.mp4",
-    srcMobile: "/media/monocromatica/construcao-marrom-emblema-mobile.mp4",
-    poster: "/media/monocromatica/construcao-marrom-emblema-poster.webp",
-    duration: 6.42,
-    original: "WhatsApp Video 2026-12-08 at 16.56.20.mp4",
+    ...photoFilms.marrom,
   },
 ];
 

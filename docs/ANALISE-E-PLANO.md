@@ -74,8 +74,18 @@ Os rótulos ficam em `src/data/media.ts` para ajuste.
 ### 2.2 `Monocromaatica.zip` — 3 vídeos
 
 Em 2026-12-11 a coleção passou a se chamar **Coleção Fotossensível** (antes "Monocromática").
-A página foi para `/colecao-fotossensivel`; o endereço antigo redireciona (301). Os arquivos de mídia
-continuam em `public/media/monocromatica/` (nome interno, não aparece para o visitante).
+A página foi para `/colecao-fotossensivel`; o endereço antigo redireciona (301).
+
+**Full HD (2026-12-11)**: a DT Log enviou os três filmes em 1920×1080 (15 s cada), que substituem os da
+tabela abaixo. Originais em `assets-originais/videos-fotossensivel-fullhd/` (ver o LEIA-ME de lá):
+`fotocro_1_FULL` → Dourada, `FOTOCR_2_FULL` → Marrom, `fotocroma_3_FULL` → Creme. Os três mostram as lentes
+escurecendo com a luz. `scripts/preparar-fotossensivel.py` gera filme do computador (1920 px) e do celular
+(1280 px) sem áudio, pôster e amostra de cor (recorte real da haste), com hash no nome por causa do cache
+imutável de `/media`, em `public/media/fotossensivel/`. Do `FOTOCR_2` sai só o primeiro quadro (quase branco,
+piscaria a cada volta do filme). Os arquivos antigos de `public/media/monocromatica/` foram removidos; os
+originais antigos seguem em `assets-originais/`.
+
+Filmes anteriores (até 2026-12-11):
 
 | Vídeo original | Conteúdo | Experiência |
 |---|---|---|

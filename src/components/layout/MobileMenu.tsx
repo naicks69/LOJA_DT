@@ -83,7 +83,7 @@ export function MobileMenu() {
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
                             transition={{ duration: 0.5, ease }}
-                            className="no-scrollbar -mx-5 flex gap-2.5 overflow-x-auto px-5 pb-5"
+                            className="no-scrollbar -mx-5 flex gap-2.5 overflow-x-auto overflow-y-hidden px-5 pb-5"
                           >
                             {brands.map((b) => (
                               <li key={b.slug} className="shrink-0">

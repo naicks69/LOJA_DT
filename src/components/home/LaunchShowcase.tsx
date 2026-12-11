@@ -130,7 +130,7 @@ export function LaunchShowcase({
             </p>
           </div>
           <ul
-            className={`no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-3 overflow-x-auto px-[var(--gutter)] pb-2 md:mx-0 md:grid md:gap-5 md:overflow-visible md:px-0 ${
+            className={`no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-3 overflow-x-auto overflow-y-hidden px-[var(--gutter)] pb-2 md:mx-0 md:grid md:gap-5 md:overflow-visible md:px-0 ${
               slots.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"
             }`}
           >

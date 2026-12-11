@@ -146,7 +146,7 @@ export function CatalogView() {
         </div>
 
         {/* Categorias rápidas */}
-        <div className="no-scrollbar -mx-[var(--gutter)] mt-8 flex gap-2 overflow-x-auto px-[var(--gutter)]">
+        <div className="no-scrollbar -mx-[var(--gutter)] mt-8 flex gap-2 overflow-x-auto overflow-y-hidden px-[var(--gutter)]">
           <button
             type="button"
             aria-pressed={!query.categories?.length}

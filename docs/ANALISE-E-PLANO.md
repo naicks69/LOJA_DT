@@ -222,7 +222,7 @@ além da planilha e dos links enviados.
 | Luxottica | Solicitar cadastro à DT Log (WhatsApp) → myEssilorLuxottica (`https://my.essilorluxottica.com/`); WhatsApp da DT para grifes fora da plataforma | O link enviado era uma tela de login com códigos de sessão (expiram); usamos o endereço de entrada, que leva ao mesmo login. |
 | RobSol | WhatsApp da DT Log | — |
 | Marchon | Solicitar cadastro à DT Log (WhatsApp) → `https://mvp.marchon.com.br` | O endereço redireciona para um IP sem HTTPS; o navegador pode avisar. |
-| HB | Solicitar cadastro à DT Log (WhatsApp) → catálogo `catalogo.hb.com.br` | Pedido mínimo na planilha: "1000", sem unidade — aparece "Consulte a DT Log" até o cliente confirmar. |
+| HB | Solicitar cadastro à DT Log (WhatsApp) → catálogo `catalogo.hb.com.br` | Pedido mínimo: R$ 1.000,00 (a planilha trazia só "1000"; o cliente confirmou que é em reais). |
 | GO Eyewear | WhatsApp da DT Log | — |
 | Safilo | WhatsApp da DT Log | — |
 

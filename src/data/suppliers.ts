@@ -134,8 +134,8 @@ export const suppliers: Supplier[] = [
       "Solicite à DT Log o cadastro da sua loja no catálogo virtual HB.",
       "Após a liberação do cadastro, faça os pedidos pelo catálogo virtual.",
     ],
-    // A planilha traz só "1000", sem unidade: fica "consulte" até a DT Log confirmar.
-    minimumOrder: { items: [{ label: "HB", value: "Consulte a DT Log" }] },
+    // Planilha: "1000"; a DT Log confirmou em 2026-12-11 que o valor é em reais.
+    minimumOrder: { items: [{ label: "HB", value: "R$ 1.000,00" }] },
     payment: PAGAMENTO_BOLETO,
     site: {
       href: "https://catalogo.hb.com.br/whats/home/solicitar_info",

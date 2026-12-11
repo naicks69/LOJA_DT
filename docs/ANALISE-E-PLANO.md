@@ -247,7 +247,14 @@ mesmas letras e mesma pincelada, com o sorriso no vermelho da loja. A assinatura
   vermelho `#E3141B` (somente destaques, progresso, estados ativos e foco).
 - **Ritmo de fundos**: hero (estúdio cinza) → Fotossensível (branco) → Marcas (#F0F0F0)
   → Em movimento (preto) → Destaques (branco) → Novidades com a Tina (#F0F0F0) → chamada final (branco)
-  → Rodapé (preto). A seção "Explore / Para cada rosto, um caminho" (categorias) saiu da home em 2026-12-11.
+  → Rodapé (#F0F0F0). A seção "Explore / Para cada rosto, um caminho" (categorias) saiu da home em 2026-12-11.
+- **Rodapé (2026-12-11)**: simples, pela referência enviada pelo cliente. Fundo cinza-claro; atendimento em
+  destaque com botão do WhatsApp; colunas Contato, Loja e Conta; formas de pagamento (crédito, débito e boleto
+  à vista) e selo de segurança. Contatos iguais aos da loja virtual anterior: telefone e WhatsApp
+  (11) 91565-2523, e-mail dtlog@visaodetodos.com, segunda a sexta das 8h às 18h (`CONTACT` em `src/lib/site.ts`).
+  Saiu o "DT LOG" gigante do fim da página, a lista das 17 marcas e as categorias. O selo é próprio e diz só
+  o que é verdade (conexão HTTPS); selos de terceiros (Google, "Loja Protegida") pedem a verificação oficial
+  deles no domínio do site antes de aparecer.
 - **Espaços e alturas (2026-12-11)**: seções com respiro menor (80–96 px no computador) e mídias
   com altura tirada da largura da própria coluna, limitada à área útil da tela (descontado o cabeçalho).
   Assim vídeos, fotos e a Tina aparecem inteiros durante a rolagem, mesmo em telas baixas (ex.: 1268×602).

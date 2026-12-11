@@ -5,3 +5,17 @@ export const SITE = {
   description:
     "DT Log: armações de grau, óculos de sol e clip-on de 17 marcas, apresentados em movimento. Coleção Fotossensível, lançamentos e catálogo completo.",
 };
+
+/** Atendimento — os mesmos contatos da loja virtual anterior (Visão de Todos Distribuidora). */
+export const CONTACT = {
+  company: "Visão de Todos Distribuidora",
+  phone: "(11) 91565-2523",
+  phoneHref: "tel:+5511915652523",
+  whatsapp: "(11) 91565-2523",
+  whatsappHref: "https://wa.me/5511915652523",
+  email: "dtlog@visaodetodos.com",
+  hours: "Segunda a sexta, das 8h às 18h",
+} as const;
+
+/** Formas de pagamento informadas pela DT Log. */
+export const PAYMENT_METHODS = ["Crédito", "Débito", "Boleto à vista"] as const;

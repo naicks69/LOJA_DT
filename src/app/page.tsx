@@ -8,7 +8,7 @@ import { Reveal, RevealWords } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { Smile } from "@/components/brand/Logo";
 import { brands } from "@/data/brands";
-import { SITE } from "@/lib/site";
+import { CONTACT, SITE } from "@/lib/site";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -20,6 +20,13 @@ const jsonLd = {
       url: SITE.url,
       logo: `${SITE.url}/icon.svg`,
       brand: brands.map((b) => ({ "@type": "Brand", name: b.name })),
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        telephone: "+55-11-91565-2523",
+        email: CONTACT.email,
+        availableLanguage: "pt-BR",
+      },
     },
     {
       "@type": "WebSite",

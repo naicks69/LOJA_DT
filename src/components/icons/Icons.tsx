@@ -102,3 +102,32 @@ export const IconGlasses = (p: P) => (
     <path d="M10.5 10.5c.9-.8 2.1-.8 3 0" />
   </Svg>
 );
+export const IconPhone = (p: P) => (
+  <Svg {...p} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5l1.5-2 4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />
+  </Svg>
+);
+export const IconChat = (p: P) => (
+  <Svg {...p} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5Z" />
+    <path d="M8.5 10.5h7M8.5 13.5h4.5" />
+  </Svg>
+);
+export const IconMail = (p: P) => (
+  <Svg {...p}><rect x="3" y="5.5" width="18" height="13" /><path d="m3.5 6 8.5 7 8.5-7" /></Svg>
+);
+export const IconClock = (p: P) => (
+  <Svg {...p}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></Svg>
+);
+export const IconCard = (p: P) => (
+  <Svg {...p}><rect x="2.5" y="5.5" width="19" height="13" /><path d="M2.5 9.5h19M6 15h4" /></Svg>
+);
+export const IconBarcode = (p: P) => (
+  <Svg {...p} strokeLinecap="butt"><path d="M4 6v12M7 6v12M10.5 6v12M13 6v12M16.5 6v12M20 6v12" /></Svg>
+);
+export const IconShieldCheck = (p: P) => (
+  <Svg {...p} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Z" />
+    <path d="m8.8 12 2.2 2.2 4.2-4.4" />
+  </Svg>
+);

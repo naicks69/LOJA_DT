@@ -179,7 +179,7 @@ export function Header() {
                 <p className="stretch-semi mt-4 text-[28px] font-[560] leading-[1.05] tracking-[-0.02em]">
                   17 marcas.
                   <br />
-                  <span className="font-serif font-normal italic tracking-normal stretch-normal">Uma assinatura.</span>
+                  <span className="destaque">Uma assinatura.</span>
                 </p>
                 <Link href="/marcas" className="link-line mt-8 inline-flex items-center gap-2 text-[13px] font-[560]">
                   Ver todas as marcas <IconArrowUpRight size={14} />

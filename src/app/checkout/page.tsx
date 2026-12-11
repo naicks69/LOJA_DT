@@ -16,7 +16,7 @@ export default function CheckoutPage() {
         <span aria-current="page" className="text-graphite">Checkout</span>
       </nav>
       <h1 className="stretch-semi mb-10 mt-8 text-[clamp(2.4rem,6vw,5rem)] font-[600] leading-[0.92] tracking-[-0.05em]">
-        Finalizar <span className="stretch-normal font-serif font-normal italic tracking-normal">compra.</span>
+        Finalizar <span className="destaque">compra.</span>
       </h1>
       <CheckoutView />
     </div>

@@ -87,7 +87,7 @@ export function LaunchCard({ index, label = "lançamento", tag, product, frame, 
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-ink px-6 text-center text-paper">
               <ModelSilhouette className="h-28 w-28 text-paper/50" />
-              <p className="font-serif text-[22px] italic leading-tight">Tina com o {label} {n}</p>
+              <p className="destaque text-[22px] leading-tight">Tina com o {label} {n}</p>
               <p className="label text-paper/50">Fotografia em produção</p>
             </div>
           )}
@@ -119,7 +119,7 @@ export function LaunchCard({ index, label = "lançamento", tag, product, frame, 
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <div className="min-w-0">
             {product && <p className="label mb-1.5 text-steel">{categoryName(product.category)}</p>}
-            <h3 className="truncate font-serif text-[26px] leading-none">
+            <h3 className="destaque truncate text-[24px] font-[600] leading-none">
               {href ? (
                 <Link href={href} className="after:absolute after:inset-0 after:z-0">{name}</Link>
               ) : (

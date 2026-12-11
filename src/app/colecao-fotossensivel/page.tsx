@@ -30,7 +30,7 @@ export default function FotossensivelPage() {
           <span className="h-1.5 w-1.5 rounded-full bg-signal" /> Lançamento especial
         </p>
         <h1 className="mt-4">
-          <span className="block font-serif text-[clamp(2.2rem,5vw,4.5rem)] italic leading-[0.9] text-graphite">Coleção</span>
+          <span className="destaque block text-[clamp(2.2rem,5vw,4.5rem)] leading-[0.9] text-graphite">Coleção</span>
           <span className="stretch-wide block text-[clamp(2.6rem,10vw,10rem)] font-[640] leading-[0.86] tracking-[-0.055em]">Fotossensível</span>
         </h1>
       </header>
@@ -101,7 +101,7 @@ export default function FotossensivelPage() {
           </ul>
         ) : (
           <div className="mt-8 flex flex-col items-start gap-4 rounded-[22px] bg-mist p-8 md:p-12">
-            <p className="font-serif text-[clamp(1.8rem,3.6vw,2.8rem)] italic leading-none">Em breve na loja.</p>
+            <p className="destaque font-[600] tracking-[-0.04em] text-[clamp(1.8rem,3.6vw,2.8rem)] leading-none">Em breve na loja.</p>
             <p className="max-w-[52ch] text-[15px] leading-relaxed text-graphite">
               Os modelos da Coleção Fotossensível aparecem aqui, com fotos, cores e preços reais, assim que forem
               cadastrados.

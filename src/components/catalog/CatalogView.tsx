@@ -273,7 +273,7 @@ export function CatalogView() {
             <CatalogEmpty onDemo={() => go(query, true)} />
           ) : results.length === 0 ? (
             <div className="flex flex-col items-start gap-5 rounded-[22px] bg-mist p-8 md:p-12">
-              <p className="font-serif text-[clamp(2rem,4vw,3rem)] italic leading-none">Nada por aqui.</p>
+              <p className="destaque font-[600] tracking-[-0.04em] text-[clamp(2rem,4vw,3rem)] leading-none">Nada por aqui.</p>
               <p className="max-w-[46ch] text-[15px] leading-relaxed text-graphite">
                 Nenhuma armação corresponde a essa combinação de filtros. Remova alguns filtros ou limpe a busca.
               </p>
@@ -357,7 +357,7 @@ function CatalogEmpty({ onDemo }: { onDemo: () => void }) {
           <span className="h-1.5 w-1.5 rounded-full bg-signal" /> Catálogo em preparação
         </p>
         <p className="stretch-semi text-[clamp(2rem,4vw,3.4rem)] font-[600] leading-[0.95] tracking-[-0.04em]">
-          As armações estão <span className="stretch-normal font-serif font-normal italic tracking-normal">chegando.</span>
+          As armações estão <span className="destaque">chegando.</span>
         </p>
         <p className="max-w-[48ch] text-[15px] leading-relaxed text-graphite">
           Os modelos de cada categoria estão sendo cadastrados com fotos, cores e preços reais. A busca, os filtros e a

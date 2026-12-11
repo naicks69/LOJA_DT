@@ -361,7 +361,7 @@ export function MonochromeExplorer({
         </h2>
 
         {/* Cores (referência: nome + amostras redondas) */}
-        <p className="mt-8 font-serif text-[22px] italic leading-none">
+        <p className="destaque mt-8 text-[22px] leading-none">
           {color.label}
         </p>
         <div role="radiogroup" aria-label="Cor" onKeyDown={onKey} className="mt-3 flex items-center gap-2">

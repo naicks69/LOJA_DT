@@ -32,7 +32,7 @@ export function FavoritesView() {
         <span className="grid h-14 w-14 place-items-center rounded-full bg-paper text-signal">
           <IconHeart size={24} />
         </span>
-        <p className="font-serif text-[clamp(2rem,4vw,3rem)] italic leading-none">Sua lista está vazia.</p>
+        <p className="destaque font-[600] tracking-[-0.04em] text-[clamp(2rem,4vw,3rem)] leading-none">Sua lista está vazia.</p>
         <p className="max-w-[46ch] text-[15px] leading-relaxed text-graphite">
           Toque no coração de qualquer armação para salvá-la aqui. Os favoritos ficam guardados neste navegador.
         </p>

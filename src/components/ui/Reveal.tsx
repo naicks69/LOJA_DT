@@ -55,7 +55,7 @@ export function RevealWords({
   delay?: number;
   stagger?: number;
   as?: "h1" | "h2" | "h3" | "p";
-  /** Palavra(s) exibidas em serifa itálica (acento editorial). */
+  /** Palavra(s) em destaque, na Archivo itálica. */
   accent?: string[];
 }) {
   const Tag = motion[as] as typeof motion.h2;
@@ -76,7 +76,7 @@ export function RevealWords({
           <Fragment key={i}>
             <span aria-hidden="true" className="inline-block overflow-hidden pb-[0.12em] align-bottom">
               <motion.span
-                className={isAccent ? "inline-block font-serif font-normal italic tracking-normal stretch-normal" : "inline-block"}
+                className={isAccent ? "destaque inline-block" : "inline-block"}
                 variants={{ hidden: { y: "110%" }, show: { y: "0%", transition: { duration: 1.05, ease } } }}
               >
                 {w}

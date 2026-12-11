@@ -20,7 +20,7 @@ export function PageHeader({
   crumbs: Crumb[];
   eyebrow?: string;
   title: string;
-  /** Trecho final do título em serifa itálica. */
+  /** Trecho final do título em destaque (Archivo itálica). */
   accent?: string;
   children?: ReactNode;
   className?: string;
@@ -65,7 +65,7 @@ export function PageHeader({
         {accent && (
           <>
             {" "}
-            <span className="stretch-normal font-serif font-normal italic tracking-normal">{accent}</span>
+            <span className="destaque">{accent}</span>
           </>
         )}
       </h1>

@@ -12,22 +12,18 @@ import { Toasts } from "@/components/ui/Toasts";
 import { SITE } from "@/lib/site";
 import { heroFilm } from "@/data/media";
 
+/**
+ * O site inteiro usa só a Archivo (pedido da DT Log, 2026-12-11): a reta nos textos e títulos e a itálica
+ * nos destaques ("história.", "Tina"), no lugar da serifada Instrument Serif, que tinha cara de revista.
+ */
 const archivo = localFont({
-  src: "../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2",
+  src: [
+    { path: "../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2", style: "normal", weight: "100 900" },
+    { path: "../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-italic.woff2", style: "italic", weight: "100 900" },
+  ],
   variable: "--font-archivo",
-  weight: "100 900",
-  style: "normal",
   display: "swap",
   declarations: [{ prop: "font-stretch", value: "62% 125%" }],
-});
-
-const instrument = localFont({
-  src: [
-    { path: "../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2", style: "normal", weight: "400" },
-    { path: "../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2", style: "italic", weight: "400" },
-  ],
-  variable: "--font-instrument",
-  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -54,7 +50,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${archivo.variable} ${instrument.variable}`} data-scroll-behavior="smooth">
+    <html lang="pt-BR" className={archivo.variable} data-scroll-behavior="smooth">
       <body>
         <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-paper">
           Pular para o conteúdo

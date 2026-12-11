@@ -10,7 +10,7 @@ export default function NotFound() {
     <div className="container-dt flex min-h-[80svh] flex-col items-start justify-center pb-24 pt-32">
       <p className="label text-steel">Erro 404</p>
       <h1 className="stretch-wide mt-4 text-[clamp(4rem,16vw,14rem)] font-[700] leading-[0.82] tracking-[-0.05em]">
-        Fora de <span className="stretch-normal font-serif font-normal italic tracking-normal">foco.</span>
+        Fora de <span className="destaque">foco.</span>
       </h1>
       <Smile className="mt-6 h-5 w-24 text-signal" />
       <p className="mt-6 max-w-[44ch] text-[16px] leading-relaxed text-graphite">

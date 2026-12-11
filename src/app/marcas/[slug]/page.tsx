@@ -98,7 +98,7 @@ export default async function BrandPage({ params }: Props) {
           </ul>
         ) : (
           <div className="mt-8 flex flex-col items-start gap-4 rounded-[22px] bg-mist p-8 md:p-12">
-            <p className="font-serif text-[clamp(1.8rem,3.6vw,2.8rem)] italic leading-none">Modelos em cadastro.</p>
+            <p className="destaque font-[600] tracking-[-0.04em] text-[clamp(1.8rem,3.6vw,2.8rem)] leading-none">Modelos em cadastro.</p>
             <p className="max-w-[52ch] text-[15px] leading-relaxed text-graphite">
               Os modelos {brand.name} entram aqui com fotos, cores e preços reais assim que forem publicados no catálogo.
             </p>

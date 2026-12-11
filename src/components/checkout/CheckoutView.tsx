@@ -149,7 +149,7 @@ export function CheckoutView() {
   if (!lines.length) {
     return (
       <div className="flex flex-col items-start gap-5 rounded-[22px] bg-mist p-8 md:p-12">
-        <p className="font-serif text-[clamp(2rem,4vw,3rem)] italic leading-none">Sua sacola está vazia.</p>
+        <p className="destaque font-[600] tracking-[-0.04em] text-[clamp(2rem,4vw,3rem)] leading-none">Sua sacola está vazia.</p>
         <p className="max-w-[46ch] text-[15px] leading-relaxed text-graphite">Adicione armações à sacola para seguir para o checkout.</p>
         <ButtonLink href="/armacoes">Explorar armações</ButtonLink>
       </div>

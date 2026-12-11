@@ -110,7 +110,7 @@ export function LaunchShowcase({
             <div className="flex flex-col justify-center md:col-span-6 md:col-start-7">
               <Reveal>
                 <p className="label text-steel">A cara da DT Log</p>
-                <h3 className="mt-4 font-serif text-[clamp(3rem,7vw,6.5rem)] italic leading-[0.9]">Tina</h3>
+                <h3 className="destaque mt-4 text-[clamp(3rem,7vw,6.5rem)] font-[600] leading-[0.9] tracking-[-0.045em]">Tina</h3>
                 <p className="mt-6 max-w-[42ch] text-[17px] leading-relaxed text-graphite">
                   A embaixadora digital da DT Log. É ela quem apresenta os lançamentos, as notícias e as promoções da
                   marca, explicando cada detalhe de um jeito simples, didático e bem-humorado — porque escolher óculos

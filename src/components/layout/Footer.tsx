@@ -30,7 +30,7 @@ const account = [
 const contacts: { icon: ReactNode; label: string; value: string; href?: string; external?: boolean }[] = [
   { icon: <IconPhone size={16} />, label: "Telefone", value: CONTACT.phone, href: CONTACT.phoneHref },
   { icon: <IconChat size={16} />, label: "WhatsApp", value: CONTACT.whatsapp, href: CONTACT.whatsappHref, external: true },
-  { icon: <IconMail size={16} />, label: "E-mail", value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+  ...(CONTACT.email ? [{ icon: <IconMail size={16} />, label: "E-mail", value: CONTACT.email, href: `mailto:${CONTACT.email}` }] : []),
   { icon: <IconClock size={16} />, label: "Horário", value: CONTACT.hours },
 ];
 
@@ -58,7 +58,7 @@ export function Footer() {
               Atendimento <span className="text-steel" aria-hidden="true">|</span> fale com a DT{"\u00a0"}Log
             </p>
             <p className="mt-3 max-w-[40ch] text-[15px] leading-relaxed text-graphite">
-              {CONTACT.hours}. Tire suas dúvidas por telefone, WhatsApp ou e-mail.
+              {CONTACT.hours}. Tire suas dúvidas por telefone{CONTACT.email ? ", WhatsApp ou e-mail" : " ou WhatsApp"}.
             </p>
             <a
               href={CONTACT.whatsappHref}
@@ -159,7 +159,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-center gap-1 text-center text-[12px] text-graphite">
           <p>
-            © {new Date().getFullYear()} DT Log · {CONTACT.company}. Todos os direitos reservados.
+            © {new Date().getFullYear()} DT Log. Todos os direitos reservados.
           </p>
           <p>Imagens e vídeos: acervo DT Log.</p>
         </div>

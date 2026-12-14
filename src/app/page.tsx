@@ -27,7 +27,7 @@ const jsonLd = {
         "@type": "ContactPoint",
         contactType: "customer service",
         telephone: "+55-11-91565-2523",
-        email: CONTACT.email,
+        ...(CONTACT.email ? { email: CONTACT.email } : {}),
         availableLanguage: "pt-BR",
       },
     },

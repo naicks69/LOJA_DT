@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ogFiles } from "@/data/og-files";
 
 export const BRAND = "DT Log";
-export const DEFAULT_TITLE = "DT Log — Visão de Todos Distribuidora";
+export const DEFAULT_TITLE = "DT Log";
 
 /** Imagem de compartilhamento: as 1200×630 geradas por scripts/gerar-og.ts ou uma foto real (produto, notícia). */
 export interface ShareImage {

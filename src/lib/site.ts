@@ -3,19 +3,32 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   name: "DT Log",
   description:
-    "DT Log, da Visão de Todos Distribuidora: armações de grau, óculos de sol e clip-on de 17 marcas. Novidades e lançamentos com a Tina, nossa embaixadora digital.",
+    "DT Log: armações de grau, óculos de sol e clip-on de 17 marcas. Novidades e lançamentos com a Tina, nossa embaixadora digital.",
 };
 
-/** Atendimento — os mesmos contatos da loja virtual anterior (Visão de Todos Distribuidora). */
-export const CONTACT = {
-  company: "Visão de Todos Distribuidora",
+interface Contact {
+  phone: string;
+  phoneHref: string;
+  whatsapp: string;
+  whatsappHref: string;
+  /** Vazio enquanto a DT Log não informar o e-mail próprio: o rodapé e os dados da página o omitem. */
+  email: string | null;
+  hours: string;
+}
+
+/**
+ * Atendimento da DT Log. O site usa somente o nome DT Log: a DT Log não tem mais relação com a
+ * distribuidora anterior (pedido de 2026-12-14). O e-mail antigo era do domínio dela e saiu;
+ * basta preencher `email` quando houver o e-mail da DT Log.
+ */
+export const CONTACT: Readonly<Contact> = {
   phone: "(11) 91565-2523",
   phoneHref: "tel:+5511915652523",
   whatsapp: "(11) 91565-2523",
   whatsappHref: "https://wa.me/5511915652523",
-  email: "dtlog@visaodetodos.com",
+  email: null,
   hours: "Segunda a sexta, das 8h às 18h",
-} as const;
+};
 
 /** Formas de pagamento informadas pela DT Log. */
 export const PAYMENT_METHODS = ["Crédito", "Débito", "Boleto à vista"] as const;

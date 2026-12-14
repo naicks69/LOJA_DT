@@ -239,8 +239,9 @@ O site usa o desenho vetorizado (`scripts/vetorizar-logo.py` → `src/components
 2,8 KB, menos de 1% de diferença em relação ao PNG): mesmas letras e mesma pincelada,
 todo em preto como o original (pedido da DT Log em 2026-12-14; antes o sorriso era vermelho),
 no cabeçalho, menu, rodapé, ícones e imagens de compartilhamento. O título padrão do site é
-"DT Log — Visão de Todos Distribuidora" e a imagem de compartilhamento da página inicial
-traz a Tina com "Novidades com a Tina.".
+"DT Log" e a imagem de compartilhamento da página inicial traz a Tina com "Novidades com
+a Tina.". O site usa somente o nome DT Log: a DT Log não tem mais relação com a
+distribuidora anterior (pedido de 2026-12-14).
 
 "DT EYEWEAR" continua apenas como uma das 17 marcas/linhas do catálogo.
 
@@ -320,7 +321,8 @@ além da planilha e dos links enviados.
 - **Rodapé (2026-12-11)**: simples, pela referência enviada pelo cliente. Fundo cinza-claro; atendimento em
   destaque com botão do WhatsApp; colunas Contato, Loja e Conta; formas de pagamento (crédito, débito e boleto
   à vista) e selo de segurança. Contatos iguais aos da loja virtual anterior: telefone e WhatsApp
-  (11) 91565-2523, e-mail dtlog@visaodetodos.com, segunda a sexta das 8h às 18h (`CONTACT` em `src/lib/site.ts`).
+  (11) 91565-2523, segunda a sexta das 8h às 18h (`CONTACT` em `src/lib/site.ts`). O e-mail antigo era do
+  domínio da distribuidora anterior e saiu em 2026-12-14; volta ao rodapé quando a DT Log informar o e-mail próprio.
   Saiu o "DT LOG" gigante do fim da página, a lista das 17 marcas e as categorias. O selo é próprio e diz só
   o que é verdade (conexão HTTPS); selos de terceiros (Google, "Loja Protegida") pedem a verificação oficial
   deles no domínio do site antes de aparecer.

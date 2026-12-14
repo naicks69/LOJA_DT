@@ -116,7 +116,7 @@ h1{margin-top:22px;font-size:${long ? 58 : 72}px;line-height:.95;letter-spacing:
     <h1>${esc(c.title)}</h1>
     <p class="sub">${esc(c.sub)}</p>
   </div>
-  <p class="foot">Visão de Todos Distribuidora</p>
+  <p class="foot">Armações de grau, óculos de sol e clip-on</p>
 </div>
 <div class="right">${photo}</div>
 </body></html>`;

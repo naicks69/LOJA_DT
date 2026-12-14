@@ -37,8 +37,7 @@ e para os testes.
   | `public/icones/icone-maskable-512.png` | Android com recorte redondo: logo dentro da área segura |
 
 - **Manifesto do aplicativo** (`src/app/manifest.ts`):
-  - nome "DT Log — Visão de Todos Distribuidora" (curto: "DT Log"), tela cheia (`standalone`),
-    cores e ícones;
+  - nome "DT Log", tela cheia (`standalone`), cores e ícones;
   - atalhos no ícone (toque longo no Android): Armações, Marcas, Sacola e Conta.
 - **Metadados para celular:**
   - `apple-touch-icon`;
@@ -70,8 +69,9 @@ npm run og:gerar
   - `og:type`;
   - imagem 1200×630 com texto alternativo;
   - Twitter/X `summary_large_image`.
-- **Título padrão do site:** "DT Log — Visão de Todos Distribuidora" (antes era "Armações em
-  movimento"). É o nome que aparece no link da página inicial.
+- **Título padrão do site:** "DT Log" (antes era "Armações em movimento"). É o nome que aparece
+  no link da página inicial. O site usa somente o nome DT Log: a DT Log não tem mais relação com a
+  distribuidora anterior (2026-12-14).
 - **Imagem da página inicial:** a Tina acenando, com "Novidades com a Tina." e "Lançamentos,
   promoções e as 17 marcas da DT Log". É também a imagem padrão de qualquer página sem imagem
   própria. A Tina aparece como já está no site, sem óculos.
@@ -266,6 +266,8 @@ principalmente do gesto de puxar e de arrastar os painéis. A emulação reprodu
 sensação do aparelho.
 
 ## O que depende da DT Log
+- Informar o e-mail de atendimento da DT Log: o antigo era do domínio da distribuidora anterior e saiu
+  do site; hoje o atendimento aparece por telefone e WhatsApp.
 - Aprovar uma versão reduzida do logo para tamanhos muito pequenos (opcional).
 - Cadastrar os produtos reais (fotos, preços, medidas): os painéis de detalhes e as imagens de
   compartilhamento de produto passam a usar esses dados automaticamente.

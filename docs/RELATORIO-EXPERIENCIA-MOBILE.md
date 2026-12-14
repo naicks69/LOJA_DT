@@ -71,7 +71,8 @@ npm run og:gerar
   - Twitter/X `summary_large_image`.
 - **Título padrão do site:** "DT Log" (antes era "Armações em movimento"). É o nome que aparece
   no link da página inicial. O site usa somente o nome DT Log: a DT Log não tem mais relação com a
-  distribuidora anterior (2026-12-14).
+  distribuidora anterior (2026-12-14). A exceção é o rodapé do site, que continua igual a pedido da
+  DT Log (e-mail e "© DT Log · Visão de Todos Distribuidora").
 - **Imagem da página inicial:** a Tina acenando, com "Novidades com a Tina." e "Lançamentos,
   promoções e as 17 marcas da DT Log". É também a imagem padrão de qualquer página sem imagem
   própria. A Tina aparece como já está no site, sem óculos.
@@ -266,8 +267,6 @@ principalmente do gesto de puxar e de arrastar os painéis. A emulação reprodu
 sensação do aparelho.
 
 ## O que depende da DT Log
-- Informar o e-mail de atendimento da DT Log: o antigo era do domínio da distribuidora anterior e saiu
-  do site; hoje o atendimento aparece por telefone e WhatsApp.
 - Aprovar uma versão reduzida do logo para tamanhos muito pequenos (opcional).
 - Cadastrar os produtos reais (fotos, preços, medidas): os painéis de detalhes e as imagens de
   compartilhamento de produto passam a usar esses dados automaticamente.

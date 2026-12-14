@@ -9,10 +9,15 @@
  * referências (sequenciais) e quais marcas aparecem. Guarda as respostas em .tray-cache/
  * (fora do git), sem o preço de custo, para conferir o encaixe nas categorias do site
  * antes de ligar o catálogo. São cerca de 1 consulta a cada 50 peças, mais 2.
+ *
+ * As chaves de acesso ficam em .tray-cache/chaves.json (só o dono lê), para as próximas
+ * execuções renovarem a chave em vez de gastar o code de novo (a Tray diz que ele é de uso único).
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { missingTrayVars, readTrayConfig } from "../src/lib/tray/config.ts";
+import { TrayAuth } from "../src/lib/tray/auth.ts";
 import { TrayClient } from "../src/lib/tray/client.ts";
+import { fileTokenStore } from "../src/lib/tray/token-file.ts";
 import type { TrayBrand, TrayProduct } from "../src/lib/tray/types.ts";
 
 const cfg = readTrayConfig();
@@ -21,7 +26,8 @@ if (!cfg) {
   process.exit(1);
 }
 
-const client = new TrayClient(cfg);
+const auth = new TrayAuth(cfg, fetch, Date.now, fileTokenStore(".tray-cache/chaves.json"));
+const client = new TrayClient(cfg, { auth });
 console.log(`Loja Tray: ${new URL(cfg.apiAddress).host}`);
 
 const products = await client.getAll<TrayProduct>("/products", "Products", "Product");

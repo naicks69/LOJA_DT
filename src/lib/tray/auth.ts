@@ -4,10 +4,14 @@ import type { TrayConfig } from "./config.ts";
  * Chave de acesso da API da Tray (documentação: developers.tray.com.br → Autorização).
  *
  * - Primeira vez: POST {api}/auth com consumer_key, consumer_secret e code.
+ * - A chave de acesso vale 3 horas; a de renovação, 30 dias (plugin oficial da Tray,
+ *   tray-api-claude-code.tray.com.br, skill "autorizacao", lido em 2026-12-14).
  * - Quando a chave de acesso vence: GET {api}/auth?refresh_token=… devolve chaves novas.
  * - Se a renovação falhar (ou a chave de renovação também tiver vencido), pede de novo com o code.
  *
- * As chaves ficam só na memória do servidor. Nada aqui é registrado em log.
+ * O plugin da Tray diz que o code é de uso único. Por isso as chaves renovadas podem ser
+ * guardadas num TrayTokenStore: depois de reiniciar, o servidor continua de onde parou sem
+ * precisar do code. Sem store, as chaves ficam só na memória. Nada aqui é registrado em log.
  */
 
 export interface TrayTokens {
@@ -17,6 +21,12 @@ export interface TrayTokens {
   accessExpiresAt: number;
   refreshExpiresAt: number;
   storeId?: string;
+}
+
+/** Onde guardar as chaves entre reinícios (arquivo, banco…). Falhas ao ler/gravar não param o site. */
+export interface TrayTokenStore {
+  load(): Promise<TrayTokens | null>;
+  save(tokens: TrayTokens): Promise<void>;
 }
 
 /** Folga antes do vencimento: renova 10 minutos antes, para não usar uma chave no limite. */
@@ -66,18 +76,23 @@ interface AuthResponse {
 export class TrayAuth {
   private tokens: TrayTokens | null = null;
   private pending: Promise<TrayTokens> | null = null;
+  private loading: Promise<void> | null = null;
   private readonly cfg: TrayConfig;
   private readonly fetchFn: typeof fetch;
   private readonly now: () => number;
+  private readonly tokenStore?: TrayTokenStore;
 
-  constructor(cfg: TrayConfig, fetchFn: typeof fetch = fetch, now: () => number = Date.now) {
+  constructor(cfg: TrayConfig, fetchFn: typeof fetch = fetch, now: () => number = Date.now, tokenStore?: TrayTokenStore) {
     this.cfg = cfg;
     this.fetchFn = fetchFn;
     this.now = now;
+    this.tokenStore = tokenStore;
   }
 
   /** Chave de acesso válida (renova sozinha quando precisa). */
   async accessToken(): Promise<string> {
+    this.loading ??= this.loadStored();
+    await this.loading;
     const t = this.tokens;
     if (t && t.accessExpiresAt - MARGIN_MS > this.now()) return t.accessToken;
     return (await this.renew()).accessToken;
@@ -93,6 +108,15 @@ export class TrayAuth {
     return this.tokens?.storeId;
   }
 
+  /** Chaves guardadas antes de um reinício, se houver e forem legíveis. */
+  private async loadStored(): Promise<void> {
+    if (!this.tokenStore || this.tokens) return;
+    const t = await this.tokenStore.load().catch(() => null);
+    if (t && typeof t.accessToken === "string" && typeof t.refreshToken === "string" && Number.isFinite(t.accessExpiresAt)) {
+      this.tokens = t;
+    }
+  }
+
   private renew(): Promise<TrayTokens> {
     // Várias chamadas ao mesmo tempo esperam a mesma renovação, em vez de pedir uma chave cada.
     this.pending ??= this.doRenew().finally(() => {
@@ -106,7 +130,7 @@ export class TrayAuth {
     if (t && t.refreshExpiresAt - MARGIN_MS > this.now()) {
       try {
         const url = `${this.cfg.apiAddress}/auth?${new URLSearchParams({ refresh_token: t.refreshToken })}`;
-        return this.store(await this.call(url, { method: "GET" }, "renovar"));
+        return await this.keep(await this.call(url, { method: "GET" }, "renovar"));
       } catch {
         // Cai para o pedido com o code, logo abaixo.
       }
@@ -116,7 +140,7 @@ export class TrayAuth {
       consumer_secret: this.cfg.consumerSecret,
       code: this.cfg.code,
     });
-    return this.store(
+    return this.keep(
       await this.call(
         `${this.cfg.apiAddress}/auth`,
         { method: "POST", body, headers: { "Content-Type": "application/x-www-form-urlencoded" } },
@@ -136,23 +160,28 @@ export class TrayAuth {
     if (!res.ok || !data.access_token) {
       const code = String(data.error_code ?? data.code ?? "");
       const motivo = TRAY_AUTH_ERRORS[code] ?? (typeof data.message === "string" ? data.message : "sem detalhe");
-      throw new TrayAuthError(`A Tray recusou ${acao} a chave de acesso (HTTP ${res.status}: ${motivo}).`, res.status);
+      const dica =
+        acao === "gerar"
+          ? " Se o code já foi usado, gere outro no painel da Tray (Meus aplicativos → Acessar) e atualize TRAY_CODE."
+          : "";
+      throw new TrayAuthError(`A Tray recusou ${acao} a chave de acesso (HTTP ${res.status}: ${motivo}).${dica}`, res.status);
     }
     return data;
   }
 
-  private store(d: AuthResponse): TrayTokens {
+  private async keep(d: AuthResponse): Promise<TrayTokens> {
     const now = this.now();
     const access = parseTrayDate(d.date_expiration_access_token);
     const refresh = parseTrayDate(d.date_expiration_refresh_token);
     this.tokens = {
       accessToken: d.access_token!,
       refreshToken: d.refresh_token ?? "",
-      // Sem data legível, considera 1 hora (a Tray avisa com 401 se vencer antes).
-      accessExpiresAt: Number.isFinite(access) ? access : now + 60 * 60 * 1000,
-      refreshExpiresAt: d.refresh_token ? (Number.isFinite(refresh) ? refresh : now + 24 * 60 * 60 * 1000) : 0,
+      // Sem data legível, usa os prazos da Tray: 3 horas e 30 dias (a Tray avisa com 401 se vencer antes).
+      accessExpiresAt: Number.isFinite(access) ? access : now + 3 * 60 * 60 * 1000,
+      refreshExpiresAt: d.refresh_token ? (Number.isFinite(refresh) ? refresh : now + 30 * 24 * 60 * 60 * 1000) : 0,
       storeId: d.store_id != null ? String(d.store_id) : undefined,
     };
+    await this.tokenStore?.save(this.tokens).catch(() => undefined);
     return this.tokens;
   }
 }

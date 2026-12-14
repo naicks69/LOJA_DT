@@ -406,3 +406,15 @@ já atualiza.
 - Próximo passo, com os dados reais: conferir o encaixe nas categorias e trocar o
   `products.json` (que hoje vai junto para o navegador) por leitura no servidor, com
   estoque e preço conferidos na hora de pôr na sacola.
+- Plugin oficial da Tray para IAs (tray-api-claude-code.tray.com.br, lido em 2026-12-14):
+  chave de acesso vale 3 h, a de renovação 30 dias, e o code seria de **uso único**. Por isso
+  `auth.ts` aceita um `TrayTokenStore` para guardar as chaves renovadas; o diagnóstico usa
+  `.tray-cache/chaves.json`. No site no ar, o lugar das chaves (disco persistente ou banco)
+  é decidido quando o catálogo for ligado. Se o code for gasto nos testes, gera-se outro no
+  painel da Tray (Meus aplicativos → Acessar) para o site no ar.
+- Estoque em tempo real: a Tray avisa por webhook (POST x-www-form-urlencoded) nos escopos
+  `product_stock`, `product_price`, `product`, `variant_stock` e `variant_price`. Por padrão
+  só `order` vem ligado; os outros pedem chamado no suporte da Tray com a URL do site. Abrir
+  esse chamado só depois que a rota de aviso existir no site.
+- Variações: a documentação oficial usa `/products/variants`; o plugin fala em `/variants`.
+  Vale a oficial; conferir com a loja real.

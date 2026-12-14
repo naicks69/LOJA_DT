@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { missingTrayVars, normalizeApiAddress, readTrayConfig, type TrayConfig } from "./config.ts";
-import { TrayAuth, TrayAuthError, parseTrayDate } from "./auth.ts";
+import { TrayAuth, TrayAuthError, parseTrayDate, type TrayTokenStore, type TrayTokens } from "./auth.ts";
 import { TrayClient } from "./client.ts";
 import { activePromotion, htmlToText, mapTrayProduct, matchCategory, type CategoryRef } from "./map.ts";
 import type { TrayProduct } from "./types.ts";
@@ -111,6 +111,46 @@ describe("chave de acesso da Tray", () => {
     const all = await Promise.all([auth.accessToken(), auth.accessToken(), auth.accessToken()]);
     expect(all).toEqual(["access-1", "access-1", "access-1"]);
     expect(calls).toHaveLength(1);
+  });
+
+  it("guarda as chaves e, depois de reiniciar, usa as guardadas sem gastar o code", async () => {
+    let saved: TrayTokens | null = null;
+    const store: TrayTokenStore = { load: async () => saved, save: async (t) => void (saved = t) };
+    const first = fakeFetch([() => json(201, tokens(1))]);
+    await new TrayAuth(cfg, first.fn, () => T0, store).accessToken();
+    expect(saved).toMatchObject({ accessToken: "access-1", refreshToken: "refresh-1" });
+
+    // "Reinício": instância nova, mesma memória guardada. Nenhuma chamada à Tray.
+    const second = fakeFetch([]);
+    expect(await new TrayAuth(cfg, second.fn, () => T0, store).accessToken()).toBe("access-1");
+    expect(second.calls).toHaveLength(0);
+
+    // Guardada mas vencida: renova com o refresh_token, não com o code.
+    const later = Date.parse("2026-12-14T16:00:00-03:00");
+    const third = fakeFetch([() => json(200, tokens(2, "2026-12-14 19:00:00"))]);
+    expect(await new TrayAuth(cfg, third.fn, () => later, store).accessToken()).toBe("access-2");
+    expect(third.calls.map((c) => c.method)).toEqual(["GET"]);
+    expect(saved).toMatchObject({ accessToken: "access-2" });
+  });
+
+  it("se a memória das chaves falhar, segue com o code", async () => {
+    const broken: TrayTokenStore = {
+      load: async () => {
+        throw new Error("disco");
+      },
+      save: async () => {
+        throw new Error("disco");
+      },
+    };
+    const { fn } = fakeFetch([() => json(201, tokens(1))]);
+    expect(await new TrayAuth(cfg, fn, () => T0, broken).accessToken()).toBe("access-1");
+  });
+
+  it("avisa como conseguir outro code quando a Tray recusa o atual", async () => {
+    const { fn } = fakeFetch([() => json(401, { error_code: 1099, message: "Unauthorized" })]);
+    const err = (await new TrayAuth(cfg, fn, () => T0).accessToken().catch((e: unknown) => e)) as Error;
+    expect(err.message).toContain("motivo desconhecido");
+    expect(err.message).toContain("Meus aplicativos → Acessar");
   });
 
   it("explica a recusa sem mostrar as chaves", async () => {

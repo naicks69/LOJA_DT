@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ogFiles } from "@/data/og-files";
 
 export const BRAND = "DT Log";
-export const DEFAULT_TITLE = "DT Log — Armações em movimento";
+export const DEFAULT_TITLE = "DT Log — Visão de Todos Distribuidora";
 
 /** Imagem de compartilhamento: as 1200×630 geradas por scripts/gerar-og.ts ou uma foto real (produto, notícia). */
 export interface ShareImage {
@@ -16,7 +16,7 @@ export function ogImage(key: string, alt: string): ShareImage {
   return { url: ogFiles[key] ?? ogFiles.inicio, width: 1200, height: 630, alt };
 }
 
-export const DEFAULT_SHARE_IMAGE = ogImage("inicio", "DT Log — armações em movimento: armação laranja e tartaruga no estúdio");
+export const DEFAULT_SHARE_IMAGE = ogImage("inicio", "Tina, a embaixadora digital da DT Log, acenando: novidades da DT Log");
 
 /**
  * Metadados completos de uma página: título, descrição comercial, URL canônica e Open Graph / Twitter

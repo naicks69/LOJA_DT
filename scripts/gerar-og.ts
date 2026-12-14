@@ -1,12 +1,12 @@
 /**
  * Gera as imagens de compartilhamento (Open Graph, 1200×630, JPEG) de cada página principal e de cada
- * marca, com a identidade do site: fundo branco, logo OFICIAL DT LOG (mesmas curvas de dtlog-paths.ts),
+ * marca, com a identidade do site: fundo branco, logo OFICIAL DT LOG todo em preto (dtlog-paths.ts),
  * rótulo com o ponto vermelho, título na Archivo e uma FOTO REAL do próprio site à direita
  * (recortada com object-fit: cover — nunca esticada nem distorcida).
  *
  * Regras seguidas: nenhuma foto genérica, nenhuma imagem gerada, nenhum logotipo de terceiros
- * (a página de fornecedores usa só fotos da DT Log), e a Tina só aparece na imagem de Novidades,
- * sem óculos, como no site — não sugere que ela esteja usando os lançamentos.
+ * (a página de fornecedores usa só fotos da DT Log), e a Tina aparece só nas imagens da página
+ * inicial e de Novidades, sem óculos, como no site — não sugere que ela esteja usando os lançamentos.
  *
  * Saídas: public/media/og/<nome>-<hash>.jpg e src/data/og-files.ts (mapa gerado; não editar à mão).
  * O hash no nome faz a imagem nova ganhar endereço novo (a pasta /media tem cache de 1 ano).
@@ -65,7 +65,8 @@ type Card = {
 };
 
 const cards: Card[] = [
-  { key: "inicio", label: "DT Log", title: "Armações em movimento.", sub: "Armações de grau, óculos de sol e clip-on de 17 marcas.", photos: [HERO] },
+  // Página inicial (o link mais compartilhado): a Tina e as novidades da DT Log (pedido de 2026-12-14).
+  { key: "inicio", label: "DT Log", title: "Novidades com a Tina.", sub: "Lançamentos, promoções e as 17 marcas da DT Log.", photos: [TINA], cutout: true },
   { key: "armacoes", label: "Catálogo", title: "Armações.", sub: "Grau, solar e clip-on das 17 marcas da DT Log, com filtros por cor e preço.", photos: [DESTAQUE_1] },
   { key: "marcas", label: "Nossas marcas", title: "17 marcas. Uma assinatura.", sub: "DT EYEWEAR, VDT, ICON, VDT GOLD, BEE, RIO, DTRACK e mais.", photos: brands.slice(0, 4).map((b) => b.photo) },
   { key: "colecao-fotossensivel", label: "Lançamento especial", title: "Coleção Fotossensível.", sub: "Lentes que escurecem com os raios UV e clareiam em ambientes fechados.", photos: [FOTOSSENSIVEL] },
@@ -109,7 +110,7 @@ h1{margin-top:22px;font-size:${long ? 58 : 72}px;line-height:.95;letter-spacing:
 .grid img{width:100%;height:100%;object-fit:cover;display:block}
 </style></head><body>
 <div class="left">
-  <svg class="logo" viewBox="${DTLOG_VIEWBOX}" aria-label="DT Log"><path d="${DTLOG_LETTERS}" fill="#0b0b0c" fill-rule="evenodd"/><path d="${DTLOG_SMILE}" fill="#e3141b" fill-rule="evenodd"/></svg>
+  <svg class="logo" viewBox="${DTLOG_VIEWBOX}" aria-label="DT Log"><path d="${DTLOG_LETTERS}" fill="#0b0b0c" fill-rule="evenodd"/><path d="${DTLOG_SMILE}" fill="#0b0b0c" fill-rule="evenodd"/></svg>
   <div>
     <p class="label"><span class="dot"></span>${esc(c.label)}</p>
     <h1>${esc(c.title)}</h1>

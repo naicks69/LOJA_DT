@@ -3,7 +3,7 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   name: "DT Log",
   description:
-    "DT Log: armações de grau, óculos de sol e clip-on de 17 marcas, apresentados em movimento. Coleção Fotossensível, lançamentos e catálogo completo.",
+    "DT Log, da Visão de Todos Distribuidora: armações de grau, óculos de sol e clip-on de 17 marcas. Novidades e lançamentos com a Tina, nossa embaixadora digital.",
 };
 
 /** Atendimento — os mesmos contatos da loja virtual anterior (Visão de Todos Distribuidora). */

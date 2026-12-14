@@ -24,7 +24,8 @@ e para os testes.
   - O original foi preservado em `assets-originais/identidade/DT LOG - logo oficial 02.png`.
   - O logo anterior (`DT LOG - logo.jpg`) continua guardado.
 - **O mesmo logo em todo lugar:** cabeçalho, menu do celular, rodapé, ícones e imagens de
-  compartilhamento. O "sorriso" fica no vermelho da loja, como já era no site.
+  compartilhamento. Tudo em preto, como no arquivo original (o sorriso era vermelho na primeira
+  versão e passou a preto a pedido da DT Log em 2026-12-14).
 - **Ícones gerados a partir dele.** O logo inteiro foi só centralizado num quadrado branco:
 
   | Arquivo | Uso |
@@ -36,7 +37,8 @@ e para os testes.
   | `public/icones/icone-maskable-512.png` | Android com recorte redondo: logo dentro da área segura |
 
 - **Manifesto do aplicativo** (`src/app/manifest.ts`):
-  - nome "DT Log", tela cheia (`standalone`), cores e ícones;
+  - nome "DT Log — Visão de Todos Distribuidora" (curto: "DT Log"), tela cheia (`standalone`),
+    cores e ícones;
   - atalhos no ícone (toque longo no Android): Armações, Marcas, Sacola e Conta.
 - **Metadados para celular:**
   - `apple-touch-icon`;
@@ -47,9 +49,6 @@ e para os testes.
 - Em 16 px o logo inteiro (letras + sorriso) fica pequeno: é o tamanho da aba do navegador. Uma
   versão reduzida (por exemplo só "DT" com o sorriso) seria mais legível, mas isso é uma adaptação do
   logo e só deve ser feita com aprovação da DT Log.
-- O arquivo original é todo preto. O site mantém o sorriso vermelho, que já era o padrão. Se
-  preferirem o sorriso preto, é uma troca de cor em três arquivos (`Logo.tsx`, `gerar-icones.ts`,
-  `gerar-og.ts`).
 
 Para refazer depois de um logo novo:
 
@@ -71,6 +70,11 @@ npm run og:gerar
   - `og:type`;
   - imagem 1200×630 com texto alternativo;
   - Twitter/X `summary_large_image`.
+- **Título padrão do site:** "DT Log — Visão de Todos Distribuidora" (antes era "Armações em
+  movimento"). É o nome que aparece no link da página inicial.
+- **Imagem da página inicial:** a Tina acenando, com "Novidades com a Tina." e "Lançamentos,
+  promoções e as 17 marcas da DT Log". É também a imagem padrão de qualquer página sem imagem
+  própria. A Tina aparece como já está no site, sem óculos.
 - **24 imagens de compartilhamento** (`public/media/og/`), geradas por `scripts/gerar-og.ts`:
   - páginas: início, armações, marcas, Coleção Fotossensível, lançamentos, novidades e fornecedores;
   - uma para cada uma das 17 marcas.
@@ -79,14 +83,15 @@ npm run og:gerar
 - **Regras seguidas nas imagens:**
   - nada de foto genérica ou imagem gerada;
   - nenhum logotipo de fornecedor (a autorização ainda está pendente);
-  - a Tina aparece só na imagem de Novidades, sem óculos, como no site.
+  - a Tina aparece só nas imagens da página inicial e de Novidades, sem óculos, como no site.
 - **Produto:** usa a primeira foto real do produto. Sem foto ou item de demonstração: usa a imagem do
   catálogo, e a página fica `noindex`.
 - **Notícia:** usa a foto da notícia ou a imagem de Novidades.
 
 **Observação:** WhatsApp, Facebook e LinkedIn guardam a prévia de um link por um tempo. Um link já
 compartilhado antes pode continuar com a prévia antiga até a rede atualizar. No Facebook dá para
-forçar pelo "Sharing Debugger".
+forçar pelo "Sharing Debugger". No WhatsApp, acrescentar algo ao fim do link (por exemplo `?v=2`)
+faz ele buscar a prévia nova.
 
 ## 3. Puxar para atualizar
 
@@ -262,6 +267,5 @@ sensação do aparelho.
 
 ## O que depende da DT Log
 - Aprovar uma versão reduzida do logo para tamanhos muito pequenos (opcional).
-- Confirmar o sorriso vermelho ou preferir preto.
 - Cadastrar os produtos reais (fotos, preços, medidas): os painéis de detalhes e as imagens de
   compartilhamento de produto passam a usar esses dados automaticamente.

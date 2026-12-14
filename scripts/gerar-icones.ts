@@ -2,8 +2,8 @@
  * Gera os ícones do site a partir do logo OFICIAL DT LOG (as mesmas curvas de
  * src/components/brand/dtlog-paths.ts, vetorizadas do arquivo enviado pela DT Log
  * assets-originais/identidade/DT LOG - logo oficial 02.png). Nada é redesenhado: o logo
- * inteiro (letras + sorriso) só é centralizado num quadrado branco, com as letras
- * em preto e o sorriso no vermelho da loja, como no cabeçalho do site.
+ * inteiro (letras + sorriso) só é centralizado num quadrado branco, todo em preto
+ * como o arquivo oficial (sorriso preto a pedido da DT Log, 2026-12-14).
  *
  * Saídas:
  *   src/app/icon.svg                     ícone vetorial (navegadores modernos)
@@ -26,7 +26,6 @@ const { chromium } = require("playwright");
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const INK = "#0b0b0c";
-const SIGNAL = "#e3141b";
 const PAPER = "#ffffff";
 
 // Caixa do logo no espaço do arquivo original.
@@ -47,7 +46,7 @@ function squareSvg(widthRatio: number, radiusRatio: number): string {
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0.toFixed(2)} ${y0.toFixed(2)} ${side.toFixed(2)} ${side.toFixed(2)}">`,
     `<rect x="${x0.toFixed(2)}" y="${y0.toFixed(2)}" width="${side.toFixed(2)}" height="${side.toFixed(2)}" rx="${r.toFixed(2)}" fill="${PAPER}"/>`,
     `<path d="${DTLOG_LETTERS}" fill="${INK}" fill-rule="evenodd"/>`,
-    `<path d="${DTLOG_SMILE}" fill="${SIGNAL}" fill-rule="evenodd"/>`,
+    `<path d="${DTLOG_SMILE}" fill="${INK}" fill-rule="evenodd"/>`,
     `</svg>`,
   ].join("");
 }

@@ -237,9 +237,10 @@ versão anterior (vetorizada do logo "Suporte e administrativo", letras mais pes
 guardada em `assets-originais/identidade/DT LOG - logo.jpg`).
 O site usa o desenho vetorizado (`scripts/vetorizar-logo.py` → `src/components/brand/dtlog-paths.ts`,
 2,8 KB, menos de 1% de diferença em relação ao PNG): mesmas letras e mesma pincelada,
-com o sorriso no vermelho da loja, no cabeçalho, menu, rodapé, ícones e imagens de
-compartilhamento. O arquivo original é todo preto: se a DT Log preferir o sorriso preto,
-é só trocar a cor em `Logo.tsx`, `scripts/gerar-icones.ts` e `scripts/gerar-og.ts`.
+todo em preto como o original (pedido da DT Log em 2026-12-14; antes o sorriso era vermelho),
+no cabeçalho, menu, rodapé, ícones e imagens de compartilhamento. O título padrão do site é
+"DT Log — Visão de Todos Distribuidora" e a imagem de compartilhamento da página inicial
+traz a Tina com "Novidades com a Tina.".
 
 "DT EYEWEAR" continua apenas como uma das 17 marcas/linhas do catálogo.
 

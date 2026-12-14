@@ -65,7 +65,7 @@ export default function HomePage() {
       <section aria-labelledby="final-title" className="relative overflow-hidden bg-paper py-20 md:py-24">
         <div className="container-dt flex flex-col items-center text-center">
           <Reveal>
-            <Smile className="h-6 w-16 text-signal" />
+            <Smile className="h-6 w-16 text-ink" />
           </Reveal>
           <RevealWords
             id="final-title"

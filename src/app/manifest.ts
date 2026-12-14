@@ -10,7 +10,7 @@ import { SITE } from "@/lib/site";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "DT Log — Armações em movimento",
+    name: "DT Log — Visão de Todos Distribuidora",
     short_name: "DT Log",
     description: SITE.description,
     lang: "pt-BR",

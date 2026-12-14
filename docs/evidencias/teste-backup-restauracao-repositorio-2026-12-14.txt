@@ -1,0 +1,53 @@
+Evidência do teste controlado da cópia de segurança do repositório (scripts/repositorio).
+Comando: TESTE_ORIGEM=https://github.com/naicks69/LOJA_DT.git TESTE_PYTHON=<python com moto e boto3> npm run repositorio:teste-controlado
+Origem: o repositório real no GitHub, só leitura (clone). Destino: pasta temporária e S3 simulado (moto),
+não um provedor real. Chave age de teste, descartada no fim. Nada foi enviado ao GitHub.
+Saída completa, sem edição:
+------------------------------------------------------------------------
+Teste controlado da cópia do repositório — 2026-12-14T19:00:44Z
+git version 2.43.0  ·  age 1.1.1  ·  Node v22.23.5
+Origem: https://github.com/naicks69/LOJA_DT.git
+
+== 1. Cópia ==
+  OK     cópia gravada (todas as referências, criptografada)
+  Cópia: repositorio-20261214T190045Z-manual-e6e2 (255M criptografada; 1 referências)
+  OK     arquivo criptografado (cabeçalho age)
+  OK     permissão do arquivo: só o dono lê (600)
+  OK     manifesto lista as mesmas referências da origem
+  OK     pasta temporária limpa
+
+== 2. Cópia diária sem mudança ==
+  OK     segunda cópia diária sem mudança não duplica o arquivo
+  OK     e avisa que nada mudou
+
+== 3. Restauração em pasta nova e validação ==
+  OK     restaurada e conferida pelo kit (sha256, bundle verify, fsck, referências)
+  OK     referências restauradas iguais às da origem
+  OK     ramo principal no mesmo commit da origem (mesmos arquivos e histórico)
+  OK     integridade completa (git fsck --full)
+  Arquivos em assets-originais na cópia restaurada: 87
+  OK     restauração não deixa remoto apontando para o GitHub
+  OK     repositório de origem não foi alterado
+
+== 4. Travas ==
+  OK     recusa restaurar por cima de pasta que não está vazia (código 3)
+  OK     recusa id inválido (código 3)
+  OK     chave privada errada não abre a cópia
+  OK     arquivo com 1 byte alterado é rejeitado (sha256)
+  OK     alerta 'falha-restauracao' emitido
+  OK     origem inacessível: falha com código 1
+  OK     alerta 'falha-backup' emitido
+
+== 5. Armazenamento externo (S3 simulado) ==
+  OK     cópia enviada ao S3 com a credencial que só grava e lê
+  OK     restauração a partir do S3, conferida
+  OK     referências iguais às da origem
+  Objetos no bucket: 2 repositorio/pre-operacao/…; 2 repositorio/registro/…; 1 repositorio/…; 
+  OK     cópias do repositório ficam na subpasta repositorio/
+
+== 6. Registro e sigilo ==
+  Operações registradas: 7
+  OK     registro tem cópias, restaurações e recusas
+  OK     chave privada de teste não aparece em registro, manifesto ou saída
+
+Resultado: 26 conferências OK, 0 com falha.

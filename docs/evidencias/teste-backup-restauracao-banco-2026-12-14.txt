@@ -1,0 +1,111 @@
+Evidência do teste controlado de backup e restauração do banco (kit em scripts/banco).
+Comando: TESTE_PYTHON=<python com moto e boto3> npm run banco:teste-controlado
+Ambiente: contêiner de desenvolvimento descartável; dois servidores PostgreSQL 16 temporários em 127.0.0.1,
+dados 100% sintéticos (e-mails @exemplo.invalid). Nenhum banco real ou de produção foi acessado.
+O S3 é um simulador local (moto), não um provedor real. Senhas de teste aleatórias, nunca impressas.
+Saída completa, sem edição:
+------------------------------------------------------------------------
+Teste controlado do kit de backup — 2026-12-14T18:51:07Z
+PostgreSQL: postgres (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)  ·  age 1.1.1  ·  Node v22.23.5
+Servidores descartáveis em 127.0.0.1:55432 (origem) e 127.0.0.1:55433 (restauração). Dados sintéticos.
+
+== 1. Preparação ==
+  OK     servidor de origem iniciado
+  OK     servidor de restauração iniciado (separado)
+  OK     dados sintéticos carregados (dono sem superusuário, como num banco gerenciado)
+  OK     papéis de menor privilégio criados (scripts/banco/papeis.sql)
+  Linhas por tabela: "NotasInternas"=3 arquivos=50 avaliacoes=1500 clientes=2000 eventos=6000 eventos_2026_10=2125 eventos_2026_11=2057 eventos_2026_12=1818 fila_vazia=0 itens_pedido=20000 pedidos=10000 produtos=500
+
+== 2. Permissões ==
+  OK     dt_backup lê
+  OK     dt_backup NÃO grava (somente leitura)
+  OK     dt_backup NÃO apaga tabela
+  OK     dt_app grava linhas (testado com ROLLBACK)
+  OK     dt_app NÃO apaga tabela
+  OK     dt_app NÃO cria tabela
+
+== 3. Backup diário ==
+  OK     backup gravado (usuário só leitura dt_backup)
+  Backup: teste-20261214T185111Z-diario-cc28 (356K criptografado)
+  OK     arquivo gravado criptografado (cabeçalho age)
+  OK     nenhum e-mail de cliente legível no arquivo
+  OK     manifesto sem dado de cliente (só nomes, contagens e checksums)
+  OK     permissão do arquivo: só o dono lê (600)
+  OK     pasta temporária limpa (nenhum arquivo sem criptografia sobrou)
+
+== 4. Verificação de integridade ==
+  OK     backup íntegro (sha256, descriptografia, catálogo do pg_restore)
+
+== 5. Restauração em ambiente separado e validação ==
+  OK     restaurado em 127.0.0.1:55433/restaurado_1 e validado pelo kit
+  OK     validação independente: linhas e conteúdo de todas as tabelas e sequências iguais
+  OK     estrutura idêntica (tabelas, índices, restrições, funções, gatilhos, visões)
+  OK     dados idênticos linha a linha (dump textual ordenado)
+  OK     banco de origem não foi alterado
+
+== 6. Travas de segurança ==
+  OK     recusa restaurar por cima do banco de origem (código 3)
+  OK     recusa a origem escrita de outro jeito (localhost, outro usuário)
+  OK     recusa banco que não está vazio
+  OK     origem continua intacta depois das tentativas
+
+== 7. Arquivo corrompido e chave errada ==
+  OK     arquivo com 1 byte alterado é rejeitado
+  OK     alerta 'falha-verificacao' enviado
+  OK     chave privada errada não abre o backup
+
+== 8. Alertas de falha ==
+  OK     banco fora do ar: backup falha com código 1
+  OK     alerta 'erro-conexao' enviado
+  OK     pouco espaço: backup não é feito
+  OK     alerta 'espaco-insuficiente' enviado
+
+== 9. Migração protegida ==
+  OK     migração com erro é barrada no ensaio (código diferente de 0)
+  OK     produção NÃO foi tocada
+  OK     alerta 'falha-migracao' enviado
+  OK     migração sem transação falha no meio (código diferente de 0)
+  OK     e deixa a produção pela metade (preços alterados)
+  OK     plano de volta: backup de antes (teste-20261214T185117Z-pre-migracao-e494) restaurado num banco novo
+  OK     banco novo igual ao estado de ANTES da migração
+  OK     migração correta: backup, ensaio e produção sem erro
+  OK     coluna nova existe na produção
+
+== 10. Operação destrutiva ==
+  OK     DROP TABLE recusado com motivo comum (código 3)
+  OK     recusado sem CONFIRMAR_BANCO
+  OK     tabela continua lá
+  OK     com CONFIRMAR_BANCO: backup feito antes e o comando rodou
+  OK     tabela apagada na produção
+  OK     tabela apagada recuperada do backup (1500 linhas)
+
+== 11. Operação suspeita ==
+  OK     backup com 40% a menos de pedidos é gravado mesmo assim
+  OK     alerta 'operacao-suspeita' enviado
+  OK     backup anterior, com os pedidos, continua guardado
+  OK     dois backups ao mesmo tempo: os dois gravados, nenhum sobrescreve o outro
+
+== 12. Retenção ==
+  OK     backup com retenção rodou
+  OK     diário de 43 dias atrás apagado (prazo 8 dias)
+  OK     pré-operação de 4 meses atrás apagado (prazo 90 dias)
+  OK     mensal de 9 meses atrás mantido (prazo 400 dias)
+  OK     backups de hoje mantidos
+
+== 13. Armazenamento externo (S3 simulado) ==
+  OK     backup enviado ao S3 com a credencial que só grava e lê
+  OK     verificação baixando do S3
+  OK     restauração a partir do S3, validada
+  OK     conteúdo igual ao da origem
+  OK     assinatura com chave errada é rejeitada pelo armazenamento
+  OK     alerta 'falha-backup' enviado
+  Objetos no bucket: 2 diario/…; 3 registro/…; 1 teste-ultimo-manifesto.json; 
+  OK     credencial do backup NÃO consegue apagar backup (HTTP 403)
+
+== 14. Registro de operações e sigilo ==
+  Operações registradas: 26 (11 backup; 5 comando-protegido; 5 recusa; 3 restauracao; 2 verificacao; )
+  OK     registro tem backups, restaurações, recusas e comandos protegidos
+  OK     nenhuma senha em registros, alertas, manifestos ou saída do kit
+  Alertas recebidos: 1 erro-conexao; 1 espaco-insuficiente; 1 falha-backup; 2 falha-migracao; 2 falha-verificacao; 1 operacao-suspeita; 
+
+Resultado: 66 conferências OK, 0 com falha.

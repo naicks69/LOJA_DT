@@ -53,3 +53,15 @@ Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion, Zu
 ## Variáveis de ambiente
 
 - `NEXT_PUBLIC_SITE_URL` — URL pública (canonical, sitemap, dados estruturados).
+
+## Proteção de dados e backup
+
+Arquitetura, frequência, retenção, restauração, contingência e evidências dos testes em
+[`docs/PROTECAO-DE-DADOS-E-BACKUP.md`](docs/PROTECAO-DE-DADOS-E-BACKUP.md).
+
+- `npm run repositorio:backup` / `repositorio:restaurar` — cópia do repositório (roda todo
+  dia pelo workflow "Backup do repositório").
+- `npm run banco:backup` / `banco:verificar` / `banco:restaurar` / `banco:proteger` /
+  `banco:analisar` — kit do banco de dados, pronto para quando o banco existir.
+- `npm run banco:teste-controlado` / `repositorio:teste-controlado` — testes de restauração
+  em ambiente descartável, sem tocar dados reais.

@@ -1,0 +1,93 @@
+# Cópia de segurança diária do repositório: código, histórico completo, todos os ramos e
+# etiquetas, inclusive assets-originais. Roda scripts/repositorio/backup.ts, que cria um
+# "git bundle", confere (bundle verify, clone de teste, git fsck, referências iguais às da
+# origem) e guarda no armazenamento externo, se configurado.
+#
+# Configuração opcional (Settings → Secrets and variables → Actions → Secrets):
+#   BACKUP_S3_BUCKET, BACKUP_S3_ENDPOINT, BACKUP_S3_REGIAO, BACKUP_S3_ACCESS_KEY_ID,
+#   BACKUP_S3_SECRET_ACCESS_KEY, BACKUP_S3_PREFIXO   onde guardar, fora do GitHub
+#   BACKUP_AGE_RECIPIENTS   chave PÚBLICA age para criptografar (a privada nunca vem para cá)
+#   ALERTA_WEBHOOK_URL      para onde mandar o alerta de falha
+# Sem armazenamento configurado, a cópia é feita e conferida, mas não fica guardada (a
+# execução mostra um aviso). Artefatos do GitHub não servem para guardar a cópia: o plano
+# gratuito inclui 500 MB de armazenamento de artefatos, e a cópia tem uns 250 MB.
+# Detalhes: docs/PROTECAO-DE-DADOS-E-BACKUP.md
+name: Backup do repositório
+
+on:
+  schedule:
+    - cron: "37 5 * * *" # todo dia às 02:37 de Brasília (05:37 UTC)
+  workflow_dispatch:
+    inputs:
+      motivo:
+        description: "Motivo da cópia"
+        type: choice
+        options: [pre-atualizacao, pre-migracao, pre-operacao-destrutiva, manual]
+        default: pre-atualizacao
+  push:
+    branches: [claude/vibrant-sagan-29isp6]
+    paths: [".github/workflows/backup-repositorio.yml", "scripts/repositorio/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup-repositorio
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BACKUP_S3_BUCKET: ${{ secrets.BACKUP_S3_BUCKET }}
+      BACKUP_AGE_RECIPIENTS: ${{ secrets.BACKUP_AGE_RECIPIENTS }}
+      ALERTA_WEBHOOK_URL: ${{ secrets.ALERTA_WEBHOOK_URL }}
+    steps:
+      - name: Baixar os scripts
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar o age (só com chave pública configurada)
+        if: ${{ env.BACKUP_AGE_RECIPIENTS != '' }}
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq age
+
+      - name: Copiar, conferir e guardar
+        id: backup
+        env:
+          GIT_TOKEN: ${{ github.token }}
+          MOTIVO: ${{ inputs.motivo || 'diario' }}
+          BACKUP_S3_ENDPOINT: ${{ secrets.BACKUP_S3_ENDPOINT }}
+          BACKUP_S3_REGIAO: ${{ secrets.BACKUP_S3_REGIAO }}
+          BACKUP_S3_ACCESS_KEY_ID: ${{ secrets.BACKUP_S3_ACCESS_KEY_ID }}
+          BACKUP_S3_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_S3_SECRET_ACCESS_KEY }}
+          BACKUP_S3_PREFIXO: ${{ secrets.BACKUP_S3_PREFIXO }}
+          BACKUP_OPERADOR: github-actions (${{ github.event_name }})
+        run: |
+          if [ -z "$BACKUP_S3_BUCKET" ]; then
+            export BACKUP_DESTINO="$RUNNER_TEMP/copias"
+            echo "::warning title=Cópia não guardada fora do GitHub::Sem armazenamento externo configurado (BACKUP_S3_*). A cópia foi feita e conferida, mas some quando esta execução termina."
+          fi
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/repositorio/backup.ts \
+            --motivo "$MOTIVO" --se-mudou --manifesto-em "$RUNNER_TEMP/manifesto.json"
+
+      - name: Guardar o manifesto (lista de ramos e commits, poucos KB)
+        uses: actions/upload-artifact@v4
+        with:
+          name: manifesto-repositorio-${{ github.run_id }}
+          path: ${{ runner.temp }}/manifesto.json
+          retention-days: 90
+          if-no-files-found: ignore
+
+      - name: Alerta se a rotina falhou antes da cópia
+        if: ${{ failure() && steps.backup.outcome != 'failure' && env.ALERTA_WEBHOOK_URL != '' }}
+        run: |
+          texto="[DT Log · repositório de código] Falha no backup: a rotina parou antes da cópia. $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          jq -n --arg t "$texto" '{text: $t, content: $t, tipo: "falha-backup", banco: "repositorio"}' |
+            curl -sS --max-time 15 -H "Content-Type: application/json" --data @- "$ALERTA_WEBHOOK_URL"

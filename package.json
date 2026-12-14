@@ -16,7 +16,16 @@
     "logo:vetorizar": "python3 scripts/vetorizar-logo.py",
     "icones:gerar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gerar-icones.ts",
     "og:gerar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gerar-og.ts",
-    "pendencias": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/listar-pendencias.ts"
+    "pendencias": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/listar-pendencias.ts",
+    "banco:backup": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/banco/backup.ts",
+    "banco:verificar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/banco/verificar.ts",
+    "banco:restaurar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/banco/restaurar.ts",
+    "banco:proteger": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/banco/proteger.ts",
+    "banco:analisar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/banco/analisar-migracao.ts",
+    "banco:teste-controlado": "bash scripts/banco/teste/teste-controlado.sh",
+    "repositorio:backup": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/repositorio/backup.ts",
+    "repositorio:restaurar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/repositorio/restaurar.ts",
+    "repositorio:teste-controlado": "bash scripts/repositorio/teste-controlado.sh"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

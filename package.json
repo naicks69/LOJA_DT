@@ -11,7 +11,8 @@
     "test": "vitest run",
     "media:videos": "bash scripts/processar-videos.sh",
     "media:marcas": "python3 scripts/recortar-marcas.py",
-    "media:imagens": "python3 scripts/gerar-variantes-imagens.py"
+    "media:imagens": "python3 scripts/gerar-variantes-imagens.py",
+    "tray:diagnostico": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/tray-diagnostico.ts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

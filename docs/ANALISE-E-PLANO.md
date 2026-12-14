@@ -387,3 +387,22 @@ src/store/               carrinho, favoritos e estado de interface
   simulação**. Botões que dependem dessas integrações ficam desativados e explicam o motivo.
 - Itens de demonstração (catálogo e página de produto) são opcionais, sinalizados como
   "Demonstração", sem preço e sem fotos de óculos, apenas para visualizar a estrutura.
+
+### Integração com a Tray (2026-12-14)
+
+A DT Log começa só com a API da Tray; o SavWin (preço e estoque direto da fonte) entra
+quando as chaves dele chegarem. Enquanto isso, preço e estoque vêm da Tray, que o SavWin
+já atualiza.
+
+- `src/lib/tray/` (só servidor): `config.ts` lê `TRAY_API_ADDRESS`, `TRAY_CONSUMER_KEY`,
+  `TRAY_CONSUMER_SECRET` e `TRAY_CODE` (sem elas a integração fica desligada);
+  `auth.ts` gera a chave de acesso com o code e a renova sozinha; `client.ts` lê a API
+  respeitando o limite (180 consultas/min), em páginas de 50, renovando a chave no 401;
+  `map.ts` converte a peça da Tray no produto do site: referência = sequencial do SavWin,
+  categoria pelo nome/marca, sem estoque → "Indisponível", sem foto ou sem preço → nada
+  é inventado, descrição em texto (o HTML da Tray nunca entra na página).
+- `npm run tray:diagnostico` (só leitura): faz o login, lê peças, marcas e categorias,
+  mostra um resumo e salva as respostas em `.tray-cache/` (fora do git, sem custo).
+- Próximo passo, com os dados reais: conferir o encaixe nas categorias e trocar o
+  `products.json` (que hoje vai junto para o navegador) por leitura no servidor, com
+  estoque e preço conferidos na hora de pôr na sacola.

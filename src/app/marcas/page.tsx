@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImage, pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { brands } from "@/data/brands";
@@ -8,11 +9,12 @@ import { Reveal } from "@/components/ui/Reveal";
 import { IconArrowRight } from "@/components/icons/Icons";
 import { pad2 } from "@/lib/format";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Marcas",
   description: "As 17 marcas da DT Log: DT EYEWEAR, VDT, ICON, VDT GOLD, BEE, RIO, DTRACK e mais.",
-  alternates: { canonical: "/marcas" },
-};
+  path: "/marcas",
+  image: ogImage("marcas", "17 marcas DT Log: quatro armações das marcas da casa"),
+});
 
 export default function MarcasPage() {
   return (

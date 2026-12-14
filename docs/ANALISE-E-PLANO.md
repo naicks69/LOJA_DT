@@ -230,10 +230,16 @@ Nome, marca e preço ainda não foram informados: os cards mostram "Destaque 0N"
 
 ### 2.5 Logo DT LOG
 
-Wordmark geométrico pesado com o "sorriso" em pincel. **O nome da loja é DT Log.**
-O logo do site é o desenho original vetorizado (`src/components/brand/dtlog-paths.ts`):
-mesmas letras e mesma pincelada, com o sorriso no vermelho da loja. A assinatura
-"Suporte e administrativo" não entra na loja.
+**O nome da loja é DT Log.** Em 2026-12-14 a DT Log enviou o logo oficial
+(`logo_dt_log_2.rar` → `assets-originais/identidade/DT LOG - logo oficial 02.png`):
+letras "DT LOG" de traço regular e o "sorriso" em pincel sob "OG". Ele substituiu a
+versão anterior (vetorizada do logo "Suporte e administrativo", letras mais pesadas,
+guardada em `assets-originais/identidade/DT LOG - logo.jpg`).
+O site usa o desenho vetorizado (`scripts/vetorizar-logo.py` → `src/components/brand/dtlog-paths.ts`,
+2,8 KB, menos de 1% de diferença em relação ao PNG): mesmas letras e mesma pincelada,
+com o sorriso no vermelho da loja, no cabeçalho, menu, rodapé, ícones e imagens de
+compartilhamento. O arquivo original é todo preto: se a DT Log preferir o sorriso preto,
+é só trocar a cor em `Logo.tsx`, `scripts/gerar-icones.ts` e `scripts/gerar-og.ts`.
 
 "DT EYEWEAR" continua apenas como uma das 17 marcas/linhas do catálogo.
 

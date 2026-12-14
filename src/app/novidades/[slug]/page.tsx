@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImage, pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { news } from "@/data/news";
@@ -23,12 +24,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const item = getNewsBySlug(slug);
   if (!item) return {};
-  return {
+  return pageMetadata({
     title: item.title,
     description: item.summary,
-    alternates: { canonical: `/novidades/${item.slug}` },
-    openGraph: item.image ? { images: [{ url: item.image.src, alt: item.image.alt }] } : undefined,
-  };
+    path: `/novidades/${item.slug}`,
+    type: "article",
+    image: item.image ? { url: item.image.src, alt: item.image.alt } : ogImage("novidades", "Novidades DT Log com a Tina"),
+  });
 }
 
 export default async function NovidadePage({ params }: Props) {

@@ -9,6 +9,9 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Smile } from "@/components/brand/Logo";
 import { brands } from "@/data/brands";
 import { CONTACT, SITE } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({ description: SITE.description, path: "/" });
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -18,7 +21,7 @@ const jsonLd = {
       "@id": `${SITE.url}/#org`,
       name: "DT Log",
       url: SITE.url,
-      logo: `${SITE.url}/icon.svg`,
+      logo: `${SITE.url}/icones/icone-512.png`,
       brand: brands.map((b) => ({ "@type": "Brand", name: b.name })),
       contactPoint: {
         "@type": "ContactPoint",

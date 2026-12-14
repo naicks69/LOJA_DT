@@ -1,0 +1,28 @@
+// Gerado por scripts/gerar-og.ts — não editar à mão.
+// Imagens de compartilhamento 1200×630 (fotos reais do site + logo oficial DT LOG).
+export const ogFiles: Record<string, string> = {
+  "inicio": "/media/og/inicio-f0e5c6b5.jpg",
+  "armacoes": "/media/og/armacoes-a872c71d.jpg",
+  "marcas": "/media/og/marcas-0ba25ceb.jpg",
+  "colecao-fotossensivel": "/media/og/colecao-fotossensivel-ec9c7278.jpg",
+  "lancamentos": "/media/og/lancamentos-ee1bad91.jpg",
+  "novidades": "/media/og/novidades-6b1a5ac2.jpg",
+  "fornecedores": "/media/og/fornecedores-cb0d08f1.jpg",
+  "marca-dt-eyewear": "/media/og/marca-dt-eyewear-781ccff5.jpg",
+  "marca-vdt": "/media/og/marca-vdt-bb14b7aa.jpg",
+  "marca-icon": "/media/og/marca-icon-4685fba6.jpg",
+  "marca-vdt-gold": "/media/og/marca-vdt-gold-4539dd5c.jpg",
+  "marca-icon-clipon": "/media/og/marca-icon-clipon-023e7af0.jpg",
+  "marca-vdt-gold-clipon": "/media/og/marca-vdt-gold-clipon-9e344a47.jpg",
+  "marca-bee": "/media/og/marca-bee-e23f8786.jpg",
+  "marca-vdt-kids": "/media/og/marca-vdt-kids-a55ce3e0.jpg",
+  "marca-maiara-e-maiarisa": "/media/og/marca-maiara-e-maiarisa-c2b080c7.jpg",
+  "marca-rio": "/media/og/marca-rio-d7079669.jpg",
+  "marca-vdt-solar": "/media/og/marca-vdt-solar-e08854f5.jpg",
+  "marca-vdt-plus": "/media/og/marca-vdt-plus-0be68695.jpg",
+  "marca-vdt-kids-solar": "/media/og/marca-vdt-kids-solar-b25ffc70.jpg",
+  "marca-dtrack": "/media/og/marca-dtrack-8823d82c.jpg",
+  "marca-vdt-teens": "/media/og/marca-vdt-teens-78b1ad26.jpg",
+  "marca-vdt-titanio": "/media/og/marca-vdt-titanio-c3346cf3.jpg",
+  "marca-oculos-de-seguranca": "/media/og/marca-oculos-de-seguranca-d5aaf31b.jpg",
+};

@@ -4,6 +4,8 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type 
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { IconCheck, IconChevronDown } from "@/components/icons/Icons";
+import { BottomSheet } from "@/components/ui/BottomSheet";
+import { useIsMobile } from "@/hooks/useMediaQuery";
 import { normalizeText } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
@@ -26,6 +28,9 @@ const MAX_LIST = 320;
  * setas e Home/End andam pela lista, Enter ou espaço escolhem, Esc fecha, e digitar uma letra pula para
  * o item que começa com ela. O painel vai para o fim da página (portal), para não ser cortado por blocos
  * com overflow, e abre para cima quando falta espaço embaixo.
+ *
+ * No celular (até 767 px) a lista abre num painel inferior (BottomSheet), com itens altos para o dedo,
+ * fechamento por gesto e as mesmas escolhas; no desktop continua o painel flutuante.
  */
 export function Select<T extends string>({
   label,
@@ -69,6 +74,7 @@ export function Select<T extends string>({
   const [place, setPlace] = useState<Place | null>(null);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+  const mobile = useIsMobile();
   const typed = useRef({ text: "", at: 0 });
 
   const selectedIndex = options.findIndex((o) => o.value === value);
@@ -110,7 +116,7 @@ export function Select<T extends string>({
 
   // Acompanha o botão enquanto a página rola ou muda de tamanho.
   useLayoutEffect(() => {
-    if (!open) return;
+    if (!open || mobile) return;
     let raf = 0;
     const update = () => {
       cancelAnimationFrame(raf);
@@ -123,11 +129,11 @@ export function Select<T extends string>({
       window.removeEventListener("scroll", update, { capture: true });
       window.removeEventListener("resize", update);
     };
-  }, [open, measure]);
+  }, [open, mobile, measure]);
 
-  // Fecha ao tocar fora.
+  // Fecha ao tocar fora (no celular quem fecha é o fundo do painel inferior).
   useEffect(() => {
-    if (!open) return;
+    if (!open || mobile) return;
     const onDown = (e: PointerEvent) => {
       const t = e.target as Node;
       if (trigger.current?.contains(t) || panel.current?.contains(t)) return;
@@ -135,7 +141,7 @@ export function Select<T extends string>({
     };
     document.addEventListener("pointerdown", onDown);
     return () => document.removeEventListener("pointerdown", onDown);
-  }, [open]);
+  }, [open, mobile]);
 
   // Mantém o item em foco visível dentro da lista.
   useEffect(() => {
@@ -220,10 +226,10 @@ export function Select<T extends string>({
       ref={trigger}
       type="button"
       role="combobox"
-      aria-haspopup="listbox"
+      aria-haspopup={mobile ? "dialog" : "listbox"}
       aria-expanded={open}
-      aria-controls={open ? listId : undefined}
-      aria-activedescendant={open && active >= 0 ? `${id}-opt-${active}` : undefined}
+      aria-controls={open && !mobile ? listId : undefined}
+      aria-activedescendant={open && !mobile && active >= 0 ? `${id}-opt-${active}` : undefined}
       aria-labelledby={labelId}
       aria-required={required || undefined}
       aria-invalid={!!error || undefined}
@@ -253,9 +259,60 @@ export function Select<T extends string>({
     </button>
   );
 
+  // Celular: lista de escolha num painel inferior. Setas andam entre as opções; Enter, espaço ou toque escolhem.
+  const focusIndex = selectedIndex >= 0 ? selectedIndex : 0;
+  const onRadioKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const radios = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]'));
+    const at = radios.indexOf(document.activeElement as HTMLButtonElement);
+    const to =
+      e.key === "ArrowDown" || e.key === "ArrowRight" ? at + 1
+      : e.key === "ArrowUp" || e.key === "ArrowLeft" ? at - 1
+      : e.key === "Home" ? 0
+      : e.key === "End" ? radios.length - 1
+      : null;
+    if (to == null) return;
+    e.preventDefault();
+    radios[Math.max(0, Math.min(radios.length - 1, to))]?.focus();
+  };
+  const sheet = (
+    <BottomSheet open={open && mobile} onClose={() => close()} title={label} closeLabel={`Fechar ${label.toLowerCase()}`} focusClose={false}>
+      <div role="radiogroup" aria-label={label} onKeyDown={onRadioKey} className="py-1.5">
+        {options.map((o, i) => {
+          const isSel = o.value === value;
+          return (
+            <button
+              key={o.value}
+              type="button"
+              role="radio"
+              aria-checked={isSel}
+              tabIndex={i === focusIndex ? 0 : -1}
+              data-autofocus={i === focusIndex || undefined}
+              onClick={() => choose(i)}
+              className={cn(
+                "flex min-h-[3.25rem] w-full items-center justify-between gap-4 border-b border-ink/[0.06] text-left text-[15px] last:border-b-0",
+                isSel ? "font-[600] text-ink" : "text-graphite",
+              )}
+            >
+              <span>{o.label}</span>
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "grid h-6 w-6 shrink-0 place-items-center rounded-full border transition-colors duration-200",
+                  isSel ? "border-ink bg-ink text-paper" : "border-ink/20 text-transparent",
+                )}
+              >
+                <IconCheck size={12} strokeWidth={2.4} />
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </BottomSheet>
+  );
+
   const popover = (
     <AnimatePresence>
-      {open && place && (
+      {open && place && !mobile && (
         <motion.div
           ref={panel}
           initial={{ opacity: 0, y: place.up ? 6 : -6, scale: 0.98 }}
@@ -331,6 +388,7 @@ export function Select<T extends string>({
         <div className="relative">{button}</div>
         {name && <input type="hidden" name={name} value={value} />}
         {mounted && createPortal(popover, document.body)}
+        {sheet}
       </div>
     );
   }
@@ -351,6 +409,7 @@ export function Select<T extends string>({
         </p>
       )}
       {mounted && createPortal(popover, document.body)}
+      {sheet}
     </div>
   );
 }

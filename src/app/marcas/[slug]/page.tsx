@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImage, pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,12 +23,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const b = getBrand(slug);
   if (!b) return {};
-  return {
+  return pageMetadata({
     title: b.name,
     description: `Armações ${b.name} na DT Log.`,
-    alternates: { canonical: `/marcas/${b.slug}` },
-    openGraph: { images: [{ url: b.photo, alt: b.photoAlt }] },
-  };
+    path: `/marcas/${b.slug}`,
+    image: ogImage(`marca-${b.slug}`, b.photoAlt),
+  });
 }
 
 export default async function BrandPage({ params }: Props) {

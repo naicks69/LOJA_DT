@@ -12,7 +12,10 @@
     "media:videos": "bash scripts/processar-videos.sh",
     "media:marcas": "python3 scripts/recortar-marcas.py",
     "media:imagens": "python3 scripts/gerar-variantes-imagens.py",
-    "tray:diagnostico": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/tray-diagnostico.ts"
+    "tray:diagnostico": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/tray-diagnostico.ts",
+    "logo:vetorizar": "python3 scripts/vetorizar-logo.py",
+    "icones:gerar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gerar-icones.ts",
+    "og:gerar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gerar-og.ts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

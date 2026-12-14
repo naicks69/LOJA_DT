@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { CatalogQuery, SortKey } from "@/types/catalog";
 import {
@@ -20,7 +20,8 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { ButtonLink, Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import { IconClose, IconSearch, IconSliders } from "@/components/icons/Icons";
-import { useFocusTrap, useLockBody } from "@/hooks/useOverlay";
+import { BottomSheet } from "@/components/ui/BottomSheet";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
@@ -53,9 +54,13 @@ export function CatalogView() {
 
   const [desktopFilters, setDesktopFilters] = useState(true);
   const [sheet, setSheet] = useState(false);
-  const sheetRef = useRef<HTMLDivElement>(null);
-  useLockBody(sheet);
-  useFocusTrap(sheetRef, sheet, () => setSheet(false));
+  const closeSheet = useCallback(() => setSheet(false), []);
+  // Se a tela crescer até o layout de desktop com o painel aberto (giro do tablet), fecha o painel:
+  // no desktop os filtros ficam na lateral.
+  const wide = useMediaQuery("(min-width: 1024px)");
+  useEffect(() => {
+    if (wide) setSheet(false);
+  }, [wide]);
 
   const go = (next: CatalogQuery, demoFlag = demo) =>
     startTransition(() =>
@@ -302,49 +307,27 @@ export function CatalogView() {
         </div>
       </div>
 
-      {/* Filtros no celular (folha inferior) */}
-      <AnimatePresence>
-        {sheet && (
-          <div className="fixed inset-0 z-[60] lg:hidden">
-            <motion.div
-              className="absolute inset-0 bg-ink/50"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSheet(false)}
-            />
-            <motion.div
-              ref={sheetRef}
-              role="dialog"
-              aria-modal="true"
-              aria-label="Filtros"
-              className="absolute inset-x-0 bottom-0 flex max-h-[88svh] flex-col rounded-t-[24px] bg-paper"
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "100%" }}
-              transition={{ type: "spring", stiffness: 380, damping: 38 }}
-            >
-              <div className="flex items-center justify-between border-b border-ink/10 px-5 py-4">
-                <p className="text-[16px] font-[600]">Filtros {active > 0 && <span className="tabular text-steel">({active})</span>}</p>
-                <button type="button" data-autofocus onClick={() => setSheet(false)} aria-label="Fechar filtros" className="grid h-10 w-10 place-items-center rounded-full bg-mist">
-                  <IconClose size={18} />
-                </button>
-              </div>
-              <div className="flex-1 overflow-y-auto px-5">
-                <FilterPanel query={query} facets={facets} onChange={go} />
-              </div>
-              <div className="flex gap-3 border-t border-ink/10 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-                <Button variant="outline" className="flex-1" onClick={() => go(cleared)} disabled={active === 0}>
-                  Limpar
-                </Button>
-                <Button className="flex-[2]" onClick={() => setSheet(false)}>
-                  Ver {results.length} {results.length === 1 ? "resultado" : "resultados"}
-                </Button>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+      {/* Filtros no celular (painel inferior que fecha por gesto) */}
+      <BottomSheet
+        open={sheet}
+        onClose={closeSheet}
+        mobileOnly
+        title="Filtros"
+        headerExtra={active > 0 ? <span className="tabular font-[500] text-steel">({active})</span> : null}
+        closeLabel="Fechar filtros"
+        footer={
+          <>
+            <Button variant="outline" className="flex-1" onClick={() => go(cleared)} disabled={active === 0}>
+              Limpar
+            </Button>
+            <Button className="flex-[2]" onClick={closeSheet}>
+              Ver {results.length} {results.length === 1 ? "resultado" : "resultados"}
+            </Button>
+          </>
+        }
+      >
+        <FilterPanel query={query} facets={facets} onChange={go} />
+      </BottomSheet>
     </div>
   );
 }

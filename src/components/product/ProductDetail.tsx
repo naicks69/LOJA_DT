@@ -10,7 +10,9 @@ import { FrameMeasures } from "./FrameMeasures";
 import { FavoriteButton } from "@/components/ui/FavoriteButton";
 import { Swatch } from "@/components/ui/Swatches";
 import { Button } from "@/components/ui/Button";
-import { IconBag, IconChevronDown, IconMinus, IconPlus } from "@/components/icons/Icons";
+import { BottomSheet } from "@/components/ui/BottomSheet";
+import { ProductQuickActions } from "./ProductQuickActions";
+import { IconBag, IconChevronDown, IconChevronRight, IconMinus, IconPlus } from "@/components/icons/Icons";
 import { useCart, MAX_QTY } from "@/store/cart";
 import { useUI } from "@/store/ui";
 import { effectivePrice, isPurchasable } from "@/lib/catalog";
@@ -44,6 +46,36 @@ function Accordion({ title, children, defaultOpen = false }: { title: string; ch
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+/**
+ * Detalhe complementar: no celular vira uma linha que abre um painel inferior (a página fica curta e o
+ * detalhe aparece inteiro, por cima, sem empurrar o botão de compra); do tablet para cima segue o acordeão.
+ * As duas versões vêm no HTML e o CSS escolhe, para não trocar de layout depois da hidratação.
+ */
+function DetailSection({ title, children }: { title: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <div className="border-b border-ink/10 md:hidden">
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => setOpen(true)}
+          className="flex w-full items-center justify-between py-5 text-left text-[15px] font-[600]"
+        >
+          {title}
+          <IconChevronRight size={18} />
+        </button>
+        <BottomSheet open={open} onClose={() => setOpen(false)} title={title} closeLabel={`Fechar ${title.toLowerCase()}`}>
+          <div className="py-5 text-[14px] leading-relaxed text-graphite">{children}</div>
+        </BottomSheet>
+      </div>
+      <div className="hidden md:block">
+        <Accordion title={title}>{children}</Accordion>
+      </div>
+    </>
   );
 }
 
@@ -128,20 +160,24 @@ export function ProductDetail({ product }: { product: Product }) {
           </div>
         )}
 
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            {category && (
-              <Link href={categoryHref} className="label link-line text-steel hover:text-ink">
-                {category.name}
-              </Link>
-            )}
-            <h1 className="stretch-semi mt-3 text-[clamp(2rem,4vw,3.4rem)] font-[600] leading-[0.95] tracking-[-0.04em]">{product.name}</h1>
-            <p className="mt-3 text-[12px] text-steel">
-              Ref. {product.code}
-            </p>
+        {/* Marca e ações na mesma linha; o nome vem abaixo, com a largura toda (nome longo não empurra a tela). */}
+        <div className="flex min-h-11 items-center justify-between gap-4">
+          {category ? (
+            <Link href={categoryHref} className="label link-line text-steel hover:text-ink">
+              {category.name}
+            </Link>
+          ) : (
+            <span />
+          )}
+          <div className="flex shrink-0 gap-2">
+            <ProductQuickActions product={product} />
+            <FavoriteButton slug={product.slug} name={product.name} className="h-11 w-11 shrink-0 border border-ink/10" />
           </div>
-          <FavoriteButton slug={product.slug} name={product.name} className="h-11 w-11 shrink-0 border border-ink/10" />
         </div>
+        <h1 className="stretch-semi mt-2 text-[clamp(2rem,4vw,3.4rem)] font-[600] leading-[0.95] tracking-[-0.04em] [overflow-wrap:break-word]">{product.name}</h1>
+        <p className="mt-3 text-[12px] text-steel">
+          Ref. {product.code}
+        </p>
 
         <div className="mt-6 flex items-baseline gap-3">
           <p className={cn("tabular text-[24px]", unitPrice == null ? "text-steel" : "font-[600]")}>{formatPrice(product.demo ? null : unitPrice)}</p>
@@ -271,12 +307,12 @@ export function ProductDetail({ product }: { product: Product }) {
             </Accordion>
           )}
           {f && (f.material || f.formato || f.aro || f.peso) && (
-            <Accordion title="Armação">
+            <DetailSection title="Armação">
               <Spec rows={[["Material", f.material], ["Formato", f.formato], ["Aro", f.aro], ["Peso", f.peso]]} />
-            </Accordion>
+            </DetailSection>
           )}
           {l && (l.tipo || l.protecao || l.tratamentos?.length || l.polarizada != null || l.fotossensivel != null) && (
-            <Accordion title="Lentes">
+            <DetailSection title="Lentes">
               <Spec
                 rows={[
                   ["Tipo", l.tipo],
@@ -286,11 +322,11 @@ export function ProductDetail({ product }: { product: Product }) {
                   ["Fotossensível", l.fotossensivel == null ? undefined : l.fotossensivel ? "Sim" : "Não"],
                 ]}
               />
-            </Accordion>
+            </DetailSection>
           )}
-          <Accordion title="Medidas">
+          <DetailSection title="Medidas">
             <FrameMeasures measures={f?.medidas} />
-          </Accordion>
+          </DetailSection>
         </div>
       </div>
     </div>

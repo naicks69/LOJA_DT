@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { ogImage, pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { CatalogView } from "@/components/catalog/CatalogView";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Armações",
   description:
     "Catálogo DT Log por categoria: DT Eyewear, VDT, ICON e as demais marcas da casa, além de Essência, Acessórios, Elo e Vew. Filtros por cor e preço.",
-  alternates: { canonical: "/armacoes" },
-};
+  path: "/armacoes",
+  image: ogImage("armacoes", "Armações DT Log: armação estilo gatinho cinza translúcida"),
+});
 
 function CatalogFallback() {
   return (

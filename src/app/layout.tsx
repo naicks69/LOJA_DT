@@ -10,7 +10,8 @@ import { CartDrawer } from "@/components/layout/CartDrawer";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { Toasts } from "@/components/ui/Toasts";
 import { SITE } from "@/lib/site";
-import { heroFilm } from "@/data/media";
+import { DEFAULT_SHARE_IMAGE, DEFAULT_TITLE } from "@/lib/seo";
+import { PullToRefresh } from "@/components/layout/PullToRefresh";
 
 /**
  * O site inteiro usa só a Archivo, sem itálico (pedido da DT Log, 2026-12-11). Os destaques ("história.",
@@ -25,16 +26,14 @@ const archivo = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: "DT Log — Armações em movimento", template: "%s · DT Log" },
+  title: { default: DEFAULT_TITLE, template: "%s · DT Log" },
   description: SITE.description,
   applicationName: "DT Log",
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    siteName: "DT Log",
-    images: [{ url: heroFilm.poster, width: 1920, height: 1080, alt: "Armação ICON laranja e tartaruga flutuando no estúdio" }],
-  },
-  twitter: { card: "summary_large_image" },
+  // Valores padrão para páginas sem metadados próprios; as principais usam pageMetadata (src/lib/seo.ts).
+  openGraph: { type: "website", locale: "pt_BR", siteName: "DT Log", images: [DEFAULT_SHARE_IMAGE] },
+  twitter: { card: "summary_large_image", images: [{ url: DEFAULT_SHARE_IMAGE.url, alt: DEFAULT_SHARE_IMAGE.alt }] },
+  // Ícone na tela inicial do iPhone abre em tela cheia, com a barra de status normal (sem cobrir o cabeçalho).
+  appleWebApp: { capable: true, title: "DT Log", statusBarStyle: "default" },
   formatDetection: { telephone: false },
 };
 
@@ -54,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <Providers>
           <Header />
+          <PullToRefresh />
           <main id="conteudo">{children}</main>
           <Footer />
           <MobileMenu />

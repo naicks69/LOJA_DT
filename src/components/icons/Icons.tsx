@@ -73,6 +73,18 @@ export const IconMinus = (p: P) => (
 export const IconChevronDown = (p: P) => (
   <Svg {...p}><path d="m6 9 6 6 6-6" /></Svg>
 );
+export const IconChevronRight = (p: P) => (
+  <Svg {...p}><path d="m9 6 6 6-6 6" /></Svg>
+);
+export const IconShare = (p: P) => (
+  <Svg {...p}><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8" /><path d="M8 11H5v9.5h14V11h-3" /></Svg>
+);
+export const IconLink = (p: P) => (
+  <Svg {...p} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M10 14a4 4 0 0 0 5.7 0l3.1-3.1a4 4 0 0 0-5.7-5.7L11.6 6.7" />
+    <path d="M14 10a4 4 0 0 0-5.7 0l-3.1 3.1a4 4 0 0 0 5.7 5.7l1.5-1.5" />
+  </Svg>
+);
 export const IconCheck = (p: P) => (
   <Svg {...p}><path d="m5 12.5 4.5 4.5L19 7.5" /></Svg>
 );

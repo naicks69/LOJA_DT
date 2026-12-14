@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { ogImage, pageMetadata } from "@/lib/seo";
 import { getLaunches } from "@/lib/catalog";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { LaunchShowcase } from "@/components/home/LaunchShowcase";
 import { ProductCard } from "@/components/product/ProductCard";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Lançamentos",
   description: "Lançamentos da DT Log apresentados pela Tina, nossa embaixadora digital.",
-  alternates: { canonical: "/lancamentos" },
-};
+  path: "/lancamentos",
+  image: ogImage("lancamentos", "Lançamentos DT Log: armação de metal fina dourada"),
+});
 
 export default function LancamentosPage() {
   const launches = getLaunches();

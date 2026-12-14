@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImage, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllProducts, getProductBySlug, getRelated, effectivePrice, isPurchasable } from "@/lib/catalog";
@@ -18,20 +19,23 @@ export function generateStaticParams() {
   return [...getAllProducts(), ...demoProducts].map((p) => ({ slug: p.slug }));
 }
 
-export const dynamicParams = false;
+// Produtos cadastrados depois do build (ex.: vindos da Tray) abrem por link direto sem novo deploy;
+// endereço que não existe continua indo para a página 404.
+export const dynamicParams = true;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = resolve(slug);
   if (!p) return {};
-  const image = p.images[0]?.src;
-  return {
+  // Foto real do produto quando houver; sem foto (ou item de demonstração), a imagem do catálogo.
+  const photo = p.demo ? undefined : p.images[0];
+  return pageMetadata({
     title: p.demo ? `${p.name} (demonstração)` : `${p.name} · ${categoryName(p.category)}`,
-    description: p.demo ? "Página de demonstração da estrutura de produto DT Log." : p.description,
-    alternates: { canonical: `/produto/${p.slug}` },
-    robots: p.demo ? { index: false, follow: false } : undefined,
-    openGraph: image ? { images: [{ url: image }] } : undefined,
-  };
+    description: p.demo ? "Página de demonstração da estrutura de produto DT Log." : (p.description ?? `${p.name} na DT Log.`),
+    path: `/produto/${p.slug}`,
+    image: photo ? { url: photo.src, alt: photo.alt ?? p.name } : ogImage("armacoes", "Armações DT Log"),
+    noindex: p.demo,
+  });
 }
 
 export default async function ProductPage({ params }: Props) {

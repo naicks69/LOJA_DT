@@ -157,7 +157,7 @@ export function CheckoutView() {
   }
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_24rem] lg:gap-16 xl:grid-cols-[1fr_27rem]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_27rem]">
       <div>
         <div role="note" className="flex gap-3 rounded-[16px] border border-ink/10 bg-mist p-4 text-[13px] leading-relaxed text-graphite">
           <IconLock size={18} className="mt-0.5 shrink-0" />

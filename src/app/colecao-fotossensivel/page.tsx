@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImage, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { monoColors } from "@/data/media";
 import { getAllProducts } from "@/lib/catalog";
@@ -8,12 +9,12 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { Reveal, RevealWords } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Coleção Fotossensível",
   description: "Lançamento especial DT Log: lentes fotocromáticas, que escurecem com os raios UV e clareiam de volta em ambientes fechados, em armações sem aro.",
-  alternates: { canonical: "/colecao-fotossensivel" },
-  openGraph: { images: [{ url: monoColors[0].poster }] },
-};
+  path: "/colecao-fotossensivel",
+  image: ogImage("colecao-fotossensivel", "Coleção Fotossensível DT Log: armação sem aro com lentes fotocromáticas"),
+});
 
 export default function FotossensivelPage() {
   const products = getAllProducts().filter((p) => p.collection === "fotossensivel");
@@ -31,7 +32,7 @@ export default function FotossensivelPage() {
         </p>
         <h1 className="mt-4">
           <span className="destaque block text-[clamp(2.2rem,5vw,4.5rem)] leading-[0.9] text-graphite">Coleção</span>
-          <span className="stretch-wide block text-[clamp(2.6rem,10vw,10rem)] font-[640] leading-[0.86] tracking-[-0.055em]">Fotossensível</span>
+          <span className="stretch-wide block text-[clamp(2.25rem,10vw,10rem)] font-[640] leading-[0.86] tracking-[-0.055em]">Fotossensível</span>
         </h1>
       </header>
 

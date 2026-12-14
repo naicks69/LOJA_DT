@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { ogImage, pageMetadata } from "@/lib/seo";
 import { SupplierChapters } from "@/components/suppliers/SupplierChapters";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Fornecedores homologados",
   description:
     "Os 6 fornecedores homologados da DT Log — Luxottica, RobSol, Marchon, HB, GO Eyewear e Safilo: grifes, como pedir, pedido mínimo, pagamento e acesso aos catálogos.",
-  alternates: { canonical: "/fornecedores" },
-};
+  path: "/fornecedores",
+  image: ogImage("fornecedores", "Fornecedores homologados DT Log: armação bordô no estúdio"),
+});
 
 export default function FornecedoresPage() {
   return <SupplierChapters />;

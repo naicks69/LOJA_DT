@@ -14,3 +14,6 @@ coverage/
 
 # respostas da Tray salvas pelo diagnóstico (npm run tray:diagnostico)
 .tray-cache/
+.og-tmp/
+AGENTS.md
+__pycache__/

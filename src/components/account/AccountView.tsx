@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Field } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
@@ -29,6 +29,11 @@ export function AccountView() {
   const items = useCart((s) => cartCount(s.lines));
   const hydrated = useUI((s) => s.hydrated);
   const setCart = useUI((s) => s.setCart);
+
+  // Link direto para a aba de cadastro: /conta?aba=criar (ex.: vindo de um aplicativo externo).
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("aba") === "criar") setTab("criar");
+  }, []);
 
   const validate = (ev: FormEvent) => {
     ev.preventDefault();

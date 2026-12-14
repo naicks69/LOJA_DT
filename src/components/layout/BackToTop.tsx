@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScro
 import { useCallback, useEffect, useRef, useState } from "react";
 import { IconArrowUp } from "@/components/icons/Icons";
 import { useUI } from "@/store/ui";
+import { useConsent } from "@/store/consent";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -28,7 +29,10 @@ export function BackToTop() {
   const { scrollY } = useScroll();
   const [visible, setVisible] = useState(false);
   const frame = useRef<number | null>(null);
-  const overlayOpen = useUI((s) => s.menuOpen || s.cartOpen || s.searchOpen || s.lensTestOpen);
+  const uiOverlay = useUI((s) => s.menuOpen || s.cartOpen || s.searchOpen || s.lensTestOpen);
+  // O aviso de cookies ocupa o pé da tela no celular: o botão sai enquanto ele estiver aberto.
+  const consentOverlay = useConsent((s) => s.painelAberto || (s.pronto && s.pendente));
+  const overlayOpen = uiOverlay || consentOverlay;
 
   useMotionValueEvent(scrollY, "change", (y) => setVisible(y > 560));
 

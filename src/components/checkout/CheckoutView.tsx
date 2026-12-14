@@ -12,6 +12,8 @@ import { IconCheck, IconGlasses, IconLock } from "@/components/icons/Icons";
 import { formatPrice } from "@/lib/format";
 import { isValidCEP, isValidCPF, isValidEmail, isValidPhone, maskCEP, maskCPF, maskPhone, UFS } from "@/lib/masks";
 import { cn } from "@/lib/cn";
+import { CondicoesCompra } from "@/components/legal/Condicoes";
+import { LOJA } from "@/data/empresa";
 
 const UF_OPTIONS = UFS.map((u) => ({ value: u, label: u }));
 
@@ -104,6 +106,8 @@ export function CheckoutView() {
   const [contact, setContact] = useState<Contact>({ nome: "", email: "", telefone: "", cpf: "" });
   const [address, setAddress] = useState<Address>({ cep: "", rua: "", numero: "", complemento: "", bairro: "", cidade: "", uf: "" });
   const [errors, setErrors] = useState<Errors>({});
+  // Aceite dos Termos: começa desmarcado e é pedido antes de finalizar (com o resumo das condições ao lado).
+  const [aceite, setAceite] = useState(false);
 
   const count = cartCount(lines);
   const subtotal = cartSubtotal(lines);
@@ -277,7 +281,37 @@ export function CheckoutView() {
               carregado neste espaço — nenhum dado de cartão passa pela loja.
             </p>
           </div>
-          <Button size="lg" className="mt-6 w-full sm:w-auto" disabled aria-describedby="pagamento-aviso">
+          <section aria-labelledby="antes-de-finalizar" className="mt-6 rounded-[16px] border border-ink/10 px-5 pt-5">
+            <h3 id="antes-de-finalizar" className="text-[15px] font-[600]">
+              Antes de finalizar: condições desta compra
+            </h3>
+            <CondicoesCompra variante="compacta" novaAba className="mt-1" />
+          </section>
+          <label className="mt-5 flex cursor-pointer items-start gap-3 text-[14px] leading-relaxed">
+            <input
+              type="checkbox"
+              name="aceite"
+              checked={aceite}
+              onChange={(e) => setAceite(e.target.checked)}
+              aria-describedby="aceite-privacidade"
+              className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-[var(--color-ink)]"
+            />
+            <span>
+              Li e aceito os{" "}
+              <Link href="/termos-de-uso" target="_blank" rel="noopener" className="font-[560] underline underline-offset-4 hover:text-signal">
+                Termos de Uso<span className="sr-only"> (abre em nova aba)</span>
+              </Link>{" "}
+              e as condições desta compra.
+            </span>
+          </label>
+          <p id="aceite-privacidade" className="mt-2 pl-8 text-[12px] leading-relaxed text-steel">
+            Seus dados são tratados conforme a{" "}
+            <Link href="/politica-de-privacidade" target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-ink">
+              Política de Privacidade<span className="sr-only"> (abre em nova aba)</span>
+            </Link>
+            .
+          </p>
+          <Button size="lg" className="mt-6 w-full sm:w-auto" disabled={!LOJA.pagamentosAtivos || !aceite || demo || unpriced} aria-describedby="pagamento-aviso">
             Finalizar pedido
           </Button>
           <p id="pagamento-aviso" className="mt-3 text-[12px] leading-relaxed text-steel">

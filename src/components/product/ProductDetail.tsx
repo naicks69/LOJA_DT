@@ -18,6 +18,7 @@ import { useUI } from "@/store/ui";
 import { effectivePrice, isPurchasable } from "@/lib/catalog";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { CondicoesCompra } from "@/components/legal/Condicoes";
 
 function Accordion({ title, children, defaultOpen = false }: { title: string; children: ReactNode; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
@@ -326,6 +327,9 @@ export function ProductDetail({ product }: { product: Product }) {
           )}
           <DetailSection title="Medidas">
             <FrameMeasures measures={f?.medidas} />
+          </DetailSection>
+          <DetailSection title="Condições de compra">
+            <CondicoesCompra variante="compacta" />
           </DetailSection>
         </div>
       </div>

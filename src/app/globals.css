@@ -167,3 +167,33 @@
 .range-dt:focus-visible { outline: none; }
 .range-dt:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--color-signal); }
 .range-dt:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(--color-signal); }
+
+/* Texto corrido das páginas institucionais (políticas, termos) */
+.prosa { color: var(--color-graphite); font-size: 1rem; line-height: 1.7; }
+.prosa > * + * { margin-top: 1rem; }
+.prosa strong { color: var(--color-ink); font-weight: 600; }
+.prosa a:not([data-btn]) { color: var(--color-ink); font-weight: 560; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.prosa a:not([data-btn]):hover { color: var(--color-signal); }
+.prosa ul { list-style: none; padding: 0; }
+.prosa ul > li { position: relative; padding-left: 1.25rem; }
+.prosa ul > li + li { margin-top: 0.5rem; }
+.prosa ul > li::before { content: ""; position: absolute; left: 0.15rem; top: 0.72em; width: 6px; height: 6px; border-radius: 999px; background: var(--color-signal); }
+.prosa ol { list-style: decimal; padding-left: 1.25rem; }
+.prosa ol > li + li { margin-top: 0.5rem; }
+.prosa h3 { color: var(--color-ink); font-size: 1.0625rem; font-weight: 600; margin-top: 1.75rem; }
+.prosa .tabela { overflow-x: auto; border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent); border-radius: 18px; }
+.prosa table { width: 100%; border-collapse: collapse; font-size: 0.875rem; line-height: 1.55; }
+.prosa th { text-align: left; font-weight: 600; color: var(--color-ink); background: var(--color-mist); padding: 0.75rem 1rem; vertical-align: bottom; }
+.prosa td { padding: 0.85rem 1rem; vertical-align: top; border-top: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent); }
+.prosa td:first-child { color: var(--color-ink); font-weight: 560; }
+/* Tabelas largas viram blocos empilhados no celular (cada dado com o nome da coluna em cima) */
+@media (width < 40rem) {
+  .prosa .tabela.empilhar thead { display: none; }
+  .prosa .tabela.empilhar table, .prosa .tabela.empilhar tbody { display: block; }
+  .prosa .tabela.empilhar tr { display: block; padding: 1rem; }
+  .prosa .tabela.empilhar tr + tr { border-top: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent); }
+  .prosa .tabela.empilhar td { display: block; padding: 0; border: 0; }
+  .prosa .tabela.empilhar td:first-child { font-size: 0.9375rem; font-weight: 600; }
+  .prosa .tabela.empilhar td + td { margin-top: 0.6rem; }
+  .prosa .tabela.empilhar td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 0.15rem; font-size: 0.6875rem; font-weight: 560; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-steel); }
+}

@@ -12,6 +12,8 @@ import {
   IconShieldCheck,
 } from "@/components/icons/Icons";
 import { CONTACT, PAYMENT_METHODS } from "@/lib/site";
+import { PAGINAS_INSTITUCIONAIS } from "@/data/institucional";
+import { CookiePreferencesButton } from "@/components/consent/CookiePreferencesButton";
 
 const shop = [
   { href: "/armacoes", label: "Todas as armações" },
@@ -156,6 +158,23 @@ export function Footer() {
             </div>
           </div>
         </div>
+
+        {/* Políticas, atendimento e preferências de cookies (sempre acessíveis, em todas as páginas) */}
+        <nav aria-label="Institucional" className="mt-10 border-t border-ink/10 pt-8">
+          <h2 className="label text-graphite">Institucional</h2>
+          <ul className="mt-3 grid grid-cols-2 gap-x-6 text-[14px] text-graphite sm:flex sm:flex-wrap sm:gap-x-7">
+            {PAGINAS_INSTITUCIONAIS.map((p) => (
+              <li key={p.href}>
+                <Link href={p.href} className="inline-flex min-h-11 items-center hover:text-ink">
+                  {p.titulo}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <CookiePreferencesButton className="inline-flex min-h-11 items-center text-left hover:text-ink" />
+            </li>
+          </ul>
+        </nav>
 
         <div className="mt-10 flex flex-col items-center gap-1 text-center text-[12px] text-graphite">
           <p>

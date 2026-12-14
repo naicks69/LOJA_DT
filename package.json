@@ -15,7 +15,8 @@
     "tray:diagnostico": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/tray-diagnostico.ts",
     "logo:vetorizar": "python3 scripts/vetorizar-logo.py",
     "icones:gerar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gerar-icones.ts",
-    "og:gerar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gerar-og.ts"
+    "og:gerar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gerar-og.ts",
+    "pendencias": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/listar-pendencias.ts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

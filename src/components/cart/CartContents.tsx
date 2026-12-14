@@ -8,6 +8,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { useCart, cartSubtotal, cartHasUnpriced, cartHasDemo, MAX_QTY } from "@/store/cart";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { LEI } from "@/data/empresa";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -117,6 +118,12 @@ export function CartSummary({ onNavigate, onContinue, className }: { onNavigate?
           <dd className="text-steel">Calculada no checkout</dd>
         </div>
       </dl>
+      <p className="mt-3 text-[12px] leading-relaxed text-steel">
+        Você pode desistir em até {LEI.arrependimentoDias} dias depois de receber.{" "}
+        <Link href="/atendimento#condicoes-de-compra" onClick={onNavigate} className="font-[560] text-graphite underline underline-offset-4 hover:text-ink">
+          Condições de compra
+        </Link>
+      </p>
       {(unpriced || demo) && (
         <p className="mt-3 rounded-sm bg-mist px-3 py-2 text-[12px] text-graphite">
           {demo ? "Itens de demonstração não têm preço e não podem ser comprados." : "Há itens sem preço definido."}

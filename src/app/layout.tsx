@@ -12,6 +12,9 @@ import { Toasts } from "@/components/ui/Toasts";
 import { SITE } from "@/lib/site";
 import { DEFAULT_SHARE_IMAGE, DEFAULT_TITLE } from "@/lib/seo";
 import { PullToRefresh } from "@/components/layout/PullToRefresh";
+import { ConsentBanner } from "@/components/consent/ConsentBanner";
+import { CookiePreferences } from "@/components/consent/CookiePreferences";
+import { ConsentScripts } from "@/components/consent/ConsentScripts";
 
 /**
  * O site inteiro usa só a Archivo, sem itálico (pedido da DT Log, 2026-12-11). Os destaques ("história.",
@@ -52,6 +55,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Pular para o conteúdo
         </a>
         <Providers>
+          {/* Aviso de cookies logo no começo da ordem de leitura: quem usa teclado chega nele cedo. */}
+          <ConsentBanner />
           <Header />
           <PullToRefresh />
           <main id="conteudo">{children}</main>
@@ -61,6 +66,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <CartDrawer />
           <BackToTop />
           <Toasts />
+          <CookiePreferences />
+          <ConsentScripts />
         </Providers>
       </body>
     </html>

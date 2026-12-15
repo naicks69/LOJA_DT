@@ -166,3 +166,86 @@ Rotas novas sem a senha configurada:
 Segurança (scripts/seguranca/teste-demonstracao.sh): 87 aprovados, 0 reprovados
 Segurança no navegador (scripts/seguranca/verificar-navegador.cjs): 10 aprovados, 0 reprovados
 Estabilidade no navegador (scripts/estabilidade/verificar-navegador.cjs): 30/30 cenários OK
+
+================================================================================
+4. SITE NO AR, DEPOIS DA PUBLICAÇÃO (só leitura: GET/HEAD; os POST de conferência deram 404)
+================================================================================
+Quando: 2026-12-15T17:52:39Z
+GET  /api/saude              -> 200 {"status":"ok","versao":"462681e","noArHaSegundos":4}
+     cache-control: no-store
+     content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 
+     strict-transport-security: max-age=31536000
+     x-robots-tag: noindex, nofollow
+HEAD /api/saude              -> 200
+GET  /api/saude/detalhes     -> 404 (esperado 404: senha do painel ainda não criada)
+GET  /api/saude/detalhes c/ token falso -> 404 (esperado 404)
+GET  /admin/saude            -> 404 (esperado 404)
+GET  /admin                  -> 404 (esperado 404)
+POST /api/saude/simular      -> 404 (esperado 404: simulação desligada no ar)
+POST /api/saude/verificacao  -> 404 (esperado 404)
+GET  / -> 200 em 0.299158s
+GET  /armacoes -> 200 em 0.332466s
+GET  /sacola -> 200 em 0.249917s
+GET  /politica-de-privacidade -> 200 em 0.329246s
+GET  /pagina-que-nao-existe -> 404 em 0.717178s
+
+Rotina 'Saúde do site' contra o site no ar (npm run saude:verificar, sem mexer em Issues):
+
+## Saúde do site — 15/12/2026, 14:52 (Brasília)
+
+**Tudo normal** — nenhum alerta.
+
+Site: https://dt-log-f99u.onrender.com
+Primeira resposta: 200 em 341 ms
+Backup do repositório: último sucesso há 22 h
+Banco de dados: não configurado (o site ainda não tem banco; quando tiver, crie o segredo BANCO_MONITORAMENTO_URL com um usuário só de leitura)
+Contadores do servidor: não configurado (crie o segredo PAINEL_TECNICO_TOKEN no Render e no GitHub)
+
+| Endereço | Status | Tempo |
+|---|---|---|
+| / | 200 | 198 ms |
+| /armacoes | 200 | 510 ms |
+| /marcas | 200 | 299 ms |
+| /colecao-fotossensivel | 200 | 207 ms |
+| /sacola | 200 | 140 ms |
+| /politica-de-privacidade | 200 | 147 ms |
+| /icon.svg | 200 (image/svg+xml) | 144 ms |
+| /media/apresentacao/hero-continuo.mp4 | 200 (video/mp4) | 228 ms |
+| /media/apresentacao/hero-continuo-poster.webp | 200 (image/webp) | 223 ms |
+| /media/marcas/dt-eyewear-completa-869eb1c6.webp | 200 (image/webp) | 440 ms |
+| /media/tina/tina-meio-corpo.webp | 200 (image/webp) | 260 ms |
+| /media/og/inicio-70b634e5.jpg | 200 (image/jpeg) | 191 ms |
+
+RESULTADO alertas=nenhum entrega=ok
+
+Execução real da rotina 'Saúde do site' no GitHub Actions (disparo manual, versão 462681e):
+Execução 49607949345 — https://github.com/naicks69/LOJA_DT/actions/runs/49607949345
+Início 17:53:04 UTC, fim 17:53:17 UTC, conclusão: success. Passo do PostgreSQL pulado (sem banco configurado).
+Issues com a etiqueta alerta-monitoramento depois da execução: 0 (nenhum alerta, nenhum aviso aberto).
+
+## Saúde do site — 15/12/2026, 14:53 (Brasília)
+
+**Tudo normal** — nenhum alerta.
+
+Site: https://dt-log-f99u.onrender.com
+Primeira resposta: 200 em 237 ms
+Backup do repositório: último sucesso há 22 h
+Banco de dados: não configurado (o site ainda não tem banco; quando tiver, crie o segredo BANCO_MONITORAMENTO_URL com um usuário só de leitura)
+Contadores do servidor: não configurado (crie o segredo PAINEL_TECNICO_TOKEN no Render e no GitHub)
+
+| Endereço | Status | Tempo |
+|---|---|---|
+| / | 200 | 134 ms |
+| /armacoes | 200 | 117 ms |
+| /marcas | 200 | 376 ms |
+| /colecao-fotossensivel | 200 | 124 ms |
+| /sacola | 200 | 114 ms |
+| /politica-de-privacidade | 200 | 362 ms |
+| /icon.svg | 200 (image/svg+xml) | 92 ms |
+| /media/apresentacao/hero-continuo.mp4 | 200 (video/mp4) | 157 ms |
+| /media/apresentacao/hero-continuo-poster.webp | 200 (image/webp) | 155 ms |
+| /media/marcas/dt-eyewear-completa-869eb1c6.webp | 200 (image/webp) | 132 ms |
+| /media/tina/tina-meio-corpo.webp | 200 (image/webp) | 145 ms |
+| /media/og/inicio-70b634e5.jpg | 200 (image/jpeg) | 143 ms |
+
+RESULTADO alertas=nenhum entrega=ok

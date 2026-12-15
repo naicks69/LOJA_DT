@@ -250,7 +250,7 @@ O roteiro recusa qualquer endereço que não seja local. Não rode testes de raj
 
 ## 11. Pendências e decisões
 
-1. **Confirmar o cabeçalho do IP no Render.** Depois da publicação, quando aparecer o primeiro evento de segurança no log, veja o campo `fonteIp`:
+1. **Confirmar o cabeçalho do IP no Render** (item U do documento de pendências). Para gerar um evento, abra `/admin` do site no navegador (aparece "Não encontrado"). Depois, em Render → Logs, procure `"evento":"seguranca"` e veja o campo `fonteIp`:
    - `cf-connecting-ip` ou `true-client-ip`: está certo;
    - `x-forwarded-for`: os limites por IP podem ser contornados por quem forja esse cabeçalho, e só o teto geral segura. Nesse caso, o Render precisa informar o cabeçalho certo, para ajustar `SEGURANCA_CABECALHO_IP`.
 2. **Plataforma de login e checkout** (item 7 da lista de pendências). Os requisitos das seções 4 e 5 valem para qualquer escolha.

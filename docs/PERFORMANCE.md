@@ -210,7 +210,18 @@ Com `prefers-reduced-motion: reduce`, conferido no navegador: a legenda, o aviso
 
 ### 6.4 No site no ar
 
-Depois da publicação, só leituras (pedidos GET, sem formulários, sem login, sem carga): versão publicada em `/api/saude`; arquivos AVIF e AV1 servidos; catálogo e aviso de cookies no HTML; nenhum `src` de vídeo no HTML.
+Depois da publicação (versão `aa9a64e`, conferida em `/api/saude`), só leituras: pedidos GET e aberturas da página inicial, sem formulários, sem login e sem carga.
+
+| Conferência | Resultado |
+| --- | --- |
+| Aviso de cookies no HTML, sem entrada animada | Sim |
+| `src` de vídeo no HTML | Nenhum (os filmes só vêm depois do `load`) |
+| Fotos com `<source type="image/avif">` na página inicial | 25; a AVIF é servida como `image/avif` |
+| Filme de abertura em AV1 e em H.264 | Os dois servidos (`video/mp4`, cache de 1 ano) |
+| Catálogo com filtro no link (`/armacoes?categoria=dt-eyewear`) | Pronto no HTML, já filtrado, sem esqueleto |
+| Imagem de compartilhamento (`/media/og/…jpg`) | Servida como antes |
+
+LCP da página inicial no site publicado (Render, com a mesma limitação de rede e processador dos perfis): **celular intermediário 0,99 e 1,02 s; computador 0,82 s; celular em 3G 1,69 s**, sempre igual ao primeiro desenho. No computador, o número é maior que no servidor local porque inclui a ida e volta até o Render.
 
 ## 7. O que não foi feito, e por quê
 

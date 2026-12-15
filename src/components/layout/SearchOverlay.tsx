@@ -11,6 +11,7 @@ import { getAllProducts, matchesQuery, searchBrands, searchCategories } from "@/
 import { useFocusTrap, useLockBody } from "@/hooks/useOverlay";
 import { useUI } from "@/store/ui";
 import { categoryName } from "@/data/categories";
+import { LIMITES } from "@/lib/formularios";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -81,6 +82,7 @@ export function SearchOverlay() {
                   onChange={(e) => setQ(e.target.value)}
                   placeholder="Marca, modelo ou código"
                   aria-label="Termo de busca"
+                  maxLength={LIMITES.busca}
                   className="stretch-semi w-full bg-transparent text-[26px] font-[500] tracking-[-0.02em] outline-none placeholder:text-silver md:text-[44px]"
                   autoComplete="off"
                   enterKeyHint="search"

@@ -8,6 +8,7 @@ import { categoryName, getCategory } from "@/data/categories";
 import { ProductDetail } from "@/components/product/ProductDetail";
 import { ProductCard } from "@/components/product/ProductCard";
 import { SITE } from "@/lib/site";
+import { jsonLdSeguro } from "@/lib/seguranca/cabecalhos";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -19,9 +20,13 @@ export function generateStaticParams() {
   return [...getAllProducts(), ...demoProducts].map((p) => ({ slug: p.slug }));
 }
 
-// Produtos cadastrados depois do build (ex.: vindos da Tray) abrem por link direto sem novo deploy;
-// endereço que não existe continua indo para a página 404.
-export const dynamicParams = true;
+// Só os produtos gerados no build. Endereço inventado vai direto para 404, sem montar a página nem
+// gravar nada em cache — com `true`, cada endereço inventado era montado e gravado em disco, e um robô
+// pedindo milhões de endereços podia encher o disco do servidor (auditoria de segurança, 2026-12-15).
+// O catálogo de hoje vem de um arquivo do repositório, então nenhum produto aparece depois do build.
+// Quando produtos vierem da plataforma em tempo real, reative junto com uma checagem de existência no
+// proxy, antes de montar a página (veja docs/SEGURANCA.md).
+export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -72,7 +77,7 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <div className="container-dt pb-24 pt-28 md:pb-32 md:pt-32">
-      {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
+      {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSeguro(jsonLd) }} />}
       <nav aria-label="Trilha de navegação" className="mb-8 text-[12px] text-steel">
         <Link href="/" className="link-line hover:text-ink">Início</Link>
         <span aria-hidden="true"> / </span>

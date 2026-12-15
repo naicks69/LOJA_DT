@@ -1,5 +1,6 @@
 import type { CategoriaOpcional } from "./config.ts";
 import type { Escolhas } from "./registro.ts";
+import { idGa4, idMetaPixel } from "./ids.ts";
 
 /**
  * Ferramentas opcionais (análise, pixels, publicidade). Cada uma declara a categoria de consentimento de
@@ -35,8 +36,8 @@ export interface Integracao {
 }
 
 // IDs entram em código inline: aceitar só o formato esperado evita injeção por configuração errada.
-const GA4_ID = /^G-[A-Z0-9]{4,20}$/.test(process.env.NEXT_PUBLIC_GA4_ID ?? "") ? process.env.NEXT_PUBLIC_GA4_ID! : null;
-const META_ID = /^\d{6,20}$/.test(process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "") ? process.env.NEXT_PUBLIC_META_PIXEL_ID! : null;
+const GA4_ID = idGa4(process.env.NEXT_PUBLIC_GA4_ID);
+const META_ID = idMetaPixel(process.env.NEXT_PUBLIC_META_PIXEL_ID);
 
 type Win = Window & { fbq?: (...args: unknown[]) => void };
 

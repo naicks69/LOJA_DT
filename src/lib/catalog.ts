@@ -12,6 +12,7 @@ import { brands } from "@/data/brands";
 import { categories, categoryName, colorFamilies } from "@/data/categories";
 import { normalizeText } from "./format";
 import { validateProducts } from "./validate";
+import { LIMITES } from "./formularios";
 
 const { products: catalog, issues } = validateProducts(rawProducts);
 if (issues.length && typeof window === "undefined") {
@@ -164,7 +165,7 @@ export function parseQuery(sp: SearchParamsLike): CatalogQuery {
     return Number.isFinite(n) && String(v ?? "") !== "" ? n : undefined;
   };
   const sort = (Array.isArray(sp.ordem) ? sp.ordem[0] : sp.ordem) as SortKey | undefined;
-  const q = (Array.isArray(sp.q) ? sp.q[0] : sp.q)?.slice(0, 80);
+  const q = (Array.isArray(sp.q) ? sp.q[0] : sp.q)?.slice(0, LIMITES.busca);
   return {
     q: q || undefined,
     // "marca" é o endereço antigo (antes de 2026-12-11 marca e categoria eram filtros separados).

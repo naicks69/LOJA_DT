@@ -9,7 +9,7 @@ import { IconBag, IconHeart, IconLock } from "@/components/icons/Icons";
 import { useFavorites } from "@/store/favorites";
 import { useCart, cartCount } from "@/store/cart";
 import { useUI } from "@/store/ui";
-import { isValidEmail } from "@/lib/masks";
+import { LIMITES, validarConta } from "@/lib/formularios";
 import { cn } from "@/lib/cn";
 
 type Tab = "entrar" | "criar";
@@ -37,10 +37,7 @@ export function AccountView() {
 
   const validate = (ev: FormEvent) => {
     ev.preventDefault();
-    const e: Record<string, string> = {};
-    if (tab === "criar" && nome.trim().split(/\s+/).length < 2) e.nome = "Informe nome e sobrenome.";
-    if (!isValidEmail(email)) e.email = "Informe um e-mail válido.";
-    if (senha.length < 8) e.senha = "A senha precisa ter pelo menos 8 caracteres.";
+    const e = validarConta({ nome, email, senha }, tab) as Record<string, string>;
     setErrors(e);
     setChecked(Object.keys(e).length === 0);
   };
@@ -75,15 +72,16 @@ export function AccountView() {
             <AnimatePresence initial={false}>
               {tab === "criar" && (
                 <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                  <Field label="Nome completo" autoComplete="name" value={nome} onChange={(e) => setNome(e.target.value)} error={errors.nome} required />
+                  <Field label="Nome completo" autoComplete="name" maxLength={LIMITES.nome} value={nome} onChange={(e) => setNome(e.target.value)} error={errors.nome} required />
                 </motion.div>
               )}
             </AnimatePresence>
-            <Field label="E-mail" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} error={errors.email} required />
+            <Field label="E-mail" type="email" autoComplete="email" maxLength={LIMITES.email} value={email} onChange={(e) => setEmail(e.target.value)} error={errors.email} required />
             <Field
               label="Senha"
               type="password"
               autoComplete={tab === "entrar" ? "current-password" : "new-password"}
+              maxLength={LIMITES.senhaMax}
               value={senha}
               onChange={(e) => setSenha(e.target.value)}
               error={errors.senha}

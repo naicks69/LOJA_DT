@@ -293,6 +293,7 @@ fecha o ciclo.
 | Sem acesso público ao banco | No Render, página Info do banco, seção Networking: o padrão `0.0.0.0/0` aceita qualquer IP; trocar por uma lista restrita ou desligar o acesso de fora. Site e backup usam o endereço interno. Conexões de fora, quando existirem, são sempre com TLS |
 | Proteger operações administrativas | `banco:proteger`: backup antes, análise do SQL, ensaio num banco separado, `CONFIRMAR_BANCO` para operações destrutivas. O site não tem área administrativa hoje |
 | Registrar operações críticas | Cada backup, verificação, restauração, recusa e comando protegido vira uma linha no registro (`registro/` no destino), com data, operador, máquina e resultado, sem senhas |
+| Segurança do site (limites de tentativas, cabeçalhos, CSRF, registro de eventos) | Auditoria de 2026-12-15 em [`docs/SEGURANCA.md`](SEGURANCA.md) |
 
 ## 11. Migrações
 

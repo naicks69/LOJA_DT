@@ -1,4 +1,14 @@
 import type { NextConfig } from "next";
+import { cabecalhosDeSeguranca } from "./src/lib/seguranca/cabecalhos.ts";
+
+/** Cabeçalhos de segurança de todas as respostas (CSP, HSTS, anti-clickjacking...). Veja docs/SEGURANCA.md. */
+const SEGURANCA = cabecalhosDeSeguranca({
+  desenvolvimento: process.env.NODE_ENV !== "production",
+  ga4Id: process.env.NEXT_PUBLIC_GA4_ID,
+  metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID,
+  logUrl: process.env.NEXT_PUBLIC_CONSENTIMENTO_LOG_URL,
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL,
+});
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -24,6 +34,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      { source: "/:path*", headers: SEGURANCA },
       {
         source: "/media/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],

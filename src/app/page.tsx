@@ -10,6 +10,7 @@ import { Smile } from "@/components/brand/Logo";
 import { brands } from "@/data/brands";
 import { CONTACT, SITE } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
+import { jsonLdSeguro } from "@/lib/seguranca/cabecalhos";
 
 export const metadata = pageMetadata({ description: SITE.description, path: "/" });
 
@@ -54,7 +55,7 @@ export const revalidate = 3600;
 export default function HomePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSeguro(jsonLd) }} />
       <Hero />
       <MonochromeSection />
       <BrandRail />

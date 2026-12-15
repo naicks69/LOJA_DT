@@ -150,6 +150,9 @@ quando houver publicação nova ou quando a integração com a Tray estiver liga
 **Produtos futuros:** a página de produto passou a aceitar endereços criados depois da publicação
 (`dynamicParams`). Um produto novo, quando vier do catálogo (ou da Tray), abre por link direto sem
 novo deploy. Endereço inexistente continua indo para a página 404.
+*Atualização de 2026-12-15 (auditoria de segurança):* a opção foi desligada. Cada endereço inventado
+era montado e gravado em disco, e isso permitia encher o disco do servidor. Hoje o catálogo vem de um
+arquivo do repositório, então nada mudou para quem visita. Veja docs/SEGURANCA.md.
 
 **App instalado:** com o site adicionado à tela inicial no Android, um link aberto de outro aplicativo
 leva a janela já aberta direto ao destino (`launch_handler`). No iPhone a Apple sempre abre links no
@@ -222,7 +225,7 @@ tela de 320 px.
   armações, marcas e marca, coleção fotossensível, lançamentos, novidades e notícia, fornecedores e
   produto.
   - Todas: metadados completos.
-  - Produto: também passou a aceitar endereços novos (`dynamicParams`).
+  - Produto: também passou a aceitar endereços novos (`dynamicParams`); desligado em 2026-12-15, veja docs/SEGURANCA.md.
 - `src/components/catalog/CatalogView.tsx`: filtros no painel único
 - `src/components/ui/Select.tsx`: painel inferior no celular
 - `src/components/product/ProductDetail.tsx`: detalhes em painel e ações rápidas

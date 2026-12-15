@@ -1,0 +1,197 @@
+EVIDÊNCIAS — AUDITORIA DE SEGURANÇA E PROTEÇÃO CONTRA ABUSO — DT Log
+Data: 2026-12-15
+Ambiente de demonstração: build de produção local (npm run build + next start na porta 3311),
+no contêiner de desenvolvimento. Nenhum teste de ataque foi feito no site no ar.
+No site no ar só foram feitas leituras (GET/HEAD de cabeçalhos), antes e depois da publicação.
+Endereços IP dos testes: faixas reservadas para documentação (198.51.100.0/24 e 203.0.113.0/24),
+enviadas no cabeçalho X-Forwarded-For para simular clientes diferentes.
+
+======================================================================
+A. SITE NO AR ANTES DA CORREÇÃO (somente leitura: curl -I https://dt-log-f99u.onrender.com/)
+======================================================================
+HTTP/1.1 200 Connection Established
+HTTP/2 200 
+server: cloudflare
+x-render-origin-server: Render
+=> nenhum cabeçalho de segurança (CSP, HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy).
+
+======================================================================
+B. FALHA ENCONTRADA NOS TESTES: produto inventado gravado em disco (antes da correção)
+======================================================================
+ANTES DA CORREÇÃO: 30 produtos inventados criaram 180 arquivos em .next/server (4.4M em route-cache)
+=> cerca de 110 KB e 6 arquivos por endereço inventado. Um robô pedindo endereços aleatórios enchia o disco.
+   Correção: dynamicParams = false em src/app/produto/[slug]/page.tsx (teste 9, abaixo: 0 arquivos).
+
+======================================================================
+C. TESTES AUTOMÁTICOS (vitest) E TIPOS (tsc)
+======================================================================
+Suíte de segurança (src/lib/seguranca + src/lib/formularios):
+ Test Files  9 passed (9)
+      Tests  44 passed (44)
+Suíte completa do projeto:
+ Test Files  20 passed (20)
+      Tests  133 passed (133)
+tsc: sem erros
+npm audit: 0 vulnerabilidades (info 0, low 0, moderate 0, high 0, critical 0)
+
+======================================================================
+D. TESTES DE ATAQUE NO AMBIENTE DE DEMONSTRAÇÃO (scripts/seguranca/teste-demonstracao.sh)
+======================================================================
+== Testes de segurança — ambiente de demonstração (http://127.0.0.1:3311) — 2026-12-15 12:52 UTC
+
+-- 1. Cabeçalhos de segurança (página inicial)
+OK     cabeçalho content-security-policy presente                                    esperado sim    obtido sim
+OK     cabeçalho x-frame-options presente                                            esperado sim    obtido sim
+OK     cabeçalho x-content-type-options presente                                     esperado sim    obtido sim
+OK     cabeçalho referrer-policy presente                                            esperado sim    obtido sim
+OK     cabeçalho permissions-policy presente                                         esperado sim    obtido sim
+OK     cabeçalho strict-transport-security presente                                  esperado sim    obtido sim
+OK     cabeçalho cross-origin-opener-policy presente                                 esperado sim    obtido sim
+OK     sem x-powered-by (não revela tecnologia)                                      esperado nao    obtido nao
+OK     nenhum cookie criado pelo servidor                                             esperado nao    obtido nao
+OK     CSP contém frame-ancestors 'none'                                             esperado sim    obtido sim
+OK     CSP contém object-src 'none'                                                  esperado sim    obtido sim
+OK     CSP contém base-uri 'self'                                                    esperado sim    obtido sim
+OK     CSP contém form-action 'self'                                                 esperado sim    obtido sim
+OK     CSP sem 'unsafe-eval' em produção                                            esperado nao    obtido nao
+
+-- 2. Tentativas repetidas de login (rota futura /api/conta/entrar; limite 20 por IP a cada 15 min)
+   Hoje o login não existe no servidor (a tela não envia nada): antes do limite a resposta é 404; o guarda age antes da rota.
+OK     20 tentativas dentro do limite seguem para a rota (404 = rota ainda não existe) esperado 20     obtido 20
+OK     21ª tentativa do mesmo IP bloqueada                                           esperado 429    obtido 429
+OK     resposta 429 informa quando tentar de novo (Retry-After)                       esperado sim    obtido sim
+OK     mensagem clara e sem detalhes internos                                         esperado sim    obtido sim
+OK     outro cliente (outro IP) não é afetado pelo bloqueio                         esperado 404    obtido 404
+
+-- 3. Limites proporcionais ao risco (pedidos até o bloqueio, um IP de teste por rota)
+OK     cadastro (/api/conta/cadastro): 5 por hora                                     esperado 5      obtido 5
+OK     recuperação de senha (/api/conta/recuperar-senha): 5 por hora                esperado 5      obtido 5
+OK     formulários (/api/formularios/contato): 10 a cada 10 min                      esperado 10     obtido 10
+OK     checkout (/api/checkout/pedido): 30 a cada 10 min                              esperado 30     obtido 30
+OK     busca (/api/busca): 60 por minuto                                              esperado 60     obtido 60
+OK     admin (/api/admin): 10 a cada 10 min, depois 429                               esperado 10     obtido 10
+
+-- 4. Teto geral: ataque distribuído / IP forjado a cada pedido (cadastro: 120 por hora no total)
+OK     teto geral do cadastro segura IPs trocados a cada pedido (bloqueia após 120 no total) esperado 115    obtido 115
+
+-- 5. Acesso não autorizado à área administrativa
+OK     GET /admin bloqueado                                                           esperado 404    obtido 404
+OK     GET /admin/produtos bloqueado                                                  esperado 404    obtido 404
+OK     GET /api/admin bloqueado                                                       esperado 404    obtido 404
+OK     GET /api/admin/usuarios bloqueado                                              esperado 404    obtido 404
+OK     GET /%61dmin bloqueado                                                         esperado 404    obtido 404
+OK     GET /ADMIN bloqueado                                                           esperado 404    obtido 404
+OK     POST /api/admin/usuarios bloqueado                                             esperado 404    obtido 404
+
+-- 6. CSRF: pedidos que alteram dados vindos de outro site
+OK     POST com Origin de outro site recusado                                         esperado 403    obtido 403
+OK     POST com Sec-Fetch-Site: cross-site recusado                                   esperado 403    obtido 403
+OK     POST com Origin: null (iframe isolado) recusado                                esperado 403    obtido 403
+OK     POST do próprio site passa pelo guarda (404 = rota ainda não existe)         esperado 404    obtido 404
+
+-- 7. CORS: outro site não consegue ler respostas da API
+OK     pré-verificação (OPTIONS) sem Access-Control-Allow-Origin                   esperado nao    obtido nao
+OK     POST de outro site sem Access-Control-Allow-Origin na resposta                 esperado nao    obtido nao
+
+-- 8. Requisições inválidas (rota real: /api/seguranca/csp)
+OK     relatório válido aceito                                                      esperado 204    obtido 204
+OK     tipo de conteúdo errado (text/plain)                                          esperado 415    obtido 415
+OK     sem tipo de conteúdo                                                          esperado 415    obtido 415
+OK     corpo grande demais (40 KB)                                                    esperado 413    obtido 413
+OK     corpo grande enviado em partes, sem Content-Length                             esperado 413    obtido 413
+OK     JSON mal formado                                                               esperado 400    obtido 400
+OK     JSON válido que não é relatório                                            esperado 400    obtido 400
+OK     bytes que não são texto UTF-8                                                esperado 400    obtido 400
+OK     método não permitido (GET)                                                   esperado 405    obtido 405
+OK     método não permitido (DELETE)                                                esperado 405    obtido 405
+OK     erros sem rastro interno (stack, caminhos do servidor)                         esperado nao    obtido nao
+OK     PUT na página inicial                                                         esperado 405    obtido 405
+OK     TRACE na página inicial                                                       esperado 405    obtido 405
+OK     POST com cabeçalho Next-Action (não há Server Actions)                      esperado 400    obtido 400
+OK     rajada de Server Actions falsas limitada (30 por minuto; 10 de 40 bloqueadas)  esperado 10     obtido 10
+
+-- 9. Manipulação de parâmetros
+OK     busca com <script> não volta no HTML                                          esperado 0      obtido 0
+OK     busca enorme (10 mil caracteres) não quebra a página                         esperado 200    obtido 200
+OK     preço mínimo/máximo e ordenação inválidos                                esperado 200    obtido 200
+OK     produto com <script> no endereço                                              esperado 404    obtido 404
+OK     produto com endereço enorme                                                   esperado 404    obtido 404
+OK     checkout com preço na URL (ignorado; página igual para todos)                esperado 536acdd7 obtido 536acdd7
+OK     30 produtos inventados respondem 404                                           esperado 30     obtido 30
+OK     produtos inventados não gravam arquivos no servidor (cache em disco)          esperado 0      obtido 0
+OK     arquivo interno ou otimizador inacessível: /.env                              esperado 404    obtido 404
+OK     arquivo interno ou otimizador inacessível: /.git/config                       esperado 404    obtido 404
+OK     arquivo interno ou otimizador inacessível: /.tray-cache/token.json            esperado 404    obtido 404
+OK     arquivo interno ou otimizador inacessível: /media/../package.json             esperado 404    obtido 404
+OK     arquivo interno ou otimizador inacessível: /media/%2e%2e/%2e%2e/package.json  esperado 404    obtido 404
+OK     arquivo interno ou otimizador inacessível: /_next/static/../../.env           esperado 404    obtido 404
+OK     arquivo interno ou otimizador inacessível: /_next/image?url=/media/x.jpg&w=64&q=75 esperado 404    obtido 404
+
+-- 10. Dados de outro usuário
+   A loja não tem contas nem pedidos no servidor: não há dado de cliente para vazar. Tentativas típicas de IDOR:
+OK     GET /api/conta/1 não devolve dados                                            esperado 404    obtido 404
+OK     GET /api/conta/2/pedidos não devolve dados                                    esperado 404    obtido 404
+OK     GET /api/pedidos/1001 não devolve dados                                       esperado 404    obtido 404
+OK     GET /api/usuarios/2 não devolve dados                                         esperado 404    obtido 404
+OK     GET /api/conta/eu não devolve dados                                           esperado 404    obtido 404
+OK     /conta é a mesma página para todos (sem dados pessoais no HTML)              esperado bf9dff86 obtido bf9dff86
+
+-- 11. Registro de eventos (log do servidor)
+OK     limite excedido registrado                                                     esperado sim    obtido sim
+OK     acesso administrativo bloqueado registrado                                     esperado sim    obtido sim
+OK     origem recusada (CSRF) registrada                                              esperado sim    obtido sim
+OK     entrada inválida registrada                                                   esperado sim    obtido sim
+OK     violação de CSP registrada                                                   esperado sim    obtido sim
+OK     Server Actions falsas não deixam rastro de erro no log                        esperado 0      obtido 0
+OK     log não contém: SenhaErrada123                                               esperado 0      obtido 0
+OK     log não contém: teste@exemplo.com                                            esperado 0      obtido 0
+OK     log não contém: 198.51.100.10                                                esperado 0      obtido 0
+OK     log não contém: 203.0.113.5                                                  esperado 0      obtido 0
+OK     log não contém: Bearer abc                                                   esperado 0      obtido 0
+OK     log não contém: sessao=de-outra-pessoa                                       esperado 0      obtido 0
+   Exemplo de linha registrada:
+   {"evento":"seguranca","tipo":"limite_excedido","em":"2026-12-15T12:52:22.171Z","caminho":"/api/conta/entrar","cliente":"63878f69c9bd32a8","fonteIp":"x-forwarded-for","metodo":"POST","politica":"login","alcance":"cliente","limite":20,"janelaSegundos":900}
+
+== Resultado: 87 aprovados, 0 reprovados
+
+======================================================================
+E. VERIFICAÇÃO NO NAVEGADOR — Chromium (scripts/seguranca/verificar-navegador.cjs, modo padrao)
+======================================================================
+OK     25 páginas navegadas sem violação de CSP                                               esperado []  obtido []
+OK     nenhum erro no console (fora o 404 esperado da página inexistente)                     esperado []  obtido []
+OK     interações (sacola, checkout, consentimento) sem violação de CSP                       esperado []  obtido []
+OK     checkout: campo nome limitado a 120 caracteres                                         esperado "120"  obtido "120"
+OK     login: e-mail limitado a 254 caracteres                                                esperado "254"  obtido "254"
+OK     login: senha limitada a 128 caracteres                                                 esperado "128"  obtido "128"
+OK     30 tentativas de login na tela: nenhum dado enviado ao servidor                        esperado []  obtido []
+OK     mensagens claras de erro no formulário                                                 esperado ["Informe um e-mail válido.","A senha precisa ter pelo menos 8 caracteres."]  obtido ["Informe um e-mail válido.","A senha precisa ter pelo menos 8 caracteres."]
+OK     loja embutida em iframe de outro site: bloqueada (X-Frame-Options/CSP)                 esperado false  obtido false
+OK     script de domínio externo injetado na página: bloqueado pela CSP                       esperado true  obtido true
+OK     bloqueio relatado ao servidor e gravado no registro de segurança                       esperado true  obtido true
+
+== Navegador: 11 aprovados, 0 reprovados
+
+======================================================================
+F. VERIFICAÇÃO NO NAVEGADOR — Google Analytics e Meta ligados (build com IDs de teste)
+   NEXT_PUBLIC_GA4_ID=G-TESTE12345 NEXT_PUBLIC_META_PIXEL_ID=123456789012
+   Os pedidos a Google e Meta foram respondidos localmente: nada saiu para esses serviços.
+======================================================================
+OK     integrações: scripts e conexões do Google Analytics e do Meta permitidos pela CSP      esperado []  obtido []
+OK     integrações: domínios pedidos (respondidos localmente, sem contato externo)            esperado true  obtido true
+   domínios pedidos: connect.facebook.net, region1.google-analytics.com, www.facebook.com, www.google-analytics.com, www.googletagmanager.com
+
+== Navegador (integrações): 2 aprovados, 0 reprovados
+
+======================================================================
+G. ENVIO DOS RELATÓRIOS DE VIOLAÇÃO DA CSP (decisão de configuração)
+======================================================================
+Com 'report-uri' e 'report-to' juntos, o Chromium usou só a Reporting API e nenhum relatório chegou
+ao servidor em 90 s. Com só 'report-uri', o relatório chegou na hora (item E, último teste).
+Configuração final: só report-uri /api/seguranca/csp.
+
+======================================================================
+H. ENDEREÇOS CODIFICADOS (%61dmin, /api/%73eguranca/csp)
+======================================================================
+O Next.js não decodifica partes fixas do endereço para escolher a rota: /api/%73eguranca/csp e
+/%61pi/seguranca/csp respondem 404 sem chegar a rota nenhuma. Não há como alcançar uma rota
+desviando do guarda por codificação. Ainda assim, as políticas normalizam o caminho (teste unitário).

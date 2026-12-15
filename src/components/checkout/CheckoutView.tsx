@@ -10,38 +10,19 @@ import { Field, SelectField } from "@/components/ui/Field";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { IconCheck, IconGlasses, IconLock } from "@/components/icons/Icons";
 import { formatPrice } from "@/lib/format";
-import { isValidCEP, isValidCPF, isValidEmail, isValidPhone, maskCEP, maskCPF, maskPhone, UFS } from "@/lib/masks";
+import { maskCEP, maskCPF, maskPhone, UFS } from "@/lib/masks";
+import { LIMITES, validarContato, validarEndereco, type DadosContato, type DadosEndereco, type Erros } from "@/lib/formularios";
 import { cn } from "@/lib/cn";
 import { CondicoesCompra } from "@/components/legal/Condicoes";
 import { LOJA } from "@/data/empresa";
 
 const UF_OPTIONS = UFS.map((u) => ({ value: u, label: u }));
 
-type Contact = { nome: string; email: string; telefone: string; cpf: string };
-type Address = { cep: string; rua: string; numero: string; complemento: string; bairro: string; cidade: string; uf: string };
-type Errors = Partial<Record<string, string>>;
+type Contact = DadosContato;
+type Address = DadosEndereco;
+type Errors = Erros;
 
 const STEPS = ["Contato", "Entrega", "Frete", "Pagamento"] as const;
-
-function validateContact(c: Contact): Errors {
-  const e: Errors = {};
-  if (c.nome.trim().split(/\s+/).filter(Boolean).length < 2) e.nome = "Informe nome e sobrenome.";
-  if (!isValidEmail(c.email)) e.email = "Informe um e-mail válido.";
-  if (!isValidPhone(c.telefone)) e.telefone = "Informe um telefone com DDD.";
-  if (!isValidCPF(c.cpf)) e.cpf = "CPF inválido.";
-  return e;
-}
-
-function validateAddress(a: Address): Errors {
-  const e: Errors = {};
-  if (!isValidCEP(a.cep)) e.cep = "CEP deve ter 8 dígitos.";
-  if (a.rua.trim().length < 3) e.rua = "Informe o endereço.";
-  if (!a.numero.trim()) e.numero = "Informe o número (ou S/N).";
-  if (a.bairro.trim().length < 2) e.bairro = "Informe o bairro.";
-  if (a.cidade.trim().length < 2) e.cidade = "Informe a cidade.";
-  if (!a.uf) e.uf = "Selecione o estado.";
-  return e;
-}
 
 function Step({
   n,
@@ -131,6 +112,7 @@ export function CheckoutView() {
   };
   const c = (k: keyof Contact) => ({
     name: k,
+    maxLength: LIMITES[k],
     value: contact[k],
     error: errors[k],
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -138,8 +120,9 @@ export function CheckoutView() {
       setContact((s) => ({ ...s, [k]: k === "telefone" ? maskPhone(v) : k === "cpf" ? maskCPF(v) : v }));
     },
   });
-  const a = (k: keyof Address) => ({
+  const a = (k: Exclude<keyof Address, "uf">) => ({
     name: k,
+    maxLength: LIMITES[k],
     value: address[k],
     error: errors[k],
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -203,7 +186,7 @@ export function CheckoutView() {
             </>
           }
         >
-          <form noValidate onSubmit={submit(1, validateContact(contact))} className="grid gap-4 sm:grid-cols-2">
+          <form noValidate onSubmit={submit(1, validarContato(contact))} className="grid gap-4 sm:grid-cols-2">
             <Field label="Nome completo" autoComplete="name" required className="sm:col-span-2" {...c("nome")} />
             <Field label="E-mail" type="email" autoComplete="email" required {...c("email")} />
             <Field label="Telefone" type="tel" inputMode="tel" autoComplete="tel-national" required {...c("telefone")} />
@@ -231,7 +214,7 @@ export function CheckoutView() {
             </>
           }
         >
-          <form noValidate onSubmit={submit(2, validateAddress(address))} className="grid gap-4 sm:grid-cols-6">
+          <form noValidate onSubmit={submit(2, validarEndereco(address))} className="grid gap-4 sm:grid-cols-6">
             <Field label="CEP" inputMode="numeric" autoComplete="postal-code" required className="sm:col-span-2" {...a("cep")} />
             <p className="self-center text-[12px] text-steel sm:col-span-4">Preencha o endereço manualmente. A busca automática por CEP entra na integração.</p>
             <Field label="Endereço" autoComplete="address-line1" required className="sm:col-span-4" {...a("rua")} />

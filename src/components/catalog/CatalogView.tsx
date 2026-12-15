@@ -24,6 +24,7 @@ import { BottomSheet } from "@/components/ui/BottomSheet";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { LIMITES } from "@/lib/formularios";
 
 const SORT_LABELS: Record<SortKey, string> = {
   relevancia: "Relevância",
@@ -145,6 +146,7 @@ export function CatalogView() {
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="Buscar no catálogo"
+              maxLength={LIMITES.busca}
               className="h-full flex-1 bg-transparent text-[14px] outline-none placeholder:text-steel"
             />
           </form>

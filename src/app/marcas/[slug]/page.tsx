@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { ogImage, pageMetadata } from "@/lib/seo";
-import Image from "next/image";
+import { Foto as Image } from "@/components/media/Foto";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { brands, getBrand } from "@/data/brands";
 import { getProductsByBrand } from "@/lib/catalog";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ButtonLink } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
 import { IconArrowLeft, IconArrowRight } from "@/components/icons/Icons";
 import { pad2 } from "@/lib/format";
 
@@ -68,19 +68,20 @@ export default async function BrandPage({ params }: Props) {
         </div>
 
         <div className="mt-10 grid gap-3 md:mt-14 md:grid-cols-12 md:gap-5">
-          <Reveal className="@container md:col-span-7" amount={0.1}>
+          {/* Primeira dobra: entrada em CSS, sem esperar o JavaScript (docs/PERFORMANCE.md) */}
+          <div className="entrada-dobra @container md:col-span-7">
             {/* Quadrada, mas nunca mais alta que a tela; e nunca mais baixa que 75% da largura, para a armação
                 continuar inteira à vista (os clip-ons ocupam mais altura na foto). */}
             <figure className="relative h-[max(min(calc(100svh-8rem),100cqw),75cqw)] overflow-hidden rounded-[22px] bg-mist md:rounded-[28px]">
               <Image src={brand.photo} alt={brand.photoAlt} fill priority sizes="(max-width: 768px) 100vw, 58vw" className="object-cover" />
             </figure>
-          </Reveal>
-          <Reveal className="@container md:col-span-5" delay={0.1} amount={0.1}>
+          </div>
+          <div className="entrada-dobra @container md:col-span-5" style={{ "--entrada-atraso": "0.1s" } as CSSProperties}>
             <figure className="relative h-[min(calc(100svh-9rem),125cqw)] overflow-hidden rounded-[22px] bg-mist md:rounded-[28px]">
               <Image src={brand.tile} alt={brand.tileAlt} fill sizes="(max-width: 768px) 100vw, 42vw" quality={90} className="object-cover" />
             </figure>
             <p className="mt-3 text-[12px] leading-relaxed text-steel">Fotografias reais de uma armação da linha {brand.name}.</p>
-          </Reveal>
+          </div>
         </div>
       </section>
 

@@ -1,0 +1,195 @@
+Testes de regressão depois das melhorias de performance — 15/12/2026
+Build de produção local (next build + next start, porta 3400). Nenhum teste no site no ar.
+
+== 1. Testes automáticos (Vitest): 29 arquivos, 259 testes aprovados; verificação de tipos (tsc) sem erros
+
+== 2. Conferência das melhorias (navegador, roteiro próprio)
+OK   aviso de cookies vem no HTML do servidor
+OK   HTML não traz src de vídeo (filme só depois do load)
+OK   filme de abertura em AV1 no computador: /media/apresentacao/hero-continuo-av1-adba6cd0.mp4
+OK   filme pedido depois do load (302 ms; load 188 ms)
+OK   filme de abertura tocando (largura 1920)
+OK   todos os vídeos sem som
+OK   filmes da Fotossensível (seção logo abaixo da dobra, a menos de 400 px) só depois do load: 3 pedido(s), o primeiro 115 ms após o load
+OK   fotos com <source> AVIF: 25
+OK   depois de responder, o aviso não pisca ao recarregar
+OK   depois de responder, o aviso não volta após a hidratação
+OK   sem erros no console: []
+OK   menu do celular abre logo no início da página
+OK   busca abre
+OK   celular baixa a versão de celular do filme: /media/apresentacao/hero-continuo-mobile.mp4?v=6f73377db3
+OK   sem erros: []
+OK   catálogo vem pronto no HTML (sem esqueleto)
+OK   o filtro do link já vem aplicado no HTML
+OK   URL atualizada: /armacoes?categoria=dt-eyewear
+OK   título trocou para a categoria: DT EYEWEAR0
+OK   nenhum pedido ao servidor ao filtrar: []
+OK   movimento reduzido: sem animação de entrada (none, none)
+OK   movimento reduzido: filme de abertura parado
+OK   movimento reduzido nas marcas: none
+
+== 3. Estabilidade no navegador (scripts/estabilidade/verificar-navegador.cjs)
+OK     Navegação entre páginas pelos links (sem erro e sem tela em branco) — 9 trocas de página, todas sem recarregar a página inteira
+OK     Atualizar a página (F5) mantém conteúdo, sacola e favoritos
+OK     Armazenamento corrompido (sacola com 'lines' em texto) não derruba o site
+OK     Armazenamento corrompido (sacola com item nulo) não derruba o site
+OK     Armazenamento corrompido (sacola com preço e quantidade em texto) não derruba o site
+OK     Armazenamento corrompido (sacola com JSON quebrado) não derruba o site
+OK     Armazenamento corrompido (sacola de versão futura) não derruba o site
+OK     Armazenamento corrompido (favoritos em número) não derruba o site
+OK     Armazenamento bloqueado pelo navegador (localStorage lança erro) — 3 páginas abriram; a sacola funciona enquanto a página está aberta (sem guardar no aparelho)
+OK     Sem internet: aviso aparece, o clique não cai na tela de erro do navegador e a página abre quando a rede volta — ficou em /atendimento; abriu /garantia ao voltar a conexão
+OK     Sem internet: puxar para atualizar avisa a falha em vez de dizer 'atualizado' — offline: aviso de falha; online: 'Conteúdo atualizado' só depois da resposta
+OK     Resposta lenta (4 s): barra de carregamento logo no começo, some ao abrir, e relato de lentidão — barra em 254 ms depois do clique e some ao abrir; relato de 4022 ms
+OK     Sacola, checkout e favoritos não 'pulam' ao ler o que está salvo (deslocamento de layout abaixo de 0,1) — 18 medições; maior deslocamento 0
+OK     Página respondendo 500 na troca de página: o site carrega a página inteira em vez de travar
+OK     Parte do JavaScript some (publicação nova no meio da visita): aviso com 'Recarregar' ou página inteira, nunca branco — mostrou o aviso 'Nova versão no ar' com 'Recarregar a página'
+OK     Fotos e vídeos falhando: nada de ícone de imagem quebrada e falha relatada — 38 relatos de recurso (limite de 20 por página)
+OK     Teste virtual da lente sem os quadros: aviso com 'Tentar novamente', que recupera
+OK     Monitoramento fora do ar (500) não afeta o site nem entra em repetição — 0 envio(s) em lote
+OK     Navegador sem IntersectionObserver/ResizeObserver (iPhone antigo): a página abre inteira — 2155 caracteres na página; 0 seção(ões) trocada(s) por aviso; 0 erro(s) relatado(s)
+OK     JavaScript bloqueado ou que não roda: o HTML de cada página já traz o conteúdo inteiro — 7 páginas com conteúdo completo no HTML
+OK     Aparelho: iPhone 13 — páginas sem erro, sem rolagem lateral; aviso de conexão cabe na tela
+OK     Aparelho: Pixel 7 — páginas sem erro, sem rolagem lateral; aviso de conexão cabe na tela
+OK     Aparelho: iPad Mini — páginas sem erro, sem rolagem lateral; aviso de conexão cabe na tela
+OK     Aparelho: Computador 1440 — páginas sem erro, sem rolagem lateral; aviso de conexão cabe na tela
+OK     Checkout pela metade + atualizar: dados voltam, CPF não é guardado, 'Limpar' apaga
+OK     Rascunho é só da aba: outra aba começa com o checkout vazio
+OK     Duas abas abertas: item adicionado numa aparece na outra sem recarregar
+OK     Página inexistente: tela 404 da DT e relato de navegação (com link interno quebrado identificado) — 404-link-interno em /pagina-que-nao-existe (veio de /atendimento)
+OK     Relatos chegam ao servidor por sendBeacon (caminho normal dos navegadores) — 1 envio(s), servidor respondeu 204
+OK     Relatos de falha: só campos técnicos, sem e-mail, CPF, consulta de URL ou texto digitado — 48 relatos em 10 lotes — navegacao:offline, recurso_falhou:script, lentidao:navegacao, navegacao:chunk, recurso_falhou:imagem, recurso_falhou:estilo, navegacao:404-link-interno
+
+30/30 cenários OK
+
+== 4. Segurança no navegador (scripts/seguranca/verificar-navegador.cjs)
+OK     25 páginas navegadas sem violação de CSP                                               esperado []  obtido []
+OK     nenhum erro no console (fora o 404 esperado da página inexistente)                     esperado []  obtido []
+OK     interações (sacola, checkout, consentimento) sem violação de CSP                       esperado []  obtido []
+OK     checkout: campo nome limitado a 120 caracteres                                         esperado "120"  obtido "120"
+OK     login: e-mail limitado a 254 caracteres                                                esperado "254"  obtido "254"
+OK     login: senha limitada a 128 caracteres                                                 esperado "128"  obtido "128"
+OK     30 tentativas de login na tela: nenhum dado enviado ao servidor                        esperado []  obtido []
+OK     mensagens claras de erro no formulário                                                 esperado ["Informe um e-mail válido.","A senha precisa ter pelo menos 8 caracteres."]  obtido ["Informe um e-mail válido.","A senha precisa ter pelo menos 8 caracteres."]
+OK     loja embutida em iframe de outro site: bloqueada (X-Frame-Options/CSP)                 esperado false  obtido false
+OK     script de domínio externo injetado na página: bloqueado pela CSP                       esperado true  obtido true
+
+== Navegador: 10 aprovados, 0 reprovados
+
+== 5. Segurança, servidor de demonstração (scripts/seguranca/teste-demonstracao.sh)
+== Testes de segurança — ambiente de demonstração (http://127.0.0.1:3400) — 2026-12-15 23:25 UTC
+
+-- 1. Cabeçalhos de segurança (página inicial)
+OK     cabeçalho content-security-policy presente                                    esperado sim    obtido sim
+OK     cabeçalho x-frame-options presente                                            esperado sim    obtido sim
+OK     cabeçalho x-content-type-options presente                                     esperado sim    obtido sim
+OK     cabeçalho referrer-policy presente                                            esperado sim    obtido sim
+OK     cabeçalho permissions-policy presente                                         esperado sim    obtido sim
+OK     cabeçalho strict-transport-security presente                                  esperado sim    obtido sim
+OK     cabeçalho cross-origin-opener-policy presente                                 esperado sim    obtido sim
+OK     sem x-powered-by (não revela tecnologia)                                      esperado nao    obtido nao
+OK     nenhum cookie criado pelo servidor                                             esperado nao    obtido nao
+OK     CSP contém frame-ancestors 'none'                                             esperado sim    obtido sim
+OK     CSP contém object-src 'none'                                                  esperado sim    obtido sim
+OK     CSP contém base-uri 'self'                                                    esperado sim    obtido sim
+OK     CSP contém form-action 'self'                                                 esperado sim    obtido sim
+OK     CSP sem 'unsafe-eval' em produção                                            esperado nao    obtido nao
+
+-- 2. Tentativas repetidas de login (rota futura /api/conta/entrar; limite 20 por IP a cada 15 min)
+   Hoje o login não existe no servidor (a tela não envia nada): antes do limite a resposta é 404; o guarda age antes da rota.
+OK     20 tentativas dentro do limite seguem para a rota (404 = rota ainda não existe) esperado 20     obtido 20
+OK     21ª tentativa do mesmo IP bloqueada                                           esperado 429    obtido 429
+OK     resposta 429 informa quando tentar de novo (Retry-After)                       esperado sim    obtido sim
+OK     mensagem clara e sem detalhes internos                                         esperado sim    obtido sim
+OK     outro cliente (outro IP) não é afetado pelo bloqueio                         esperado 404    obtido 404
+
+-- 3. Limites proporcionais ao risco (pedidos até o bloqueio, um IP de teste por rota)
+OK     cadastro (/api/conta/cadastro): 5 por hora                                     esperado 5      obtido 5
+OK     recuperação de senha (/api/conta/recuperar-senha): 5 por hora                esperado 5      obtido 5
+OK     formulários (/api/formularios/contato): 10 a cada 10 min                      esperado 10     obtido 10
+OK     checkout (/api/checkout/pedido): 30 a cada 10 min                              esperado 30     obtido 30
+OK     busca (/api/busca): 60 por minuto                                              esperado 60     obtido 60
+OK     admin (/api/admin): 10 a cada 10 min, depois 429                               esperado 10     obtido 10
+
+-- 4. Teto geral: ataque distribuído / IP forjado a cada pedido (cadastro: 120 por hora no total)
+OK     teto geral do cadastro segura IPs trocados a cada pedido (bloqueia após 120 no total) esperado 115    obtido 115
+
+-- 5. Acesso não autorizado à área administrativa
+OK     GET /admin bloqueado                                                           esperado 404    obtido 404
+OK     GET /admin/produtos bloqueado                                                  esperado 404    obtido 404
+OK     GET /api/admin bloqueado                                                       esperado 404    obtido 404
+OK     GET /api/admin/usuarios bloqueado                                              esperado 404    obtido 404
+OK     GET /%61dmin bloqueado                                                         esperado 404    obtido 404
+OK     GET /ADMIN bloqueado                                                           esperado 404    obtido 404
+OK     POST /api/admin/usuarios bloqueado                                             esperado 404    obtido 404
+
+-- 6. CSRF: pedidos que alteram dados vindos de outro site
+OK     POST com Origin de outro site recusado                                         esperado 403    obtido 403
+OK     POST com Sec-Fetch-Site: cross-site recusado                                   esperado 403    obtido 403
+OK     POST com Origin: null (iframe isolado) recusado                                esperado 403    obtido 403
+OK     POST do próprio site passa pelo guarda (404 = rota ainda não existe)         esperado 404    obtido 404
+
+-- 7. CORS: outro site não consegue ler respostas da API
+OK     pré-verificação (OPTIONS) sem Access-Control-Allow-Origin                   esperado nao    obtido nao
+OK     POST de outro site sem Access-Control-Allow-Origin na resposta                 esperado nao    obtido nao
+
+-- 8. Requisições inválidas (rota real: /api/seguranca/csp)
+OK     relatório válido aceito                                                      esperado 204    obtido 204
+OK     tipo de conteúdo errado (text/plain)                                          esperado 415    obtido 415
+OK     sem tipo de conteúdo                                                          esperado 415    obtido 415
+OK     corpo grande demais (40 KB)                                                    esperado 413    obtido 413
+OK     corpo grande enviado em partes, sem Content-Length                             esperado 413    obtido 413
+OK     JSON mal formado                                                               esperado 400    obtido 400
+OK     JSON válido que não é relatório                                            esperado 400    obtido 400
+OK     bytes que não são texto UTF-8                                                esperado 400    obtido 400
+OK     método não permitido (GET)                                                   esperado 405    obtido 405
+OK     método não permitido (DELETE)                                                esperado 405    obtido 405
+OK     erros sem rastro interno (stack, caminhos do servidor)                         esperado nao    obtido nao
+OK     PUT na página inicial                                                         esperado 405    obtido 405
+OK     TRACE na página inicial                                                       esperado 405    obtido 405
+OK     POST com cabeçalho Next-Action (não há Server Actions)                      esperado 400    obtido 400
+OK     rajada de Server Actions falsas limitada (30 por minuto; 10 de 40 bloqueadas)  esperado 10     obtido 10
+
+-- 9. Manipulação de parâmetros
+OK     busca com <script> não volta no HTML                                          esperado 0      obtido 0
+OK     busca enorme (10 mil caracteres) não quebra a página                         esperado 200    obtido 200
+OK     preço mínimo/máximo e ordenação inválidos                                esperado 200    obtido 200
+OK     produto com <script> no endereço                                              esperado 404    obtido 404
+OK     produto com endereço enorme                                                   esperado 404    obtido 404
+OK     checkout com preço na URL (ignorado; página igual para todos)                esperado 17325585 obtido 17325585
+OK     30 produtos inventados respondem 404                                           esperado 30     obtido 30
+OK     produtos inventados não gravam arquivos no servidor (cache em disco)          esperado 0      obtido 0
+OK     arquivo interno ou otimizador inacessível: /.env                              esperado 404    obtido 404
+OK     arquivo interno ou otimizador inacessível: /.git/config                       esperado 404    obtido 404
+OK     arquivo interno ou otimizador inacessível: /.tray-cache/token.json            esperado 404    obtido 404
+OK     arquivo interno ou otimizador inacessível: /media/../package.json             esperado 404    obtido 404
+OK     arquivo interno ou otimizador inacessível: /media/%2e%2e/%2e%2e/package.json  esperado 404    obtido 404
+OK     arquivo interno ou otimizador inacessível: /_next/static/../../.env           esperado 404    obtido 404
+OK     arquivo interno ou otimizador inacessível: /_next/image?url=/media/x.jpg&w=64&q=75 esperado 404    obtido 404
+
+-- 10. Dados de outro usuário
+   A loja não tem contas nem pedidos no servidor: não há dado de cliente para vazar. Tentativas típicas de IDOR:
+OK     GET /api/conta/1 não devolve dados                                            esperado 404    obtido 404
+OK     GET /api/conta/2/pedidos não devolve dados                                    esperado 404    obtido 404
+OK     GET /api/pedidos/1001 não devolve dados                                       esperado 404    obtido 404
+OK     GET /api/usuarios/2 não devolve dados                                         esperado 404    obtido 404
+OK     GET /api/conta/eu não devolve dados                                           esperado 404    obtido 404
+OK     /conta é a mesma página para todos (sem dados pessoais no HTML)              esperado f9a2f2ca obtido f9a2f2ca
+
+-- 11. Registro de eventos (log do servidor)
+OK     limite excedido registrado                                                     esperado sim    obtido sim
+OK     acesso administrativo bloqueado registrado                                     esperado sim    obtido sim
+OK     origem recusada (CSRF) registrada                                              esperado sim    obtido sim
+OK     entrada inválida registrada                                                   esperado sim    obtido sim
+OK     violação de CSP registrada                                                   esperado sim    obtido sim
+OK     Server Actions falsas não deixam rastro de erro no log                        esperado 0      obtido 0
+OK     log não contém: SenhaErrada123                                               esperado 0      obtido 0
+OK     log não contém: teste@exemplo.com                                            esperado 0      obtido 0
+OK     log não contém: 198.51.100.10                                                esperado 0      obtido 0
+OK     log não contém: 203.0.113.5                                                  esperado 0      obtido 0
+OK     log não contém: Bearer abc                                                   esperado 0      obtido 0
+OK     log não contém: sessao=de-outra-pessoa                                       esperado 0      obtido 0
+   Exemplo de linha registrada:
+   {"evento":"seguranca","nivel":"aviso","em":"2026-12-15T23:25:00.311Z","servico":"site","versaoServidor":"local","tipo":"limite_excedido","caminho":"/api/conta/entrar","cliente":"8c74a292a5994a5d","fonteIp":"x-forwarded-for","metodo":"POST","politica":"login","alcance":"cliente","limite":20,"janelaSegundos":900}
+
+== Resultado: 87 aprovados, 0 reprovados

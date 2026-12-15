@@ -1,0 +1,66 @@
+desktop    /                          #1  LCP 768 ms (p#cookies-aviso-texto.mt-3.text-[14px])  CLS 0  INP 64 ms  TBT 0 ms  load 1437 ms  bytes(load) 8.40 MB  bytes(15 s) 23.18 MB  quadros lentos 0/222
+desktop    /                          #2  LCP 700 ms (p#cookies-aviso-texto.mt-3.text-[14px])  CLS 0  INP 48 ms  TBT 0 ms  load 1385 ms  bytes(load) 8.43 MB  bytes(15 s) 23.18 MB  quadros lentos 0/221
+desktop    /                          #3  LCP 720 ms (p#cookies-aviso-texto.mt-3.text-[14px])  CLS 0  INP 64 ms  TBT 0 ms  load 1421 ms  bytes(load) 8.42 MB  bytes(15 s) 23.18 MB  quadros lentos 0/218
+desktop    /armacoes                  #1  LCP 576 ms (p.stretch-semi.text-[clamp(2rem,4vw,3.4rem)])  CLS 0  INP 48 ms  TBT 2 ms  load 361 ms  bytes(load) 492 KB  bytes(15 s) 492 KB  quadros lentos 0/104
+desktop    /armacoes                  #2  LCP 512 ms (p.stretch-semi.text-[clamp(2rem,4vw,3.4rem)])  CLS 0  INP 40 ms  TBT 0 ms  load 368 ms  bytes(load) 492 KB  bytes(15 s) 492 KB  quadros lentos 0/104
+desktop    /armacoes                  #3  LCP 516 ms (p.stretch-semi.text-[clamp(2rem,4vw,3.4rem)])  CLS 0  INP 40 ms  TBT 0 ms  load 367 ms  bytes(load) 492 KB  bytes(15 s) 492 KB  quadros lentos 0/104
+desktop    /produto/demonstracao-01   #1  LCP 352 ms (h1.stretch-semi.mt-2)  CLS 0  INP 40 ms  TBT 0 ms  load 346 ms  bytes(load) 509 KB  bytes(15 s) 509 KB  quadros lentos 0/119
+desktop    /produto/demonstracao-01   #2  LCP 292 ms (h1.stretch-semi.mt-2)  CLS 0  INP 32 ms  TBT 0 ms  load 350 ms  bytes(load) 509 KB  bytes(15 s) 509 KB  quadros lentos 0/118
+desktop    /produto/demonstracao-01   #3  LCP 344 ms (h1.stretch-semi.mt-2)  CLS 0  INP 40 ms  TBT 0 ms  load 354 ms  bytes(load) 509 KB  bytes(15 s) 509 KB  quadros lentos 0/118
+desktop    /colecao-fotossensivel     #1  LCP 308 ms (video.h-full.w-full)  CLS 0  INP 80 ms  TBT 12 ms  load 414 ms  bytes(load) 4.96 MB  bytes(15 s) 4.96 MB  quadros lentos 1/141
+desktop    /colecao-fotossensivel     #2  LCP 280 ms (video.h-full.w-full)  CLS 0  INP 40 ms  TBT 0 ms  load 401 ms  bytes(load) 4.96 MB  bytes(15 s) 4.96 MB  quadros lentos 0/144
+desktop    /colecao-fotossensivel     #3  LCP 272 ms (video.h-full.w-full)  CLS 0  INP 48 ms  TBT 0 ms  load 396 ms  bytes(load) 4.96 MB  bytes(15 s) 4.96 MB  quadros lentos 0/146
+desktop    /marcas                    #1  LCP 412 ms (img.object-cover.transition-transform)  CLS 0  INP 48 ms  TBT 0 ms  load 363 ms  bytes(load) 661 KB  bytes(15 s) 661 KB  quadros lentos 0/132
+desktop    /marcas                    #2  LCP 400 ms (img.object-cover.transition-transform)  CLS 0  INP 40 ms  TBT 0 ms  load 340 ms  bytes(load) 661 KB  bytes(15 s) 661 KB  quadros lentos 0/133
+desktop    /marcas                    #3  LCP 372 ms (img.object-cover.transition-transform)  CLS 0  INP 32 ms  TBT 0 ms  load 337 ms  bytes(load) 661 KB  bytes(15 s) 661 KB  quadros lentos 0/132
+tablet     /                          #1  LCP 1600 ms (p#cookies-aviso-texto.mt-3.text-[14px])  CLS 0  INP 72 ms  TBT 123 ms  load 2399 ms  bytes(load) 4.65 MB  bytes(15 s) 15.47 MB  quadros lentos 1/164
+tablet     /                          #2  LCP 1396 ms (p#cookies-aviso-texto.mt-3.text-[14px])  CLS 0  INP 80 ms  TBT 55 ms  load 2337 ms  bytes(load) 4.63 MB  bytes(15 s) 15.51 MB  quadros lentos 0/170
+tablet     /                          #3  LCP 1392 ms (p#cookies-aviso-texto.mt-3.text-[14px])  CLS 0  INP 72 ms  TBT 35 ms  load 2303 ms  bytes(load) 4.61 MB  bytes(15 s) 15.53 MB  quadros lentos 2/166
+tablet     /armacoes                  #1  LCP 1236 ms (p.max-w-[48ch].text-[15px])  CLS 0.1447  INP 72 ms  TBT 164 ms  load 781 ms  bytes(load) 544 KB  bytes(15 s) 544 KB  quadros lentos 0/90
+tablet     /armacoes                  #2  LCP 1012 ms (p.max-w-[48ch].text-[15px])  CLS 0.1447  INP 64 ms  TBT 80 ms  load 716 ms  bytes(load) 472 KB  bytes(15 s) 472 KB  quadros lentos 0/90
+tablet     /armacoes                  #3  LCP 936 ms (p.max-w-[48ch].text-[15px])  CLS 0.1447  INP 56 ms  TBT 62 ms  load 689 ms  bytes(load) 472 KB  bytes(15 s) 472 KB  quadros lentos 0/89
+tablet     /produto/demonstracao-01   #1  LCP 964 ms (p#cookies-aviso-texto.mt-3.text-[14px])  CLS 0  INP 72 ms  TBT 66 ms  load 683 ms  bytes(load) 476 KB  bytes(15 s) 476 KB  quadros lentos 0/118
+tablet     /produto/demonstracao-01   #2  LCP 1004 ms (p#cookies-aviso-texto.mt-3.text-[14px])  CLS 0  INP 64 ms  TBT 81 ms  load 675 ms  bytes(load) 476 KB  bytes(15 s) 476 KB  quadros lentos 0/118
+tablet     /produto/demonstracao-01   #3  LCP 916 ms (p#cookies-aviso-texto.mt-3.text-[14px])  CLS 0  INP 72 ms  TBT 53 ms  load 685 ms  bytes(load) 476 KB  bytes(15 s) 476 KB  quadros lentos 0/118
+tablet     /colecao-fotossensivel     #1  LCP 452 ms (video.h-full.w-full)  CLS 0  INP 72 ms  TBT 108 ms  load 826 ms  bytes(load) 2.65 MB  bytes(15 s) 15.16 MB  quadros lentos 0/116
+tablet     /colecao-fotossensivel     #2  LCP 452 ms (video.h-full.w-full)  CLS 0  INP 72 ms  TBT 41 ms  load 771 ms  bytes(load) 2.73 MB  bytes(15 s) 15.31 MB  quadros lentos 0/116
+tablet     /colecao-fotossensivel     #3  LCP 464 ms (video.h-full.w-full)  CLS 0  INP 56 ms  TBT 79 ms  load 785 ms  bytes(load) 2.68 MB  bytes(15 s) 15.23 MB  quadros lentos 0/115
+tablet     /marcas                    #1  LCP 800 ms (img.object-cover.transition-transform)  CLS 0  INP 64 ms  TBT 54 ms  load 787 ms  bytes(load) 728 KB  bytes(15 s) 728 KB  quadros lentos 0/117
+tablet     /marcas                    #2  LCP 772 ms (img.object-cover.transition-transform)  CLS 0  INP 56 ms  TBT 39 ms  load 672 ms  bytes(load) 728 KB  bytes(15 s) 728 KB  quadros lentos 0/117
+tablet     /marcas                    #3  LCP 768 ms (img.object-cover.transition-transform)  CLS 0  INP 56 ms  TBT 28 ms  load 675 ms  bytes(load) 728 KB  bytes(15 s) 728 KB  quadros lentos 0/117
+celular    /                          #1  LCP 5300 ms (p#cookies-aviso-texto.mt-3.text-[14px])  CLS 0.0013  INP 96 ms  TBT 516 ms  load 9735 ms  bytes(load) 2.23 MB  bytes(15 s) 2.76 MB  quadros lentos 2/209
+celular    /                          #2  LCP 4608 ms (p#cookies-aviso-texto.mt-3.text-[14px])  CLS 0.0013  INP 96 ms  TBT 196 ms  load 9734 ms  bytes(load) 2.23 MB  bytes(15 s) 2.76 MB  quadros lentos 2/203
+celular    /                          #3  LCP 4900 ms (p#cookies-aviso-texto.mt-3.text-[14px])  CLS 0.0013  INP 104 ms  TBT 306 ms  load 9719 ms  bytes(load) 2.23 MB  bytes(15 s) 2.75 MB  quadros lentos 1/202
+celular    /armacoes                  #1  LCP 3516 ms (p.max-w-[48ch].text-[15px])  CLS 0  INP 88 ms  TBT 542 ms  load 2746 ms  bytes(load) 439 KB  bytes(15 s) 439 KB  quadros lentos 0/118
+celular    /armacoes                  #2  LCP 3000 ms (p.max-w-[48ch].text-[15px])  CLS 0  INP 80 ms  TBT 259 ms  load 2480 ms  bytes(load) 439 KB  bytes(15 s) 439 KB  quadros lentos 0/118
+celular    /armacoes                  #3  LCP 3128 ms (p.max-w-[48ch].text-[15px])  CLS 0  INP 88 ms  TBT 310 ms  load 2486 ms  bytes(load) 439 KB  bytes(15 s) 439 KB  quadros lentos 0/118
+celular    /produto/demonstracao-01   #1  LCP 1036 ms (div.mb-6.rounded-[16px])  CLS 0.007  INP 96 ms  TBT 330 ms  load 2659 ms  bytes(load) 457 KB  bytes(15 s) 457 KB  quadros lentos 0/146
+celular    /produto/demonstracao-01   #2  LCP 972 ms (div.mb-6.rounded-[16px])  CLS 0.007  INP 64 ms  TBT 203 ms  load 2491 ms  bytes(load) 457 KB  bytes(15 s) 457 KB  quadros lentos 0/146
+celular    /produto/demonstracao-01   #3  LCP 960 ms (div.mb-6.rounded-[16px])  CLS 0.007  INP 96 ms  TBT 339 ms  load 2641 ms  bytes(load) 457 KB  bytes(15 s) 457 KB  quadros lentos 0/148
+celular    /colecao-fotossensivel     #1  LCP 1172 ms (video.absolute.inset-0)  CLS 0.0003  INP 88 ms  TBT 410 ms  load 3184 ms  bytes(load) 783 KB  bytes(15 s) 2.54 MB  quadros lentos 1/138
+celular    /colecao-fotossensivel     #2  LCP 5472 ms (video.absolute.inset-0)  CLS 0.0003  INP 56 ms  TBT 288 ms  load 3057 ms  bytes(load) 805 KB  bytes(15 s) 2.58 MB  quadros lentos 1/141
+celular    /colecao-fotossensivel     #3  LCP 5148 ms (video.absolute.inset-0)  CLS 0.0003  INP 56 ms  TBT 185 ms  load 3024 ms  bytes(load) 858 KB  bytes(15 s) 2.64 MB  quadros lentos 1/141
+celular    /marcas                    #1  LCP 2536 ms (img.object-cover.transition-transform)  CLS 0.192  INP 104 ms  TBT 285 ms  load 3328 ms  bytes(load) 648 KB  bytes(15 s) 648 KB  quadros lentos 0/159
+celular    /marcas                    #2  LCP 2536 ms (img.object-cover.transition-transform)  CLS 0.192  INP 80 ms  TBT 345 ms  load 3467 ms  bytes(load) 648 KB  bytes(15 s) 648 KB  quadros lentos 0/157
+celular    /marcas                    #3  LCP 2440 ms (img.object-cover.transition-transform)  CLS 0.192  INP 96 ms  TBT 119 ms  load 3327 ms  bytes(load) 648 KB  bytes(15 s) 648 KB  quadros lentos 0/159
+
+Resumo (medianas de 3 medições, cache vazio) antes
+| Perfil | Página | LCP | CLS | INP | TBT | FCP | Baixado até o load | Baixado em 15 s | Quadros lentos na rolagem |
+|---|---|---|---|---|---|---|---|---|---|
+| desktop | / | 720 ms | 0.000 | 64 ms | 0 ms | 336 ms | 8.42 MB | 23.18 MB | 0/221 |
+| desktop | /armacoes | 516 ms | 0.000 | 40 ms | 0 ms | 344 ms | 492 KB | 492 KB | 0/104 |
+| desktop | /produto/demonstracao-01 | 344 ms | 0.000 | 40 ms | 0 ms | 344 ms | 509 KB | 509 KB | 0/118 |
+| desktop | /colecao-fotossensivel | 280 ms | 0.000 | 48 ms | 0 ms | 280 ms | 4.96 MB | 4.96 MB | 0/144 |
+| desktop | /marcas | 400 ms | 0.000 | 40 ms | 0 ms | 316 ms | 661 KB | 661 KB | 0/132 |
+| tablet | / | 1396 ms | 0.000 | 72 ms | 55 ms | 496 ms | 4.63 MB | 15.51 MB | 1/166 |
+| tablet | /armacoes | 1012 ms | 0.145 | 64 ms | 80 ms | 464 ms | 472 KB | 472 KB | 0/90 |
+| tablet | /produto/demonstracao-01 | 964 ms | 0.000 | 72 ms | 66 ms | 448 ms | 476 KB | 476 KB | 0/118 |
+| tablet | /colecao-fotossensivel | 452 ms | 0.000 | 72 ms | 79 ms | 452 ms | 2.68 MB | 15.23 MB | 0/116 |
+| tablet | /marcas | 772 ms | 0.000 | 56 ms | 39 ms | 472 ms | 728 KB | 728 KB | 0/117 |
+| celular | / | 4900 ms | 0.001 | 96 ms | 306 ms | 1188 ms | 2.23 MB | 2.76 MB | 2/203 |
+| celular | /armacoes | 3128 ms | 0.000 | 88 ms | 310 ms | 972 ms | 439 KB | 439 KB | 0/118 |
+| celular | /produto/demonstracao-01 | 972 ms | 0.007 | 96 ms | 330 ms | 972 ms | 457 KB | 457 KB | 0/146 |
+| celular | /colecao-fotossensivel | 5148 ms | 0.000 | 56 ms | 288 ms | 1008 ms | 805 KB | 2.58 MB | 1/141 |
+| celular | /marcas | 2536 ms | 0.192 | 96 ms | 285 ms | 952 ms | 648 KB | 648 KB | 0/159 |
+
+Resultado completo: /tmp/claude-0/s/304223290004/scratchpad/perf/antes-a.json

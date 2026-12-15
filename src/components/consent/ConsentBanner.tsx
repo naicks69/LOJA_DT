@@ -11,6 +11,10 @@ import { useConsent } from "@/store/consent";
  * opcional roda. "Aceitar todos" e "Recusar não essenciais" têm o mesmo peso visual, de propósito.
  */
 export function ConsentBanner() {
+  // Antes de ler o registro do navegador (no servidor e na hidratação), o aviso vai no HTML marcado
+  // como provisório: aparece com a página para quem ainda não respondeu e fica escondido, por CSS, para
+  // quem já respondeu (script do <head>; ver SCRIPT_AVISO_RESPONDIDO). Lido o registro, vale o estado.
+  const provisorio = useConsent((s) => !s.pronto);
   const visivel = useConsent((s) => s.pronto && s.pendente && !s.painelAberto);
   const aceitarTodos = useConsent((s) => s.aceitarTodos);
   const recusar = useConsent((s) => s.recusar);
@@ -18,12 +22,18 @@ export function ConsentBanner() {
 
   return (
     <AnimatePresence>
-      {visivel && (
+      {(provisorio || visivel) && (
         <motion.section
+          key="aviso-cookies"
           aria-labelledby="cookies-aviso-titulo"
           aria-describedby="cookies-aviso-texto"
           data-consent-banner=""
-          initial={{ opacity: 0, y: 24 }}
+          data-provisorio={provisorio ? "" : undefined}
+          // Primeira vez: vem pronto no HTML e aparece junto com a página, sem entrada animada. É o maior
+          // texto da primeira dobra no celular; com um esmaecimento, o Chrome só o conta como exibido (LCP)
+          // quando ele termina, e a medição mostrou 1,5 s a mais (docs/PERFORMANCE.md). Se voltar depois
+          // (painel fechado sem decidir), entra animado. A saída, ao decidir, é animada aqui.
+          initial={provisorio ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.45 }}

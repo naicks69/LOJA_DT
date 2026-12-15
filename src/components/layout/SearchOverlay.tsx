@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Foto as Image } from "@/components/media/Foto";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useDeferredValue, useMemo, useRef, useState } from "react";

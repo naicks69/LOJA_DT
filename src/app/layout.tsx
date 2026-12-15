@@ -1,19 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import type { CSSProperties } from "react";
 import "./globals.css";
 import { Providers } from "./providers";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { MobileMenu } from "@/components/layout/MobileMenu";
-import { SearchOverlay } from "@/components/layout/SearchOverlay";
-import { CartDrawer } from "@/components/layout/CartDrawer";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { Toasts } from "@/components/ui/Toasts";
 import { SITE } from "@/lib/site";
+import { SCRIPT_AVISO_RESPONDIDO } from "@/lib/consent/config";
 import { DEFAULT_SHARE_IMAGE, DEFAULT_TITLE } from "@/lib/seo";
 import { PullToRefresh } from "@/components/layout/PullToRefresh";
 import { ConsentBanner } from "@/components/consent/ConsentBanner";
-import { CookiePreferences } from "@/components/consent/CookiePreferences";
+import { CamadasSobDemanda } from "@/components/layout/CamadasSobDemanda";
 import { ConsentScripts } from "@/components/consent/ConsentScripts";
 import { LimiteDeErro } from "@/components/estabilidade/LimiteDeErro";
 import { AvisoDeConexao } from "@/components/estabilidade/AvisoDeConexao";
@@ -29,6 +28,9 @@ const archivo = localFont({
   src: [{ path: "../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2", style: "normal", weight: "100 900" }],
   variable: "--font-archivo",
   display: "swap",
+  // Provisórias próprias, calibradas por largura (globals.css), no lugar do Arial ajustado só para o texto normal
+  adjustFontFallback: false,
+  fallback: ["archivo Provisoria", "ui-sans-serif", "system-ui", "sans-serif"],
   declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
@@ -54,7 +56,18 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={archivo.variable} data-scroll-behavior="smooth">
+    // suppressHydrationWarning: o script abaixo pode acrescentar uma classe ao <html> antes do React
+    <html
+      lang="pt-BR"
+      className={archivo.variable}
+      // Nome da Archivo gerado pelo next/font, para os títulos usarem a provisória da largura deles (globals.css)
+      style={{ "--fonte-archivo": archivo.style.fontFamily.split(",")[0] } as CSSProperties}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_AVISO_RESPONDIDO }} />
+      </head>
       <body>
         <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-paper">
           Pular para o conteúdo
@@ -74,23 +87,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </LimiteDeErro>
           <main id="conteudo">{children}</main>
           <Footer />
-          <LimiteDeErro nome="menu" silencioso>
-            <MobileMenu />
-          </LimiteDeErro>
-          <LimiteDeErro nome="busca" silencioso>
-            <SearchOverlay />
-          </LimiteDeErro>
-          <LimiteDeErro nome="sacola-lateral" silencioso>
-            <CartDrawer />
-          </LimiteDeErro>
+          {/* Menu, busca, sacola lateral e preferências de cookies: código carregado sob demanda */}
+          <CamadasSobDemanda />
           <LimiteDeErro nome="voltar-ao-topo" silencioso>
             <BackToTop />
           </LimiteDeErro>
           <LimiteDeErro nome="avisos" silencioso>
             <Toasts />
-          </LimiteDeErro>
-          <LimiteDeErro nome="preferencias-cookies" silencioso>
-            <CookiePreferences />
           </LimiteDeErro>
           <LimiteDeErro nome="scripts-consentidos" silencioso>
             <ConsentScripts />

@@ -5,8 +5,8 @@ import { preload } from "react-dom";
 import { motion, useScroll, useTransform } from "motion/react";
 import { heroFilm } from "@/data/media";
 import { useHydrated, usePortrait, usePrefersReducedMotion } from "@/hooks/useMediaQuery";
-
-const ease = [0.16, 1, 0.3, 1] as const;
+import { fonteDoVideo, useConexaoEconomica, useFormatoDeVideo } from "@/lib/video/formato";
+import { usePaginaCarregada } from "@/lib/carregamento";
 
 /** Frases que se alternam no título — perguntas e sugestões, sem afirmar nada sobre vendas. */
 const SLOGANS = [
@@ -24,16 +24,24 @@ const SLOGAN_MS = 7000; // tempo de cada frase na tela — calmo, para sugerir s
 export function Hero() {
   const [paused, setPaused] = useState(false);
   const [slogan, setSlogan] = useState(0);
+  const [naTela, setNaTela] = useState(true);
   const reduced = usePrefersReducedMotion();
   const portrait = usePortrait();
   const hydrated = useHydrated();
+  // O filme (o arquivo mais pesado da página) começa a baixar depois do resto da primeira dobra, no
+  // formato mais leve que o aparelho toca bem; até lá aparece o pôster, que é o primeiro quadro dele.
+  // Com "economizar dados" ligado ou em 2G, fica só o pôster (docs/PERFORMANCE.md).
+  const formato = useFormatoDeVideo();
+  const carregada = usePaginaCarregada();
+  const economica = useConexaoEconomica();
+  const filme = hydrated && carregada && !economica ? fonteDoVideo(portrait ? heroFilm.srcMobile : heroFilm.src, formato) : undefined;
 
   const section = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const visible = useRef(true);
   const pausedRef = useRef(paused);
 
-  // Pôster (primeiro quadro do filme) com prioridade máxima — é o LCP.
+  // Pôster (primeiro quadro do filme) com prioridade máxima: é a primeira imagem que aparece.
   preload(heroFilm.poster, { as: "image", fetchPriority: "high", media: "(orientation: landscape)" });
   preload(heroFilm.posterMobile, { as: "image", fetchPriority: "high", media: "(orientation: portrait)" });
 
@@ -62,11 +70,12 @@ export function Hero() {
 
   // O título troca de frase junto com o filme; com movimento reduzido (filme parado no primeiro
   // quadro) fica só a primeira frase.
+  // Fora da tela o filme pausa e as frases também: nada fica recalculando a página enquanto o hero não aparece.
   useEffect(() => {
-    if (paused) return;
+    if (paused || !naTela) return;
     const id = window.setInterval(() => setSlogan((i) => (i + 1) % SLOGANS.length), SLOGAN_MS);
     return () => window.clearInterval(id);
-  }, [paused]);
+  }, [paused, naTela]);
 
   // Fora da tela, o filme pausa (economia de bateria e dados).
   useEffect(() => {
@@ -74,6 +83,7 @@ export function Hero() {
     if (!el) return;
     const io = new IntersectionObserver(([e]) => {
       visible.current = e.isIntersecting;
+      setNaTela(e.isIntersecting);
       sync();
     });
     io.observe(el);
@@ -99,7 +109,7 @@ export function Hero() {
           playsInline
           preload="auto"
           poster={hydrated && portrait ? heroFilm.posterMobile : heroFilm.poster}
-          src={hydrated ? (portrait ? heroFilm.srcMobile : heroFilm.src) : undefined}
+          src={filme}
           onLoadedData={sync}
           disablePictureInPicture
           aria-label={`Armações em exposição, de longe e em detalhes de perto, em sequência: ${heroFilm.pieces.join(", ")}`}
@@ -111,11 +121,8 @@ export function Hero() {
         className="absolute inset-x-0 bottom-[clamp(3.25rem,9svh,5.5rem)] z-10 px-6 text-center"
         style={reduced ? undefined : { opacity: captionOpacity, y: captionY }}
       >
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, ease, delay: 0.35 }}
-        >
+        {/* Entrada em CSS (globals.css): começa no primeiro desenho da página, sem esperar o JavaScript */}
+        <div className="entrada-legenda">
           {/* Todas as frases ocupam a mesma célula da grade: a altura é a da mais longa, então a
               troca não empurra o resto da legenda. Leitores de tela ouvem só a primeira, fixa. */}
           <h1 className="stretch-semi grid items-end justify-items-center text-[clamp(0.9rem,1.2vw,1.15rem)] font-[640] uppercase leading-[1.08] tracking-[0.015em] text-ink">
@@ -147,7 +154,7 @@ export function Hero() {
             <span aria-hidden="true" className="h-3 w-px bg-ink/35" />
             <span>Solar</span>
           </p>
-        </motion.div>
+        </div>
       </motion.div>
 
     </section>

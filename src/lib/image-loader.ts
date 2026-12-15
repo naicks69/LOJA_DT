@@ -1,8 +1,22 @@
-import { imageVariants } from "../data/image-variants";
+import { imageVariants, imageVariantsAvif } from "../data/image-variants";
 
-/** Caminho de uma versão pronta: <pasta>/_v/<nome>-<largura>-<hash>.webp */
-export function variantPath(src: string, width: number, hash: string): string {
-  return src.replace(/\/([^/]+)\.[a-z0-9]+$/i, (_, stem: string) => `/_v/${stem}-${width}-${hash}.webp`);
+/** Caminho de uma versão pronta: <pasta>/_v/<nome>-<largura>-<hash>.webp (ou .avif) */
+export function variantPath(src: string, width: number, hash: string, ext: "webp" | "avif" = "webp"): string {
+  return src.replace(/\/([^/]+)\.[a-z0-9]+$/i, (_, stem: string) => `/_v/${stem}-${width}-${hash}.${ext}`);
+}
+
+/** A foto tem versões AVIF prontas (scripts/gerar-variantes-imagens.py). */
+export const temAvif = (src: string): boolean => !!imageVariantsAvif[src]?.length;
+
+/**
+ * Loader das versões AVIF (usado pelo componente Foto, em <source type="image/avif">): a menor versão
+ * com pelo menos a largura pedida, ou a maior que existir. Só é chamado para fotos com AVIF.
+ */
+export function avifLoader({ src, width }: { src: string; width: number; quality?: number }): string {
+  const list = imageVariantsAvif[src];
+  if (!list?.length) return imageLoader({ src, width });
+  const hit = list.find(([w]) => w >= width) ?? list[list.length - 1];
+  return variantPath(src, hit[0], hit[1], "avif");
 }
 
 /**

@@ -1,0 +1,37 @@
+Lighthouse 12 — página inicial (http://localhost:3400/), build de produção local, 15/12/2026
+Modo padrão (simulado, "Lantern"): celular = 150 ms, 1,6 Mbit/s, processador 4× mais lento; computador = 40 ms, 10 Mbit/s.
+Modo devtools: a mesma limitação aplicada de verdade durante a carga (só no depois; o antes não estava mais no ar).
+
+antes-mobile: nota 62 | LCP 6.5 s | FCP 1.0 s | TBT 590 ms | CLS 0 | Speed Index 2.9 s | TTI 6.6 s | Total size was 8,900 KiB | JS (bootup) 1.5 s | thread principal 4.2 s
+   elemento do LCP: <p id="cookies-aviso-texto" class="mt-3 text-[14px] leading-relaxed text-graphit
+   fases: TTFB 455 ms, Load Delay 0 ms, Load Time 0 ms, Render Delay 6020 ms
+   Reduce unused JavaScript: Est savings of 28 KiB
+   Properly size images: Est savings of 167 KiB
+   Avoid serving legacy JavaScript to modern browsers: Est savings of 13 KiB
+depois-mobile: nota 76 | LCP 5.1 s | FCP 0.9 s | TBT 250 ms | CLS 0 | Speed Index 2.4 s | TTI 5.4 s | Total size was 5,562 KiB | JS (bootup) 1.1 s | thread principal 2.5 s
+   elemento do LCP: <p id="cookies-aviso-texto" class="mt-3 text-[14px] leading-relaxed text-graphit
+   fases: TTFB 454 ms, Load Delay 0 ms, Load Time 0 ms, Render Delay 4623 ms
+   Reduce unused JavaScript: Est savings of 23 KiB
+   Properly size images: Est savings of 29 KiB
+   Avoid serving legacy JavaScript to modern browsers: Est savings of 13 KiB
+antes-desktop: nota 97 | LCP 1.2 s | FCP 0.3 s | TBT 20 ms | CLS 0 | Speed Index 1.0 s | TTI 1.2 s | Total size was 19,679 KiB | JS (bootup) 0.5 s | thread principal 1.2 s
+   elemento do LCP: <p id="cookies-aviso-texto" class="mt-3 text-[14px] leading-relaxed text-graphit
+   fases: TTFB 126 ms, Load Delay 0 ms, Load Time 0 ms, Render Delay 1027 ms
+   Reduce unused JavaScript: Est savings of 28 KiB
+   Properly size images: Est savings of 76 KiB
+   Avoid serving legacy JavaScript to modern browsers: Est savings of 13 KiB
+depois-desktop: nota 98 | LCP 0.9 s | FCP 0.2 s | TBT 0 ms | CLS 0 | Speed Index 1.2 s | TTI 0.9 s | Total size was 6,228 KiB | JS (bootup) 0.4 s | thread principal 0.8 s
+   elemento do LCP: <p id="cookies-aviso-texto" class="mt-3 text-[14px] leading-relaxed text-graphit
+   fases: TTFB 124 ms, Load Delay 0 ms, Load Time 0 ms, Render Delay 751 ms
+   Reduce unused JavaScript: Est savings of 23 KiB
+   Avoid serving legacy JavaScript to modern browsers: Est savings of 13 KiB
+depois-mobile-devtools-1: nota 78 | LCP 1.8 s | FCP 1.8 s | TBT 470 ms | CLS 0 | Speed Index 9.3 s | TTI 5.7 s | Total size was 3,114 KiB | JS (bootup) 1.3 s | thread principal 4.9 s
+   elemento do LCP: <p id="cookies-aviso-texto" class="mt-3 text-[14px] leading-relaxed text-graphit
+   fases: TTFB 573 ms, Load Delay 0 ms, Load Time 0 ms, Render Delay 1250 ms
+   Reduce unused JavaScript: Est savings of 24 KiB
+   Avoid serving legacy JavaScript to modern browsers: Est savings of 13 KiB
+depois-mobile-devtools-2: nota 82 | LCP 1.7 s | FCP 1.7 s | TBT 360 ms | CLS 0.001 | Speed Index 9.2 s | TTI 5.7 s | Total size was 3,108 KiB | JS (bootup) 1.3 s | thread principal 4.3 s
+   elemento do LCP: <p id="cookies-aviso-texto" class="mt-3 text-[14px] leading-relaxed text-graphit
+   fases: TTFB 570 ms, Load Delay 0 ms, Load Time 0 ms, Render Delay 1174 ms
+   Reduce unused JavaScript: Est savings of 24 KiB
+   Avoid serving legacy JavaScript to modern browsers: Est savings of 13 KiB

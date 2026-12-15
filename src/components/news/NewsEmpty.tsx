@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Foto as Image } from "@/components/media/Foto";
 import { tinaHalf } from "@/data/media";
 import { ButtonLink } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
@@ -40,7 +40,6 @@ export function NewsEmpty({ surface = "paper", className }: { surface?: "paper" 
           src={tinaHalf.src}
           alt="Tina, a embaixadora digital da DT Log, acenando"
           fill
-          loading="eager"
           sizes="(max-width: 768px) 214px, 360px"
           quality={90}
           className="object-contain object-right-bottom"

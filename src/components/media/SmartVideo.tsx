@@ -1,17 +1,21 @@
 "use client";
 
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { preload } from "react-dom";
 import { useHydrated, useIsMobile, usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/cn";
+import { fonteDoVideo, useConexaoEconomica, useFormatoDeVideo } from "@/lib/video/formato";
+import { usePaginaCarregada } from "@/lib/carregamento";
 
 export interface SmartVideoHandle {
   el: HTMLVideoElement | null;
 }
 
 /**
- * Vídeo otimizado: sem áudio, carrega só perto da tela, pausa fora dela,
- * escolhe a versão mobile em telas pequenas e não inicia sozinho quando o
- * visitante prefere movimento reduzido.
+ * Vídeo otimizado: sem áudio, carrega só perto da tela e depois do resto da página, pausa fora dela,
+ * escolhe a versão mobile em telas pequenas e o formato mais leve que o aparelho
+ * toca bem (AV1 ou H.264), e não inicia sozinho quando o visitante prefere
+ * movimento reduzido. Com "economizar dados" ou em 2G, fica o pôster.
  */
 export const SmartVideo = forwardRef<
   SmartVideoHandle,
@@ -45,6 +49,12 @@ export const SmartVideo = forwardRef<
   const isMobile = useIsMobile();
   const hydrated = useHydrated();
   const reduced = usePrefersReducedMotion();
+  const formato = useFormatoDeVideo();
+  const economica = useConexaoEconomica();
+  // O arquivo do filme só começa a baixar depois do resto da página (texto, estilo, JavaScript): até lá
+  // aparece o pôster. Na primeira dobra, o pôster vem com prioridade alta.
+  const carregada = usePaginaCarregada();
+  if (eager && poster) preload(poster, { as: "image", fetchPriority: "high" });
   useImperativeHandle(ref, () => ({ el: v.current }), []);
 
   useEffect(() => {
@@ -61,19 +71,19 @@ export const SmartVideo = forwardRef<
     return () => io.disconnect();
   }, [rootMargin]);
 
-  const source = isMobile && srcMobile ? srcMobile : src;
+  const source = hydrated && near && carregada && !economica ? fonteDoVideo(isMobile && srcMobile ? srcMobile : src, formato) : undefined;
 
-  // `hydrated` entra nas dependências: antes dele o vídeo ainda não tem `src`, e um play() nesse
-  // momento falha sem nova tentativa (o filme ficava parado no pôster).
+  // O play acompanha a chegada do `src`: antes dele, um play() falha sem nova tentativa (o filme ficava
+  // parado no pôster).
   useEffect(() => {
     const el = v.current;
-    if (!el || !near || !hydrated) return;
+    if (!el || !source) return;
     if (active && visible && autoPlay && !reduced) {
       el.play().catch(() => {});
     } else {
       el.pause();
     }
-  }, [active, visible, near, autoPlay, reduced, source, hydrated]);
+  }, [active, visible, autoPlay, reduced, source]);
 
   return (
     <div className={cn("relative", className)}>
@@ -99,7 +109,7 @@ export const SmartVideo = forwardRef<
           setFalhou(true);
         }}
         onTimeUpdate={onTime ? (e) => onTime(e.currentTarget.currentTime, e.currentTarget.duration || 0) : undefined}
-        src={hydrated && near ? source : undefined}
+        src={source}
       />
       {buffering && active && (
         <span className="pointer-events-none absolute bottom-4 right-4 h-5 w-5 animate-spin-slow rounded-full border-[1.5px] border-ink/15 border-t-signal" aria-hidden="true" />

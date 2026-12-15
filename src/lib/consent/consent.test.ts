@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CATEGORIAS, HISTORICO_MAX, VALIDADE_DIAS, VERSAO_POLITICA } from "./config";
+import { CATEGORIAS, CHAVE_REGISTRO, HISTORICO_MAX, SCRIPT_AVISO_RESPONDIDO, VALIDADE_DIAS, VERSAO_POLITICA } from "./config";
 import { NENHUMA, TODAS, escolhasEfetivas, lerRegistro, precisaPerguntar, registrar, revogadas } from "./registro";
 import { INTEGRACOES, integracoesPermitidas, type Integracao } from "./integracoes";
 import { INFO, LOJA, pendencias } from "@/data/empresa";
@@ -98,5 +98,42 @@ describe("informações da empresa", () => {
 
   it("loja sem assinaturas: nada de renovação", () => {
     expect(LOJA.assinaturas).toBe(false);
+  });
+});
+
+describe("script do <head> que esconde o aviso de quem já respondeu", () => {
+  /** Roda o script com um armazenamento e um relógio de mentira; devolve se marcou o <html>. */
+  function rodar(guardado: string | null, agora: Date, quebrarArmazenamento = false): boolean {
+    const classes = new Set<string>();
+    const localStorage = {
+      getItem: (k: string) => {
+        if (quebrarArmazenamento) throw new Error("bloqueado");
+        return k === CHAVE_REGISTRO ? guardado : null;
+      },
+    };
+    const document = { documentElement: { classList: { add: (c: string) => classes.add(c) } } };
+    const DateFalso = Object.assign(function () {}, { now: () => agora.getTime(), parse: Date.parse });
+    new Function("localStorage", "document", "Date", SCRIPT_AVISO_RESPONDIDO)(localStorage, document, DateFalso);
+    return classes.has("consentimento-respondido");
+  }
+
+  it("concorda com precisaPerguntar nos casos de sempre", () => {
+    const r = registrar(null, { ...NENHUMA }, "recusar-nao-essenciais", T0);
+    const casos: [string | null, Date][] = [
+      [null, T0],
+      [JSON.stringify(r), T0],
+      [JSON.stringify(r), dias(VALIDADE_DIAS - 1)],
+      [JSON.stringify(r), dias(VALIDADE_DIAS + 1)],
+      [JSON.stringify({ ...r, versaoPolitica: VERSAO_POLITICA + 1 }), T0],
+      ["{isto não é json", T0],
+    ];
+    for (const [guardado, agora] of casos) {
+      expect(rodar(guardado, agora)).toBe(!precisaPerguntar(lerRegistro(guardado), agora));
+    }
+  });
+
+  it("armazenamento bloqueado: não marca nada (o aviso aparece)", () => {
+    const r = registrar(null, { ...TODAS }, "aceitar-todos", T0);
+    expect(rodar(JSON.stringify(r), T0, true)).toBe(false);
   });
 });

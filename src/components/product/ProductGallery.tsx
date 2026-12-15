@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Foto as Image } from "@/components/media/Foto";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { ProductImage } from "@/types/catalog";

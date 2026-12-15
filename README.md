@@ -65,3 +65,15 @@ Arquitetura, frequência, retenção, restauração, contingência e evidências
   `banco:analisar` — kit do banco de dados, pronto para quando o banco existir.
 - `npm run banco:teste-controlado` / `repositorio:teste-controlado` — testes de restauração
   em ambiente descartável, sem tocar dados reais.
+
+## Performance
+
+Medições antes e depois (LCP, CLS, INP), gargalos e melhorias em
+[`docs/PERFORMANCE.md`](docs/PERFORMANCE.md).
+
+- `python3 scripts/gerar-variantes-imagens.py` — versões WebP e AVIF das fotos (rodar depois de
+  acrescentar ou trocar uma foto em `public/media`).
+- `python3 scripts/gerar-videos-av1.py` — versão AV1 de cada filme, ao lado do H.264 (rodar depois
+  de trocar um filme).
+- `node scripts/performance/medir.cjs <endereço>` e `comparar.cjs` — medição com rede e processador
+  limitados (computador, tablet, celular e 3G).

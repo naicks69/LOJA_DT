@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { ogImage, pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { monoColors } from "@/data/media";
@@ -38,7 +39,9 @@ export default function FotossensivelPage() {
       </header>
 
       <section aria-label="Filme da coleção" className="container-dt">
-        <Reveal y={40} amount={0.1} className="@container">
+        {/* Primeira dobra: entra com CSS desde o primeiro desenho (antes, esperava o JavaScript e o filme
+            só aparecia depois de 5 s no celular — docs/PERFORMANCE.md). */}
+        <div className="entrada-dobra @container" style={{ "--entrada-y": "40px" } as CSSProperties}>
           <SmartVideo
             src={monoColors[0].src}
             srcMobile={monoColors[0].srcMobile}
@@ -51,7 +54,7 @@ export default function FotossensivelPage() {
             <span>Filme da coleção · sem áudio</span>
             <span>Lentes fotocromáticas: escurecem com os raios UV e clareiam de volta sem eles</span>
           </p>
-        </Reveal>
+        </div>
       </section>
 
       <section aria-labelledby="mono-title" className="container-dt py-16 md:py-24">

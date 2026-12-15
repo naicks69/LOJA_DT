@@ -34,6 +34,87 @@
   }
 }
 
+/* ───────────── Fontes provisórias (enquanto a Archivo baixa) ─────────────
+   A Archivo é trocada sem esconder o texto (font-display: swap). Antes, a provisória era uma só, calibrada
+   para o texto normal; nos títulos, a Archivo é bem mais larga que o Arial (10% nos semi-expandidos, 26% nos
+   expandidos). Quando ela chegava, o título ganhava uma linha e empurrava a página (no celular, 0,19 de CLS
+   em /marcas). Agora cada largura usada no site tem sua provisória, normal e negrito, ampliada (size-adjust)
+   para ocupar a mesma largura média da Archivo, com a mesma linha de base. Medido no Chromium contra o
+   Liberation Sans, que tem as medidas do Arial (docs/PERFORMANCE.md). Some sozinha quando a Archivo chega.
+   Ordem das fontes locais: Arial (Windows, Mac, iPhone), Liberation Sans (Linux), Helvetica, Roboto (Android). */
+@font-face { /* texto em largura normal (100%) */
+  font-family: "archivo Provisoria";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"), local("Helvetica"), local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 549;
+  size-adjust: 99.3%;
+  ascent-override: 88.42%;
+  descent-override: 21.15%;
+  line-gap-override: 0%;
+}
+@font-face { /* texto em largura normal (100%), negrito */
+  font-family: "archivo Provisoria";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Helvetica Bold"), local("Helvetica-Bold"), local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 550 900;
+  size-adjust: 96.5%;
+  ascent-override: 90.99%;
+  descent-override: 21.76%;
+  line-gap-override: 0%;
+}
+@font-face { /* títulos semi-expandidos (stretch-semi, 112%) */
+  font-family: "archivo Provisoria Semi";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"), local("Helvetica"), local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 549;
+  size-adjust: 112.9%;
+  ascent-override: 77.77%;
+  descent-override: 18.60%;
+  line-gap-override: 0%;
+}
+@font-face { /* títulos semi-expandidos (stretch-semi, 112%), negrito */
+  font-family: "archivo Provisoria Semi";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Helvetica Bold"), local("Helvetica-Bold"), local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 550 900;
+  size-adjust: 109.5%;
+  ascent-override: 80.18%;
+  descent-override: 19.18%;
+  line-gap-override: 0%;
+}
+@font-face { /* títulos expandidos (stretch-wide, 125%) */
+  font-family: "archivo Provisoria Larga";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"), local("Helvetica"), local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 549;
+  size-adjust: 130.0%;
+  ascent-override: 67.54%;
+  descent-override: 16.16%;
+  line-gap-override: 0%;
+}
+@font-face { /* títulos expandidos (stretch-wide, 125%), negrito */
+  font-family: "archivo Provisoria Larga";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Helvetica Bold"), local("Helvetica-Bold"), local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 550 900;
+  size-adjust: 126.0%;
+  ascent-override: 69.68%;
+  descent-override: 16.67%;
+  line-gap-override: 0%;
+}
+@font-face { /* rótulos condensados (label, stretch-cond/tight) */
+  font-family: "archivo Provisoria Estreita";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"), local("Helvetica"), local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 549;
+  size-adjust: 84.4%;
+  ascent-override: 104.03%;
+  descent-override: 24.88%;
+  line-gap-override: 0%;
+}
+@font-face { /* rótulos condensados (label, stretch-cond/tight), negrito */
+  font-family: "archivo Provisoria Estreita";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Helvetica Bold"), local("Helvetica-Bold"), local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 550 900;
+  size-adjust: 83.4%;
+  ascent-override: 105.28%;
+  descent-override: 25.18%;
+  line-gap-override: 0%;
+}
+
 /* Larguras do eixo variável da Archivo */
 /* Destaques ("história.", "Tina", "chegando."): desde 2026-12-11, a pedido da DT Log, são a mesma Archivo
    do resto do texto, sem itálico nem outra fonte. A classe fica como ponto único para mudar esse estilo. */
@@ -41,11 +122,12 @@
   font-style: normal;
 }
 
-@utility stretch-wide { font-stretch: 125%; }
-@utility stretch-semi { font-stretch: 112%; }
-@utility stretch-normal { font-stretch: 100%; }
-@utility stretch-cond { font-stretch: 82%; }
-@utility stretch-tight { font-stretch: 70%; }
+/* --fonte-archivo: o nome da Archivo gerado pelo next/font (posto no <html> em src/app/layout.tsx) */
+@utility stretch-wide { font-stretch: 125%; font-family: var(--fonte-archivo), "archivo Provisoria Larga", ui-sans-serif, system-ui, sans-serif; }
+@utility stretch-semi { font-stretch: 112%; font-family: var(--fonte-archivo), "archivo Provisoria Semi", ui-sans-serif, system-ui, sans-serif; }
+@utility stretch-normal { font-stretch: 100%; font-family: var(--font-sans); }
+@utility stretch-cond { font-stretch: 82%; font-family: var(--fonte-archivo), "archivo Provisoria Estreita", ui-sans-serif, system-ui, sans-serif; }
+@utility stretch-tight { font-stretch: 70%; font-family: var(--fonte-archivo), "archivo Provisoria Estreita", ui-sans-serif, system-ui, sans-serif; }
 
 /* Rótulo técnico: condensado, caixa alta, espaçado */
 @utility label {
@@ -54,6 +136,7 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-stretch: 82%;
+  font-family: var(--fonte-archivo), "archivo Provisoria Estreita", ui-sans-serif, system-ui, sans-serif;
   font-weight: 560;
 }
 
@@ -211,3 +294,24 @@ img[data-dt-falhou] { opacity: 0 !important; }
   to { transform: scaleX(0.85); }
 }
 .barra-navegacao { animation: barra-navegacao 8s var(--ease-expo) forwards; }
+
+/* Entradas que não esperam o JavaScript (docs/PERFORMANCE.md): a legenda do filme de abertura e as
+   peças da primeira dobra começam a aparecer com a página, numa animação só de opacidade e
+   deslocamento (transform). Com movimento reduzido, aparecem direto. */
+@keyframes entrada-suave {
+  from { opacity: 0; transform: translateY(var(--entrada-y, 12px)); }
+}
+/* Duração curta de propósito: o Chrome só conta o texto como exibido (LCP) quando o esmaecimento termina.
+   Antes (pelo JavaScript): 0,35 s de espera + 1,1 s; agora 0,1 s + 0,7 s, mesmo movimento. */
+.entrada-legenda { animation: entrada-suave 0.7s var(--ease-expo) 0.1s backwards; }
+/* Peças da primeira dobra de uma página: a mesma subida do Reveal, mas sem esperar o JavaScript (o Reveal
+   começa invisível e só aparece depois que o JavaScript roda; no celular, isso atrasava a foto ou o filme
+   principal em 2 a 5 s). Subida e atraso ajustáveis por --entrada-y e --entrada-atraso. */
+.entrada-dobra { --entrada-y: 28px; animation: entrada-suave 0.8s var(--ease-expo) var(--entrada-atraso, 0s) backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .entrada-legenda, .entrada-dobra { animation: none; }
+}
+
+/* Aviso de cookies vindo pronto no HTML: some antes do primeiro desenho para quem já respondeu (a
+   classe é posta pelo script curto do <head>, em src/app/layout.tsx). Depois, quem decide é o React. */
+html.consentimento-respondido [data-consent-banner][data-provisorio] { display: none; }

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Foto as Image } from "@/components/media/Foto";
 import type { ReactNode } from "react";
 import { tinaFace } from "@/data/media";
 import { cn } from "@/lib/cn";

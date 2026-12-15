@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Foto as Image } from "@/components/media/Foto";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { IconBag, IconGlasses, IconMinus, IconPlus, IconTrash } from "@/components/icons/Icons";

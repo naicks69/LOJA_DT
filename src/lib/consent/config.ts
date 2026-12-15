@@ -13,6 +13,19 @@ export const VALIDADE_DIAS = 365;
 /** Chave do registro no armazenamento local do navegador. */
 export const CHAVE_REGISTRO = "dt-consentimento";
 
+/**
+ * Script curto do <head> (src/app/layout.tsx): o aviso de cookies vem pronto no HTML, para aparecer
+ * junto com a página em vez de esperar o JavaScript; quem já respondeu (registro desta versão e dentro
+ * do prazo) ganha a classe "consentimento-respondido" no <html> antes do primeiro desenho, e o aviso
+ * nem chega a aparecer. É só para evitar o "pisca": quem decide de verdade continua sendo o registro
+ * completo (lerRegistro/precisaPerguntar), lido pelo React logo depois.
+ */
+export const SCRIPT_AVISO_RESPONDIDO =
+  `try{var r=JSON.parse(localStorage.getItem(${JSON.stringify(CHAVE_REGISTRO)})||"null");` +
+  `if(r&&r.formato===1&&r.versaoPolitica===${VERSAO_POLITICA}&&typeof r.atualizadoEm==="string"&&` +
+  `Date.now()-Date.parse(r.atualizadoEm)<=${VALIDADE_DIAS}*864e5)` +
+  `document.documentElement.classList.add("consentimento-respondido")}catch(e){}`;
+
 /** Quantas mudanças de escolha ficam no histórico local (comprovante para a própria pessoa). */
 export const HISTORICO_MAX = 20;
 

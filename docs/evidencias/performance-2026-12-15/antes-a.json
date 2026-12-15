@@ -1,0 +1,4301 @@
+{
+  "base": "http://localhost:3400",
+  "rotulo": "antes",
+  "quando": "2026-12-15T18:21:26.569Z",
+  "perfis": {
+    "desktop": "Computador (1440×900, banda larga 20 Mbit/s)",
+    "tablet": "Tablet (820×1180, CPU 2× mais lenta, 4G 9 Mbit/s)",
+    "celular": "Celular intermediário (412×915, CPU 4× mais lenta, 4G lento 1,6 Mbit/s)"
+  },
+  "resumo": [
+    {
+      "perfil": "desktop",
+      "rota": "/",
+      "lcp": 720,
+      "fcp": 336,
+      "ttfb": 46,
+      "cls": 0,
+      "inp": 64,
+      "tbt": 0,
+      "load": 1421,
+      "bytesLoad": 8832413,
+      "bytes15s": 24304501,
+      "bytesRolagem": 28844974,
+      "porTipo15s": {
+        "html": 28149,
+        "js": 325226,
+        "css": 16273,
+        "fonte": 91083,
+        "imagem": 504133,
+        "video": 23281640,
+        "outros": 57997
+      },
+      "quadrosLentos": 0,
+      "quadros": 221,
+      "lcpElemento": "p#cookies-aviso-texto.mt-3.text-[14px]",
+      "js": {
+        "totalKb": 952.7,
+        "naoUsadoKb": 524.1,
+        "naoUsadoPct": 55,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 59
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 44
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 50
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 40
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 43
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "desktop",
+      "rota": "/armacoes",
+      "lcp": 516,
+      "fcp": 344,
+      "ttfb": 44,
+      "cls": 0,
+      "inp": 40,
+      "tbt": 0,
+      "load": 367,
+      "bytesLoad": 503699,
+      "bytes15s": 503699,
+      "bytesRolagem": 571154,
+      "porTipo15s": {
+        "html": 13139,
+        "js": 325226,
+        "css": 16273,
+        "fonte": 91083,
+        "imagem": 0,
+        "video": 0,
+        "outros": 57978
+      },
+      "quadrosLentos": 0,
+      "quadros": 104,
+      "lcpElemento": "p.stretch-semi.text-[clamp(2rem,4vw,3.4rem)]",
+      "js": {
+        "totalKb": 938.2,
+        "naoUsadoKb": 528.5,
+        "naoUsadoPct": 56,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 50
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 46
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 49
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "desktop",
+      "rota": "/produto/demonstracao-01",
+      "lcp": 344,
+      "fcp": 344,
+      "ttfb": 44,
+      "cls": 0,
+      "inp": 40,
+      "tbt": 0,
+      "load": 350,
+      "bytesLoad": 521541,
+      "bytes15s": 521541,
+      "bytesRolagem": 598866,
+      "porTipo15s": {
+        "html": 15723,
+        "js": 334707,
+        "css": 16273,
+        "fonte": 91083,
+        "imagem": 0,
+        "video": 0,
+        "outros": 63755
+      },
+      "quadrosLentos": 0,
+      "quadros": 118,
+      "lcpElemento": "h1.stretch-semi.mt-2",
+      "js": {
+        "totalKb": 966.9,
+        "naoUsadoKb": 574.7,
+        "naoUsadoPct": 59,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 59
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 54
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 44
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 51
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 51
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "desktop",
+      "rota": "/colecao-fotossensivel",
+      "lcp": 280,
+      "fcp": 280,
+      "ttfb": 44,
+      "cls": 0,
+      "inp": 48,
+      "tbt": 0,
+      "load": 401,
+      "bytesLoad": 5196905,
+      "bytes15s": 5196905,
+      "bytesRolagem": 11093664,
+      "porTipo15s": {
+        "html": 16108,
+        "js": 325226,
+        "css": 16273,
+        "fonte": 91083,
+        "imagem": 98222,
+        "video": 4591996,
+        "outros": 57997
+      },
+      "quadrosLentos": 0,
+      "quadros": 144,
+      "lcpElemento": "video.h-full.w-full",
+      "js": {
+        "totalKb": 943.9,
+        "naoUsadoKb": 556.9,
+        "naoUsadoPct": 59,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 60
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 56
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 53
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 43
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 51
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "desktop",
+      "rota": "/marcas",
+      "lcp": 400,
+      "fcp": 316,
+      "ttfb": 43,
+      "cls": 0,
+      "inp": 40,
+      "tbt": 0,
+      "load": 340,
+      "bytesLoad": 677108,
+      "bytes15s": 677108,
+      "bytesRolagem": 806821,
+      "porTipo15s": {
+        "html": 18966,
+        "js": 325226,
+        "css": 16273,
+        "fonte": 91083,
+        "imagem": 121762,
+        "video": 0,
+        "outros": 103798
+      },
+      "quadrosLentos": 0,
+      "quadros": 132,
+      "lcpElemento": "img.object-cover.transition-transform",
+      "js": {
+        "totalKb": 966.9,
+        "naoUsadoKb": 561.1,
+        "naoUsadoPct": 58,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 59
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 49
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 45
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 51
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/",
+      "lcp": 1396,
+      "fcp": 496,
+      "ttfb": 94,
+      "cls": 0,
+      "inp": 72,
+      "tbt": 55,
+      "load": 2337,
+      "bytesLoad": 4849811,
+      "bytes15s": 16267155,
+      "bytesRolagem": 19709921,
+      "porTipo15s": {
+        "html": 28149,
+        "js": 297431,
+        "css": 16273,
+        "fonte": 91083,
+        "imagem": 845413,
+        "video": 14957508,
+        "outros": 31298
+      },
+      "quadrosLentos": 1,
+      "quadros": 166,
+      "lcpElemento": "p#cookies-aviso-texto.mt-3.text-[14px]",
+      "js": {
+        "totalKb": 907.7,
+        "naoUsadoKb": 479,
+        "naoUsadoPct": 53,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 58
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 44
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 49
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 40
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 43
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/armacoes",
+      "lcp": 1012,
+      "fcp": 464,
+      "ttfb": 94,
+      "cls": 0.1447,
+      "inp": 64,
+      "tbt": 80,
+      "load": 716,
+      "bytesLoad": 483827,
+      "bytes15s": 483827,
+      "bytesRolagem": 571232,
+      "porTipo15s": {
+        "html": 13139,
+        "js": 315155,
+        "css": 16273,
+        "fonte": 91083,
+        "imagem": 0,
+        "video": 0,
+        "outros": 48177
+      },
+      "quadrosLentos": 0,
+      "quadros": 90,
+      "lcpElemento": "p.max-w-[48ch].text-[15px]",
+      "js": {
+        "totalKb": 938.2,
+        "naoUsadoKb": 525.9,
+        "naoUsadoPct": 56,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 50
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 45
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 49
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/produto/demonstracao-01",
+      "lcp": 964,
+      "fcp": 448,
+      "ttfb": 93,
+      "cls": 0,
+      "inp": 72,
+      "tbt": 66,
+      "load": 683,
+      "bytesLoad": 487651,
+      "bytes15s": 487651,
+      "bytesRolagem": 600270,
+      "porTipo15s": {
+        "html": 15723,
+        "js": 321687,
+        "css": 16273,
+        "fonte": 91083,
+        "imagem": 0,
+        "video": 0,
+        "outros": 42885
+      },
+      "quadrosLentos": 0,
+      "quadros": 118,
+      "lcpElemento": "p#cookies-aviso-texto.mt-3.text-[14px]",
+      "js": {
+        "totalKb": 966.9,
+        "naoUsadoKb": 575.5,
+        "naoUsadoPct": 60,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 59
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 54
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 44
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 50
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 51
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/colecao-fotossensivel",
+      "lcp": 452,
+      "fcp": 452,
+      "ttfb": 95,
+      "cls": 0,
+      "inp": 72,
+      "tbt": 79,
+      "load": 785,
+      "bytesLoad": 2814070,
+      "bytes15s": 15974024,
+      "bytesRolagem": 18247844,
+      "porTipo15s": {
+        "html": 16108,
+        "js": 301136,
+        "css": 16273,
+        "fonte": 91083,
+        "imagem": 98222,
+        "video": 15419904,
+        "outros": 31298
+      },
+      "quadrosLentos": 0,
+      "quadros": 116,
+      "lcpElemento": "video.h-full.w-full",
+      "js": {
+        "totalKb": 857.7,
+        "naoUsadoKb": 470.3,
+        "naoUsadoPct": 55,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 60
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 56
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 52
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 43
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 51
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/marcas",
+      "lcp": 772,
+      "fcp": 472,
+      "ttfb": 95,
+      "cls": 0,
+      "inp": 56,
+      "tbt": 39,
+      "load": 675,
+      "bytesLoad": 745483,
+      "bytes15s": 745483,
+      "bytesRolagem": 907977,
+      "porTipo15s": {
+        "html": 18966,
+        "js": 302875,
+        "css": 16273,
+        "fonte": 91083,
+        "imagem": 233521,
+        "video": 0,
+        "outros": 82765
+      },
+      "quadrosLentos": 0,
+      "quadros": 117,
+      "lcpElemento": "img.object-cover.transition-transform",
+      "js": {
+        "totalKb": 966.9,
+        "naoUsadoKb": 560,
+        "naoUsadoPct": 58,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 59
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 45
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 51
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "celular",
+      "rota": "/",
+      "lcp": 4900,
+      "fcp": 1188,
+      "ttfb": 153,
+      "cls": 0.0013,
+      "inp": 96,
+      "tbt": 306,
+      "load": 9734,
+      "bytesLoad": 2340974,
+      "bytes15s": 2889570,
+      "bytesRolagem": 3692131,
+      "porTipo15s": {
+        "html": 28149,
+        "js": 286733,
+        "css": 16273,
+        "fonte": 91083,
+        "imagem": 1070307,
+        "video": 1374256,
+        "outros": 22769
+      },
+      "quadrosLentos": 2,
+      "quadros": 203,
+      "lcpElemento": "p#cookies-aviso-texto.mt-3.text-[14px]",
+      "js": {
+        "totalKb": 844.8,
+        "naoUsadoKb": 415.8,
+        "naoUsadoPct": 49,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 59
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 44
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 49
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 40
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 43
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "celular",
+      "rota": "/armacoes",
+      "lcp": 3128,
+      "fcp": 972,
+      "ttfb": 153,
+      "cls": 0,
+      "inp": 88,
+      "tbt": 310,
+      "load": 2486,
+      "bytesLoad": 449110,
+      "bytes15s": 449110,
+      "bytesRolagem": 571232,
+      "porTipo15s": {
+        "html": 13139,
+        "js": 299542,
+        "css": 16273,
+        "fonte": 91083,
+        "imagem": 0,
+        "video": 0,
+        "outros": 29073
+      },
+      "quadrosLentos": 0,
+      "quadros": 118,
+      "lcpElemento": "p.max-w-[48ch].text-[15px]",
+      "js": {
+        "totalKb": 938.2,
+        "naoUsadoKb": 525.7,
+        "naoUsadoPct": 56,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 50
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 45
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 49
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "celular",
+      "rota": "/produto/demonstracao-01",
+      "lcp": 972,
+      "fcp": 972,
+      "ttfb": 154,
+      "cls": 0.007,
+      "inp": 96,
+      "tbt": 330,
+      "load": 2641,
+      "bytesLoad": 468424,
+      "bytes15s": 468424,
+      "bytesRolagem": 600270,
+      "porTipo15s": {
+        "html": 15723,
+        "js": 310989,
+        "css": 16273,
+        "fonte": 91083,
+        "imagem": 0,
+        "video": 0,
+        "outros": 34356
+      },
+      "quadrosLentos": 0,
+      "quadros": 146,
+      "lcpElemento": "div.mb-6.rounded-[16px]",
+      "js": {
+        "totalKb": 966.9,
+        "naoUsadoKb": 572.4,
+        "naoUsadoPct": 59,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 59
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 54
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 44
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 50
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 51
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "celular",
+      "rota": "/colecao-fotossensivel",
+      "lcp": 5148,
+      "fcp": 1008,
+      "ttfb": 153,
+      "cls": 0.0003,
+      "inp": 56,
+      "tbt": 288,
+      "load": 3057,
+      "bytesLoad": 824641,
+      "bytes15s": 2708391,
+      "bytesRolagem": 3194706,
+      "porTipo15s": {
+        "html": 16108,
+        "js": 290438,
+        "css": 16273,
+        "fonte": 91083,
+        "imagem": 98222,
+        "video": 2173498,
+        "outros": 22769
+      },
+      "quadrosLentos": 1,
+      "quadros": 141,
+      "lcpElemento": "video.absolute.inset-0",
+      "js": {
+        "totalKb": 836,
+        "naoUsadoKb": 446.6,
+        "naoUsadoPct": 53,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 60
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 56
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 52
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 43
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 51
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "celular",
+      "rota": "/marcas",
+      "lcp": 2536,
+      "fcp": 952,
+      "ttfb": 154,
+      "cls": 0.192,
+      "inp": 96,
+      "tbt": 285,
+      "load": 3328,
+      "bytesLoad": 663747,
+      "bytes15s": 663747,
+      "bytesRolagem": 894992,
+      "porTipo15s": {
+        "html": 18966,
+        "js": 292177,
+        "css": 16273,
+        "fonte": 91083,
+        "imagem": 188115,
+        "video": 0,
+        "outros": 57133
+      },
+      "quadrosLentos": 0,
+      "quadros": 159,
+      "lcpElemento": "img.object-cover.transition-transform",
+      "js": {
+        "totalKb": 966.9,
+        "naoUsadoKb": 557.3,
+        "naoUsadoPct": 58,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 59
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 45
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 51
+          }
+        ]
+      }
+    }
+  ],
+  "execucoes": [
+    {
+      "perfil": "desktop",
+      "rota": "/",
+      "erroDeCarga": null,
+      "ttfb": 46,
+      "fcp": 404,
+      "lcp": 768,
+      "lcpElemento": "p#cookies-aviso-texto.mt-3.text-[14px]",
+      "lcpUrl": null,
+      "load": 1437,
+      "tbt": 0,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 64,
+      "interacoes": 5,
+      "interacoesFeitas": 4,
+      "rolagem": {
+        "quadros": 222,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 33.399999999999636
+      },
+      "bytesNoLoad": {
+        "total": 8803033,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 504133,
+          "css": 16273,
+          "fonte": 91083,
+          "js": 325226,
+          "outros": 57997,
+          "video": 7780172
+        },
+        "pedidos": 86
+      },
+      "bytes15s": {
+        "total": 24305469,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 504133,
+          "css": 16273,
+          "fonte": 91083,
+          "js": 325226,
+          "outros": 57997,
+          "video": 23282608
+        },
+        "pedidos": 86
+      },
+      "bytesRolagem": {
+        "total": 28845942,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 504133,
+          "css": 16273,
+          "fonte": 91083,
+          "js": 337048,
+          "outros": 147994,
+          "video": 27721262
+        },
+        "pedidos": 118
+      },
+      "js": {
+        "totalKb": 952.7,
+        "naoUsadoKb": 524.1,
+        "naoUsadoPct": 55,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 59
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 44
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 50
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 40
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 43
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "desktop",
+      "rota": "/",
+      "erroDeCarga": null,
+      "ttfb": 44,
+      "fcp": 328,
+      "lcp": 700,
+      "lcpElemento": "p#cookies-aviso-texto.mt-3.text-[14px]",
+      "lcpUrl": null,
+      "load": 1385,
+      "tbt": 0,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 48,
+      "interacoes": 5,
+      "interacoesFeitas": 4,
+      "rolagem": {
+        "quadros": 221,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 33.399999999999636
+      },
+      "bytesNoLoad": {
+        "total": 8837321,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 504133,
+          "css": 16273,
+          "fonte": 91083,
+          "js": 325226,
+          "outros": 57997,
+          "video": 7814460
+        },
+        "pedidos": 86
+      },
+      "bytes15s": {
+        "total": 24303837,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 504133,
+          "css": 16273,
+          "fonte": 91083,
+          "js": 325226,
+          "outros": 57997,
+          "video": 23280976
+        },
+        "pedidos": 86
+      },
+      "bytesRolagem": {
+        "total": 28844310,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 504133,
+          "css": 16273,
+          "fonte": 91083,
+          "js": 337048,
+          "outros": 147994,
+          "video": 27719630
+        },
+        "pedidos": 118
+      },
+      "js": null
+    },
+    {
+      "perfil": "desktop",
+      "rota": "/",
+      "erroDeCarga": null,
+      "ttfb": 53,
+      "fcp": 336,
+      "lcp": 720,
+      "lcpElemento": "p#cookies-aviso-texto.mt-3.text-[14px]",
+      "lcpUrl": null,
+      "load": 1421,
+      "tbt": 0,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 64,
+      "interacoes": 5,
+      "interacoesFeitas": 4,
+      "rolagem": {
+        "quadros": 218,
+        "lentos": 0,
+        "p95": 16.700000000000728,
+        "pior": 33.399999999999636
+      },
+      "bytesNoLoad": {
+        "total": 8832413,
+        "porTipo": {
+          "html": 28149,
+          "css": 16273,
+          "imagem": 504133,
+          "fonte": 91083,
+          "js": 325226,
+          "outros": 57997,
+          "video": 7809552
+        },
+        "pedidos": 86
+      },
+      "bytes15s": {
+        "total": 24304501,
+        "porTipo": {
+          "html": 28149,
+          "css": 16273,
+          "imagem": 504133,
+          "fonte": 91083,
+          "js": 325226,
+          "outros": 57997,
+          "video": 23281640
+        },
+        "pedidos": 86
+      },
+      "bytesRolagem": {
+        "total": 28844974,
+        "porTipo": {
+          "html": 28149,
+          "css": 16273,
+          "imagem": 504133,
+          "fonte": 91083,
+          "js": 337048,
+          "outros": 147994,
+          "video": 27720294
+        },
+        "pedidos": 118
+      },
+      "js": null
+    },
+    {
+      "perfil": "desktop",
+      "rota": "/armacoes",
+      "erroDeCarga": null,
+      "ttfb": 43,
+      "fcp": 344,
+      "lcp": 576,
+      "lcpElemento": "p.stretch-semi.text-[clamp(2rem,4vw,3.4rem)]",
+      "lcpUrl": null,
+      "load": 361,
+      "tbt": 2,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 48,
+      "interacoes": 4,
+      "interacoesFeitas": 3,
+      "rolagem": {
+        "quadros": 104,
+        "lentos": 0,
+        "p95": 16.80000000000109,
+        "pior": 16.80000000000109
+      },
+      "bytesNoLoad": {
+        "total": 503699,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 325226,
+          "fonte": 91083,
+          "outros": 57978
+        },
+        "pedidos": 48
+      },
+      "bytes15s": {
+        "total": 503699,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 325226,
+          "fonte": 91083,
+          "outros": 57978
+        },
+        "pedidos": 48
+      },
+      "bytesRolagem": {
+        "total": 571154,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "outros": 113611
+        },
+        "pedidos": 66
+      },
+      "js": {
+        "totalKb": 938.2,
+        "naoUsadoKb": 528.5,
+        "naoUsadoPct": 56,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 50
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 46
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 49
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "desktop",
+      "rota": "/armacoes",
+      "erroDeCarga": null,
+      "ttfb": 44,
+      "fcp": 336,
+      "lcp": 512,
+      "lcpElemento": "p.stretch-semi.text-[clamp(2rem,4vw,3.4rem)]",
+      "lcpUrl": null,
+      "load": 368,
+      "tbt": 0,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 40,
+      "interacoes": 4,
+      "interacoesFeitas": 3,
+      "rolagem": {
+        "quadros": 104,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 16.80000000000109
+      },
+      "bytesNoLoad": {
+        "total": 503718,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 325226,
+          "fonte": 91083,
+          "outros": 57997
+        },
+        "pedidos": 48
+      },
+      "bytes15s": {
+        "total": 503718,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 325226,
+          "fonte": 91083,
+          "outros": 57997
+        },
+        "pedidos": 48
+      },
+      "bytesRolagem": {
+        "total": 571173,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "outros": 113630
+        },
+        "pedidos": 66
+      },
+      "js": null
+    },
+    {
+      "perfil": "desktop",
+      "rota": "/armacoes",
+      "erroDeCarga": null,
+      "ttfb": 44,
+      "fcp": 344,
+      "lcp": 516,
+      "lcpElemento": "p.stretch-semi.text-[clamp(2rem,4vw,3.4rem)]",
+      "lcpUrl": null,
+      "load": 367,
+      "tbt": 0,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 40,
+      "interacoes": 4,
+      "interacoesFeitas": 3,
+      "rolagem": {
+        "quadros": 104,
+        "lentos": 0,
+        "p95": 16.700000000000728,
+        "pior": 16.80000000000109
+      },
+      "bytesNoLoad": {
+        "total": 503699,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 325226,
+          "fonte": 91083,
+          "outros": 57978
+        },
+        "pedidos": 48
+      },
+      "bytes15s": {
+        "total": 503699,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 325226,
+          "fonte": 91083,
+          "outros": 57978
+        },
+        "pedidos": 48
+      },
+      "bytesRolagem": {
+        "total": 571154,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "outros": 113611
+        },
+        "pedidos": 66
+      },
+      "js": null
+    },
+    {
+      "perfil": "desktop",
+      "rota": "/produto/demonstracao-01",
+      "erroDeCarga": null,
+      "ttfb": 44,
+      "fcp": 352,
+      "lcp": 352,
+      "lcpElemento": "h1.stretch-semi.mt-2",
+      "lcpUrl": null,
+      "load": 346,
+      "tbt": 0,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 40,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 119,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 16.80000000000109
+      },
+      "bytesNoLoad": {
+        "total": 521541,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 334707,
+          "fonte": 91083,
+          "outros": 63755
+        },
+        "pedidos": 51
+      },
+      "bytes15s": {
+        "total": 521541,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 334707,
+          "fonte": 91083,
+          "outros": 63755
+        },
+        "pedidos": 51
+      },
+      "bytesRolagem": {
+        "total": 598866,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 346529,
+          "fonte": 91083,
+          "outros": 129258
+        },
+        "pedidos": 73
+      },
+      "js": {
+        "totalKb": 966.9,
+        "naoUsadoKb": 574.7,
+        "naoUsadoPct": 59,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 59
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 54
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 44
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 51
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 51
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "desktop",
+      "rota": "/produto/demonstracao-01",
+      "erroDeCarga": null,
+      "ttfb": 44,
+      "fcp": 292,
+      "lcp": 292,
+      "lcpElemento": "h1.stretch-semi.mt-2",
+      "lcpUrl": null,
+      "load": 350,
+      "tbt": 0,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 32,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 118,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 16.80000000000291
+      },
+      "bytesNoLoad": {
+        "total": 521541,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 334707,
+          "fonte": 91083,
+          "outros": 63755
+        },
+        "pedidos": 51
+      },
+      "bytes15s": {
+        "total": 521541,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 334707,
+          "fonte": 91083,
+          "outros": 63755
+        },
+        "pedidos": 51
+      },
+      "bytesRolagem": {
+        "total": 598866,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 346529,
+          "fonte": 91083,
+          "outros": 129258
+        },
+        "pedidos": 73
+      },
+      "js": null
+    },
+    {
+      "perfil": "desktop",
+      "rota": "/produto/demonstracao-01",
+      "erroDeCarga": null,
+      "ttfb": 44,
+      "fcp": 344,
+      "lcp": 344,
+      "lcpElemento": "h1.stretch-semi.mt-2",
+      "lcpUrl": null,
+      "load": 354,
+      "tbt": 0,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 40,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 118,
+        "lentos": 0,
+        "p95": 16.700000000000728,
+        "pior": 16.80000000000291
+      },
+      "bytesNoLoad": {
+        "total": 521541,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 334707,
+          "fonte": 91083,
+          "outros": 63755
+        },
+        "pedidos": 51
+      },
+      "bytes15s": {
+        "total": 521541,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 334707,
+          "fonte": 91083,
+          "outros": 63755
+        },
+        "pedidos": 51
+      },
+      "bytesRolagem": {
+        "total": 598866,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 346529,
+          "fonte": 91083,
+          "outros": 129258
+        },
+        "pedidos": 73
+      },
+      "js": null
+    },
+    {
+      "perfil": "desktop",
+      "rota": "/colecao-fotossensivel",
+      "erroDeCarga": null,
+      "ttfb": 46,
+      "fcp": 308,
+      "lcp": 308,
+      "lcpElemento": "video.h-full.w-full",
+      "lcpUrl": "http://localhost:3400/media/fotossensivel/creme-poster-f2af0153.webp",
+      "load": 414,
+      "tbt": 12,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 80,
+      "interacoes": 2,
+      "interacoesFeitas": 2,
+      "rolagem": {
+        "quadros": 141,
+        "lentos": 1,
+        "p95": 16.799999999999272,
+        "pior": 66.70000000000073
+      },
+      "bytesNoLoad": {
+        "total": 5196905,
+        "porTipo": {
+          "html": 16108,
+          "imagem": 98222,
+          "css": 16273,
+          "js": 325226,
+          "fonte": 91083,
+          "outros": 57997,
+          "video": 4591996
+        },
+        "pedidos": 55
+      },
+      "bytes15s": {
+        "total": 5196905,
+        "porTipo": {
+          "html": 16108,
+          "imagem": 98222,
+          "css": 16273,
+          "js": 325226,
+          "fonte": 91083,
+          "outros": 57997,
+          "video": 4591996
+        },
+        "pedidos": 55
+      },
+      "bytesRolagem": {
+        "total": 11093664,
+        "porTipo": {
+          "html": 16108,
+          "imagem": 98222,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "outros": 113630,
+          "video": 10421300
+        },
+        "pedidos": 78
+      },
+      "js": {
+        "totalKb": 943.9,
+        "naoUsadoKb": 556.9,
+        "naoUsadoPct": 59,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 60
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 56
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 53
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 43
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 51
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "desktop",
+      "rota": "/colecao-fotossensivel",
+      "erroDeCarga": null,
+      "ttfb": 44,
+      "fcp": 280,
+      "lcp": 280,
+      "lcpElemento": "video.h-full.w-full",
+      "lcpUrl": "http://localhost:3400/media/fotossensivel/creme-poster-f2af0153.webp",
+      "load": 401,
+      "tbt": 0,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 40,
+      "interacoes": 2,
+      "interacoesFeitas": 2,
+      "rolagem": {
+        "quadros": 144,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 33.5
+      },
+      "bytesNoLoad": {
+        "total": 5196905,
+        "porTipo": {
+          "html": 16108,
+          "imagem": 98222,
+          "css": 16273,
+          "js": 325226,
+          "fonte": 91083,
+          "outros": 57997,
+          "video": 4591996
+        },
+        "pedidos": 55
+      },
+      "bytes15s": {
+        "total": 5196905,
+        "porTipo": {
+          "html": 16108,
+          "imagem": 98222,
+          "css": 16273,
+          "js": 325226,
+          "fonte": 91083,
+          "outros": 57997,
+          "video": 4591996
+        },
+        "pedidos": 55
+      },
+      "bytesRolagem": {
+        "total": 11108444,
+        "porTipo": {
+          "html": 16108,
+          "imagem": 98222,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "outros": 113630,
+          "video": 10436080
+        },
+        "pedidos": 78
+      },
+      "js": null
+    },
+    {
+      "perfil": "desktop",
+      "rota": "/colecao-fotossensivel",
+      "erroDeCarga": null,
+      "ttfb": 43,
+      "fcp": 272,
+      "lcp": 272,
+      "lcpElemento": "video.h-full.w-full",
+      "lcpUrl": "http://localhost:3400/media/fotossensivel/creme-poster-f2af0153.webp",
+      "load": 396,
+      "tbt": 0,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 48,
+      "interacoes": 2,
+      "interacoesFeitas": 2,
+      "rolagem": {
+        "quadros": 146,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 33.399999999999636
+      },
+      "bytesNoLoad": {
+        "total": 5196905,
+        "porTipo": {
+          "html": 16108,
+          "imagem": 98222,
+          "css": 16273,
+          "js": 325226,
+          "fonte": 91083,
+          "outros": 57997,
+          "video": 4591996
+        },
+        "pedidos": 55
+      },
+      "bytes15s": {
+        "total": 5196905,
+        "porTipo": {
+          "html": 16108,
+          "imagem": 98222,
+          "css": 16273,
+          "js": 325226,
+          "fonte": 91083,
+          "outros": 57997,
+          "video": 4591996
+        },
+        "pedidos": 55
+      },
+      "bytesRolagem": {
+        "total": 11080164,
+        "porTipo": {
+          "html": 16108,
+          "imagem": 98222,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "outros": 113630,
+          "video": 10407800
+        },
+        "pedidos": 78
+      },
+      "js": null
+    },
+    {
+      "perfil": "desktop",
+      "rota": "/marcas",
+      "erroDeCarga": null,
+      "ttfb": 43,
+      "fcp": 348,
+      "lcp": 412,
+      "lcpElemento": "img.object-cover.transition-transform",
+      "lcpUrl": "http://localhost:3400/media/marcas/cantos/_v/dt-eyewear-cab450fd-384-ba4d9a5d.webp",
+      "load": 363,
+      "tbt": 0,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 48,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 132,
+        "lentos": 0,
+        "p95": 16.700000000000728,
+        "pior": 16.80000000000109
+      },
+      "bytesNoLoad": {
+        "total": 677108,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 325226,
+          "fonte": 91083,
+          "imagem": 121762,
+          "outros": 103798
+        },
+        "pedidos": 80
+      },
+      "bytes15s": {
+        "total": 677108,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 325226,
+          "fonte": 91083,
+          "imagem": 121762,
+          "outros": 103798
+        },
+        "pedidos": 80
+      },
+      "bytesRolagem": {
+        "total": 806821,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "imagem": 132365,
+          "outros": 211086
+        },
+        "pedidos": 117
+      },
+      "js": {
+        "totalKb": 966.9,
+        "naoUsadoKb": 561.1,
+        "naoUsadoPct": 58,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 59
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 49
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 45
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 51
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "desktop",
+      "rota": "/marcas",
+      "erroDeCarga": null,
+      "ttfb": 43,
+      "fcp": 316,
+      "lcp": 400,
+      "lcpElemento": "img.object-cover.transition-transform",
+      "lcpUrl": "http://localhost:3400/media/marcas/cantos/_v/dt-eyewear-cab450fd-384-ba4d9a5d.webp",
+      "load": 340,
+      "tbt": 0,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 40,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 133,
+        "lentos": 0,
+        "p95": 16.700000000000728,
+        "pior": 16.80000000000109
+      },
+      "bytesNoLoad": {
+        "total": 677108,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 325226,
+          "fonte": 91083,
+          "imagem": 121762,
+          "outros": 103798
+        },
+        "pedidos": 80
+      },
+      "bytes15s": {
+        "total": 677108,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 325226,
+          "fonte": 91083,
+          "imagem": 121762,
+          "outros": 103798
+        },
+        "pedidos": 80
+      },
+      "bytesRolagem": {
+        "total": 806821,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "imagem": 132365,
+          "outros": 211086
+        },
+        "pedidos": 117
+      },
+      "js": null
+    },
+    {
+      "perfil": "desktop",
+      "rota": "/marcas",
+      "erroDeCarga": null,
+      "ttfb": 43,
+      "fcp": 316,
+      "lcp": 372,
+      "lcpElemento": "img.object-cover.transition-transform",
+      "lcpUrl": "http://localhost:3400/media/marcas/cantos/_v/dt-eyewear-cab450fd-384-ba4d9a5d.webp",
+      "load": 337,
+      "tbt": 0,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 32,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 132,
+        "lentos": 0,
+        "p95": 16.700000000000728,
+        "pior": 16.80000000000109
+      },
+      "bytesNoLoad": {
+        "total": 677108,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 325226,
+          "fonte": 91083,
+          "imagem": 121762,
+          "outros": 103798
+        },
+        "pedidos": 80
+      },
+      "bytes15s": {
+        "total": 677108,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 325226,
+          "fonte": 91083,
+          "imagem": 121762,
+          "outros": 103798
+        },
+        "pedidos": 80
+      },
+      "bytesRolagem": {
+        "total": 806821,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "imagem": 132365,
+          "outros": 211086
+        },
+        "pedidos": 117
+      },
+      "js": null
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/",
+      "erroDeCarga": null,
+      "ttfb": 93,
+      "fcp": 540,
+      "lcp": 1600,
+      "lcpElemento": "p#cookies-aviso-texto.mt-3.text-[14px]",
+      "lcpUrl": null,
+      "load": 2399,
+      "tbt": 123,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 72,
+      "interacoes": 5,
+      "interacoesFeitas": 4,
+      "rolagem": {
+        "quadros": 164,
+        "lentos": 1,
+        "p95": 33.30000000000109,
+        "pior": 66.60000000000036
+      },
+      "bytesNoLoad": {
+        "total": 4876269,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 845413,
+          "css": 16273,
+          "fonte": 91083,
+          "js": 297431,
+          "outros": 31298,
+          "video": 3566622
+        },
+        "pedidos": 72
+      },
+      "bytes15s": {
+        "total": 16223859,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 845413,
+          "css": 16273,
+          "fonte": 91083,
+          "js": 297431,
+          "outros": 31298,
+          "video": 14914212
+        },
+        "pedidos": 72
+      },
+      "bytesRolagem": {
+        "total": 19610212,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 845413,
+          "css": 16273,
+          "fonte": 91083,
+          "js": 312206,
+          "outros": 58386,
+          "video": 18258702
+        },
+        "pedidos": 90
+      },
+      "js": {
+        "totalKb": 907.7,
+        "naoUsadoKb": 479,
+        "naoUsadoPct": 53,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 58
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 44
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 49
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 40
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 43
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/",
+      "erroDeCarga": null,
+      "ttfb": 94,
+      "fcp": 484,
+      "lcp": 1396,
+      "lcpElemento": "p#cookies-aviso-texto.mt-3.text-[14px]",
+      "lcpUrl": null,
+      "load": 2337,
+      "tbt": 55,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 80,
+      "interacoes": 5,
+      "interacoesFeitas": 4,
+      "rolagem": {
+        "quadros": 170,
+        "lentos": 0,
+        "p95": 33.29999999999927,
+        "pior": 50
+      },
+      "bytesNoLoad": {
+        "total": 4849811,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 845413,
+          "css": 16273,
+          "fonte": 91083,
+          "js": 297431,
+          "outros": 31298,
+          "video": 3540164
+        },
+        "pedidos": 72
+      },
+      "bytes15s": {
+        "total": 16267155,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 845413,
+          "css": 16273,
+          "fonte": 91083,
+          "js": 297431,
+          "outros": 31298,
+          "video": 14957508
+        },
+        "pedidos": 72
+      },
+      "bytesRolagem": {
+        "total": 19714564,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 845413,
+          "css": 16273,
+          "fonte": 91083,
+          "js": 301136,
+          "outros": 65248,
+          "video": 18367262
+        },
+        "pedidos": 91
+      },
+      "js": null
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/",
+      "erroDeCarga": null,
+      "ttfb": 94,
+      "fcp": 496,
+      "lcp": 1392,
+      "lcpElemento": "p#cookies-aviso-texto.mt-3.text-[14px]",
+      "lcpUrl": null,
+      "load": 2303,
+      "tbt": 35,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 72,
+      "interacoes": 5,
+      "interacoesFeitas": 4,
+      "rolagem": {
+        "quadros": 166,
+        "lentos": 2,
+        "p95": 33.29999999999927,
+        "pior": 50.10000000000218
+      },
+      "bytesNoLoad": {
+        "total": 4830245,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 845413,
+          "css": 16273,
+          "fonte": 91083,
+          "js": 297431,
+          "outros": 31298,
+          "video": 3520598
+        },
+        "pedidos": 72
+      },
+      "bytes15s": {
+        "total": 16282835,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 845413,
+          "css": 16273,
+          "fonte": 91083,
+          "js": 297431,
+          "outros": 31298,
+          "video": 14973188
+        },
+        "pedidos": 72
+      },
+      "bytesRolagem": {
+        "total": 19709921,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 845413,
+          "css": 16273,
+          "fonte": 91083,
+          "js": 301136,
+          "outros": 66605,
+          "video": 18361262
+        },
+        "pedidos": 92
+      },
+      "js": null
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/armacoes",
+      "erroDeCarga": null,
+      "ttfb": 95,
+      "fcp": 500,
+      "lcp": 1236,
+      "lcpElemento": "p.max-w-[48ch].text-[15px]",
+      "lcpUrl": null,
+      "load": 781,
+      "tbt": 164,
+      "clsCarga": 0.1447,
+      "cls": 0.1447,
+      "deslocamentos": [
+        {
+          "t": 1189,
+          "valor": 0.1447,
+          "fontes": [
+            "footer.border-t.border-ink/10",
+            "a.mt-6.inline-flex",
+            "svg"
+          ]
+        }
+      ],
+      "inp": 72,
+      "interacoes": 4,
+      "interacoesFeitas": 3,
+      "rolagem": {
+        "quadros": 90,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 16.80000000000109
+      },
+      "bytesNoLoad": {
+        "total": 556638,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "outros": 99095
+        },
+        "pedidos": 62
+      },
+      "bytes15s": {
+        "total": 556638,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "outros": 99095
+        },
+        "pedidos": 62
+      },
+      "bytesRolagem": {
+        "total": 571232,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "outros": 113689
+        },
+        "pedidos": 66
+      },
+      "js": {
+        "totalKb": 938.2,
+        "naoUsadoKb": 525.9,
+        "naoUsadoPct": 56,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 50
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 45
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 49
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/armacoes",
+      "erroDeCarga": null,
+      "ttfb": 94,
+      "fcp": 464,
+      "lcp": 1012,
+      "lcpElemento": "p.max-w-[48ch].text-[15px]",
+      "lcpUrl": null,
+      "load": 716,
+      "tbt": 80,
+      "clsCarga": 0.1447,
+      "cls": 0.1447,
+      "deslocamentos": [
+        {
+          "t": 982,
+          "valor": 0.1447,
+          "fontes": [
+            "footer.border-t.border-ink/10",
+            "a.mt-6.inline-flex",
+            "svg"
+          ]
+        }
+      ],
+      "inp": 64,
+      "interacoes": 4,
+      "interacoesFeitas": 3,
+      "rolagem": {
+        "quadros": 90,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 16.80000000000109
+      },
+      "bytesNoLoad": {
+        "total": 483827,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 315155,
+          "fonte": 91083,
+          "outros": 48177
+        },
+        "pedidos": 42
+      },
+      "bytes15s": {
+        "total": 483827,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 315155,
+          "fonte": 91083,
+          "outros": 48177
+        },
+        "pedidos": 42
+      },
+      "bytesRolagem": {
+        "total": 571232,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "outros": 113689
+        },
+        "pedidos": 66
+      },
+      "js": null
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/armacoes",
+      "erroDeCarga": null,
+      "ttfb": 93,
+      "fcp": 464,
+      "lcp": 936,
+      "lcpElemento": "p.max-w-[48ch].text-[15px]",
+      "lcpUrl": null,
+      "load": 689,
+      "tbt": 62,
+      "clsCarga": 0.1447,
+      "cls": 0.1447,
+      "deslocamentos": [
+        {
+          "t": 904,
+          "valor": 0.1447,
+          "fontes": [
+            "footer.border-t.border-ink/10",
+            "a.mt-6.inline-flex",
+            "svg"
+          ]
+        }
+      ],
+      "inp": 56,
+      "interacoes": 4,
+      "interacoesFeitas": 3,
+      "rolagem": {
+        "quadros": 89,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 33.399999999999636
+      },
+      "bytesNoLoad": {
+        "total": 483827,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 315155,
+          "fonte": 91083,
+          "outros": 48177
+        },
+        "pedidos": 42
+      },
+      "bytes15s": {
+        "total": 483827,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 315155,
+          "fonte": 91083,
+          "outros": 48177
+        },
+        "pedidos": 42
+      },
+      "bytesRolagem": {
+        "total": 571232,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "outros": 113689
+        },
+        "pedidos": 66
+      },
+      "js": null
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/produto/demonstracao-01",
+      "erroDeCarga": null,
+      "ttfb": 94,
+      "fcp": 448,
+      "lcp": 964,
+      "lcpElemento": "p#cookies-aviso-texto.mt-3.text-[14px]",
+      "lcpUrl": null,
+      "load": 683,
+      "tbt": 66,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 72,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 118,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 16.799999999999272
+      },
+      "bytesNoLoad": {
+        "total": 487651,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 321687,
+          "fonte": 91083,
+          "outros": 42885
+        },
+        "pedidos": 41
+      },
+      "bytes15s": {
+        "total": 487651,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 321687,
+          "fonte": 91083,
+          "outros": 42885
+        },
+        "pedidos": 41
+      },
+      "bytesRolagem": {
+        "total": 600270,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 346529,
+          "fonte": 91083,
+          "outros": 130662
+        },
+        "pedidos": 74
+      },
+      "js": {
+        "totalKb": 966.9,
+        "naoUsadoKb": 575.5,
+        "naoUsadoPct": 60,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 59
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 54
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 44
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 50
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 51
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/produto/demonstracao-01",
+      "erroDeCarga": null,
+      "ttfb": 93,
+      "fcp": 456,
+      "lcp": 1004,
+      "lcpElemento": "p#cookies-aviso-texto.mt-3.text-[14px]",
+      "lcpUrl": null,
+      "load": 675,
+      "tbt": 81,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 64,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 118,
+        "lentos": 0,
+        "p95": 16.700000000000728,
+        "pior": 16.80000000000109
+      },
+      "bytesNoLoad": {
+        "total": 487651,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 321687,
+          "fonte": 91083,
+          "outros": 42885
+        },
+        "pedidos": 41
+      },
+      "bytes15s": {
+        "total": 487651,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 321687,
+          "fonte": 91083,
+          "outros": 42885
+        },
+        "pedidos": 41
+      },
+      "bytesRolagem": {
+        "total": 600270,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 346529,
+          "fonte": 91083,
+          "outros": 130662
+        },
+        "pedidos": 74
+      },
+      "js": null
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/produto/demonstracao-01",
+      "erroDeCarga": null,
+      "ttfb": 93,
+      "fcp": 448,
+      "lcp": 916,
+      "lcpElemento": "p#cookies-aviso-texto.mt-3.text-[14px]",
+      "lcpUrl": null,
+      "load": 685,
+      "tbt": 53,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 72,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 118,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 16.80000000000291
+      },
+      "bytesNoLoad": {
+        "total": 487651,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 321687,
+          "fonte": 91083,
+          "outros": 42885
+        },
+        "pedidos": 41
+      },
+      "bytes15s": {
+        "total": 487651,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 321687,
+          "fonte": 91083,
+          "outros": 42885
+        },
+        "pedidos": 41
+      },
+      "bytesRolagem": {
+        "total": 600270,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 346529,
+          "fonte": 91083,
+          "outros": 130662
+        },
+        "pedidos": 74
+      },
+      "js": null
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/colecao-fotossensivel",
+      "erroDeCarga": null,
+      "ttfb": 93,
+      "fcp": 452,
+      "lcp": 452,
+      "lcpElemento": "video.h-full.w-full",
+      "lcpUrl": "http://localhost:3400/media/fotossensivel/creme-poster-f2af0153.webp",
+      "load": 826,
+      "tbt": 108,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 72,
+      "interacoes": 2,
+      "interacoesFeitas": 2,
+      "rolagem": {
+        "quadros": 116,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 33.399999999999636
+      },
+      "bytesNoLoad": {
+        "total": 2780400,
+        "porTipo": {
+          "html": 16108,
+          "imagem": 98222,
+          "css": 16273,
+          "js": 301136,
+          "fonte": 91083,
+          "outros": 31298,
+          "video": 2226280
+        },
+        "pedidos": 44
+      },
+      "bytes15s": {
+        "total": 15894016,
+        "porTipo": {
+          "html": 16108,
+          "imagem": 98222,
+          "css": 16273,
+          "js": 301136,
+          "fonte": 91083,
+          "outros": 31298,
+          "video": 15339896
+        },
+        "pedidos": 44
+      },
+      "bytesRolagem": {
+        "total": 18185868,
+        "porTipo": {
+          "html": 16108,
+          "imagem": 98222,
+          "css": 16273,
+          "js": 301136,
+          "fonte": 91083,
+          "outros": 32654,
+          "video": 17630392
+        },
+        "pedidos": 47
+      },
+      "js": {
+        "totalKb": 857.7,
+        "naoUsadoKb": 470.3,
+        "naoUsadoPct": 55,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 60
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 56
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 52
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 43
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 51
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/colecao-fotossensivel",
+      "erroDeCarga": null,
+      "ttfb": 97,
+      "fcp": 452,
+      "lcp": 452,
+      "lcpElemento": "video.h-full.w-full",
+      "lcpUrl": "http://localhost:3400/media/fotossensivel/creme-poster-f2af0153.webp",
+      "load": 771,
+      "tbt": 41,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 72,
+      "interacoes": 2,
+      "interacoesFeitas": 2,
+      "rolagem": {
+        "quadros": 116,
+        "lentos": 0,
+        "p95": 16.80000000000109,
+        "pior": 33.399999999999636
+      },
+      "bytesNoLoad": {
+        "total": 2863720,
+        "porTipo": {
+          "html": 16108,
+          "css": 16273,
+          "imagem": 98222,
+          "js": 301136,
+          "fonte": 91083,
+          "outros": 31298,
+          "video": 2309600
+        },
+        "pedidos": 44
+      },
+      "bytes15s": {
+        "total": 16049344,
+        "porTipo": {
+          "html": 16108,
+          "css": 16273,
+          "imagem": 98222,
+          "js": 301136,
+          "fonte": 91083,
+          "outros": 31298,
+          "video": 15495224
+        },
+        "pedidos": 44
+      },
+      "bytesRolagem": {
+        "total": 18310520,
+        "porTipo": {
+          "html": 16108,
+          "css": 16273,
+          "imagem": 98222,
+          "js": 301136,
+          "fonte": 91083,
+          "outros": 32654,
+          "video": 17755044
+        },
+        "pedidos": 47
+      },
+      "js": null
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/colecao-fotossensivel",
+      "erroDeCarga": null,
+      "ttfb": 95,
+      "fcp": 464,
+      "lcp": 464,
+      "lcpElemento": "video.h-full.w-full",
+      "lcpUrl": "http://localhost:3400/media/fotossensivel/creme-poster-f2af0153.webp",
+      "load": 785,
+      "tbt": 79,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 56,
+      "interacoes": 2,
+      "interacoesFeitas": 2,
+      "rolagem": {
+        "quadros": 115,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 50
+      },
+      "bytesNoLoad": {
+        "total": 2814070,
+        "porTipo": {
+          "html": 16108,
+          "css": 16273,
+          "imagem": 98222,
+          "js": 301136,
+          "fonte": 91083,
+          "outros": 31298,
+          "video": 2259950
+        },
+        "pedidos": 44
+      },
+      "bytes15s": {
+        "total": 15974024,
+        "porTipo": {
+          "html": 16108,
+          "css": 16273,
+          "imagem": 98222,
+          "js": 301136,
+          "fonte": 91083,
+          "outros": 31298,
+          "video": 15419904
+        },
+        "pedidos": 44
+      },
+      "bytesRolagem": {
+        "total": 18247844,
+        "porTipo": {
+          "html": 16108,
+          "css": 16273,
+          "imagem": 98222,
+          "js": 301136,
+          "fonte": 91083,
+          "outros": 32654,
+          "video": 17692368
+        },
+        "pedidos": 47
+      },
+      "js": null
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/marcas",
+      "erroDeCarga": null,
+      "ttfb": 95,
+      "fcp": 472,
+      "lcp": 800,
+      "lcpElemento": "img.object-cover.transition-transform",
+      "lcpUrl": "http://localhost:3400/media/marcas/cantos/_v/icon-clipon-e67f9125-640-7feef54c.webp",
+      "load": 787,
+      "tbt": 54,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 64,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 117,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 33.29999999999927
+      },
+      "bytesNoLoad": {
+        "total": 745483,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 302875,
+          "fonte": 91083,
+          "imagem": 233521,
+          "outros": 82765
+        },
+        "pedidos": 70
+      },
+      "bytes15s": {
+        "total": 745483,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 302875,
+          "fonte": 91083,
+          "imagem": 233521,
+          "outros": 82765
+        },
+        "pedidos": 70
+      },
+      "bytesRolagem": {
+        "total": 907977,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "imagem": 233521,
+          "outros": 211086
+        },
+        "pedidos": 117
+      },
+      "js": {
+        "totalKb": 966.9,
+        "naoUsadoKb": 560,
+        "naoUsadoPct": 58,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 59
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 45
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 51
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/marcas",
+      "erroDeCarga": null,
+      "ttfb": 94,
+      "fcp": 468,
+      "lcp": 772,
+      "lcpElemento": "img.object-cover.transition-transform",
+      "lcpUrl": "http://localhost:3400/media/marcas/cantos/_v/icon-clipon-e67f9125-640-7feef54c.webp",
+      "load": 672,
+      "tbt": 39,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 56,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 117,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 33.30000000000109
+      },
+      "bytesNoLoad": {
+        "total": 745483,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 302875,
+          "fonte": 91083,
+          "imagem": 233521,
+          "outros": 82765
+        },
+        "pedidos": 70
+      },
+      "bytes15s": {
+        "total": 745483,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 302875,
+          "fonte": 91083,
+          "imagem": 233521,
+          "outros": 82765
+        },
+        "pedidos": 70
+      },
+      "bytesRolagem": {
+        "total": 907977,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "imagem": 233521,
+          "outros": 211086
+        },
+        "pedidos": 117
+      },
+      "js": null
+    },
+    {
+      "perfil": "tablet",
+      "rota": "/marcas",
+      "erroDeCarga": null,
+      "ttfb": 96,
+      "fcp": 472,
+      "lcp": 768,
+      "lcpElemento": "img.object-cover.transition-transform",
+      "lcpUrl": "http://localhost:3400/media/marcas/cantos/_v/icon-clipon-e67f9125-640-7feef54c.webp",
+      "load": 675,
+      "tbt": 28,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 56,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 117,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 33.30000000000109
+      },
+      "bytesNoLoad": {
+        "total": 745483,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 302875,
+          "fonte": 91083,
+          "imagem": 233521,
+          "outros": 82765
+        },
+        "pedidos": 70
+      },
+      "bytes15s": {
+        "total": 745483,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 302875,
+          "fonte": 91083,
+          "imagem": 233521,
+          "outros": 82765
+        },
+        "pedidos": 70
+      },
+      "bytesRolagem": {
+        "total": 907977,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "imagem": 233521,
+          "outros": 211086
+        },
+        "pedidos": 117
+      },
+      "js": null
+    },
+    {
+      "perfil": "celular",
+      "rota": "/",
+      "erroDeCarga": null,
+      "ttfb": 153,
+      "fcp": 1188,
+      "lcp": 5300,
+      "lcpElemento": "p#cookies-aviso-texto.mt-3.text-[14px]",
+      "lcpUrl": null,
+      "load": 9735,
+      "tbt": 516,
+      "clsCarga": 0.0013,
+      "cls": 0.0013,
+      "deslocamentos": [
+        {
+          "t": 2542,
+          "valor": 0.0013,
+          "fontes": [
+            "div.absolute.inset-x-0",
+            "div"
+          ]
+        }
+      ],
+      "inp": 96,
+      "interacoes": 4,
+      "interacoesFeitas": 3,
+      "rolagem": {
+        "quadros": 209,
+        "lentos": 2,
+        "p95": 33.399999999999636,
+        "pior": 66.70000000000073
+      },
+      "bytesNoLoad": {
+        "total": 2342474,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 1070307,
+          "css": 16273,
+          "js": 286733,
+          "fonte": 91083,
+          "outros": 22769,
+          "video": 827160
+        },
+        "pedidos": 66
+      },
+      "bytes15s": {
+        "total": 2891070,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 1070307,
+          "css": 16273,
+          "js": 286733,
+          "fonte": 91083,
+          "outros": 22769,
+          "video": 1375756
+        },
+        "pedidos": 66
+      },
+      "bytesRolagem": {
+        "total": 3692131,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 1070307,
+          "css": 16273,
+          "js": 286733,
+          "fonte": 91083,
+          "outros": 37184,
+          "video": 2162402
+        },
+        "pedidos": 74
+      },
+      "js": {
+        "totalKb": 844.8,
+        "naoUsadoKb": 415.8,
+        "naoUsadoPct": 49,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 59
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 44
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 49
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 40
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 43
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "celular",
+      "rota": "/",
+      "erroDeCarga": null,
+      "ttfb": 153,
+      "fcp": 1188,
+      "lcp": 4608,
+      "lcpElemento": "p#cookies-aviso-texto.mt-3.text-[14px]",
+      "lcpUrl": null,
+      "load": 9734,
+      "tbt": 196,
+      "clsCarga": 0.0013,
+      "cls": 0.0013,
+      "deslocamentos": [
+        {
+          "t": 2527,
+          "valor": 0.0013,
+          "fontes": [
+            "div.absolute.inset-x-0",
+            "div"
+          ]
+        }
+      ],
+      "inp": 96,
+      "interacoes": 4,
+      "interacoesFeitas": 3,
+      "rolagem": {
+        "quadros": 203,
+        "lentos": 2,
+        "p95": 33.400000000001455,
+        "pior": 83.39999999999964
+      },
+      "bytesNoLoad": {
+        "total": 2340974,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 1070307,
+          "css": 16273,
+          "js": 286733,
+          "fonte": 91083,
+          "outros": 22769,
+          "video": 825660
+        },
+        "pedidos": 66
+      },
+      "bytes15s": {
+        "total": 2889570,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 1070307,
+          "css": 16273,
+          "js": 286733,
+          "fonte": 91083,
+          "outros": 22769,
+          "video": 1374256
+        },
+        "pedidos": 66
+      },
+      "bytesRolagem": {
+        "total": 3695131,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 1070307,
+          "css": 16273,
+          "js": 286733,
+          "fonte": 91083,
+          "outros": 37184,
+          "video": 2165402
+        },
+        "pedidos": 74
+      },
+      "js": null
+    },
+    {
+      "perfil": "celular",
+      "rota": "/",
+      "erroDeCarga": null,
+      "ttfb": 154,
+      "fcp": 1160,
+      "lcp": 4900,
+      "lcpElemento": "p#cookies-aviso-texto.mt-3.text-[14px]",
+      "lcpUrl": null,
+      "load": 9719,
+      "tbt": 306,
+      "clsCarga": 0.0013,
+      "cls": 0.0013,
+      "deslocamentos": [
+        {
+          "t": 2498,
+          "valor": 0.0013,
+          "fontes": [
+            "div.absolute.inset-x-0",
+            "div"
+          ]
+        }
+      ],
+      "inp": 104,
+      "interacoes": 4,
+      "interacoesFeitas": 3,
+      "rolagem": {
+        "quadros": 202,
+        "lentos": 1,
+        "p95": 33.399999999999636,
+        "pior": 66.80000000000109
+      },
+      "bytesNoLoad": {
+        "total": 2337974,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 1070307,
+          "css": 16273,
+          "js": 286733,
+          "fonte": 91083,
+          "outros": 22769,
+          "video": 822660
+        },
+        "pedidos": 66
+      },
+      "bytes15s": {
+        "total": 2887176,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 1070307,
+          "css": 16273,
+          "js": 286733,
+          "fonte": 91083,
+          "outros": 22769,
+          "video": 1371862
+        },
+        "pedidos": 66
+      },
+      "bytesRolagem": {
+        "total": 3688787,
+        "porTipo": {
+          "html": 28149,
+          "imagem": 1070307,
+          "css": 16273,
+          "js": 286733,
+          "fonte": 91083,
+          "outros": 37184,
+          "video": 2159058
+        },
+        "pedidos": 74
+      },
+      "js": null
+    },
+    {
+      "perfil": "celular",
+      "rota": "/armacoes",
+      "erroDeCarga": null,
+      "ttfb": 153,
+      "fcp": 944,
+      "lcp": 3516,
+      "lcpElemento": "p.max-w-[48ch].text-[15px]",
+      "lcpUrl": null,
+      "load": 2746,
+      "tbt": 542,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 88,
+      "interacoes": 4,
+      "interacoesFeitas": 3,
+      "rolagem": {
+        "quadros": 118,
+        "lentos": 0,
+        "p95": 16.700000000000728,
+        "pior": 16.80000000000109
+      },
+      "bytesNoLoad": {
+        "total": 449110,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 299542,
+          "fonte": 91083,
+          "outros": 29073
+        },
+        "pedidos": 31
+      },
+      "bytes15s": {
+        "total": 449110,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 299542,
+          "fonte": 91083,
+          "outros": 29073
+        },
+        "pedidos": 31
+      },
+      "bytesRolagem": {
+        "total": 571232,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "outros": 113689
+        },
+        "pedidos": 66
+      },
+      "js": {
+        "totalKb": 938.2,
+        "naoUsadoKb": 525.7,
+        "naoUsadoPct": 56,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 50
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 45
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 49
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "celular",
+      "rota": "/armacoes",
+      "erroDeCarga": null,
+      "ttfb": 162,
+      "fcp": 972,
+      "lcp": 3000,
+      "lcpElemento": "p.max-w-[48ch].text-[15px]",
+      "lcpUrl": null,
+      "load": 2480,
+      "tbt": 259,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 80,
+      "interacoes": 4,
+      "interacoesFeitas": 3,
+      "rolagem": {
+        "quadros": 118,
+        "lentos": 0,
+        "p95": 16.80000000000109,
+        "pior": 16.80000000000291
+      },
+      "bytesNoLoad": {
+        "total": 449110,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 299542,
+          "fonte": 91083,
+          "outros": 29073
+        },
+        "pedidos": 31
+      },
+      "bytes15s": {
+        "total": 449110,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 299542,
+          "fonte": 91083,
+          "outros": 29073
+        },
+        "pedidos": 31
+      },
+      "bytesRolagem": {
+        "total": 571232,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "outros": 113689
+        },
+        "pedidos": 66
+      },
+      "js": null
+    },
+    {
+      "perfil": "celular",
+      "rota": "/armacoes",
+      "erroDeCarga": null,
+      "ttfb": 153,
+      "fcp": 976,
+      "lcp": 3128,
+      "lcpElemento": "p.max-w-[48ch].text-[15px]",
+      "lcpUrl": null,
+      "load": 2486,
+      "tbt": 310,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 88,
+      "interacoes": 4,
+      "interacoesFeitas": 3,
+      "rolagem": {
+        "quadros": 118,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 16.80000000000291
+      },
+      "bytesNoLoad": {
+        "total": 449110,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 299542,
+          "fonte": 91083,
+          "outros": 29073
+        },
+        "pedidos": 31
+      },
+      "bytes15s": {
+        "total": 449110,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 299542,
+          "fonte": 91083,
+          "outros": 29073
+        },
+        "pedidos": 31
+      },
+      "bytesRolagem": {
+        "total": 571232,
+        "porTipo": {
+          "html": 13139,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "outros": 113689
+        },
+        "pedidos": 66
+      },
+      "js": null
+    },
+    {
+      "perfil": "celular",
+      "rota": "/produto/demonstracao-01",
+      "erroDeCarga": null,
+      "ttfb": 154,
+      "fcp": 1036,
+      "lcp": 1036,
+      "lcpElemento": "div.mb-6.rounded-[16px]",
+      "lcpUrl": null,
+      "load": 2659,
+      "tbt": 330,
+      "clsCarga": 0.007,
+      "cls": 0.007,
+      "deslocamentos": [],
+      "inp": 96,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 146,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 16.80000000000291
+      },
+      "bytesNoLoad": {
+        "total": 468424,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 310989,
+          "fonte": 91083,
+          "outros": 34356
+        },
+        "pedidos": 35
+      },
+      "bytes15s": {
+        "total": 468424,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 310989,
+          "fonte": 91083,
+          "outros": 34356
+        },
+        "pedidos": 35
+      },
+      "bytesRolagem": {
+        "total": 600270,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 346529,
+          "fonte": 91083,
+          "outros": 130662
+        },
+        "pedidos": 74
+      },
+      "js": {
+        "totalKb": 966.9,
+        "naoUsadoKb": 572.4,
+        "naoUsadoPct": 59,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 59
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 54
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 44
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 50
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 51
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "celular",
+      "rota": "/produto/demonstracao-01",
+      "erroDeCarga": null,
+      "ttfb": 157,
+      "fcp": 972,
+      "lcp": 972,
+      "lcpElemento": "div.mb-6.rounded-[16px]",
+      "lcpUrl": null,
+      "load": 2491,
+      "tbt": 203,
+      "clsCarga": 0.007,
+      "cls": 0.007,
+      "deslocamentos": [],
+      "inp": 64,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 146,
+        "lentos": 0,
+        "p95": 16.700000000000728,
+        "pior": 16.80000000000109
+      },
+      "bytesNoLoad": {
+        "total": 468424,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 310989,
+          "fonte": 91083,
+          "outros": 34356
+        },
+        "pedidos": 35
+      },
+      "bytes15s": {
+        "total": 468424,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 310989,
+          "fonte": 91083,
+          "outros": 34356
+        },
+        "pedidos": 35
+      },
+      "bytesRolagem": {
+        "total": 600270,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 346529,
+          "fonte": 91083,
+          "outros": 130662
+        },
+        "pedidos": 74
+      },
+      "js": null
+    },
+    {
+      "perfil": "celular",
+      "rota": "/produto/demonstracao-01",
+      "erroDeCarga": null,
+      "ttfb": 153,
+      "fcp": 960,
+      "lcp": 960,
+      "lcpElemento": "div.mb-6.rounded-[16px]",
+      "lcpUrl": null,
+      "load": 2641,
+      "tbt": 339,
+      "clsCarga": 0.007,
+      "cls": 0.007,
+      "deslocamentos": [],
+      "inp": 96,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 148,
+        "lentos": 0,
+        "p95": 16.700000000000728,
+        "pior": 33.399999999999636
+      },
+      "bytesNoLoad": {
+        "total": 468424,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 310989,
+          "fonte": 91083,
+          "outros": 34356
+        },
+        "pedidos": 35
+      },
+      "bytes15s": {
+        "total": 468424,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 310989,
+          "fonte": 91083,
+          "outros": 34356
+        },
+        "pedidos": 35
+      },
+      "bytesRolagem": {
+        "total": 600270,
+        "porTipo": {
+          "html": 15723,
+          "css": 16273,
+          "js": 346529,
+          "fonte": 91083,
+          "outros": 130662
+        },
+        "pedidos": 74
+      },
+      "js": null
+    },
+    {
+      "perfil": "celular",
+      "rota": "/colecao-fotossensivel",
+      "erroDeCarga": null,
+      "ttfb": 157,
+      "fcp": 1056,
+      "lcp": 1172,
+      "lcpElemento": "video.absolute.inset-0",
+      "lcpUrl": "http://localhost:3400/media/fotossensivel/creme-poster-f2af0153.webp",
+      "load": 3184,
+      "tbt": 410,
+      "clsCarga": 0.0003,
+      "cls": 0.0003,
+      "deslocamentos": [],
+      "inp": 88,
+      "interacoes": 2,
+      "interacoesFeitas": 2,
+      "rolagem": {
+        "quadros": 138,
+        "lentos": 1,
+        "p95": 16.80000000000109,
+        "pior": 83.29999999999927
+      },
+      "bytesNoLoad": {
+        "total": 802141,
+        "porTipo": {
+          "html": 16108,
+          "css": 16273,
+          "imagem": 98222,
+          "js": 290438,
+          "fonte": 91083,
+          "outros": 22769,
+          "video": 267248
+        },
+        "pedidos": 38
+      },
+      "bytes15s": {
+        "total": 2661197,
+        "porTipo": {
+          "html": 16108,
+          "css": 16273,
+          "imagem": 98222,
+          "js": 290438,
+          "fonte": 91083,
+          "outros": 22769,
+          "video": 2126304
+        },
+        "pedidos": 38
+      },
+      "bytesRolagem": {
+        "total": 3148590,
+        "porTipo": {
+          "html": 16108,
+          "css": 16273,
+          "imagem": 98222,
+          "js": 290438,
+          "fonte": 91083,
+          "outros": 28658,
+          "video": 2607808
+        },
+        "pedidos": 42
+      },
+      "js": {
+        "totalKb": 836,
+        "naoUsadoKb": 446.6,
+        "naoUsadoPct": 53,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 60
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 56
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 52
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 43
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 51
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "celular",
+      "rota": "/colecao-fotossensivel",
+      "erroDeCarga": null,
+      "ttfb": 153,
+      "fcp": 1008,
+      "lcp": 5472,
+      "lcpElemento": "video.absolute.inset-0",
+      "lcpUrl": "http://localhost:3400/media/fotossensivel/dourada-mobile-305fb845.mp4",
+      "load": 3057,
+      "tbt": 288,
+      "clsCarga": 0.0003,
+      "cls": 0.0003,
+      "deslocamentos": [],
+      "inp": 56,
+      "interacoes": 2,
+      "interacoesFeitas": 2,
+      "rolagem": {
+        "quadros": 141,
+        "lentos": 1,
+        "p95": 16.799999999999272,
+        "pior": 100
+      },
+      "bytesNoLoad": {
+        "total": 824641,
+        "porTipo": {
+          "html": 16108,
+          "imagem": 98222,
+          "css": 16273,
+          "js": 290438,
+          "fonte": 91083,
+          "outros": 22769,
+          "video": 289748
+        },
+        "pedidos": 38
+      },
+      "bytes15s": {
+        "total": 2708391,
+        "porTipo": {
+          "html": 16108,
+          "imagem": 98222,
+          "css": 16273,
+          "js": 290438,
+          "fonte": 91083,
+          "outros": 22769,
+          "video": 2173498
+        },
+        "pedidos": 38
+      },
+      "bytesRolagem": {
+        "total": 3194706,
+        "porTipo": {
+          "html": 16108,
+          "imagem": 98222,
+          "css": 16273,
+          "js": 290438,
+          "fonte": 91083,
+          "outros": 28658,
+          "video": 2653924
+        },
+        "pedidos": 42
+      },
+      "js": null
+    },
+    {
+      "perfil": "celular",
+      "rota": "/colecao-fotossensivel",
+      "erroDeCarga": null,
+      "ttfb": 153,
+      "fcp": 1004,
+      "lcp": 5148,
+      "lcpElemento": "video.absolute.inset-0",
+      "lcpUrl": "http://localhost:3400/media/fotossensivel/dourada-mobile-305fb845.mp4",
+      "load": 3024,
+      "tbt": 185,
+      "clsCarga": 0.0003,
+      "cls": 0.0003,
+      "deslocamentos": [],
+      "inp": 56,
+      "interacoes": 2,
+      "interacoesFeitas": 2,
+      "rolagem": {
+        "quadros": 141,
+        "lentos": 1,
+        "p95": 16.700000000000728,
+        "pior": 83.29999999999927
+      },
+      "bytesNoLoad": {
+        "total": 878641,
+        "porTipo": {
+          "html": 16108,
+          "imagem": 98222,
+          "css": 16273,
+          "js": 290438,
+          "fonte": 91083,
+          "outros": 22769,
+          "video": 343748
+        },
+        "pedidos": 38
+      },
+      "bytes15s": {
+        "total": 2769709,
+        "porTipo": {
+          "html": 16108,
+          "imagem": 98222,
+          "css": 16273,
+          "js": 290438,
+          "fonte": 91083,
+          "outros": 22769,
+          "video": 2234816
+        },
+        "pedidos": 38
+      },
+      "bytesRolagem": {
+        "total": 3255458,
+        "porTipo": {
+          "html": 16108,
+          "imagem": 98222,
+          "css": 16273,
+          "js": 290438,
+          "fonte": 91083,
+          "outros": 28658,
+          "video": 2714676
+        },
+        "pedidos": 42
+      },
+      "js": null
+    },
+    {
+      "perfil": "celular",
+      "rota": "/marcas",
+      "erroDeCarga": null,
+      "ttfb": 154,
+      "fcp": 1000,
+      "lcp": 2536,
+      "lcpElemento": "img.object-cover.transition-transform",
+      "lcpUrl": "http://localhost:3400/media/marcas/cantos/_v/dt-eyewear-cab450fd-640-d3a199f4.webp",
+      "load": 3328,
+      "tbt": 285,
+      "clsCarga": 0.192,
+      "cls": 0.192,
+      "deslocamentos": [],
+      "inp": 104,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 159,
+        "lentos": 0,
+        "p95": 16.80000000000109,
+        "pior": 50
+      },
+      "bytesNoLoad": {
+        "total": 663747,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 292177,
+          "fonte": 91083,
+          "imagem": 188115,
+          "outros": 57133
+        },
+        "pedidos": 55
+      },
+      "bytes15s": {
+        "total": 663747,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 292177,
+          "fonte": 91083,
+          "imagem": 188115,
+          "outros": 57133
+        },
+        "pedidos": 55
+      },
+      "bytesRolagem": {
+        "total": 894992,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "imagem": 233521,
+          "outros": 198101
+        },
+        "pedidos": 114
+      },
+      "js": {
+        "totalKb": 966.9,
+        "naoUsadoKb": 557.3,
+        "naoUsadoPct": 58,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 59
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/2fy2zo39_enp7.js",
+            "kb": 50.8,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 45
+          },
+          {
+            "arquivo": "/_next/static/chunks/35fz4cgkwt4r0.js",
+            "kb": 38.5,
+            "naoUsadoPct": 51
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "celular",
+      "rota": "/marcas",
+      "erroDeCarga": null,
+      "ttfb": 153,
+      "fcp": 936,
+      "lcp": 2536,
+      "lcpElemento": "img.object-cover.transition-transform",
+      "lcpUrl": "http://localhost:3400/media/marcas/cantos/_v/dt-eyewear-cab450fd-640-d3a199f4.webp",
+      "load": 3467,
+      "tbt": 345,
+      "clsCarga": 0.192,
+      "cls": 0.192,
+      "deslocamentos": [],
+      "inp": 80,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 157,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 50
+      },
+      "bytesNoLoad": {
+        "total": 663747,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 292177,
+          "fonte": 91083,
+          "imagem": 188115,
+          "outros": 57133
+        },
+        "pedidos": 55
+      },
+      "bytes15s": {
+        "total": 663747,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 292177,
+          "fonte": 91083,
+          "imagem": 188115,
+          "outros": 57133
+        },
+        "pedidos": 55
+      },
+      "bytesRolagem": {
+        "total": 894992,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "imagem": 233521,
+          "outros": 198101
+        },
+        "pedidos": 114
+      },
+      "js": null
+    },
+    {
+      "perfil": "celular",
+      "rota": "/marcas",
+      "erroDeCarga": null,
+      "ttfb": 154,
+      "fcp": 952,
+      "lcp": 2440,
+      "lcpElemento": "img.object-cover.transition-transform",
+      "lcpUrl": "http://localhost:3400/media/marcas/cantos/_v/dt-eyewear-cab450fd-640-d3a199f4.webp",
+      "load": 3327,
+      "tbt": 119,
+      "clsCarga": 0.192,
+      "cls": 0.192,
+      "deslocamentos": [],
+      "inp": 96,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 159,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 33.399999999999636
+      },
+      "bytesNoLoad": {
+        "total": 663688,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 292177,
+          "fonte": 91083,
+          "imagem": 188115,
+          "outros": 57074
+        },
+        "pedidos": 55
+      },
+      "bytes15s": {
+        "total": 663688,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 292177,
+          "fonte": 91083,
+          "imagem": 188115,
+          "outros": 57074
+        },
+        "pedidos": 55
+      },
+      "bytesRolagem": {
+        "total": 894933,
+        "porTipo": {
+          "html": 18966,
+          "css": 16273,
+          "js": 337048,
+          "fonte": 91083,
+          "imagem": 233521,
+          "outros": 198042
+        },
+        "pedidos": 114
+      },
+      "js": null
+    }
+  ]
+}

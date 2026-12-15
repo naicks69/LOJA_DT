@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import Image from "next/image";
+import { Foto as Image } from "@/components/media/Foto";
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, type AnimationPlaybackControls } from "motion/react";
 import { monoColors, type MonoColor } from "@/data/media";
 import { Reveal } from "@/components/ui/Reveal";
@@ -9,6 +9,8 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { IconSun } from "@/components/icons/Icons";
 import { LensBadge, LensCanvas, LensControl, preloadFrames, retryFrames, statusOf, useFramesFailed, useFramesLoaded, type LensStatus } from "@/components/home/LensTest";
 import { useHydrated, useIsMobile, useMediaQuery, usePrefersReducedMotion } from "@/hooks/useMediaQuery";
+import { fonteDoVideo, useConexaoEconomica, useFormatoDeVideo } from "@/lib/video/formato";
+import { usePaginaCarregada } from "@/lib/carregamento";
 import { cn } from "@/lib/cn";
 import { useUI } from "@/store/ui";
 
@@ -51,6 +53,12 @@ export function MonochromeExplorer({
   const [touched, setTouched] = useState(false);
   const [pct, setPct] = useState(0);
   const [status, setStatus] = useState<LensStatus>("sem-sol");
+  // Filmes que já podem baixar por inteiro: o da cor escolhida e os que a pessoa "mirou" (cursor ou foco
+  // na amostra, ou toque). Os outros baixam só o começo (metadata), o bastante para a troca no mesmo segundo.
+  const [aquecidos, setAquecidos] = useState<ReadonlySet<number>>(() => new Set([0]));
+  const formato = useFormatoDeVideo();
+  const economica = useConexaoEconomica();
+  const carregada = usePaginaCarregada();
   const light = useMotionValue(0);
   const stage = useRef<HTMLDivElement>(null);
   const slider = useRef<HTMLDivElement>(null);
@@ -213,7 +221,10 @@ export function MonochromeExplorer({
     sync(); // o filme segue dali mesmo
   };
 
+  const aquecer = (i: number) => setAquecidos((a) => (a.has(i) ? a : new Set(a).add(i)));
+
   const choose = (i: number) => {
+    aquecer(i);
     if (i === activeRef.current) return;
     const from = videos.current[activeRef.current];
     const to = videos.current[i];
@@ -302,10 +313,10 @@ export function MonochromeExplorer({
                 loop
                 playsInline
                 disablePictureInPicture
-                preload={near ? "auto" : "none"}
+                preload={!near ? "none" : aquecidos.has(i) ? "auto" : "metadata"}
                 // No teste o pôster sai: um filme que ainda não tocou mostraria o pôster em vez do quadro buscado
                 poster={testing ? undefined : c.poster}
-                src={hydrated && near ? (isMobile ? c.srcMobile : c.src) : undefined}
+                src={hydrated && near && carregada && !economica ? fonteDoVideo(isMobile ? c.srcMobile : c.src, formato) : undefined}
                 onLoadedData={i === active ? sync : undefined}
                 aria-hidden="true"
               />
@@ -381,6 +392,9 @@ export function MonochromeExplorer({
               aria-label={c.label}
               tabIndex={i === active ? 0 : -1}
               onClick={() => choose(i)}
+              onPointerEnter={() => aquecer(i)}
+              onFocus={() => aquecer(i)}
+              onTouchStart={() => aquecer(i)}
               className="group relative grid h-10 w-10 place-items-center rounded-full"
             >
               <span

@@ -1,0 +1,98 @@
+{
+  "/media/apresentacao/bordo-pingente-coracao-mobile.mp4": {
+    "fonteSha": "1c34edba39e1c916fc789c24ea16de572cbc142c1ef44e8161a2220e0558e867",
+    "crf": 34,
+    "av1": "/media/apresentacao/bordo-pingente-coracao-mobile-av1-a1d5b822.mp4",
+    "ssim": 0.9962,
+    "bytesH264": 888819,
+    "bytesAv1": 475379
+  },
+  "/media/apresentacao/bordo-pingente-coracao.mp4": {
+    "fonteSha": "f60bcba730dbc18abb0b1629974020dcf4a77f7da4b5554535b96fb2e6b36160",
+    "crf": 34,
+    "av1": "/media/apresentacao/bordo-pingente-coracao-av1-a5f73f68.mp4",
+    "ssim": 0.9964,
+    "bytesH264": 2358749,
+    "bytesAv1": 694241
+  },
+  "/media/apresentacao/gatinho-rosa-lilas-mobile.mp4": {
+    "fonteSha": "8afa5b974d4e58fa2f966e9e858b5a4ad099117a4c64c06fb32ba82144e3aeb7",
+    "crf": 34,
+    "av1": "/media/apresentacao/gatinho-rosa-lilas-mobile-av1-3e222f6c.mp4",
+    "ssim": 0.9966,
+    "bytesH264": 775298,
+    "bytesAv1": 318294
+  },
+  "/media/apresentacao/gatinho-rosa-lilas.mp4": {
+    "fonteSha": "b0a6666cb2a1603ede37733890e04fa4663b37b4fbd9227eac84b04258742866",
+    "crf": 34,
+    "av1": "/media/apresentacao/gatinho-rosa-lilas-av1-a1799a91.mp4",
+    "ssim": 0.997,
+    "bytesH264": 2077837,
+    "bytesAv1": 460935
+  },
+  "/media/apresentacao/hero-continuo-mobile.mp4": {
+    "fonteSha": "debf82b78a4755b61199e3f835d309289334235b58e7096534edaabe3e340632",
+    "crf": 34,
+    "av1": "/media/apresentacao/hero-continuo-mobile-av1-a73617fb.mp4",
+    "ssim": 0.9971,
+    "bytesH264": 4240116,
+    "bytesAv1": 1727717
+  },
+  "/media/apresentacao/hero-continuo.mp4": {
+    "fonteSha": "0497ba266b7de9a8f60200445a6264ae30648d145f95db6f3316124b6352fdbd",
+    "crf": 34,
+    "av1": "/media/apresentacao/hero-continuo-av1-adba6cd0.mp4",
+    "ssim": 0.9969,
+    "bytesH264": 16849757,
+    "bytesAv1": 4313901
+  },
+  "/media/fotossensivel/creme-5f0991fb.mp4": {
+    "fonteSha": "32aac76639afb8e01dc24de957c042665726aea972a786977f56fb8d98873a94",
+    "crf": 34,
+    "av1": "/media/fotossensivel/creme-5f0991fb-av1-884ab518.mp4",
+    "ssim": 0.997,
+    "bytesH264": 4590962,
+    "bytesAv1": 1247736
+  },
+  "/media/fotossensivel/creme-mobile-7f3f8525.mp4": {
+    "fonteSha": "8c10ece1b18b9b881aec17ed772964629eced7e4f230e860d993a4a90dee0cb9",
+    "crf": 34,
+    "av1": "/media/fotossensivel/creme-mobile-7f3f8525-av1-8d2e0f19.mp4",
+    "ssim": 0.9967,
+    "bytesH264": 1665578,
+    "bytesAv1": 775461
+  },
+  "/media/fotossensivel/dourada-a80d82fe.mp4": {
+    "fonteSha": "79f9650065a6908e1ed687d6240ad846c53e2fa2ae6d7594596629c748fbaa8f",
+    "crf": 34,
+    "av1": "/media/fotossensivel/dourada-a80d82fe-av1-9cfafc3a.mp4",
+    "ssim": 0.9972,
+    "bytesH264": 4974690,
+    "bytesAv1": 1590858
+  },
+  "/media/fotossensivel/dourada-mobile-305fb845.mp4": {
+    "fonteSha": "252c2d5aaeaf1d537a9146dcbcd55409e4e5738ff6f19aed073b0fc3474fc26f",
+    "crf": 34,
+    "av1": "/media/fotossensivel/dourada-mobile-305fb845-av1-5db0710a.mp4",
+    "ssim": 0.9967,
+    "bytesH264": 1927656,
+    "bytesAv1": 986853
+  },
+  "/media/fotossensivel/marrom-078bf2ff.mp4": {
+    "fonteSha": "5c7c4f033f56eecaebead378271d7e49cb70e075d24629fdd362a7ca963117d2",
+    "crf": 34,
+    "av1": "/media/fotossensivel/marrom-078bf2ff-av1-55afef14.mp4",
+    "ssim": 0.9973,
+    "bytesH264": 4405746,
+    "bytesAv1": 1544463
+  },
+  "/media/fotossensivel/marrom-mobile-cc884b6f.mp4": {
+    "fonteSha": "87db516ec7b8844e385e6110c11d125ceafa4f3bbfd346aa606d4d19f2918f22",
+    "crf": 34,
+    "av1": "/media/fotossensivel/marrom-mobile-cc884b6f-av1-b0fe5585.mp4",
+    "ssim": 0.9969,
+    "bytesH264": 1770631,
+    "bytesAv1": 949584
+  }
+}

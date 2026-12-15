@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Foto as Image } from "@/components/media/Foto";
 import { launchSlots } from "@/data/launches";
 import { highlightSlots } from "@/data/highlights";
 import { tinaPortrait } from "@/data/media";
@@ -95,7 +95,6 @@ export function LaunchShowcase({
                     src={tinaPortrait.src}
                     alt="Tina, a embaixadora digital da DT Log, acenando, de camisa polo com o logo DT Log"
                     fill
-                    loading="eager"
                     sizes="(max-width: 768px) 60vw, 26vw"
                     quality={90}
                     className="object-contain object-bottom"

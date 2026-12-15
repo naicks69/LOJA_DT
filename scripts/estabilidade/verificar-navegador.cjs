@@ -420,6 +420,22 @@ const LINHA_DEMO = { key: "demonstracao-01::d1", productId: "demonstracao-01", s
     const explicadas = [];
     for (const r of rotas) {
       await page.goto(BASE + r, { waitUntil: "load" });
+      // As entradas da primeira dobra são animações em CSS: começam com opacidade 0 e terminam visíveis
+      // mesmo sem JavaScript (docs/PERFORMANCE.md). Espera as animações com fim terminarem (no máximo
+      // 3 s) antes de procurar texto escondido; o que continuar invisível depende mesmo do JavaScript.
+      await Promise.race([
+        page
+          .evaluate(() =>
+            Promise.all(
+              document
+                .getAnimations()
+                .filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime))
+                .map((a) => a.finished.catch(() => null)),
+            ),
+          )
+          .catch(() => null),
+        page.waitForTimeout(3000),
+      ]);
       const { texto, esqueleto, escondidos } = await page.evaluate(() => {
         const main = document.querySelector("main");
         const t = (main?.innerText || "").trim();

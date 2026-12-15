@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { CatalogQuery, SortKey } from "@/types/catalog";
@@ -42,7 +42,6 @@ const SORT_OPTIONS = (Object.keys(SORT_LABELS) as SortKey[]).map((k) => ({ value
  */
 export function CatalogView() {
   const sp = useSearchParams();
-  const router = useRouter();
   const pathname = usePathname();
   const [pending, startTransition] = useTransition();
   const spKey = sp.toString();
@@ -63,9 +62,12 @@ export function CatalogView() {
     if (wide) setSheet(false);
   }, [wide]);
 
+  // Os filtros são aplicados aqui no navegador (os dados já estão na página): troca só o endereço, com o
+  // histórico nativo, que o Next sincroniza com useSearchParams. Antes era router.replace, que ia ao servidor
+  // a cada toque e atrasava a resposta do filtro, sobretudo em conexão lenta (docs/PERFORMANCE.md).
   const go = (next: CatalogQuery, demoFlag = demo) =>
     startTransition(() =>
-      router.replace(`${pathname}${serializeQuery(next, { demonstracao: demoFlag ? "1" : undefined })}`, { scroll: false }),
+      window.history.replaceState(null, "", `${pathname}${serializeQuery(next, { demonstracao: demoFlag ? "1" : undefined })}`),
     );
 
   /* Busca dentro do catálogo (com atraso para não reescrever a URL a cada tecla). */
@@ -123,6 +125,13 @@ export function CatalogView() {
             <span aria-current="page" className="text-graphite">Armações</span>
           )}
         </nav>
+        <noscript>
+          <p className="mt-6 max-w-xl text-[14px] leading-relaxed text-graphite">
+            Os filtros, a busca e a ordenação funcionam com o JavaScript ativado. Sem ele, veja{" "}
+            <a href="/marcas" className="underline underline-offset-4">as marcas</a> ou{" "}
+            <a href="/atendimento" className="underline underline-offset-4">fale com o atendimento</a>.
+          </p>
+        </noscript>
         <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
           <h1 className="stretch-semi text-[clamp(2.6rem,7vw,6.4rem)] font-[600] leading-[0.92] tracking-[-0.05em]">
             {title}

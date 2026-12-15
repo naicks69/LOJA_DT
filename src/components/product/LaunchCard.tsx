@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Foto as Image } from "@/components/media/Foto";
 import Link from "next/link";
 import { useState } from "react";
 import type { Product, ProductImage } from "@/types/catalog";
@@ -64,7 +64,7 @@ export function LaunchCard({ index, label = "lançamento", tag, product, frame, 
         {/* 1. Armação */}
         <div className="absolute inset-0 grid place-items-center p-8 transition-[transform,opacity] duration-[900ms] ease-[var(--ease-expo)] group-hover/card:scale-95 group-hover/card:opacity-0 group-[.is-tina]/card:scale-95 group-[.is-tina]/card:opacity-0">
           {pack ? (
-            <Image src={pack.src} alt={pack.alt} fill loading="eager" sizes="(max-width: 768px) 80vw, 25vw" className="object-contain p-6" />
+            <Image src={pack.src} alt={pack.alt} fill sizes="(max-width: 768px) 80vw, 25vw" className="object-contain p-6" />
           ) : (
             <span className="flex flex-col items-center gap-3 text-silver">
               <IconGlasses size={88} strokeWidth={0.9} />
@@ -80,7 +80,6 @@ export function LaunchCard({ index, label = "lançamento", tag, product, frame, 
               src={model.src}
               alt={model.alt}
               fill
-              loading="eager"
               sizes="(max-width: 768px) 80vw, 25vw"
               className="scale-110 object-cover object-top transition-transform duration-[1400ms] ease-[var(--ease-expo)] group-hover/card:scale-100 group-[.is-tina]/card:scale-100"
             />

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ogImage, pageMetadata } from "@/lib/seo";
-import Image from "next/image";
+import { Foto as Image } from "@/components/media/Foto";
 import { notFound } from "next/navigation";
 import { news } from "@/data/news";
 import { getNewsBySlug, isExpired, isExternal, newsKindLabel } from "@/lib/news";

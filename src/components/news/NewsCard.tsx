@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Foto as Image } from "@/components/media/Foto";
 import Link from "next/link";
 import type { NewsItem } from "@/types/news";
 import { TinaSays } from "@/components/news/TinaSays";

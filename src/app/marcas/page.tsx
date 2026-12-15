@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import type { CSSProperties, ReactNode } from "react";
 import { ogImage, pageMetadata } from "@/lib/seo";
-import Image from "next/image";
+import { Foto as Image } from "@/components/media/Foto";
 import Link from "next/link";
 import { brands } from "@/data/brands";
 import { getProductsByBrand } from "@/lib/catalog";
@@ -16,6 +17,21 @@ export const metadata: Metadata = pageMetadata({
   image: ogImage("marcas", "17 marcas DT Log: quatro armações das marcas da casa"),
 });
 
+/**
+ * As 4 primeiras marcas estão na primeira dobra em qualquer tela: entram com CSS desde o primeiro desenho
+ * (antes esperavam o JavaScript, e no celular a primeira foto só aparecia em 2,5 s). As outras continuam
+ * surgindo na rolagem, com o mesmo movimento e o mesmo escalonamento.
+ */
+function Entrada({ i, children }: { i: number; children: ReactNode }) {
+  const atraso = `${(i % 4) * 0.06}s`;
+  if (i < 4) return <li className="entrada-dobra" style={{ "--entrada-atraso": atraso } as CSSProperties}>{children}</li>;
+  return (
+    <Reveal as="li" delay={(i % 4) * 0.06} amount={0.2}>
+      {children}
+    </Reveal>
+  );
+}
+
 export default function MarcasPage() {
   return (
     <>
@@ -29,7 +45,7 @@ export default function MarcasPage() {
           {brands.map((b, i) => {
             const n = getProductsByBrand(b.slug).length;
             return (
-              <Reveal as="li" key={b.slug} delay={(i % 4) * 0.06} amount={0.2}>
+              <Entrada key={b.slug} i={i}>
                 <Link href={`/marcas/${b.slug}`} className="group/b block">
                   <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-mist">
                     <Image
@@ -38,6 +54,7 @@ export default function MarcasPage() {
                       fill
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                       quality={90}
+                      priority={i < 2}
                       className="object-cover transition-transform duration-[1200ms] ease-[var(--ease-expo)] group-hover/b:scale-110"
                     />
                     <span className="tabular absolute left-3 top-3 text-[11px] font-[600] text-graphite">{pad2(b.order)}</span>
@@ -52,7 +69,7 @@ export default function MarcasPage() {
                     </span>
                   </div>
                 </Link>
-              </Reveal>
+              </Entrada>
             );
           })}
         </ul>

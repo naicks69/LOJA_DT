@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Foto as Image } from "@/components/media/Foto";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -83,10 +83,15 @@ export function Header() {
       onMouseLeave={closeMega}
       onKeyDown={(e) => e.key === "Escape" && setMega(false)}
     >
+      {/* Fundo de vidro fosco só a partir do tablet. No celular, o desfoque sobre a página (e o filme)
+          rolando por baixo pesa na placa de vídeo e engasga a rolagem: lá o fundo é um branco quase
+          opaco, de aparência quase igual (docs/PERFORMANCE.md). */}
       <div
         className={cn(
-          "transition-[background-color,backdrop-filter,border-color] duration-500",
-          solid ? "border-b border-ink/[0.07] bg-paper/85 backdrop-blur-xl" : "border-b border-transparent bg-transparent",
+          "transition-[background-color,border-color] duration-500",
+          solid
+            ? "border-b border-ink/[0.07] bg-paper/95 md:bg-paper/85 md:backdrop-blur-xl"
+            : "border-b border-transparent bg-transparent",
         )}
       >
         <div className="container-dt grid h-16 grid-cols-[1fr_auto_1fr] items-center md:h-[72px]">
@@ -115,10 +120,11 @@ export function Header() {
                         className="group relative whitespace-nowrap py-2 text-[12.5px] font-[500] tracking-[0.01em] xl:text-[13px]"
                       >
                         {item.label}
+                        {/* Sublinhado que cresce da esquerda: escala (transform), sem recalcular o layout */}
                         <span
                           className={cn(
-                            "absolute -bottom-0.5 left-0 h-[1.5px] bg-signal transition-[width] duration-500 ease-[var(--ease-expo)]",
-                            current ? "w-full" : "w-0 group-hover:w-full",
+                            "absolute -bottom-0.5 left-0 h-[1.5px] w-full origin-left bg-signal transition-transform duration-500 ease-[var(--ease-expo)]",
+                            current ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
                           )}
                         />
                       </Link>

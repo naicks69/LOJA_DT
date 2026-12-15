@@ -1,0 +1,16 @@
+Diagnóstico do LCP da página inicial no celular — 15/12/2026
+Roteiro: entradas de LCP (PerformanceObserver) e fim das animações, com a limitação de cada perfil.
+"Com entrada": aviso de cookies com a animação de 0,45 s na primeira pintura. "Sem entrada": o mesmo HTML sem a animação (versão publicada).
+
+Celular (1,6 Mbit/s, 150 ms, processador 4x)
+  com entrada: FCP 1128 ms; LCP 1928 ms (legenda, 3312 px²) e depois 2564 ms (aviso de cookies, 20460 px²), no mesmo instante em que a fonte da marca terminou de baixar (2557 ms)
+  sem entrada: FCP 1024 ms; LCP 1024 ms (aviso de cookies, 20580 px²)
+  com entrada e a fonte da marca bloqueada: o aviso nunca foi contado; LCP 1616 ms (legenda)
+Computador (20 Mbit/s, 40 ms)
+  com entrada: FCP 284 ms; LCP 1088 ms (legenda, ao fim do esmaecimento)
+  sem entrada: FCP 268 ms; LCP 268 ms (aviso de cookies)
+Celular em 3G (0,7 Mbit/s, 300 ms, processador 4x)
+  com entrada: FCP 1800 ms; LCP 2612 ms (legenda) e depois 5696 ms (aviso de cookies)
+  sem entrada: FCP 1696 ms; LCP 1696 ms (aviso de cookies)
+
+Conclusão: o texto do aviso já aparece no primeiro desenho; com a entrada animada, o Chrome só o conta como exibido quando a página é redesenhada mais tarde (no celular, quando a fonte da marca chega). A medição completa sem a entrada está em depois-a.txt; a rodada com a entrada, em depois-intermediario-aviso-com-entrada.txt.

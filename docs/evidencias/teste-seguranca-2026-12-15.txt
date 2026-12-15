@@ -195,3 +195,22 @@ H. ENDEREÇOS CODIFICADOS (%61dmin, /api/%73eguranca/csp)
 O Next.js não decodifica partes fixas do endereço para escolher a rota: /api/%73eguranca/csp e
 /%61pi/seguranca/csp respondem 404 sem chegar a rota nenhuma. Não há como alcançar uma rota
 desviando do guarda por codificação. Ainda assim, as políticas normalizam o caminho (teste unitário).
+
+======================================================================
+I. SITE NO AR DEPOIS DA PUBLICAÇÃO (somente leitura, 2026-12-15)
+======================================================================
+Cabeçalhos em https://dt-log-f99u.onrender.com/ :
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests; report-uri /api/seguranca/csp
+cross-origin-opener-policy: same-origin
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+x-frame-options: DENY
+
+Páginas (GET): / 200 · /armacoes 200 · /marcas/dt-eyewear 200 · /colecao-fotossensivel 200 ·
+/produto/demonstracao-01 200 · /conta 200 · /checkout 200 · /politica-de-privacidade 200
+Produto inventado (/produto/produto-inventado-auditoria): 404
+Área administrativa (/admin): 404 pelo guarda (cache-control: no-store)
+Navegador Chromium, 8 páginas abertas como visitante comum: 0 bloqueios da CSP, 0 erros no console.
+Nenhuma rajada, teste de limite ou envio de dados foi feito no site no ar.

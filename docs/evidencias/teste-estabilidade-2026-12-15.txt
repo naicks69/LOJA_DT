@@ -156,3 +156,21 @@ Exemplos (uma linha por tipo):
   {"evento":"monitoramento","em":"2026-12-15T15:04:50.194Z","tipo":"recurso_falhou","rota":"/marcas","detalhe":"imagem","alvo":"/media/marcas/cantos/_v/dt-eyewear-cab450fd-384-ba4d9a5d.webp","conexao":"online","aparelho":"computador","versao":"local"}
   {"evento":"monitoramento","em":"2026-12-15T15:05:44.690Z","tipo":"navegacao","rota":"/pagina-que-nao-existe","detalhe":"404-link-interno","alvo":"/atendimento","conexao":"online","aparelho":"computador","versao":"local"}
   {"evento":"monitoramento","em":"2026-12-15T15:06:26.597Z","tipo":"navegacao","rota":"/pagina-que-nao-existe","detalhe":"404","conexao":"online","aparelho":"computador","versao":"local"}
+
+======================================================================
+H. SITE NO AR DEPOIS DA PUBLICAÇÃO (commit 6242b20) — somente leitura
+======================================================================
+Publicação detectada às 15:10 (POST inválido em /api/monitoramento passou de 404 para 400).
+Navegador real (Chromium) em 10 páginas: /, /armacoes, /marcas, /produto/demonstracao-01, /sacola,
+/checkout, /favoritos, /colecao-fotossensivel, /atendimento, /politica-de-privacidade.
+Nesta conferência os relatos foram interceptados no próprio navegador: nada de teste foi para o log.
+  iPhone 13:        10/10 páginas OK; erros no console: nenhum; versão no código: 6242b20
+  Pixel 7:          10/10 páginas OK; erros no console: nenhum; versão no código: 6242b20
+  Computador 1440:  10/10 páginas OK; erros no console: nenhum; versão no código: 6242b20
+Leituras com curl:
+  cabeçalhos de segurança presentes (CSP, HSTS, X-Frame-Options DENY, nosniff)
+  /pagina-que-nao-existe                         -> 404
+  GET /api/monitoramento                         -> 405 (só aceita POST)
+  POST /api/monitoramento com corpo inválido     -> 400 (recusado, nada registrado como relato)
+  /armacoes sem JavaScript                       -> HTML com o aviso "O catálogo precisa de JavaScript"
+  /atendimento sem JavaScript                    -> HTML com o conteúdo inteiro

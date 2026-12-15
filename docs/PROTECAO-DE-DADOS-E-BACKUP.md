@@ -295,6 +295,7 @@ fecha o ciclo.
 | Registrar operações críticas | Cada backup, verificação, restauração, recusa e comando protegido vira uma linha no registro (`registro/` no destino), com data, operador, máquina e resultado, sem senhas |
 | Segurança do site (limites de tentativas, cabeçalhos, CSRF, registro de eventos) | Auditoria de 2026-12-15 em [`docs/SEGURANCA.md`](SEGURANCA.md) |
 | Estabilidade e monitoramento de falhas (telas de erro, sem conexão, dados salvos conferidos, relatos sem dados pessoais) | Relatório de 2026-12-15 em [`docs/ESTABILIDADE.md`](ESTABILIDADE.md) |
+| Monitoramento contínuo (logs estruturados, alertas, painel técnico restrito, diagnóstico) | [`docs/OBSERVABILIDADE.md`](OBSERVABILIDADE.md) |
 
 ## 11. Migrações
 
@@ -335,6 +336,11 @@ serviço parado). Por isso a conferência mensal da seção 7.3. Opcional: um se
 
 **Cópia do repositório:** além do webhook, o GitHub manda e-mail de falha para quem alterou
 o agendamento por último.
+
+**Backup que não rodou:** a rotina "Saúde do site" confere a última execução do "Backup do
+repositório" e abre uma Issue `falha-de-backup` ou `backup-atrasado` (sem sucesso em 30 h, ou
+rotina desligada pelo GitHub) — ver [`docs/OBSERVABILIDADE.md`](OBSERVABILIDADE.md). Quando
+houver banco, a mesma rotina confere se ele responde e se está perto do limite.
 
 ## 13. Rotina do banco em produção: Cron Job no Render (modelo, ainda não testado lá)
 
@@ -433,7 +439,8 @@ senha, token do git fora dos argumentos). A checagem de tipos passa.
    senhas). Cadastrar só a linha `age1…` (a chave pública) em `BACKUP_AGE_RECIPIENTS`.
 3. **Responsáveis:** nomes do principal e do substituto (seção 9).
 4. **Canal de alertas:** criar um webhook (Slack, Google Chat ou Discord) e cadastrar em
-   `ALERTA_WEBHOOK_URL`.
+   `ALERTA_WEBHOOK_URL` (nos Secrets do GitHub e, para os avisos imediatos do site, também nas
+   variáveis do Render).
 5. ~~Proteção do ramo no GitHub~~: feito em 15/12/2026 (regra "Proteger o ramo do site").
 6. **Repositório público ou privado:** decidir (achado 3).
 7. **Cópia offline mensal:** rodar `npm run repositorio:backup` com `BACKUP_DESTINO`
@@ -441,3 +448,5 @@ senha, token do git fora dos argumentos). A checagem de tipos passa.
 8. **Loja antiga:** pedir à Tray e à SavWin a exportação dos dados.
 9. **Quando for criar o banco:** plano pago, acesso externo desligado, `papeis.sql` e a
    rotina da seção 13.
+10. **Monitoramento:** criar a senha do painel técnico e as demais pendências de
+    [`docs/OBSERVABILIDADE.md`](OBSERVABILIDADE.md), seção 11.

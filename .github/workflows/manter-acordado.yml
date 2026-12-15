@@ -1,6 +1,8 @@
 # Visita o site a cada 10 minutos para o plano gratuito do Render não "dormir".
 # Endereço: variável SITE_URL do repositório (Settings → Secrets and variables →
 # Actions → Variables). Sem ela, usa o endereço padrão do serviço no Render.
+# Observado em dez/2026: o GitHub rodou esta rotina só 1 a 2 vezes por dia (ele atrasa e pula
+# agendamentos), então o site continua dormindo boa parte do tempo. Ver docs/OBSERVABILIDADE.md.
 name: Manter site acordado
 
 on:

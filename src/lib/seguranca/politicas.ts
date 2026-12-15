@@ -23,11 +23,22 @@ export interface Politica {
   bloquear?: boolean;
   /** Não exige mesma origem (relatórios que o próprio navegador envia). */
   semChecagemDeOrigem?: boolean;
+  /**
+   * Painel técnico (/admin/saude): só abre com a senha de PAINEL_TECNICO_TOKEN (src/lib/observabilidade/acesso.ts).
+   * Sem senha configurada, continua bloqueado (404) como o resto da área administrativa.
+   */
+  painel?: boolean;
 }
 
 const r = (limite: number, janelaMs: number): Regra => ({ limite, janelaMs });
 
 export const POLITICAS: { padrao: RegExp; politica: Politica }[] = [
+  {
+    // Painel técnico (ver docs/OBSERVABILIDADE.md). Atualiza sozinho a cada 60 s: 30 pedidos em 10 min por
+    // IP cobrem duas abas abertas; senha errada conta aqui também.
+    padrao: /^\/admin\/saude\/?$/,
+    politica: { nome: "painel", porIp: r(30, 10 * MINUTO), geral: r(300, 10 * MINUTO), painel: true },
+  },
   {
     padrao: /^\/(api\/)?admin(\/|$)/,
     politica: { nome: "admin", porIp: r(10, 10 * MINUTO), geral: r(200, 10 * MINUTO), bloquear: true },
@@ -65,6 +76,13 @@ export const POLITICAS: { padrao: RegExp; politica: Politica }[] = [
     // por IP cobre várias abas e a rede compartilhada (CGNAT), e o geral impede inundar os registros.
     padrao: /^\/api\/monitoramento\/?$/,
     politica: { nome: "monitoramento", porIp: r(60, MINUTO), geral: r(1200, MINUTO) },
+  },
+  {
+    // Saúde do site: sinal de vida público e rotas com token para a rotina externa (GitHub Actions), que
+    // não manda cabeçalho Origin — por isso sem checagem de origem; o token (Bearer, nunca cookie nem Basic)
+    // é o que protege, e o navegador não o envia sozinho.
+    padrao: /^\/api\/saude(\/|$)/,
+    politica: { nome: "saude", porIp: r(60, MINUTO), geral: r(600, MINUTO), semChecagemDeOrigem: true },
   },
   {
     padrao: /^\/api\/conta(\/|$)/,

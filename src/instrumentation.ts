@@ -1,6 +1,20 @@
 import type { Instrumentation } from "next";
 
 /**
+ * Ao subir o servidor (só no Node): linha "evento":"servidor" de início e amostragem de minuto em minuto
+ * (memória, engasgos, alertas) — src/lib/observabilidade/processo.ts. Ver docs/OBSERVABILIDADE.md.
+ */
+export async function register(): Promise<void> {
+  if (process.env.NEXT_RUNTIME !== "nodejs") return;
+  try {
+    const { iniciarAmostragem } = await import("./lib/observabilidade/processo.ts");
+    iniciarAmostragem();
+  } catch {
+    /* sem amostragem o site continua no ar */
+  }
+}
+
+/**
  * Erros do servidor (página que falhou ao montar, rota /api que lançou erro) viram um relato no mesmo
  * registro do monitoramento ("evento":"monitoramento", tipo "erro_servidor"), com o `digest` que o
  * visitante vê na tela de erro — assim dá para ligar a tela à linha do registro. Só o caminho entra

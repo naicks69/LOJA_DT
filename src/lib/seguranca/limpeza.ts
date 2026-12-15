@@ -1,6 +1,6 @@
 /**
  * Limpeza de textos antes de qualquer registro: tira caracteres de controle, e-mails, CPF, números longos
- * (cartão) e tokens "Bearer", e corta o tamanho. Sem dependências do servidor: roda também no navegador,
+ * (cartão), tokens "Bearer" e valores de "senha=", "token=" e afins, e corta o tamanho. Sem dependências do servidor: roda também no navegador,
  * antes de um relato de erro sair do aparelho (src/lib/monitoramento).
  */
 
@@ -8,6 +8,8 @@ const CHAVE_SENSIVEL = /senha|password|passwd|pwd|token|secret|segredo|authoriza
 
 const PADROES: [RegExp, string][] = [
   [/bearer\s+[\w.~+/=-]+/gi, "[omitido]"],
+  // "senha=...", "password: ...", "?token=...", "\"api_key\":\"...\"" dentro de mensagens de erro.
+  [/\b(senha|password|passwd|pwd|token|access_token|refresh_token|secret|segredo|api[_-]?key|cvv|cvc)(["']?\s*[=:]\s*["']?)[^\s"'&,;}]+/gi, "$1$2[omitido]"],
   [/[^\s@"'<>]+@[^\s@"'<>]+\.[^\s@"'<>]+/g, "[e-mail]"],
   [/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, "[cpf]"],
   [/\b(?:\d[ -]?){13,19}\b/g, "[numero]"],

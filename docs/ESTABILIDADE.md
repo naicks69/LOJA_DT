@@ -62,6 +62,8 @@ Animações respeitam **movimento reduzido**: os blocos cinza não pulsam e a ba
 ## 4. Monitoramento
 
 Sem nenhuma ferramenta externa: o próprio site recebe os relatos e escreve uma linha no **log do servidor do Render**.
+Desde 15/12/2026 esses relatos também alimentam contadores, alertas e o painel técnico — ver
+[`OBSERVABILIDADE.md`](OBSERVABILIDADE.md).
 
 **O que é registrado:**
 

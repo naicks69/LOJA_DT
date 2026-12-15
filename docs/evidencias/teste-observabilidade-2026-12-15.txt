@@ -1,0 +1,168 @@
+EVIDÊNCIAS — MONITORAMENTO E DIAGNÓSTICO CONTÍNUO (OBSERVABILIDADE) — DT Log
+Data: 15/12/2026 · Documentação: docs/OBSERVABILIDADE.md
+
+Tudo abaixo rodou no ambiente de demonstração (este computador), exceto a seção 4, que só LÊ o site no ar.
+Nenhum dado foi criado, alterado ou apagado no site no ar, no GitHub de verdade ou em banco real.
+
+================================================================================
+1. TESTE CONTROLADO (npm run build && npm run saude:teste-controlado)
+   Falhas provocadas de propósito; GitHub, canal de avisos e PostgreSQL de teste locais.
+================================================================================
+
+TESTE CONTROLADO DA OBSERVABILIDADE — DT Log
+Quando: 2026-12-15T17:44:17.127Z · Node v22.23.5 · ambiente de demonstração em http://127.0.0.1:3331 (este computador)
+Senha do painel: gerada na hora só para este teste (não aparece neste relatório).
+Commit: 129fb73 (+ alterações locais desta entrega)
+
+A. Subida do servidor
+  [OK] site de demonstração no ar (/api/saude 200)
+  [OK] sinal de vida público só diz status, versão e tempo no ar — {"status":"ok","versao":"local","noArHaSegundos":0}
+  [OK] sinal de vida sem cache e fora dos buscadores
+  [OK] linha de início do servidor no log
+
+B. Painel técnico restrito
+  [OK] sem senha: 401 com pedido de senha do navegador — status 401
+  [OK] senha errada: 401
+  [OK] senha errada registrada (painel_acesso_negado, sem a senha no log)
+  [OK] senha certa: 200 com o painel — status 200
+  [OK] painel sem cache, fora dos buscadores e sem script
+  [OK] painel separado da loja (sem cabeçalho, sacola ou rodapé da loja)
+  [OK] resto da área administrativa continua bloqueado (404)
+  [OK] detalhes da API: sem token 401, com Basic 401, com Bearer 200
+  [OK] simulação exige token mesmo ligada
+
+C. Linha de base: rotina externa com tudo normal
+  [OK] rotina sem alertas e saída 0 — alertas: nenhum
+  [OK] nenhuma Issue aberta
+  [OK] resumo da execução gerado (GITHUB_STEP_SUMMARY)
+  [OK] resumo da rodada aceito pelo painel
+
+D. Erros de frontend e mídia quebrada (navegador de verdade)
+  [OK] 6 erros de JavaScript chegaram ao log (erro_frontend, nível erro) — 6 linhas
+  [OK] linha tem contexto técnico: página, versão, aparelho, mensagem — {"evento":"monitoramento","nivel":"erro","em":"2026-12-15T17:44:20.236Z","servico":"site","versaoServidor":"local","tipo":"erro_frontend","rota":"/","detalhe":"janela","nome":"Error","mensagem":"Falha simulada de teste n
+  [OK] foto quebrada chegou ao log (recurso_falhou/imagem)
+  [OK] alerta "aumento-de-erros" ativo nos contadores
+  [OK] alerta registrado no log (evento alerta, ativo, nível aviso)
+  [OK] aviso imediato do servidor no canal (webhook)
+
+E. Erro do servidor e falha de API
+  [OK] rota que lança erro responde 500 sem detalhes internos — 500,500,500,500,500
+  [OK] erro_servidor no log com rota, tipo de rota e identificador — {"evento":"monitoramento","nivel":"erro","em":"2026-12-15T17:44:20.345Z","servico":"site","versaoServidor":"local","tipo":"erro_servidor","rota":"/api/saude/simular","detalhe":"route","nome":"Error","mensagem":"Falha sim
+  [OK] alertas "erros-no-servidor" e "falha-de-api" ativos
+  [OK] alerta crítico registrado com nível critico
+  [OK] aviso CRÍTICO no canal
+
+F. Tentativas com senha errada
+  [OK] alerta "falhas-de-autenticacao" ativo
+  [OK] nenhuma senha tentada aparece no log
+
+G. Servidor engasgando (lentidão no servidor)
+  [OK] atraso do servidor medido pela amostragem (p99 acima de 300 ms) — maior p99 = 2024 ms
+  [OK] alerta "lentidao-anormal" ativo (servidor engasgando)
+
+H. Rotina externa leva os alertas do servidor para Issues
+  [OK] rotina leu os 5 alertas do servidor — aumento-de-erros,erros-no-servidor,falha-de-api,falhas-de-autenticacao,lentidao-anormal
+  [OK] uma Issue por alerta, com etiquetas — aumento-de-erros,erros-no-servidor,falha-de-api,falhas-de-autenticacao,lentidao-anormal
+  [OK] Issue não leva senha, IP nem dado de cliente
+  [OK] avisos da rotina no canal
+  [OK] segunda rodada não duplica Issues nem lembra antes de 3 h
+  [OK] lembrete: com o prazo vencido, comenta "Ainda ativo" em cada Issue aberta — 5 lembretes
+  (captura do painel com os alertas simulados: painel-tecnico-demonstracao.png)
+
+I. Logs sem dados sensíveis
+  [OK] relato com dados sensíveis aceito (204) — status 204
+  [OK] log sem e-mail
+  [OK] log sem CPF
+  [OK] log sem cartão
+  [OK] log sem token Bearer
+  [OK] log sem senha
+  [OK] log sem senha do painel
+  [OK] nenhum IP nas linhas de evento
+  [OK] todas as linhas JSON têm evento, nível, horário, serviço e versão
+
+J. Reinício do servidor: alertas do servidor resolvidos e Issues fechadas
+  [OK] site de demonstração subiu de novo (contadores zerados)
+  [OK] rotina sem alertas — nenhum
+  [OK] todas as Issues fechadas, cada uma com comentário "Resolvido" — 5 Issues
+  [OK] aviso de resolvido no canal
+
+K. Site lento visto de fora
+  [OK] alerta "lentidao-anormal" pela rotina (páginas acima do limite)
+  [OK] sem atraso, alerta resolvido e Issue fechada
+
+L. Mídia sem carregar
+  [OK] alerta "midia-falhando" com as 2 mídias ruins (404 e página no lugar de imagem)
+  [OK] painel mostra o alerta da rotina, sem o servidor repetir o aviso no canal
+  [OK] mídias certas: alerta resolvido
+
+M. Backup
+  [OK] última execução com falha: "falha-de-backup" (crítico)
+  [OK] último sucesso há 40 h: "backup-atrasado" e a falha anterior fechada
+  [OK] rotina de backup desligada pelo GitHub: continua "backup-atrasado"
+  [OK] backup em dia: resolvido
+
+N. Banco de dados (PostgreSQL temporário, usuário sem permissão de escrita)
+  [OK] banco respondeu: sem alerta e medidas no resumo
+  [OK] espaço perto do limite: "banco-no-limite"
+  [OK] banco parado: "banco-indisponivel" (crítico)
+  [OK] senha do banco não aparece na saída nem nas Issues
+  [OK] sem banco configurado, a Issue do banco fica aberta (não dá para dizer que resolveu)
+
+O. Senha do painel diferente entre GitHub e Render
+  [OK] alerta "monitoramento-incompleto"
+  [OK] senha certa: resolvido
+
+P. Site fora do ar
+  [OK] alerta "site-indisponivel" (crítico) depois de 3 tentativas
+  [OK] aviso CRÍTICO no canal
+  [OK] Issue criada com severidade e procedimento
+  [OK] site de volta: Issue fechada e aviso de resolvido
+
+Q. Falha na entrega do alerta
+  [OK] GitHub recusou a Issue: a rotina sai com código 1 (a execução fica vermelha e o GitHub avisa)
+
+R. Diagnóstico pelos logs
+  [OK] relatório gerado — Relatório gravado em /tmp/dt-observabilidade-Fqv8tl/diagnostico.md (63 linhas de log lidas).
+  [OK] relatório responde "Onde ocorreu"
+  [OK] relatório responde "Operação afetada"
+  [OK] relatório responde "É recorrente?"
+  [OK] relatório responde "Impacto para o usuário"
+  [OK] relatório responde "Como reproduzir"
+  [OK] relatório responde "Como corrigir"
+  [OK] relatório aponta o erro do servidor na API simulada
+  [OK] relatório lista alertas e reinícios
+
+Resumo
+  81 verificações OK, 0 falharam.
+  Issues abertas no GitHub falso: 13 · comentários: 17 · avisos no canal falso: 30 (5 do servidor, 25 da rotina)
+  Linhas de log do servidor: 63 (servidor, seguranca, verificacao_externa, monitoramento, alerta)
+
+Captura do painel com os alertas simulados: docs/evidencias/painel-tecnico-demonstracao-2026-12-15.png
+Relatório de diagnóstico gerado dos logs do teste: docs/evidencias/diagnostico-exemplo-2026-12-15.md
+
+Achados do próprio teste (corrigidos antes desta rodada):
+  - Uma mensagem de erro com 'senha=...' passava para o log sem ser apagada (e-mail, CPF, cartão e
+    token já eram). Corrigido em src/lib/seguranca/limpeza.ts; agora também 'password:', 'token=',
+    'api_key' e afins. Rodada anterior: 79 OK, 1 falhou (exatamente este).
+  - Alertas vistos pela rotina externa eram avisados duas vezes no canal (pela rotina e de novo pelo
+    servidor). Corrigido: o servidor não repete o que a rotina já avisou (17 → 5 avisos do servidor).
+
+================================================================================
+2. TESTES AUTOMÁTICOS (npm test) e TIPOS (npm run lint)
+================================================================================
+Test Files  28 passed (28)
+Tests  250 passed (250)
+tsc --noEmit: sem erros
+
+================================================================================
+3. REGRESSÃO DAS ENTREGAS ANTERIORES (o guarda de entrada mudou para o painel)
+   Site local SEM senha do painel, como está no ar hoje.
+================================================================================
+Rotas novas sem a senha configurada:
+  GET  /api/saude            200 (sinal de vida público)
+  GET  /api/saude/detalhes   404
+  GET  /admin/saude          404 (painel desligado)
+  POST /api/saude/simular    404 (simulação desligada)
+Segurança (scripts/seguranca/teste-demonstracao.sh): 87 aprovados, 0 reprovados
+Segurança no navegador (scripts/seguranca/verificar-navegador.cjs): 10 aprovados, 0 reprovados
+Estabilidade no navegador (scripts/estabilidade/verificar-navegador.cjs): 30/30 cenários OK

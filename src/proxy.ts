@@ -5,11 +5,13 @@ import { hostsDoSite, METODOS_SEGUROS, origemPermitida } from "@/lib/seguranca/o
 import { normalizarCaminho, POLITICA_ACAO_SERVIDOR, politicaPara } from "@/lib/seguranca/politicas";
 import { registrarEvento } from "@/lib/seguranca/registro";
 import { respostaErro } from "@/lib/seguranca/entrada";
+import { acessoBasic, DESAFIO_BASIC } from "@/lib/observabilidade/acesso";
 
 /**
  * Guarda das rotas de API e da área administrativa (roda antes delas, no servidor):
  *  1. limite de requisições por cliente e teto geral, conforme o tipo de rota (src/lib/seguranca/politicas.ts);
- *  2. área administrativa sempre bloqueada (404) até existir login de administrador de verdade;
+ *  2. área administrativa sempre bloqueada (404) até existir login de administrador de verdade — a única
+ *     exceção é o painel técnico /admin/saude, que só abre com a senha de PAINEL_TECNICO_TOKEN;
  *  3. pedidos que alteram dados só são aceitos quando vêm do próprio site (proteção contra CSRF);
  *  4. pedidos falsos de "Server Action" (a loja não usa) recusados antes de chegar às páginas.
  *
@@ -49,6 +51,18 @@ export function proxy(request: NextRequest) {
   if (politica.bloquear) {
     registrarEvento("admin_bloqueado", base);
     return respostaErro(404, "Não encontrado.");
+  }
+
+  // Painel técnico: senha de PAINEL_TECNICO_TOKEN por HTTP Basic. Sem senha configurada, segue
+  // bloqueado como o resto da área administrativa.
+  if (politica.painel) {
+    const acesso = acessoBasic(request.headers.get("authorization"));
+    if (acesso === "desligado") {
+      registrarEvento("admin_bloqueado", base);
+      return respostaErro(404, "Não encontrado.");
+    }
+    if (acesso === "negado") registrarEvento("painel_acesso_negado", { ...base, via: "basic" });
+    if (acesso !== "liberado") return respostaErro(401, "Acesso restrito.", { "www-authenticate": DESAFIO_BASIC });
   }
 
   if (!METODOS_SEGUROS.has(metodo) && !politica.semChecagemDeOrigem) {

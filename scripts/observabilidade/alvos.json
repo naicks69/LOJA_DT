@@ -1,0 +1,12 @@
+{
+  "_leia": "Endereços que a rotina 'Saúde do site' confere (scripts/observabilidade/verificar-saude.ts). Páginas: GET, esperam 200. Mídias: HEAD, esperam 200 e tipo imagem/vídeo. Só caminhos do próprio site. Ao trocar um arquivo de mídia de nome, atualize aqui.",
+  "paginas": ["/", "/armacoes", "/marcas", "/colecao-fotossensivel", "/sacola", "/politica-de-privacidade"],
+  "midias": [
+    "/icon.svg",
+    "/media/apresentacao/hero-continuo.mp4",
+    "/media/apresentacao/hero-continuo-poster.webp",
+    "/media/marcas/dt-eyewear-completa-869eb1c6.webp",
+    "/media/tina/tina-meio-corpo.webp",
+    "/media/og/inicio-70b634e5.jpg"
+  ]
+}

@@ -22,6 +22,25 @@ describe("políticas de limite por rota", () => {
     }
   });
 
+  it("painel técnico é a única exceção da área administrativa, e só esse endereço exato", () => {
+    for (const c of ["/admin/saude", "/admin/saude/", "/ADMIN/Saude", "/%61dmin/saude"]) {
+      expect(politicaPara(c).nome, c).toBe("painel");
+      expect(politicaPara(c).painel, c).toBe(true);
+      expect(politicaPara(c).bloquear, c).toBeFalsy();
+    }
+    for (const c of ["/admin/saude/x", "/admin/saudeX", "/api/admin/saude", "/admin/saude/../produtos"]) {
+      expect(politicaPara(c).bloquear, c).toBe(true);
+    }
+  });
+
+  it("rotas de saúde: limite próprio e sem checagem de origem (a rotina externa não manda Origin)", () => {
+    for (const c of ["/api/saude", "/api/saude/detalhes", "/api/saude/verificacao", "/api/saude/simular"]) {
+      expect(politicaPara(c).nome, c).toBe("saude");
+      expect(politicaPara(c).semChecagemDeOrigem, c).toBe(true);
+    }
+    expect(politicaPara("/api/saudeX").nome).toBe("api");
+  });
+
   it("variações de escrita não escapam da regra", () => {
     expect(politicaPara("/API/Conta/Entrar").nome).toBe("login");
     expect(politicaPara("/api//conta///entrar/").nome).toBe("login");

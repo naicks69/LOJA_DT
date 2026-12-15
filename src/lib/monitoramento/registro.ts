@@ -1,4 +1,7 @@
 import type { EventoMonitoramento } from "./eventos.ts";
+import { base, nivelDoRelato } from "../observabilidade/log.ts";
+import { contar } from "../observabilidade/indicadores.ts";
+import { sanitizar } from "../seguranca/limpeza.ts";
 
 /**
  * Registro dos relatos de falha no servidor: uma linha JSON com "evento":"monitoramento" por relato —
@@ -31,6 +34,12 @@ function chaveDe(e: EventoMonitoramento): string {
 
 /** Grava o relato (já conferido por conferirEvento). Devolve se virou linha agora. */
 export function registrarFalha(e: EventoMonitoramento, agora = Date.now()): boolean {
+  // Conta toda ocorrência (também as repetidas, que não viram linha): é o que move os alertas.
+  contar(
+    // Medição de velocidade "ruim" ganha ":ruim" no subtipo, para o alerta de lentidão separar do "precisa melhorar".
+    { categoria: "monitoramento", tipo: e.tipo, detalhe: e.tipo === "lentidao" && e.classificacao === "ruim" ? `${e.detalhe}:ruim` : e.detalhe, rota: e.rota, onde: e.local ?? e.alvo ?? e.digest, versao: e.versao, aparelho: e.aparelho },
+    agora,
+  );
   const chave = chaveDe(e);
   const antes = recentes.get(chave);
   if (antes && agora - antes.desde < JANELA_MS) {
@@ -41,9 +50,9 @@ export function registrarFalha(e: EventoMonitoramento, agora = Date.now()): bool
   recentes.set(chave, { desde: agora, repetidos: 0 });
   while (recentes.size > MAX_CHAVES) recentes.delete(recentes.keys().next().value!);
   const linha = {
-    evento: "monitoramento",
-    em: new Date(agora).toISOString(),
-    ...e,
+    ...base("monitoramento", nivelDoRelato(e.tipo, e.detalhe), agora),
+    // Já veio conferido; a limpeza de novo é a segunda trava (relato montado dentro do servidor).
+    ...(sanitizar(e) as EventoMonitoramento),
     ...(antes?.repetidos ? { repetidosNoMinutoAnterior: antes.repetidos } : {}),
   };
   try {

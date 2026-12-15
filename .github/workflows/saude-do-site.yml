@@ -1,0 +1,64 @@
+# Saúde do site: confere o site de fora (disponibilidade, tempo de resposta, páginas, mídias, API),
+# lê os contadores do servidor, a última execução do backup e, quando existir, o banco de dados.
+# Cada alerta vira uma Issue com a etiqueta "alerta-monitoramento" (o GitHub avisa por e-mail quem
+# acompanha o repositório) e fecha sozinha quando o problema some. Roteiro:
+# scripts/observabilidade/verificar-saude.ts · Procedimentos: docs/OBSERVABILIDADE.md
+#
+# ATENÇÃO: o GitHub não garante o horário de rotinas agendadas. Neste repositório a "Manter site
+# acordado" (marcada para cada 10 min) rodou 1 a 2 vezes por dia em dezembro/2026. Esta rotina é uma
+# rede de segurança, não um monitor de minuto a minuto — veja "Limitações" na documentação.
+#
+# Configuração (Settings → Secrets and variables → Actions):
+#   Secrets  PAINEL_TECNICO_TOKEN      a MESMA senha configurada no Render (lê os contadores do servidor)
+#            ALERTA_WEBHOOK_URL        opcional: canal (Slack, Google Chat, Discord) para os avisos
+#            BANCO_MONITORAMENTO_URL   opcional, quando houver banco: usuário SÓ DE LEITURA
+#   Variables SITE_URL                 opcional (padrão: https://dt-log-f99u.onrender.com)
+#             SAUDE_BANCO_LIMITE_MB    opcional: espaço do plano do banco, em MB (padrão 1024)
+name: Saúde do site
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *" # a cada 15 min (pedido; o GitHub pode atrasar ou pular)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write # abrir, comentar e fechar as Issues de alerta
+  actions: read # ler as execuções do "Backup do repositório"
+
+concurrency:
+  group: saude-do-site
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE_URL: ${{ vars.SITE_URL || 'https://dt-log-f99u.onrender.com' }}
+      SAUDE_BANCO_LIMITE_MB: ${{ vars.SAUDE_BANCO_LIMITE_MB }}
+      PAINEL_TECNICO_TOKEN: ${{ secrets.PAINEL_TECNICO_TOKEN }}
+      ALERTA_WEBHOOK_URL: ${{ secrets.ALERTA_WEBHOOK_URL }}
+      BANCO_MONITORAMENTO_URL: ${{ secrets.BANCO_MONITORAMENTO_URL }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - name: Baixar os scripts
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            src/lib
+            package.json
+
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cliente do PostgreSQL (só com banco configurado)
+        if: ${{ env.BANCO_MONITORAMENTO_URL != '' }}
+        run: command -v psql || (sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client)
+
+      - name: Conferir o site e cuidar dos alertas
+        run: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/observabilidade/verificar-saude.ts

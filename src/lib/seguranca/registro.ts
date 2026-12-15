@@ -1,5 +1,7 @@
 import { createHmac, randomBytes } from "node:crypto";
 import { limparTexto, sanitizar } from "./limpeza.ts";
+import { base, nivelDeSeguranca } from "../observabilidade/log.ts";
+import { contar } from "../observabilidade/indicadores.ts";
 
 /**
  * Registro de eventos de segurança (limite excedido, origem recusada, acesso administrativo bloqueado,
@@ -17,7 +19,9 @@ export type TipoEvento =
   | "origem_recusada"
   | "admin_bloqueado"
   | "entrada_invalida"
-  | "csp_violacao";
+  | "csp_violacao"
+  /** Senha errada no painel técnico (/admin/saude) ou nas rotas /api/saude com token. */
+  | "painel_acesso_negado";
 
 /** A limpeza (e-mails, CPF, cartões, tokens) fica em limpeza.ts, que também roda no navegador. */
 export { sanitizar } from "./limpeza.ts";
@@ -59,11 +63,12 @@ export function definirSaida(nova: Saida): () => void {
 
 export function registrarEvento(tipo: TipoEvento, ctx: Contexto = {}): void {
   const { ip, fonteIp, caminho, ...resto } = ctx;
+  const rota = caminho !== undefined ? limparTexto(caminho.split("?")[0]) : undefined;
+  contar({ categoria: "seguranca", tipo, detalhe: typeof resto.politica === "string" ? resto.politica : undefined, rota });
   const linha = {
-    evento: "seguranca",
+    ...base("seguranca", nivelDeSeguranca(tipo)),
     tipo,
-    em: new Date().toISOString(),
-    ...(caminho !== undefined ? { caminho: limparTexto(caminho.split("?")[0]) } : {}),
+    ...(rota !== undefined ? { caminho: rota } : {}),
     ...(ip !== undefined ? { cliente: resumoIp(ip) } : {}),
     ...(fonteIp !== undefined ? { fonteIp } : {}),
     ...(sanitizar(resto) as Record<string, unknown>),

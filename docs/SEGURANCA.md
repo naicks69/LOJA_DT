@@ -70,6 +70,8 @@ Login, cadastro e checkout **conferem o preenchimento no navegador e não enviam
 | Busca (`/api/busca`) | 60 por minuto | 1.200 por minuto | Uso normal é intenso, e o custo é baixo |
 | Checkout (`/api/checkout/*`, `/api/pedidos`, `/api/frete`, `/api/pagamento`, `/api/carrinho`) | 30 a cada 10 min | 600 a cada 10 min | Barra teste de cartões e consulta de frete em massa |
 | Área administrativa (`/admin*`, `/api/admin*`) | 10 a cada 10 min e **sempre 404** | 200 a cada 10 min | Fica fechada até existir login de administrador |
+| Painel técnico (`/admin/saude`, só esse endereço) | 30 a cada 10 min | 300 a cada 10 min | Única exceção da área administrativa: abre só com a senha `PAINEL_TECNICO_TOKEN`; sem ela configurada, 404 como o resto. Senha errada é registrada. Ver [`OBSERVABILIDADE.md`](OBSERVABILIDADE.md) |
+| Saúde do site (`/api/saude*`) | 60 por minuto | 600 por minuto | Sinal de vida público; detalhes só com `Authorization: Bearer` (por isso sem checagem de origem: o navegador não manda esse cabeçalho sozinho) |
 | Relatórios da CSP (`/api/seguranca/csp`) | 30 por minuto | 600 por minuto | Rota que existe e recebe dados do navegador |
 | Server Action falsa (cabeçalho `Next-Action`) | 30 por minuto e **sempre 400** | 600 por minuto | A loja não usa Server Actions |
 | Outras rotas `/api` | 120 por minuto | 3.000 por minuto | Padrão |

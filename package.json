@@ -25,7 +25,10 @@
     "banco:teste-controlado": "bash scripts/banco/teste/teste-controlado.sh",
     "repositorio:backup": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/repositorio/backup.ts",
     "repositorio:restaurar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/repositorio/restaurar.ts",
-    "repositorio:teste-controlado": "bash scripts/repositorio/teste-controlado.sh"
+    "repositorio:teste-controlado": "bash scripts/repositorio/teste-controlado.sh",
+    "saude:verificar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/observabilidade/verificar-saude.ts",
+    "saude:diagnosticar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/observabilidade/diagnosticar.ts",
+    "saude:teste-controlado": "node scripts/observabilidade/teste-controlado.cjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

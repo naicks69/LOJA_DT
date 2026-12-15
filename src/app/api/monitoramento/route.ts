@@ -27,6 +27,8 @@ export async function POST(request: Request): Promise<Response> {
   } catch (e) {
     const { ip, fonte } = ipDoCliente(request.headers);
     const status = e instanceof ErroEntrada ? e.status : 500;
+    // Erro nosso (não do pedido): conta como erro do servidor em rota de API, igual a um erro não tratado.
+    if (!(e instanceof ErroEntrada)) registrarFalha({ tipo: "erro_servidor", rota: caminho, detalhe: "route", nome: e instanceof Error ? e.name : "Erro", metodo: "POST", versao: process.env.NEXT_PUBLIC_VERSAO });
     registrarEvento("entrada_invalida", { caminho, ip, fonteIp: fonte, metodo: "POST", status, codigo: e instanceof ErroEntrada ? e.codigo : "interno" });
     return e instanceof ErroEntrada ? respostaErro(e.status, e.message) : respostaErro(500, "Não foi possível processar.");
   }

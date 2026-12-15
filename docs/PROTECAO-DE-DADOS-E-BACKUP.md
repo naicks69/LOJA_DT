@@ -20,8 +20,9 @@ Auditoria e plano de 14/12/2026. Ferramentas em `scripts/banco/` (banco de dados
   3. Este documento: arquitetura, frequência, retenção, restauração, contingência,
      responsáveis e evidências.
 - **Pendências da gerência** (seção 16): escolher onde guardar as cópias (armazenamento
-  externo), criar a chave de criptografia e definir quem guarda, canal de alertas, e
-  autorizar a regra que protege o ramo do GitHub.
+  externo), criar a chave de criptografia e definir quem guarda, e o canal de alertas.
+- A regra que protege o ramo do GitHub contra `force push` e exclusão está **ativa** desde
+  15/12/2026.
 
 ## 2. Auditoria: onde estão os dados hoje
 
@@ -39,10 +40,11 @@ Auditoria e plano de 14/12/2026. Ferramentas em `scripts/banco/` (banco de dados
 
 1. **Nenhuma cópia fora do GitHub.** Resolvido em parte: a cópia diária roda, mas só fica
    guardada depois que o armazenamento externo for configurado (seção 16, item 1).
-2. **O único ramo (`claude/vibrant-sagan-29isp6`) não tem proteção.** Um `force push` ou a
-   exclusão do ramo apagaria o histórico no GitHub, e o Render publica a partir dele. O
-   GitHub permite, em repositório público no plano gratuito, uma regra que bloqueia
-   `force push` e exclusão. Aplicar depende da sua autorização.
+2. **O único ramo (`claude/vibrant-sagan-29isp6`) não tinha proteção.** Um `force push` ou a
+   exclusão do ramo apagaria o histórico no GitHub, e o Render publica a partir dele.
+   **Resolvido em 15/12/2026:** a regra "Proteger o ramo do site" (Settings → Rules →
+   Rulesets) está ativa no ramo padrão, bloqueia exclusão e `force push`, e não tem
+   exceções. As publicações normais continuam funcionando.
 3. **O repositório é público.** Todo o código e os materiais originais estão visíveis. Não
    é risco de perda, mas é decisão de sigilo. Se ficar privado: as execuções do GitHub
    Actions passam a contar na cota paga, e o "manter acordado" (a cada 10 minutos, umas
@@ -68,7 +70,7 @@ Auditoria e plano de 14/12/2026. Ferramentas em `scripts/banco/` (banco de dados
 ```
 GitHub (original) ──todo dia 02:37──► cópia conferida (git bundle) ──► armazenamento externo
       │                                                                 (quando configurado)
-      ├─ regra do ramo: sem force push e sem exclusão (aguarda autorização)
+      ├─ regra do ramo: sem force push e sem exclusão (ativa)
       ├─ Render: volta a uma publicação anterior (rollback) se uma publicação der problema
       └─ cópia mensal offline no computador ou HD da gerência (npm run repositorio:backup)
 ```
@@ -430,7 +432,7 @@ senha, token do git fora dos argumentos). A checagem de tipos passa.
 3. **Responsáveis:** nomes do principal e do substituto (seção 9).
 4. **Canal de alertas:** criar um webhook (Slack, Google Chat ou Discord) e cadastrar em
    `ALERTA_WEBHOOK_URL`.
-5. **Proteção do ramo no GitHub:** autorizar a regra que bloqueia `force push` e exclusão.
+5. ~~Proteção do ramo no GitHub~~: feito em 15/12/2026 (regra "Proteger o ramo do site").
 6. **Repositório público ou privado:** decidir (achado 3).
 7. **Cópia offline mensal:** rodar `npm run repositorio:backup` com `BACKUP_DESTINO`
    apontando para um HD externo.

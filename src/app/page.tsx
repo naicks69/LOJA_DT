@@ -11,6 +11,7 @@ import { brands } from "@/data/brands";
 import { CONTACT, SITE } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { jsonLdSeguro } from "@/lib/seguranca/cabecalhos";
+import { LimiteDeErro } from "@/components/estabilidade/LimiteDeErro";
 
 export const metadata = pageMetadata({ description: SITE.description, path: "/" });
 
@@ -56,12 +57,25 @@ export default function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSeguro(jsonLd) }} />
-      <Hero />
-      <MonochromeSection />
-      <BrandRail />
-      <MotionInterlude />
-      <LaunchShowcase kind="destaques" />
-      <TinaNews />
+      {/* Cada seção interativa tem o próprio limite de erro: se uma quebrar, só ela vira aviso. */}
+      <LimiteDeErro nome="inicio-filme" titulo="Filme de abertura">
+        <Hero />
+      </LimiteDeErro>
+      <LimiteDeErro nome="inicio-fotossensivel" titulo="Coleção Fotossensível">
+        <MonochromeSection />
+      </LimiteDeErro>
+      <LimiteDeErro nome="inicio-marcas" titulo="Marcas">
+        <BrandRail />
+      </LimiteDeErro>
+      <LimiteDeErro nome="inicio-interludio" silencioso>
+        <MotionInterlude />
+      </LimiteDeErro>
+      <LimiteDeErro nome="inicio-destaques" titulo="Destaques">
+        <LaunchShowcase kind="destaques" />
+      </LimiteDeErro>
+      <LimiteDeErro nome="inicio-novidades" titulo="Novidades da Tina">
+        <TinaNews />
+      </LimiteDeErro>
 
       <section aria-labelledby="final-title" className="relative overflow-hidden bg-paper py-20 md:py-24">
         <div className="container-dt flex flex-col items-center text-center">

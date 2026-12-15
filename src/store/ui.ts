@@ -5,7 +5,8 @@ import { create } from "zustand";
 export interface Toast {
   id: number;
   message: string;
-  tone?: "default" | "signal";
+  /** "erro": falha (ícone de alerta, nunca o de "certo") e fica mais tempo na tela. */
+  tone?: "default" | "signal" | "erro";
   action?: { label: string; href?: string; onClick?: "open-cart" };
 }
 
@@ -46,7 +47,7 @@ export const useUI = create<UIState>()((set) => ({
   toast: (t) => {
     const id = ++seq;
     set((s) => ({ toasts: [...s.toasts.slice(-2), { ...t, id }] }));
-    setTimeout(() => set((s) => ({ toasts: s.toasts.filter((x) => x.id !== id) })), 3800);
+    setTimeout(() => set((s) => ({ toasts: s.toasts.filter((x) => x.id !== id) })), t.tone === "erro" ? 6000 : 3800);
   },
   dismiss: (id) => set((s) => ({ toasts: s.toasts.filter((x) => x.id !== id) })),
   bumpCart: () => set((s) => ({ cartBump: s.cartBump + 1 })),

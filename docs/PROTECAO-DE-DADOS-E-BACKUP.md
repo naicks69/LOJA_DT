@@ -294,6 +294,7 @@ fecha o ciclo.
 | Proteger operações administrativas | `banco:proteger`: backup antes, análise do SQL, ensaio num banco separado, `CONFIRMAR_BANCO` para operações destrutivas. O site não tem área administrativa hoje |
 | Registrar operações críticas | Cada backup, verificação, restauração, recusa e comando protegido vira uma linha no registro (`registro/` no destino), com data, operador, máquina e resultado, sem senhas |
 | Segurança do site (limites de tentativas, cabeçalhos, CSRF, registro de eventos) | Auditoria de 2026-12-15 em [`docs/SEGURANCA.md`](SEGURANCA.md) |
+| Estabilidade e monitoramento de falhas (telas de erro, sem conexão, dados salvos conferidos, relatos sem dados pessoais) | Relatório de 2026-12-15 em [`docs/ESTABILIDADE.md`](ESTABILIDADE.md) |
 
 ## 11. Migrações
 

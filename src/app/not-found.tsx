@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { Smile } from "@/components/brand/Logo";
+import { RelatoPaginaNaoEncontrada } from "@/components/estabilidade/RelatoDeFalha";
 
 export const metadata: Metadata = { title: "Página não encontrada", robots: { index: false } };
 
 export default function NotFound() {
   return (
     <div className="container-dt flex min-h-[80svh] flex-col items-start justify-center pb-24 pt-32">
+      <RelatoPaginaNaoEncontrada />
       <p className="label text-steel">Erro 404</p>
       <h1 className="stretch-wide mt-4 text-[clamp(4rem,16vw,14rem)] font-[700] leading-[0.82] tracking-[-0.05em]">
         Fora de <span className="destaque">foco.</span>

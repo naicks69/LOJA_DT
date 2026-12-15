@@ -39,6 +39,9 @@ export const SmartVideo = forwardRef<
   const [near, setNear] = useState(!!eager);
   const [visible, setVisible] = useState(!!eager);
   const [buffering, setBuffering] = useState(false);
+  // Vídeo que não carregou (rede, arquivo): o indicador para de girar e fica o pôster — nada de
+  // "carregando" eterno. A falha é relatada pelo monitoramento (src/instrumentation-client.ts).
+  const [falhou, setFalhou] = useState(false);
   const isMobile = useIsMobile();
   const hydrated = useHydrated();
   const reduced = usePrefersReducedMotion();
@@ -85,9 +88,16 @@ export const SmartVideo = forwardRef<
         aria-label={label}
         disablePictureInPicture
         onEnded={onEnded}
-        onWaiting={() => setBuffering(true)}
-        onPlaying={() => setBuffering(false)}
+        onWaiting={() => !falhou && setBuffering(true)}
+        onPlaying={() => {
+          setBuffering(false);
+          setFalhou(false);
+        }}
         onCanPlay={() => setBuffering(false)}
+        onError={() => {
+          setBuffering(false);
+          setFalhou(true);
+        }}
         onTimeUpdate={onTime ? (e) => onTime(e.currentTarget.currentTime, e.currentTarget.duration || 0) : undefined}
         src={hydrated && near ? source : undefined}
       />

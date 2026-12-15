@@ -1,0 +1,158 @@
+EVIDÊNCIAS — ESTABILIDADE, RESILIÊNCIA E PREVENÇÃO DE FALHAS — DT Log
+Data: 2026-12-15
+Ambiente de demonstração: build de produção local (npm run build + next start na porta 3311), no contêiner
+de desenvolvimento, com Chromium/Playwright. As falhas foram forçadas só aqui (rede cortada, respostas
+lentas, erros 500, arquivos sumindo, armazenamento corrompido). No site no ar só houve leituras.
+Roteiro: scripts/estabilidade/verificar-navegador.cjs (recusa rodar fora de localhost).
+
+======================================================================
+A. REPRODUÇÃO ANTES DAS CORREÇÕES (build anterior, mesmo ambiente)
+======================================================================
+- localStorage "dt-carrinho" com "lines" em texto, ou com um item nulo:
+  TODAS as páginas viravam "Application error: a client-side exception has occurred" (tela branca).
+- Quantidade salva como texto ("muito"): a sacola mostrava "0muito itens".
+- Favoritos salvos como número: /favoritos quebrava inteira.
+- Navegador bloqueando cookies/armazenamento (localStorage lança SecurityError): o site inteiro caía
+  ("Cannot read properties of undefined (reading 'rehydrate')").
+- Navegador sem IntersectionObserver (iPhone com iOS antigo): "ReferenceError: IntersectionObserver is
+  not defined" e a página inicial inteira ia para a tela de erro.
+- Clique em link sem internet: a página da loja sumia e aparecia a tela de erro do próprio navegador.
+- Checkout preenchido pela metade + atualizar a página (F5): tudo o que foi digitado se perdia.
+- Fotos falhando em /marcas: ícone de imagem quebrada com o texto alternativo por cima do layout.
+- Teste virtual da lente sem os quadros: nenhum aviso, a lente simplesmente não mudava.
+- Vídeo que não carrega: indicador de carregamento girando para sempre.
+- "Puxar para atualizar" sem internet: mostrava "Conteúdo atualizado" (sucesso falso).
+- Aviso de falha ao copiar link usava o ícone de "ok".
+- Sem nenhum Error Boundary, tela de erro global ou monitoramento de falhas.
+- Achados durante os testes desta entrega (também corrigidos):
+  * o esqueleto global de carregamento (app/loading.tsx, criado nesta tarefa) deixava o HTML de TODAS
+    as páginas só com blocos cinza: sem JavaScript, nada de conteúdo. Removido; troca de página lenta
+    agora mostra uma barra fina no topo.
+  * /armacoes sem JavaScript: só blocos cinza para sempre. Agora mostra aviso claro e caminhos que
+    funcionam sem script.
+  * deslocamento de layout (CLS) ao abrir sacola/checkout no computador: 0,17 a 0,38 (bom = até 0,1).
+    Encontrado pelo próprio monitoramento novo (relatos "lentidao:CLS" no log do servidor).
+
+======================================================================
+B. PRIMEIRA RODADA NO NAVEGADOR (com as correções iniciais): 23/27
+======================================================================
+FALHA  Navegação entre páginas pelos links (sem erro e sem tela em branco) — locator.click: Timeout 30000ms exceeded.
+OK     Atualizar a página (F5) mantém conteúdo, sacola e favoritos
+OK     Armazenamento corrompido (sacola com 'lines' em texto) não derruba o site
+OK     Armazenamento corrompido (sacola com item nulo) não derruba o site
+OK     Armazenamento corrompido (sacola com preço e quantidade em texto) não derruba o site
+OK     Armazenamento corrompido (sacola com JSON quebrado) não derruba o site
+OK     Armazenamento corrompido (sacola de versão futura) não derruba o site
+OK     Armazenamento corrompido (favoritos em número) não derruba o site
+FALHA  Armazenamento bloqueado pelo navegador (localStorage lança erro) — locator.click: Timeout 30000ms exceeded.
+OK     Sem internet: aviso aparece, o clique não cai na tela de erro do navegador e a página abre quando a rede volta — ficou em /atendimento; abriu /garantia ao voltar a conexão
+OK     Sem internet: puxar para atualizar avisa a falha em vez de dizer 'atualizado' — offline: aviso de falha; online: 'Conteúdo atualizado' só depois da resposta
+FALHA  Resposta lenta (4 s): esqueleto de carregamento na hora e relato de lentidão — page.click: Timeout 30000ms exceeded.
+OK     Página respondendo 500 na troca de página: o site carrega a página inteira em vez de travar
+OK     Parte do JavaScript some (publicação nova no meio da visita): aviso com 'Recarregar' ou página inteira, nunca branco — abriu /armacoes carregando a página inteira
+OK     Fotos e vídeos falhando: nada de ícone de imagem quebrada e falha relatada — 37 relatos de recurso (limite de 20 por página)
+OK     Teste virtual da lente sem os quadros: aviso com 'Tentar novamente', que recupera
+OK     Monitoramento fora do ar (500) não afeta o site nem entra em repetição — 2 envio(s) em lote
+OK     Navegador sem IntersectionObserver/ResizeObserver: seções viram aviso, a página continua — 0 seção(ões) trocada(s) por aviso; 0 erro(s) relatado(s); 217 caracteres na página
+OK     Aparelho: iPhone 13 — páginas sem erro, sem rolagem lateral; aviso de conexão cabe na tela
+OK     Aparelho: Pixel 7 — páginas sem erro, sem rolagem lateral; aviso de conexão cabe na tela
+OK     Aparelho: iPad Mini — páginas sem erro, sem rolagem lateral; aviso de conexão cabe na tela
+OK     Aparelho: Computador 1440 — páginas sem erro, sem rolagem lateral; aviso de conexão cabe na tela
+OK     Checkout pela metade + atualizar: dados voltam, CPF não é guardado, 'Limpar' apaga
+OK     Rascunho é só da aba: outra aba começa com o checkout vazio
+OK     Duas abas abertas: item adicionado numa aparece na outra sem recarregar
+FALHA  Página inexistente: tela 404 da DT e relato de navegação (com link interno quebrado identificado) — page.click: Timeout 30000ms exceeded.
+OK     Relatos de falha: só campos técnicos, sem e-mail, CPF, consulta de URL ou texto digitado — 55 relatos em 11 lotes — recurso_falhou:script, recurso_falhou:imagem
+
+Falhas da rodada 1 e o que eram:
+- navegação, resposta lenta e 404: erro do roteiro (links injetados invisíveis). Corrigido no roteiro:
+  passou a clicar nos links reais do site e a usar o roteador do Next.js.
+- armazenamento bloqueado: falha REAL do site (ver item A). Corrigida em src/lib/armazenamento-seguro.ts.
+- sem IntersectionObserver: o teste passou com só 217 caracteres na página — falha REAL (página caía na
+  tela de erro). Corrigida com substituto mínimo em src/instrumentation-client.ts; o teste ficou mais rígido.
+
+======================================================================
+C. RODADA FINAL NO NAVEGADOR: 30/30 cenários OK
+======================================================================
+OK     Navegação entre páginas pelos links (sem erro e sem tela em branco) — 9 trocas de página, todas sem recarregar a página inteira
+OK     Atualizar a página (F5) mantém conteúdo, sacola e favoritos
+OK     Armazenamento corrompido (sacola com 'lines' em texto) não derruba o site
+OK     Armazenamento corrompido (sacola com item nulo) não derruba o site
+OK     Armazenamento corrompido (sacola com preço e quantidade em texto) não derruba o site
+OK     Armazenamento corrompido (sacola com JSON quebrado) não derruba o site
+OK     Armazenamento corrompido (sacola de versão futura) não derruba o site
+OK     Armazenamento corrompido (favoritos em número) não derruba o site
+OK     Armazenamento bloqueado pelo navegador (localStorage lança erro) — 3 páginas abriram; a sacola funciona enquanto a página está aberta (sem guardar no aparelho)
+OK     Sem internet: aviso aparece, o clique não cai na tela de erro do navegador e a página abre quando a rede volta — ficou em /atendimento; abriu /garantia ao voltar a conexão
+OK     Sem internet: puxar para atualizar avisa a falha em vez de dizer 'atualizado' — offline: aviso de falha; online: 'Conteúdo atualizado' só depois da resposta
+OK     Resposta lenta (4 s): barra de carregamento logo no começo, some ao abrir, e relato de lentidão — barra em 256 ms depois do clique e some ao abrir; relato de 4038 ms
+OK     Sacola, checkout e favoritos não 'pulam' ao ler o que está salvo (deslocamento de layout abaixo de 0,1) — 18 medições; maior deslocamento 0
+OK     Página respondendo 500 na troca de página: o site carrega a página inteira em vez de travar
+OK     Parte do JavaScript some (publicação nova no meio da visita): aviso com 'Recarregar' ou página inteira, nunca branco — abriu /armacoes carregando a página inteira
+OK     Fotos e vídeos falhando: nada de ícone de imagem quebrada e falha relatada — 37 relatos de recurso (limite de 20 por página)
+OK     Teste virtual da lente sem os quadros: aviso com 'Tentar novamente', que recupera
+OK     Monitoramento fora do ar (500) não afeta o site nem entra em repetição — 2 envio(s) em lote
+OK     Navegador sem IntersectionObserver/ResizeObserver (iPhone antigo): a página abre inteira — 2155 caracteres na página; 0 seção(ões) trocada(s) por aviso; 0 erro(s) relatado(s)
+OK     JavaScript bloqueado ou que não roda: o HTML de cada página já traz o conteúdo inteiro — 6 páginas com conteúdo completo no HTML; /armacoes mostra aviso claro de que precisa de JavaScript
+OK     Aparelho: iPhone 13 — páginas sem erro, sem rolagem lateral; aviso de conexão cabe na tela
+OK     Aparelho: Pixel 7 — páginas sem erro, sem rolagem lateral; aviso de conexão cabe na tela
+OK     Aparelho: iPad Mini — páginas sem erro, sem rolagem lateral; aviso de conexão cabe na tela
+OK     Aparelho: Computador 1440 — páginas sem erro, sem rolagem lateral; aviso de conexão cabe na tela
+OK     Checkout pela metade + atualizar: dados voltam, CPF não é guardado, 'Limpar' apaga
+OK     Rascunho é só da aba: outra aba começa com o checkout vazio
+OK     Duas abas abertas: item adicionado numa aparece na outra sem recarregar
+OK     Página inexistente: tela 404 da DT e relato de navegação (com link interno quebrado identificado) — 404-link-interno em /pagina-que-nao-existe (veio de /atendimento)
+OK     Relatos chegam ao servidor por sendBeacon (caminho normal dos navegadores) — 1 envio(s), servidor respondeu 204
+OK     Relatos de falha: só campos técnicos, sem e-mail, CPF, consulta de URL ou texto digitado — 61 relatos em 12 lotes — navegacao:offline, recurso_falhou:script, lentidao:navegacao, recurso_falhou:imagem, navegacao:404-link-interno
+
+======================================================================
+D. DESLOCAMENTO DE LAYOUT (CLS) AO ABRIR — antes e depois
+======================================================================
+Computador 1280×720                 antes     depois
+/sacola vazia                       0,004     0
+/sacola com 1 item                  0,186     0
+/checkout vazio                     0,182     0
+/checkout com 1 item                0,207     0
+/favoritos (vazia e com item)       —         0
+iPhone 13 (todas as combinações)    0         0
+Causa: o espaço reservado e o conteúdo final eram o mesmo elemento mudando de layout (bloco → flex/grade)
+e com alturas diferentes. Correção: altura mínima igual nos três estados e elemento próprio para cada um.
+
+======================================================================
+E. TESTES AUTOMÁTICOS DO CÓDIGO
+======================================================================
+Test Files  25 passed (25)
+Tests  196 passed (196)
+tsc --noEmit: sem erros
+Novos arquivos de teste: estado-salvo.test.ts (12), rascunho.test.ts (7), monitoramento.test.ts (20),
+requisicao.test.ts (20), armazenamento-seguro.test.ts (4).
+
+======================================================================
+F. REGRESSÃO DE SEGURANÇA (roteiros da auditoria anterior, mesma versão final)
+======================================================================
+scripts/seguranca/teste-demonstracao.sh:  Resultado: 87 aprovados, 0 reprovados
+scripts/seguranca/verificar-navegador.cjs: Navegador: 10 aprovados, 0 reprovados
+(inclui: nenhuma violação de CSP em 25 páginas e nenhum erro no console)
+
+======================================================================
+G. RELATOS DE FALHA NO LOG DO SERVIDOR (rodada final)
+======================================================================
+Linhas "evento":"monitoramento": 46
+    37  recurso_falhou:imagem
+     3  navegacao:offline
+     3  recurso_falhou:script
+     1  lentidao:navegacao
+     1  navegacao:404-link-interno
+     1  navegacao:404
+Conferência de privacidade nessas linhas:
+  com '@' (e-mail):            0
+  com 'maria' (e-mail de teste na URL): 0
+  com '?' na rota (consulta):  0
+  com IP:                      0
+Exemplos (uma linha por tipo):
+  {"evento":"monitoramento","em":"2026-12-15T15:04:00.308Z","tipo":"navegacao","rota":"/atendimento","detalhe":"offline","conexao":"offline","aparelho":"computador","versao":"local"}
+  {"evento":"monitoramento","em":"2026-12-15T15:04:02.327Z","tipo":"recurso_falhou","rota":"/armacoes","detalhe":"script","alvo":"/_next/static/chunks/39uj-wb1e3wa5.js","conexao":"offline","aparelho":"celular","versao":"local"}
+  {"evento":"monitoramento","em":"2026-12-15T15:04:11.064Z","tipo":"lentidao","rota":"/trocas-e-devolucoes","detalhe":"navegacao","alvo":"/trocas-e-devolucoes","duracaoMs":4038,"conexao":"online","aparelho":"computador","versao":"local"}
+  {"evento":"monitoramento","em":"2026-12-15T15:04:50.194Z","tipo":"recurso_falhou","rota":"/marcas","detalhe":"imagem","alvo":"/media/marcas/cantos/_v/dt-eyewear-cab450fd-384-ba4d9a5d.webp","conexao":"online","aparelho":"computador","versao":"local"}
+  {"evento":"monitoramento","em":"2026-12-15T15:05:44.690Z","tipo":"navegacao","rota":"/pagina-que-nao-existe","detalhe":"404-link-interno","alvo":"/atendimento","conexao":"online","aparelho":"computador","versao":"local"}
+  {"evento":"monitoramento","em":"2026-12-15T15:06:26.597Z","tipo":"navegacao","rota":"/pagina-que-nao-existe","detalhe":"404","conexao":"online","aparelho":"computador","versao":"local"}

@@ -7,7 +7,7 @@ import { monoColors, type MonoColor } from "@/data/media";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { IconSun } from "@/components/icons/Icons";
-import { LensBadge, LensCanvas, LensControl, preloadFrames, statusOf, useFramesLoaded, type LensStatus } from "@/components/home/LensTest";
+import { LensBadge, LensCanvas, LensControl, preloadFrames, retryFrames, statusOf, useFramesFailed, useFramesLoaded, type LensStatus } from "@/components/home/LensTest";
 import { useHydrated, useIsMobile, useMediaQuery, usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/cn";
 import { useUI } from "@/store/ui";
@@ -73,6 +73,7 @@ export function MonochromeExplorer({
   const color = monoColors[active];
   const frameSet = framesFor(color, isMobile);
   const loaded = useFramesLoaded(frameSet, testing);
+  const failed = useFramesFailed(frameSet, testing);
 
   /** Toca só o filme da cor escolhida, e só com a vitrine na tela (no teste, o filme fica parado). */
   const sync = useCallback(() => {
@@ -256,6 +257,9 @@ export function MonochromeExplorer({
       pct={pct}
       status={status}
       loading={Math.min(1, loaded / frameSet.count)}
+      failed={failed}
+      total={frameSet.count}
+      onRetry={() => retryFrames(frameSet)}
       sliderRef={slider}
       onUserSet={userSet}
       onGo={go}

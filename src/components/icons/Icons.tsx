@@ -146,3 +146,11 @@ export const IconShieldCheck = (p: P) => (
     <path d="m8.8 12 2.2 2.2 4.2-4.4" />
   </Svg>
 );
+/** Alerta (aviso de falha): ponto de exclamação. */
+export const IconAlert = (p: P) => (
+  <Svg {...p}><path d="M12 6.5v7.5" /><path d="M12 17.2v.3" strokeWidth={2.2} /></Svg>
+);
+/** Sem conexão: sinal com um traço cortando. */
+export const IconOffline = (p: P) => (
+  <Svg {...p} strokeLinecap="round"><path d="M2.5 8.8a14 14 0 0 1 4.2-2.6M10 5.2a14 14 0 0 1 11.5 3.6M5.5 12.3a9 9 0 0 1 3.3-2M14.5 10.4a9 9 0 0 1 4 1.9M9 15.8a4.2 4.2 0 0 1 6 0" /><circle cx="12" cy="19" r="0.6" fill="currentColor" /><path d="M3.5 3.5 20.5 20.5" /></Svg>
+);

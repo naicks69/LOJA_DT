@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
 import { IconClose, IconShade, IconSun } from "@/components/icons/Icons";
 import { cn } from "@/lib/cn";
+import { AvisoDeFalha } from "@/components/estabilidade/AvisoDeFalha";
 
 /**
  * Teste virtual da lente fotossensível (pedido da DT Log, 2026-12-11).
@@ -28,6 +29,9 @@ interface FrameEntry {
   imgs: HTMLImageElement[];
   ready: boolean[];
   loaded: number;
+  /** Quadros que não chegaram (rede caiu, arquivo faltando): contam para o aviso e o "tentar de novo". */
+  failed: boolean[];
+  falhas: number;
   listeners: Set<() => void>;
 }
 
@@ -52,27 +56,69 @@ function loadOrder(n: number): number[] {
   return order;
 }
 
+function loadFrame(set: FrameSet, e: FrameEntry, i: number) {
+  const img = new Image();
+  img.decoding = "async";
+  img.src = frameUrl(set, i);
+  e.imgs[i] = img;
+  const notify = () => e.listeners.forEach((fn) => fn());
+  const done = () => {
+    if (e.ready[i]) return;
+    e.ready[i] = true;
+    e.loaded++;
+    if (e.failed[i]) {
+      e.failed[i] = false;
+      e.falhas--;
+    }
+    notify();
+  };
+  const fail = () => {
+    if (e.ready[i] || e.failed[i]) return;
+    e.failed[i] = true;
+    e.falhas++;
+    notify();
+  };
+  // decode() deixa o quadro pronto para desenhar sem travar o arraste
+  img.decode().then(done, () => (img.complete && img.naturalWidth > 0 ? done() : fail()));
+}
+
 export function preloadFrames(set: FrameSet): FrameEntry {
   let entry = cache.get(set.base);
   if (entry) return entry;
-  const e: FrameEntry = { imgs: [], ready: Array(set.count).fill(false), loaded: 0, listeners: new Set() };
+  const e: FrameEntry = { imgs: [], ready: Array(set.count).fill(false), loaded: 0, failed: Array(set.count).fill(false), falhas: 0, listeners: new Set() };
   entry = e;
   cache.set(set.base, e);
-  for (const i of loadOrder(set.count)) {
-    const img = new Image();
-    img.decoding = "async";
-    img.src = frameUrl(set, i);
-    e.imgs[i] = img;
-    const done = () => {
-      if (e.ready[i]) return;
-      e.ready[i] = true;
-      e.loaded++;
-      e.listeners.forEach((fn) => fn());
-    };
-    // decode() deixa o quadro pronto para desenhar sem travar o arraste
-    img.decode().then(done, () => img.complete && img.naturalWidth > 0 && done());
-  }
+  for (const i of loadOrder(set.count)) loadFrame(set, e, i);
   return e;
+}
+
+/** Pede de novo só os quadros que falharam (botão "Tentar novamente" do teste). */
+export function retryFrames(set: FrameSet): void {
+  const e = cache.get(set.base);
+  if (!e) return;
+  const falharam = e.failed.flatMap((f, i) => (f ? [i] : []));
+  for (const i of falharam) {
+    e.failed[i] = false;
+    e.falhas--;
+  }
+  e.listeners.forEach((fn) => fn());
+  for (const i of falharam) loadFrame(set, e, i);
+}
+
+/** Quantos quadros falharam (0..count). */
+export function useFramesFailed(set: FrameSet, enabled: boolean): number {
+  const [falhas, setFalhas] = useState(0);
+  useEffect(() => {
+    if (!enabled) return;
+    const e = preloadFrames(set);
+    const update = () => setFalhas(e.falhas);
+    update();
+    e.listeners.add(update);
+    return () => {
+      e.listeners.delete(update);
+    };
+  }, [set, enabled]);
+  return falhas;
 }
 
 /** Quantos quadros do conjunto já chegaram (0..count). */
@@ -248,6 +294,9 @@ export function LensControl({
   pct,
   status,
   loading,
+  failed = 0,
+  total = 0,
+  onRetry,
   sliderRef,
   onUserSet,
   onGo,
@@ -260,6 +309,10 @@ export function LensControl({
   status: LensStatus;
   /** Fração dos quadros que já chegou (0..1). */
   loading: number;
+  /** Quadros que não chegaram e o total, para o aviso de falha com "Tentar novamente". */
+  failed?: number;
+  total?: number;
+  onRetry?: () => void;
   sliderRef: React.RefObject<HTMLDivElement | null>;
   /** Posição escolhida pela pessoa (arraste ou teclado). */
   onUserSet: (v: number) => void;
@@ -449,6 +502,19 @@ export function LensControl({
           <IconSun size={15} /> Sob o sol
         </button>
       </div>
+
+      {failed > 0 && total > 0 && Math.round(loading * total) + failed >= total && (
+        <AvisoDeFalha
+          variante="linha"
+          className="mt-4"
+          mensagem={
+            failed >= total
+              ? "Os quadros do teste não carregaram. Confira a conexão e tente de novo."
+              : "Parte dos quadros não carregou: a lente pode mudar aos saltos."
+          }
+          onTentar={onRetry}
+        />
+      )}
 
       <p className="mt-4 text-[12px] leading-snug text-steel">
         Quadros reais do filme da coleção.

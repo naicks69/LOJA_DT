@@ -2,6 +2,11 @@
 
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import { armazenamentoLocalSeguro } from "@/lib/armazenamento-seguro";
+import { campoSalvo, sanearSlugs } from "@/lib/estado-salvo";
+
+/** Nome do item no armazenamento local (também listado na Política de Cookies). */
+export const CHAVE_FAVORITOS = "dt-favoritos";
 
 interface FavoritesState {
   slugs: string[];
@@ -22,6 +27,15 @@ export const useFavorites = create<FavoritesState>()(
       has: (slug) => get().slugs.includes(slug),
       clear: () => set({ slugs: [] }),
     }),
-    { name: "dt-favoritos", storage: createJSONStorage(() => localStorage), skipHydration: true, version: 1 },
+    {
+      name: CHAVE_FAVORITOS,
+      storage: createJSONStorage(armazenamentoLocalSeguro),
+      skipHydration: true,
+      version: 1,
+      // Ao ler de volta, a lista é conferida (src/lib/estado-salvo.ts): dado quebrado não derruba a página.
+      partialize: (s) => ({ slugs: s.slugs }),
+      migrate: (salvo) => ({ slugs: sanearSlugs(campoSalvo(salvo, "slugs")) }),
+      merge: (salvo, atual) => ({ ...atual, slugs: sanearSlugs(campoSalvo(salvo, "slugs")) }),
+    },
   ),
 );

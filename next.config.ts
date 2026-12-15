@@ -13,6 +13,16 @@ const SEGURANCA = cabecalhosDeSeguranca({
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  /** Versão publicada (começo do commit que o Render publicou): entra nos relatos de falha. */
+  env: { NEXT_PUBLIC_VERSAO: (process.env.RENDER_GIT_COMMIT ?? "local").slice(0, 7) },
+  experimental: {
+    /**
+     * Sem internet, a troca de página espera a conexão voltar (e tenta de novo sozinha) em vez de
+     * cair na tela de erro do navegador. Também liga o useOffline() usado no aviso de conexão.
+     * Opção experimental do Next.js 16; o comportamento foi testado em docs/ESTABILIDADE.md.
+     */
+    useOffline: true,
+  },
   /**
    * Fotos servidas como arquivos estáticos já prontos (WebP em várias larguras), sem
    * otimizar no servidor a cada pedido — no Render isso levava de 6 a 13 s por foto.

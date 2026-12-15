@@ -2,8 +2,12 @@
 
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
+import { armazenamentoLocalSeguro } from "@/lib/armazenamento-seguro";
+import { campoSalvo, sanearLinhas } from "@/lib/estado-salvo";
 
 export const MAX_QTY = 10;
+/** Nome do item no armazenamento local (também listado na Política de Cookies). */
+export const CHAVE_SACOLA = "dt-carrinho";
 
 export interface CartLine {
   /** Chave única: produto + variação. */
@@ -58,7 +62,17 @@ export const useCart = create<CartState>()(
         })),
       clear: () => set({ lines: [] }),
     }),
-    { name: "dt-carrinho", storage: createJSONStorage(() => localStorage), skipHydration: true, version: 1 },
+    {
+      name: CHAVE_SACOLA,
+      storage: createJSONStorage(armazenamentoLocalSeguro),
+      skipHydration: true,
+      version: 1,
+      // Só a lista vai para o navegador; ao ler de volta, cada item é conferido (src/lib/estado-salvo.ts):
+      // um dado quebrado some sozinho em vez de derrubar o site.
+      partialize: (s) => ({ lines: s.lines }),
+      migrate: (salvo) => ({ lines: sanearLinhas(campoSalvo(salvo, "lines"), MAX_QTY) }),
+      merge: (salvo, atual) => ({ ...atual, lines: sanearLinhas(campoSalvo(salvo, "lines"), MAX_QTY) }),
+    },
   ),
 );
 

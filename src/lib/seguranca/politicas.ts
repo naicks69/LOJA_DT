@@ -61,6 +61,12 @@ export const POLITICAS: { padrao: RegExp; politica: Politica }[] = [
     politica: { nome: "csp", porIp: r(30, MINUTO), geral: r(600, MINUTO), semChecagemDeOrigem: true },
   },
   {
+    // Relatos de falha do próprio site (src/lib/monitoramento). Uma página manda no máximo 20; o limite
+    // por IP cobre várias abas e a rede compartilhada (CGNAT), e o geral impede inundar os registros.
+    padrao: /^\/api\/monitoramento\/?$/,
+    politica: { nome: "monitoramento", porIp: r(60, MINUTO), geral: r(1200, MINUTO) },
+  },
+  {
     padrao: /^\/api\/conta(\/|$)/,
     politica: { nome: "conta", porIp: r(30, MINUTO), geral: r(1200, MINUTO) },
   },

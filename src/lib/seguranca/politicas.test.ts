@@ -11,6 +11,8 @@ describe("políticas de limite por rota", () => {
     expect(politicaPara("/api/checkout/pedido").nome).toBe("checkout");
     expect(politicaPara("/api/frete").nome).toBe("checkout");
     expect(politicaPara("/api/seguranca/csp").nome).toBe("csp");
+    expect(politicaPara("/api/monitoramento").nome).toBe("monitoramento");
+    expect(politicaPara("/api/monitoramento").semChecagemDeOrigem).toBeFalsy();
     expect(politicaPara("/api/qualquer-outra").nome).toBe("api");
   });
 

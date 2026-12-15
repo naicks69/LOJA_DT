@@ -134,7 +134,12 @@ export function PullToRefresh() {
       }
       active = false;
       tracking = false;
-      if (pull.get() >= THRESHOLD) {
+      if (pull.get() >= THRESHOLD && navigator.onLine === false) {
+        // Sem internet: não finge que atualizou. Avisa e devolve o indicador.
+        setMessage("Sem conexão: o conteúdo não foi atualizado");
+        useUI.getState().toast({ message: "Sem conexão. O conteúdo não foi atualizado.", tone: "erro" });
+        reset();
+      } else if (pull.get() >= THRESHOLD) {
         go("refreshing");
         startedAt.current = performance.now();
         setMessage("Atualizando…");

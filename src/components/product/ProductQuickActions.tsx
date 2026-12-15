@@ -48,7 +48,7 @@ export function ProductQuickActions({ product }: { product: Product }) {
       await navigator.clipboard.writeText(url());
       toast({ message: "Link copiado" });
     } catch {
-      toast({ message: "Não foi possível copiar o link neste navegador" });
+      toast({ message: "Não foi possível copiar o link neste navegador", tone: "erro" });
     }
     close();
   };

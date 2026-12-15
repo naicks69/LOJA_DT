@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useCart, cartCount, cartSubtotal, cartHasUnpriced, cartHasDemo } from "@/store/cart";
 import { useUI } from "@/store/ui";
@@ -15,6 +15,7 @@ import { LIMITES, validarContato, validarEndereco, type DadosContato, type Dados
 import { cn } from "@/lib/cn";
 import { CondicoesCompra } from "@/components/legal/Condicoes";
 import { LOJA } from "@/data/empresa";
+import { apagarRascunho, carregarRascunho, guardarRascunho, montarRascunho } from "@/lib/rascunho";
 
 const UF_OPTIONS = UFS.map((u) => ({ value: u, label: u }));
 
@@ -23,6 +24,9 @@ type Address = DadosEndereco;
 type Errors = Erros;
 
 const STEPS = ["Contato", "Entrega", "Frete", "Pagamento"] as const;
+
+/** Altura mínima do checkout em todos os estados (ver CheckoutView). */
+const ALTURA_MINIMA = "min-h-[70svh]";
 
 function Step({
   n,
@@ -89,6 +93,36 @@ export function CheckoutView() {
   const [errors, setErrors] = useState<Errors>({});
   // Aceite dos Termos: começa desmarcado e é pedido antes de finalizar (com o resumo das condições ao lado).
   const [aceite, setAceite] = useState(false);
+  // Rascunho desta aba (src/lib/rascunho.ts): o que foi digitado volta depois de atualizar a página.
+  const [recuperado, setRecuperado] = useState(false);
+  const leuRascunho = useRef(false);
+
+  useEffect(() => {
+    if (!hydrated || leuRascunho.current) return;
+    leuRascunho.current = true;
+    const r = carregarRascunho();
+    if (!r) return;
+    setContact({ ...r.contato, cpf: "" });
+    setAddress(r.endereco);
+    setRecuperado(true);
+  }, [hydrated]);
+
+  // Grava a cada mudança (é pouco texto e fica no próprio aparelho): um "atualizar" logo depois de
+  // digitar não perde nada.
+  useEffect(() => {
+    if (leuRascunho.current) guardarRascunho(montarRascunho(contact, address));
+  }, [contact, address]);
+
+  const limparDados = () => {
+    apagarRascunho();
+    setContact({ nome: "", email: "", telefone: "", cpf: "" });
+    setAddress({ cep: "", rua: "", numero: "", complemento: "", bairro: "", cidade: "", uf: "" });
+    setErrors({});
+    setDone([]);
+    setStep(1);
+    setAceite(false);
+    setRecuperado(false);
+  };
 
   const count = cartCount(lines);
   const subtotal = cartSubtotal(lines);
@@ -131,11 +165,15 @@ export function CheckoutView() {
     },
   });
 
-  if (!hydrated) return <div className="h-96 animate-pulse rounded-[22px] bg-mist" aria-busy="true" />;
+  // Mesma altura mínima nos três estados (carregando, vazia, com itens): trocar um pelo outro não
+  // empurra o rodapé que já estava na tela (deslocamento de layout medido pelo monitoramento).
+  // Cada estado com `key` própria: vira um elemento novo em vez de o mesmo mudar de layout (bloco →
+  // flex/grade), o que o Chrome conta como deslocamento.
+  if (!hydrated) return <div key="carregando" className={`${ALTURA_MINIMA} animate-pulse rounded-[22px] bg-mist motion-reduce:animate-none`} aria-busy="true" aria-label="Carregando o checkout" />;
 
   if (!lines.length) {
     return (
-      <div className="flex flex-col items-start gap-5 rounded-[22px] bg-mist p-8 md:p-12">
+      <div key="vazia" className={`${ALTURA_MINIMA} flex flex-col items-start justify-center gap-5 rounded-[22px] bg-mist p-8 md:p-12`}>
         <p className="destaque font-[600] tracking-[-0.04em] text-[clamp(2rem,4vw,3rem)] leading-none">Sua sacola está vazia.</p>
         <p className="max-w-[46ch] text-[15px] leading-relaxed text-graphite">Adicione armações à sacola para seguir para o checkout.</p>
         <ButtonLink href="/armacoes">Explorar armações</ButtonLink>
@@ -144,15 +182,28 @@ export function CheckoutView() {
   }
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_27rem]">
+    <div key="formulario" className={`${ALTURA_MINIMA} grid grid-cols-[minmax(0,1fr)] content-start gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_27rem]`}>
       <div>
         <div role="note" className="flex gap-3 rounded-[16px] border border-ink/10 bg-mist p-4 text-[13px] leading-relaxed text-graphite">
           <IconLock size={18} className="mt-0.5 shrink-0" />
           <p>
             <strong className="font-[600] text-ink">Estrutura do checkout.</strong> Você pode preencher e validar os dados,
-            mas nada é enviado ou armazenado: frete e pagamento serão ativados na integração com os serviços oficiais.
+            mas nada é enviado à loja: frete e pagamento serão ativados na integração com os serviços oficiais. Para não perder o
+            que digitou se a página for atualizada, os dados ficam só nesta aba do navegador e somem quando ela é fechada — o CPF
+            nunca é guardado.
           </p>
         </div>
+        {recuperado && (
+          <div role="status" className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-ink/10 p-4 text-[13px] leading-relaxed text-graphite">
+            <p className="min-w-0 flex-1">
+              <strong className="font-[600] text-ink">Recuperamos o que você digitou nesta aba.</strong> O CPF não fica guardado e precisa ser
+              digitado de novo.
+            </p>
+            <button type="button" onClick={limparDados} className="link-line shrink-0 text-[13px] font-[560] text-ink">
+              Limpar dados digitados
+            </button>
+          </div>
+        )}
         {demo && (
           <div role="alert" className="mt-3 rounded-[16px] bg-ink p-4 text-[13px] leading-relaxed text-paper/80">
             <strong className="font-[600] text-paper">Sua sacola tem itens de demonstração.</strong> Eles servem só para

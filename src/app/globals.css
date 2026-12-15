@@ -197,3 +197,17 @@
   .prosa .tabela.empilhar td + td { margin-top: 0.6rem; }
   .prosa .tabela.empilhar td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 0.15rem; font-size: 0.6875rem; font-weight: 560; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-steel); }
 }
+
+/* Imagem que não carregou (marcada em src/instrumentation-client.ts): some, e fica o fundo cinza do
+   cartão — sem o ícone de imagem quebrada nem o texto alternativo por cima do layout. O texto
+   alternativo continua para leitores de tela (opacidade, não display:none). */
+img[data-dt-falhou] { opacity: 0 !important; }
+
+/* Barra de carregamento entre páginas (src/components/estabilidade/IndicadorDeNavegacao.tsx): avança
+   rápido no começo e desacelera, sem nunca chegar ao fim sozinha — some quando a página nova aparece.
+   Com movimento reduzido, a regra geral acima encurta a animação e a barra fica parada em 85%. */
+@keyframes barra-navegacao {
+  from { transform: scaleX(0.08); }
+  to { transform: scaleX(0.85); }
+}
+.barra-navegacao { animation: barra-navegacao 8s var(--ease-expo) forwards; }

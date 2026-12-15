@@ -12,6 +12,8 @@ const DESCRICAO = "Como a DT Log trata dados pessoais no site: o que é coletado
 export const metadata: Metadata = pageMetadata({ title: "Política de Privacidade", description: DESCRICAO, path: "/politica-de-privacidade", noindex: TEXTOS.preliminar });
 
 const hojeNada = "Hoje o formulário só confere os dados na tela: nada é enviado nem guardado.";
+const hojeNadaCheckout =
+  "Hoje o formulário só confere os dados na tela e nada é enviado. Para não se perder se a página for atualizada, o que você digitou (menos o CPF) fica só nesta aba do navegador e some quando ela é fechada.";
 
 const secoes: Secao[] = [
   {
@@ -37,7 +39,7 @@ const secoes: Secao[] = [
     titulo: "Quais dados o site trata hoje",
     conteudo: (
       <>
-        <p>Levantamento feito sobre o funcionamento atual do site, em 14 de dezembro de 2026.</p>
+        <p>Levantamento feito sobre o funcionamento atual do site, em 14 de dezembro de 2026 (relatos técnicos de falha incluídos em 15 de dezembro de 2026).</p>
         <div className="tabela empilhar">
           <table>
             <thead>
@@ -75,10 +77,18 @@ const secoes: Secao[] = [
                 <td>Checkout</td>
                 <td data-label="Dados">Nome, e-mail, telefone, CPF (para a nota fiscal) e endereço de entrega.</td>
                 <td data-label="Onde ficam">
-                  {LOJA.pagamentosAtivos ? "" : `${hojeNada} `}Com a compra ativada: plataforma da loja e empresa de pagamento (
+                  {LOJA.pagamentosAtivos ? "" : `${hojeNadaCheckout} `}Com a compra ativada: plataforma da loja e empresa de pagamento (
                   <Campo id="gateway" rotulo="gateway de pagamento" />
                   ). Os dados do cartão são digitados no ambiente da empresa de pagamento e não passam pela DT Log.
                 </td>
+              </tr>
+              <tr>
+                <td>Relatos técnicos de falha</td>
+                <td data-label="Dados">
+                  Quando algo falha ou fica lento no site: tipo da falha, página (sem o que vem depois de “?”), horário, tipo de aparelho
+                  (celular, tablet ou computador) e tempos de carregamento. Não inclui nome, e-mail, CPF, o que você digitou nem endereço IP.
+                </td>
+                <td data-label="Onde ficam">Nos registros do serviço de hospedagem do site, para encontrar e corrigir falhas.</td>
               </tr>
               <tr>
                 <td>Atendimento</td>
@@ -133,6 +143,10 @@ const secoes: Secao[] = [
                 <td data-label="Base legal (LGPD, art. 7º)">Cumprimento de obrigação legal ou regulatória (inciso II)</td>
               </tr>
               <tr>
+                <td>Encontrar e corrigir falhas e lentidão do site (relatos técnicos, sem dados de identificação)</td>
+                <td data-label="Base legal (LGPD, art. 7º)">Legítimo interesse (inciso IX)</td>
+              </tr>
+              <tr>
                 <td>Guardar registros de acesso e proteger o site contra fraudes e ataques</td>
                 <td data-label="Base legal (LGPD, art. 7º)">Obrigação legal (Marco Civil da Internet, art. 15) e legítimo interesse (inciso IX)</td>
               </tr>
@@ -160,7 +174,7 @@ const secoes: Secao[] = [
       <>
         <p>Somente com quem precisa deles para o site e a compra funcionarem:</p>
         <ul>
-          <li>Serviço de hospedagem do site (registros técnicos de acesso).</li>
+          <li>Serviço de hospedagem do site (registros técnicos de acesso e relatos técnicos de falha).</li>
           <li>
             Plataforma da loja, que guardará cadastros e pedidos: <Campo id="plataforma" rotulo="plataforma da loja" />.
           </li>

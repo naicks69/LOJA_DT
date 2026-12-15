@@ -15,6 +15,11 @@ import { PullToRefresh } from "@/components/layout/PullToRefresh";
 import { ConsentBanner } from "@/components/consent/ConsentBanner";
 import { CookiePreferences } from "@/components/consent/CookiePreferences";
 import { ConsentScripts } from "@/components/consent/ConsentScripts";
+import { LimiteDeErro } from "@/components/estabilidade/LimiteDeErro";
+import { AvisoDeConexao } from "@/components/estabilidade/AvisoDeConexao";
+import { Monitoramento } from "@/components/estabilidade/Monitoramento";
+import { IndicadorDeNavegacao } from "@/components/estabilidade/IndicadorDeNavegacao";
+import { CabecalhoSimples } from "@/components/estabilidade/CabecalhoSimples";
 
 /**
  * O site inteiro usa só a Archivo, sem itálico (pedido da DT Log, 2026-12-11). Os destaques ("história.",
@@ -55,19 +60,44 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Pular para o conteúdo
         </a>
         <Providers>
+          {/* Cada peça fixa da tela tem o próprio limite de erro: se uma quebrar, some sozinha (e é
+              relatada), sem levar a página junto. O cabeçalho, se quebrar, vira uma barra simples. */}
           {/* Aviso de cookies logo no começo da ordem de leitura: quem usa teclado chega nele cedo. */}
-          <ConsentBanner />
-          <Header />
-          <PullToRefresh />
+          <LimiteDeErro nome="aviso-cookies" silencioso>
+            <ConsentBanner />
+          </LimiteDeErro>
+          <LimiteDeErro nome="cabecalho" silencioso substituto={<CabecalhoSimples />}>
+            <Header />
+          </LimiteDeErro>
+          <LimiteDeErro nome="puxar-para-atualizar" silencioso>
+            <PullToRefresh />
+          </LimiteDeErro>
           <main id="conteudo">{children}</main>
           <Footer />
-          <MobileMenu />
-          <SearchOverlay />
-          <CartDrawer />
-          <BackToTop />
-          <Toasts />
-          <CookiePreferences />
-          <ConsentScripts />
+          <LimiteDeErro nome="menu" silencioso>
+            <MobileMenu />
+          </LimiteDeErro>
+          <LimiteDeErro nome="busca" silencioso>
+            <SearchOverlay />
+          </LimiteDeErro>
+          <LimiteDeErro nome="sacola-lateral" silencioso>
+            <CartDrawer />
+          </LimiteDeErro>
+          <LimiteDeErro nome="voltar-ao-topo" silencioso>
+            <BackToTop />
+          </LimiteDeErro>
+          <LimiteDeErro nome="avisos" silencioso>
+            <Toasts />
+          </LimiteDeErro>
+          <LimiteDeErro nome="preferencias-cookies" silencioso>
+            <CookiePreferences />
+          </LimiteDeErro>
+          <LimiteDeErro nome="scripts-consentidos" silencioso>
+            <ConsentScripts />
+          </LimiteDeErro>
+          <AvisoDeConexao />
+          <IndicadorDeNavegacao />
+          <Monitoramento />
         </Providers>
       </body>
     </html>

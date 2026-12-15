@@ -1,4 +1,5 @@
 import { CHAVE_REGISTRO, VALIDADE_DIAS } from "./config.ts";
+import { CHAVE_RASCUNHO } from "../rascunho.ts";
 
 /**
  * Tudo o que o próprio site grava no navegador hoje (auditoria de 2026-12-14). São itens estritamente
@@ -24,6 +25,13 @@ export const ARMAZENAMENTO_ESSENCIAL: ItemArmazenado[] = [
     tipo: "Armazenamento local do navegador",
     finalidade: "Guarda os produtos que você marcou como favoritos.",
     duracao: "Até você remover os favoritos ou apagar os dados do navegador.",
+  },
+  {
+    nome: CHAVE_RASCUNHO,
+    tipo: "Armazenamento da aba do navegador (sessão)",
+    finalidade:
+      "Guarda o que você digitou no checkout (nome, e-mail, telefone e endereço; nunca o CPF) para não se perder se a página for atualizada.",
+    duracao: "Até você fechar a aba, tocar em “Limpar dados digitados” ou passarem 2 horas.",
   },
   {
     nome: CHAVE_REGISTRO,

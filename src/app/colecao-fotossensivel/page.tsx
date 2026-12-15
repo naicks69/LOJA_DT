@@ -4,6 +4,7 @@ import Link from "next/link";
 import { monoColors } from "@/data/media";
 import { getAllProducts } from "@/lib/catalog";
 import { MonochromeExplorer } from "@/components/home/MonochromeSection";
+import { LimiteDeErro } from "@/components/estabilidade/LimiteDeErro";
 import { SmartVideo } from "@/components/media/SmartVideo";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Reveal, RevealWords } from "@/components/ui/Reveal";
@@ -54,7 +55,9 @@ export default function FotossensivelPage() {
       </section>
 
       <section aria-labelledby="mono-title" className="container-dt py-16 md:py-24">
-        <MonochromeExplorer cta={{ href: "#modelos-mono", label: "Ver os modelos" }} />
+        <LimiteDeErro nome="fotossensivel-teste" titulo="Teste virtual da lente">
+          <MonochromeExplorer cta={{ href: "#modelos-mono", label: "Ver os modelos" }} />
+        </LimiteDeErro>
       </section>
 
       <section aria-labelledby="pecas" className="bg-ink py-16 text-paper md:py-24">

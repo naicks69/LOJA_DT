@@ -10,6 +10,8 @@ import { useUI } from "@/store/ui";
  * ícone instalado ou de "Ver sacola" nas ações rápidas. O conteúdo é o mesmo do painel lateral.
  * Antes de ler o que está salvo no aparelho, mostra um espaço reservado (não diz "vazia" por engano).
  */
+const ALTURA_MINIMA = "min-h-[70svh]";
+
 export function CartPageView() {
   const hydrated = useUI((s) => s.hydrated);
   const lines = useCart((s) => s.lines);
@@ -21,14 +23,17 @@ export function CartPageView() {
     if (useUI.getState().cartOpen) setCart(false);
   }, [setCart]);
 
+  // Mesma altura mínima nos três estados (carregando, vazia, com itens): trocar um pelo outro não
+  // empurra o rodapé que já estava na tela (deslocamento de layout medido pelo monitoramento). Cada
+  // estado tem `key` própria: vira um elemento novo em vez de o mesmo mudar de layout.
   if (!hydrated) {
-    return <div aria-busy="true" aria-label="Carregando a sacola" className="h-64 animate-pulse rounded-[22px] bg-mist motion-reduce:animate-none" />;
+    return <div key="carregando" aria-busy="true" aria-label="Carregando a sacola" className={`${ALTURA_MINIMA} animate-pulse rounded-[22px] bg-mist motion-reduce:animate-none`} />;
   }
 
-  if (lines.length === 0) return <CartEmpty className="rounded-[22px] bg-mist py-16" />;
+  if (lines.length === 0) return <CartEmpty key="vazia" className={`${ALTURA_MINIMA} rounded-[22px] bg-mist py-16`} />;
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
+    <div key="itens" className={`${ALTURA_MINIMA} grid grid-cols-[minmax(0,1fr)] content-start gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14`}>
       <section aria-label={`Itens da sacola (${count})`} className="min-w-0">
         <p className="border-b border-ink/10 pb-4 text-[13px] text-steel">
           <span className="tabular">{count}</span> {count === 1 ? "item" : "itens"}

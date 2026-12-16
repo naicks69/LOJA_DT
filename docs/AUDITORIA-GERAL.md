@@ -184,9 +184,10 @@ request.
   passa de "On Commit" para **"After CI Checks Pass"** (item AN do formulário). Com isso, o Render espera
   todas as verificações do GitHub do envio. Se uma falhar, ele não publica e o site continua na versão
   anterior ([documentação do Render](https://render.com/docs/deploys)).
-- **Situação em 16/12/2026:** a DT Log ligou a opção, mas a conferência na publicação seguinte (b205724)
-  mostrou o Render ainda publicando na hora. A publicação começou às 13:37:11, antes da verificação
-  (13:37:13 a 13:37:45). Falta conferir no painel se a mudança foi salva no serviço certo.
+- **Ligado e conferido em 16/12/2026.** Na primeira publicação depois da mudança (b205724) o Render ainda
+  publicou na hora, porque a mudança no painel ainda não valia. Na seguinte (a3a84e8), a verificação rodou das
+  13:39:15 às 13:40:04 UTC e o Render só começou a publicar às 13:40:11
+  (`evidencias/auditoria-geral-2026-12-16/render-publica-apos-verificacao.txt`).
 - Cada publicação leva cerca de 1 minuto a mais, o tempo da verificação.
 - Se a verificação não rodar (GitHub fora do ar, por exemplo), nada novo é publicado. Para publicar mesmo
   assim, use **Manual Deploy** no painel do Render.
@@ -296,8 +297,7 @@ Itens que dependem da DT Log estão no formulário "Informações para preencher
 geral e próxima fase"):
 
 - AM: confirmar as etapas do pedido;
-- AN: no Render, publicar só depois da verificação do GitHub (ligado em 16/12/2026, mas ainda sem efeito na
-  primeira conferência);
+- AN: no Render, publicar só depois da verificação do GitHub — **feito e conferido em 16/12/2026**;
 - AO (opcional): receber por e-mail o aviso quando a verificação falhar.
 
 A empresa de pagamento (item 8) e as transportadoras (item 21) já estavam no formulário e continuam
@@ -315,7 +315,7 @@ identificadores de GA4 e Meta, textos oficiais.
 | Rotinas agendadas do GitHub podem atrasar | O GitHub não garante o horário exato das rotinas agendadas. |
 | Sem banco de dados | Nenhum pedido ou cliente pode ser gravado; o checkout continua sem finalizar, de propósito. |
 | Pagamento e frete não integrados | O botão de pagamento fica desligado e explica o motivo. Nada é simulado. |
-| A verificação do GitHub ainda não bloqueia a publicação | Na conferência de 16/12/2026 o Render ainda publicou sem esperar a verificação. Com "After CI Checks Pass" valendo, uma mudança com erro não vai para o ar; se o GitHub Actions parar, usa-se Manual Deploy no Render. |
+| Publicação depende da verificação do GitHub | Desde 16/12/2026 o Render só publica depois da verificação ("After CI Checks Pass", conferido). Se o GitHub Actions parar, nada novo vai para o ar até alguém usar Manual Deploy no Render. |
 | axe-core e Playwright fora do projeto | Para repetir a auditoria é preciso tê-los na máquina (ver "Como repetir"). |
 
 ## 10. Recomendações para a próxima fase
@@ -326,7 +326,8 @@ identificadores de GA4 e Meta, textos oficiais.
 3. Medir `/armacoes` com o catálogo real (item 3 do capítulo 7) antes de divulgar.
 4. Criar o banco com backup e restauração testada **antes** de gravar o primeiro pedido.
 5. Conferir preço e estoque no servidor ao criar o pedido; nunca confiar no valor que vem do navegador.
-6. Confirmar "After CI Checks Pass" no Render (item AN) e não desligar a verificação do GitHub.
+6. Manter "After CI Checks Pass" no Render (ligado e conferido em 16/12/2026) e não desligar a verificação
+   do GitHub.
 7. Aplicar as atualizações pequenas pendentes (Next 16.5.2, Motion 15.0.3) numa etapa separada, com os
    testes.
 

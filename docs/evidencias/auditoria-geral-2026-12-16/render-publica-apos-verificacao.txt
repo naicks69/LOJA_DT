@@ -1,0 +1,15 @@
+CONFERÊNCIA — RENDER PUBLICA SÓ DEPOIS DA VERIFICAÇÃO DO GITHUB — 2026-12-16
+Fonte: registros de publicação que o Render grava no GitHub (Deployments) e a verificação "verificar"
+(GitHub Actions) de cada envio. Horários em UTC. Só leitura.
+
+Antes (Auto-Deploy "On Commit"): a publicação começa no mesmo segundo do envio.
+  be108af  publicação criada 13:25:11  verificação 13:25:14 → 13:25:51  no ar 13:26:39
+
+Depois de a DT Log escolher "After CI Checks Pass" no painel do Render:
+  b205724  enviado 13:37:09  publicação criada 13:37:11  verificação 13:37:13 → 13:37:45  no ar 13:38:24
+           → ainda não esperou (a mudança no painel ainda não valia).
+  a3a84e8  enviado 13:39:10  verificação 13:39:15 → 13:40:04 (sucesso)  publicação criada 13:40:11  no ar 13:41:49
+           → esperou a verificação terminar e só então publicou.
+
+Resultado: a partir de a3a84e8 o Render só publica depois de a verificação do GitHub passar.
+Duração das publicações (início → no ar): 72 a 98 s, como antes; o acréscimo é o tempo da verificação (~50 s).

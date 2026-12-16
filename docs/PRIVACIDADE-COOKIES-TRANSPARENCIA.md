@@ -211,29 +211,20 @@ Componentes em `src/components/legal/Condicoes.tsx`:
 
 ## 5. Informações que a DT Log precisa fornecer
 
-Lista gerada por `npm run pendencias -- --md` (cada item aparece no site como “A preencher”):
+Lista gerada por `npm run pendencias -- --md` em 16/12/2026, depois das respostas da DT Log no formulário (cada item aparece no site como “A preencher”). Já preenchidos: CNPJ, endereço, prazo de resposta, canal de privacidade, plataforma, transportadora, prazos de guarda, comunicações de marketing, regiões, prazo de envio, Correios, rastreamento e entrega sem sucesso. O horário passou para 9h às 18h.
 
-**42 informações pendentes**
+**28 informações pendentes**
 
 ### Identificação da empresa e atendimento
 
 - [ ] **Razão social** — Lojas virtuais precisam mostrar o nome empresarial (Decreto 7.962/2013, art. 2º, I). É também quem responde pelos dados (controlador, LGPD). Atenção: o rodapé ainda mostra "Visão de Todos Distribuidora"; confirmar qual é a razão social correta da DT Log. (`razaoSocial`)
-- [ ] **CNPJ** — Decreto 7.962/2013, art. 2º, I. (`cnpj`)
-- [ ] **Endereço completo (rua, número, bairro, cidade, UF e CEP)** — Endereço físico para localização e contato (Decreto 7.962/2013, art. 2º, II). (`endereco`)
-- [ ] **Prazo de resposta do atendimento** — Atendimento eficaz em meio eletrônico (Decreto 7.962/2013, art. 4º, V). (`prazoResposta`)
 
 ### Privacidade e dados pessoais (LGPD)
 
 - [ ] **Encarregado pelo tratamento de dados (nome) e seu contato** — A identidade e o contato do encarregado devem ser divulgados (LGPD, art. 41, §1º). Empresas de pequeno porte podem ser dispensadas de indicar um, mas precisam manter um canal de comunicação: confirmar com o jurídico. (`encarregado`)
-- [ ] **Canal para pedidos sobre dados pessoais (e-mail ou formulário)** — Para o titular exercer os direitos do art. 18 da LGPD. (`canalPrivacidade`)
-- [ ] **Plataforma de e-commerce que vai guardar cadastros e pedidos** — Quem trata dados em nome da DT Log (operador) e onde os dados ficam. (`plataforma`)
 - [ ] **Empresa de pagamento (gateway)** — Recebe os dados de pagamento; precisa constar na Política de Privacidade. (`gateway`)
-- [ ] **Transportadoras que recebem nome, telefone e endereço** — Compartilhamento de dados para a entrega. (`transportadorasDados`)
 - [ ] **País ou região dos servidores de hospedagem e da plataforma** — Transferência internacional de dados (LGPD, art. 33). (`servidores`)
-- [ ] **Por quanto tempo guardar o cadastro de clientes sem compras** — Término do tratamento e eliminação (LGPD, arts. 15 e 16). (`retencaoCadastro`)
-- [ ] **Por quanto tempo guardar pedidos e notas fiscais** — Prazo das obrigações fiscais: confirmar com a contabilidade. (`retencaoPedidos`)
 - [ ] **Medidas internas de segurança (quem acessa os dados, controle de acesso, cópias de segurança)** — Segurança dos dados (LGPD, art. 46). (`segurancaInterna`)
-- [ ] **Se a DT Log vai enviar e-mail ou WhatsApp de marketing (e como a pessoa se descadastra)** — Comunicação de marketing depende de consentimento ou outra base legal válida. (`comunicacoes`)
 
 ### Preços e pagamento
 
@@ -244,13 +235,8 @@ Lista gerada por `npm run pendencias -- --md` (cada item aparece no site como �
 
 ### Entrega
 
-- [ ] **Regiões atendidas** — Disponibilidade da entrega (Decreto 7.962/2013, art. 2º, V). (`areaEntrega`)
-- [ ] **Prazo para separar e enviar o pedido (dias úteis após a confirmação do pagamento)** — Prazo de entrega = preparação + transporte. (`prazoPostagem`)
-- [ ] **Transportadoras ou Correios** — Política de Entrega. (`transportadoras`)
 - [ ] **Regra de frete grátis (se houver)** — Só aparece se a DT Log oferecer. (`freteGratis`)
 - [ ] **Retirada no local (se houver): endereço e horário** — Só aparece se a DT Log oferecer. (`retirada`)
-- [ ] **Como o cliente acompanha a entrega** — Política de Entrega. (`rastreamento`)
-- [ ] **O que acontece se ninguém receber ou o endereço estiver errado** — Política de Entrega. (`ausencia`)
 - [ ] **O que fazer se a embalagem chegar violada ou o produto danificado** — Política de Entrega. (`avaria`)
 
 ### Cancelamento, trocas, devoluções e reembolso

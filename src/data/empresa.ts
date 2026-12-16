@@ -41,13 +41,18 @@ export const INFO = {
     "Razão social",
     "Lojas virtuais precisam mostrar o nome empresarial (Decreto 7.962/2013, art. 2º, I). É também quem responde pelos dados (controlador, LGPD). Atenção: o rodapé ainda mostra \"Visão de Todos Distribuidora\"; confirmar qual é a razão social correta da DT Log.",
   ),
-  cnpj: campo("empresa", "CNPJ", "Decreto 7.962/2013, art. 2º, I."),
-  endereco: campo("empresa", "Endereço completo (rua, número, bairro, cidade, UF e CEP)", "Endereço físico para localização e contato (Decreto 7.962/2013, art. 2º, II)."),
+  cnpj: campo("empresa", "CNPJ", "Decreto 7.962/2013, art. 2º, I.", "46.366.685/0001-95"),
+  endereco: campo(
+    "empresa",
+    "Endereço completo (rua, número, bairro, cidade, UF e CEP)",
+    "Endereço físico para localização e contato (Decreto 7.962/2013, art. 2º, II).",
+    "Rua São Benedito, 2498, São Paulo – SP, CEP 04735-005",
+  ),
   telefone: campo("empresa", "Telefone", "Atendimento.", CONTACT.phone),
   whatsapp: campo("empresa", "WhatsApp", "Atendimento.", CONTACT.whatsapp),
   email: campo("empresa", "E-mail de atendimento", "Atendimento.", CONTACT.email),
   horario: campo("empresa", "Horário de atendimento", "Atendimento.", CONTACT.hours),
-  prazoResposta: campo("empresa", "Prazo de resposta do atendimento", "Atendimento eficaz em meio eletrônico (Decreto 7.962/2013, art. 4º, V)."),
+  prazoResposta: campo("empresa", "Prazo de resposta do atendimento", "Atendimento eficaz em meio eletrônico (Decreto 7.962/2013, art. 4º, V).", "em até 20 minutos"),
 
   // ── Privacidade (LGPD) ──────────────────────────────────────────────────────────────────────────
   encarregado: campo(
@@ -55,15 +60,35 @@ export const INFO = {
     "Encarregado pelo tratamento de dados (nome) e seu contato",
     "A identidade e o contato do encarregado devem ser divulgados (LGPD, art. 41, §1º). Empresas de pequeno porte podem ser dispensadas de indicar um, mas precisam manter um canal de comunicação: confirmar com o jurídico.",
   ),
-  canalPrivacidade: campo("privacidade", "Canal para pedidos sobre dados pessoais (e-mail ou formulário)", "Para o titular exercer os direitos do art. 18 da LGPD."),
-  plataforma: campo("privacidade", "Plataforma de e-commerce que vai guardar cadastros e pedidos", "Quem trata dados em nome da DT Log (operador) e onde os dados ficam."),
+  canalPrivacidade: campo(
+    "privacidade",
+    "Canal para pedidos sobre dados pessoais (e-mail ou formulário)",
+    "Para o titular exercer os direitos do art. 18 da LGPD.",
+    `WhatsApp ${CONTACT.whatsapp}`,
+  ),
+  plataforma: campo(
+    "privacidade",
+    "Plataforma de e-commerce que vai guardar cadastros e pedidos",
+    "Quem trata dados em nome da DT Log (operador) e onde os dados ficam.",
+    "Render (serviço de hospedagem do site e do banco de dados da DT Log)",
+  ),
   gateway: campo("privacidade", "Empresa de pagamento (gateway)", "Recebe os dados de pagamento; precisa constar na Política de Privacidade."),
-  transportadorasDados: campo("privacidade", "Transportadoras que recebem nome, telefone e endereço", "Compartilhamento de dados para a entrega."),
+  transportadorasDados: campo("privacidade", "Transportadoras que recebem nome, telefone e endereço", "Compartilhamento de dados para a entrega.", "Correios"),
   servidores: campo("privacidade", "País ou região dos servidores de hospedagem e da plataforma", "Transferência internacional de dados (LGPD, art. 33)."),
-  retencaoCadastro: campo("privacidade", "Por quanto tempo guardar o cadastro de clientes sem compras", "Término do tratamento e eliminação (LGPD, arts. 15 e 16)."),
-  retencaoPedidos: campo("privacidade", "Por quanto tempo guardar pedidos e notas fiscais", "Prazo das obrigações fiscais: confirmar com a contabilidade."),
+  retencaoCadastro: campo(
+    "privacidade",
+    "Por quanto tempo guardar o cadastro de clientes sem compras",
+    "Término do tratamento e eliminação (LGPD, arts. 15 e 16).",
+    "apagado depois de 2 anos sem acesso",
+  ),
+  retencaoPedidos: campo("privacidade", "Por quanto tempo guardar pedidos e notas fiscais", "Prazo das obrigações fiscais: confirmar com a contabilidade.", "5 anos"),
   segurancaInterna: campo("privacidade", "Medidas internas de segurança (quem acessa os dados, controle de acesso, cópias de segurança)", "Segurança dos dados (LGPD, art. 46)."),
-  comunicacoes: campo("privacidade", "Se a DT Log vai enviar e-mail ou WhatsApp de marketing (e como a pessoa se descadastra)", "Comunicação de marketing depende de consentimento ou outra base legal válida."),
+  comunicacoes: campo(
+    "privacidade",
+    "Se a DT Log vai enviar e-mail ou WhatsApp de marketing (e como a pessoa se descadastra)",
+    "Comunicação de marketing depende de consentimento ou outra base legal válida.",
+    "Consentimento (inciso I), dado ao criar a conta: a pessoa marca se quer receber notificações e promoções por e-mail e WhatsApp. A opção vem desmarcada",
+  ),
 
   // ── Preços e pagamento ──────────────────────────────────────────────────────────────────────────
   formasPagamento: campo("pagamento", "Formas de pagamento", "Condições integrais da oferta (Decreto 7.962/2013, art. 2º, V).", PAYMENT_METHODS.join(", ")),
@@ -73,13 +98,23 @@ export const INFO = {
   precoErro: campo("pagamento", "O que acontece em caso de erro evidente de preço ou falta de estoque", "Regra de oferta nos Termos de Uso; revisar com o jurídico."),
 
   // ── Entrega ─────────────────────────────────────────────────────────────────────────────────────
-  areaEntrega: campo("entrega", "Regiões atendidas", "Disponibilidade da entrega (Decreto 7.962/2013, art. 2º, V)."),
-  prazoPostagem: campo("entrega", "Prazo para separar e enviar o pedido (dias úteis após a confirmação do pagamento)", "Prazo de entrega = preparação + transporte."),
-  transportadoras: campo("entrega", "Transportadoras ou Correios", "Política de Entrega."),
+  areaEntrega: campo("entrega", "Regiões atendidas", "Disponibilidade da entrega (Decreto 7.962/2013, art. 2º, V).", "Todo o Brasil"),
+  prazoPostagem: campo(
+    "entrega",
+    "Prazo para separar e enviar o pedido (dias úteis após a confirmação do pagamento)",
+    "Prazo de entrega = preparação + transporte.",
+    "2 dias úteis após a confirmação do pagamento",
+  ),
+  transportadoras: campo("entrega", "Transportadoras ou Correios", "Política de Entrega.", "Correios"),
   freteGratis: campo("entrega", "Regra de frete grátis (se houver)", "Só aparece se a DT Log oferecer."),
   retirada: campo("entrega", "Retirada no local (se houver): endereço e horário", "Só aparece se a DT Log oferecer."),
-  rastreamento: campo("entrega", "Como o cliente acompanha a entrega", "Política de Entrega."),
-  ausencia: campo("entrega", "O que acontece se ninguém receber ou o endereço estiver errado", "Política de Entrega."),
+  rastreamento: campo("entrega", "Como o cliente acompanha a entrega", "Política de Entrega.", "por mensagem no WhatsApp e no e-mail"),
+  ausencia: campo(
+    "entrega",
+    "O que acontece se ninguém receber ou o endereço estiver errado",
+    "Política de Entrega.",
+    "o pedido volta para a agência dos Correios da cidade e, se mais uma tentativa não der certo, retorna para a DT Log",
+  ),
   avaria: campo("entrega", "O que fazer se a embalagem chegar violada ou o produto danificado", "Política de Entrega."),
 
   // ── Cancelamento, trocas e reembolso ────────────────────────────────────────────────────────────

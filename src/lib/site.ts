@@ -18,7 +18,7 @@ export const CONTACT = {
   whatsapp: "(11) 91565-2523",
   whatsappHref: "https://wa.me/5511915652523",
   email: "dtlog@visaodetodos.com",
-  hours: "Segunda a sexta, das 8h às 18h",
+  hours: "Segunda a sexta, das 9h às 18h",
 } as const;
 
 /** Formas de pagamento informadas pela DT Log. */

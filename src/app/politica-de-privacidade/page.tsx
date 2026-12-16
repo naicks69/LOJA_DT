@@ -69,7 +69,7 @@ const secoes: Secao[] = [
                 <td>Conta do cliente</td>
                 <td data-label="Dados">Nome, e-mail e senha.</td>
                 <td data-label="Onde ficam">
-                  {LOJA.contaAtiva ? "Na plataforma da loja: " : `${hojeNada} Quando a conta for ativada, os dados ficarão em `}
+                  {LOJA.contaAtiva ? "Na plataforma da loja: " : `${hojeNada} Quando a conta for ativada, os dados ficarão na plataforma da loja: `}
                   <Campo id="plataforma" rotulo="plataforma da loja" />.
                 </td>
               </tr>

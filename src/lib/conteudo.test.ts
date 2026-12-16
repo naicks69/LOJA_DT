@@ -71,13 +71,15 @@ describe("perguntas frequentes", () => {
   it("mostra só perguntas com resposta oficial completa", () => {
     const ids = perguntasPublicadas().map((p) => p.id);
     expect(ids).toEqual(
-      expect.arrayContaining(["comprar-pelo-site", "formas-de-pagamento", "marcas", "colecao-fotossensivel", "tina", "modelos-e-precos", "fornecedores", "contato"]),
+      expect.arrayContaining(["comprar-pelo-site", "formas-de-pagamento", "marcas", "colecao-fotossensivel", "tina", "modelos-e-precos", "fornecedores", "contato", "prazo-de-entrega"]),
     );
-    for (const escondida of ["prazo-de-entrega", "desistencia", "garantia", "cuidados"]) expect(ids).not.toContain(escondida);
-    expect(perguntasPendentes().map((p) => p.id).sort()).toEqual(["cuidados", "desistencia", "garantia", "prazo-de-entrega"]);
+    for (const escondida of ["desistencia", "garantia", "cuidados"]) expect(ids).not.toContain(escondida);
+    expect(perguntasPendentes().map((p) => p.id).sort()).toEqual(["cuidados", "desistencia", "garantia"]);
   });
 
   it("a pergunta aparece sozinha quando o dado oficial é preenchido", () => {
+    INFO.prazoPostagem.valor = null;
+    expect(perguntasPublicadas().some((x) => x.id === "prazo-de-entrega")).toBe(false);
     INFO.prazoPostagem.valor = "2 dias úteis";
     INFO.areaEntrega.valor = "Todo o Brasil";
     const p = perguntasPublicadas().find((x) => x.id === "prazo-de-entrega");

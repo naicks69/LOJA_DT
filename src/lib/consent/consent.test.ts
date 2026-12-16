@@ -91,7 +91,9 @@ describe("integrações opcionais", () => {
 describe("informações da empresa", () => {
   it("campos pendentes são os sem valor; os conhecidos vêm do site", () => {
     const ids = pendencias().map((p) => p.id);
-    expect(ids).toContain("cnpj");
+    expect(ids).toContain("razaoSocial");
+    expect(ids).not.toContain("cnpj");
+    expect(INFO.cnpj.valor).toBe("46.366.685/0001-95");
     expect(ids).not.toContain("telefone");
     expect(INFO.telefone.valor).toBe("(11) 91565-2523");
   });

@@ -322,7 +322,7 @@ além da planilha e dos links enviados.
 - **Rodapé (2026-12-11)**: simples, pela referência enviada pelo cliente. Fundo cinza-claro; atendimento em
   destaque com botão do WhatsApp; colunas Contato, Loja e Conta; formas de pagamento (crédito, débito e boleto
   à vista) e selo de segurança. Contatos iguais aos da loja virtual anterior: telefone e WhatsApp
-  (11) 91565-2523, e-mail dtlog@visaodetodos.com, segunda a sexta das 8h às 18h (`CONTACT` em `src/lib/site.ts`).
+  (11) 91565-2523, e-mail dtlog@visaodetodos.com, segunda a sexta das 9h às 18h (`CONTACT` em `src/lib/site.ts`).
   Em 2026-12-14 a DT Log pediu para manter o rodapé igual, com o e-mail e "© DT Log · Visão de Todos Distribuidora".
   Saiu o "DT LOG" gigante do fim da página, a lista das 17 marcas e as categorias. O selo é próprio e diz só
   o que é verdade (conexão HTTPS); selos de terceiros (Google, "Loja Protegida") pedem a verificação oficial

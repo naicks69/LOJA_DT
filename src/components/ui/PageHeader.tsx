@@ -1,13 +1,18 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { trilhaJsonLd } from "@/lib/dados-estruturados";
 
 export interface Crumb {
   href?: string;
   label: string;
 }
 
-/** Cabeçalho de página: trilha de navegação + título editorial. */
+/**
+ * Cabeçalho de página: trilha de navegação + título editorial (o único h1 da página). A mesma trilha sai
+ * também como dados estruturados (BreadcrumbList) para os buscadores.
+ */
 export function PageHeader({
   crumbs,
   eyebrow,
@@ -29,6 +34,7 @@ export function PageHeader({
 }) {
   return (
     <header className={cn("container-dt pb-10 pt-28 md:pb-12 md:pt-32", className)}>
+      <JsonLd dados={trilhaJsonLd(crumbs)} />
       <nav aria-label="Trilha de navegação">
         <ol className="flex flex-wrap items-center gap-2 text-[12px] text-steel">
           {crumbs.map((c, i) => (

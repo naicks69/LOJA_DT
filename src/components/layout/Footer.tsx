@@ -14,15 +14,25 @@ import {
 import { CONTACT, PAYMENT_METHODS } from "@/lib/site";
 import { PAGINAS_INSTITUCIONAIS } from "@/data/institucional";
 import { CookiePreferencesButton } from "@/components/consent/CookiePreferencesButton";
+import { paginaPronta } from "@/data/conteudo";
+import { editorialAtivo } from "@/lib/editorial";
 
-const shop = [
-  { href: "/armacoes", label: "Todas as armações" },
-  { href: "/lancamentos", label: "Lançamentos" },
-  { href: "/colecao-fotossensivel", label: "Coleção Fotossensível" },
-  { href: "/marcas", label: "Marcas" },
-  { href: "/novidades", label: "Novidades" },
-  { href: "/fornecedores", label: "Fornecedores" },
-];
+/**
+ * Links da loja. Sobre, Materiais e Editorial só entram quando têm o conteúdo oficial (antes disso as
+ * páginas ficam fora dos menus e dos buscadores — docs/CONTEUDO-E-SEO.md).
+ */
+function linksDaLoja() {
+  return [
+    { href: "/armacoes", label: "Todas as armações" },
+    { href: "/lancamentos", label: "Lançamentos" },
+    { href: "/colecoes", label: "Coleções" },
+    { href: "/marcas", label: "Marcas" },
+    { href: "/novidades", label: "Novidades" },
+    { href: "/fornecedores", label: "Fornecedores" },
+    ...(paginaPronta("/materiais") ? [{ href: "/materiais", label: "Materiais e características" }] : []),
+    ...(editorialAtivo() ? [{ href: "/editorial", label: "Editorial" }] : []),
+  ];
+}
 const account = [
   { href: "/conta", label: "Conta do cliente" },
   { href: "/favoritos", label: "Favoritos" },
@@ -111,7 +121,7 @@ export function Footer() {
           <nav aria-label="Loja" className="md:col-span-2">
             <h2 className="text-[17px] font-[600]">Loja</h2>
             <ul className="mt-5 space-y-3 text-[14px] text-graphite">
-              {shop.map((l) => (
+              {linksDaLoja().map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="hover:text-ink">{l.label}</Link>
                 </li>
@@ -163,6 +173,13 @@ export function Footer() {
         <nav aria-label="Institucional" className="mt-10 border-t border-ink/10 pt-8">
           <h2 className="label text-graphite">Institucional</h2>
           <ul className="mt-3 grid grid-cols-2 gap-x-6 text-[14px] text-graphite sm:flex sm:flex-wrap sm:gap-x-7">
+            {paginaPronta("/sobre") && (
+              <li>
+                <Link href="/sobre" className="inline-flex min-h-11 items-center hover:text-ink">
+                  Sobre a DT Log
+                </Link>
+              </li>
+            )}
             {PAGINAS_INSTITUCIONAIS.map((p) => (
               <li key={p.href}>
                 <Link href={p.href} className="inline-flex min-h-11 items-center hover:text-ink">

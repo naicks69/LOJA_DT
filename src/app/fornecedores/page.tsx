@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { ogImage, pageMetadata } from "@/lib/seo";
 import { SupplierChapters } from "@/components/suppliers/SupplierChapters";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { trilhaJsonLd } from "@/lib/dados-estruturados";
 
 export const metadata: Metadata = pageMetadata({
   title: "Fornecedores homologados",
@@ -11,5 +13,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function FornecedoresPage() {
-  return <SupplierChapters />;
+  return (
+    <>
+      <JsonLd dados={trilhaJsonLd([{ href: "/", label: "Início" }, { label: "Fornecedores" }])} />
+      <SupplierChapters />
+    </>
+  );
 }

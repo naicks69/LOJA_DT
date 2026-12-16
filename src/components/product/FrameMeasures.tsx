@@ -7,7 +7,7 @@ type M = FrameDetails["medidas"];
  * neutro — não representa o formato do modelo. Os números vêm do cadastro;
  * sem dado, aparece "—".
  */
-export function FrameMeasures({ measures }: { measures?: M }) {
+export function FrameMeasures({ measures, explicacao = false }: { measures?: M; /** Só o diagrama e o nome de cada medida (página Materiais). */ explicacao?: boolean }) {
   const v = (n?: number) => (n != null ? `${n}` : "—");
   const items = [
     { k: "A", label: "Largura da lente", value: v(measures?.lente) },
@@ -49,19 +49,27 @@ export function FrameMeasures({ measures }: { measures?: M }) {
         </g>
       </svg>
       <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
-        {items.map((i) => (
-          <div key={i.k}>
-            <dt className="text-[12px] text-steel">
-              <span className="font-[600] text-signal">{i.k}</span> · {i.label}
-            </dt>
-            <dd className="tabular mt-1 text-[18px] font-[600] text-ink">
-              {i.value}
-              {i.value !== "—" && <span className="ml-1 text-[12px] font-[400] text-steel">mm</span>}
-            </dd>
-          </div>
-        ))}
+        {items.map((i) =>
+          explicacao ? (
+            // Página Materiais: só o nome de cada medida (sem valores).
+            <div key={i.k} className="flex items-baseline gap-2">
+              <dt className="text-[13px] font-[600] text-signal">{i.k}</dt>
+              <dd className="text-[14px] text-ink">{i.label}</dd>
+            </div>
+          ) : (
+            <div key={i.k}>
+              <dt className="text-[12px] text-steel">
+                <span className="font-[600] text-signal">{i.k}</span> · {i.label}
+              </dt>
+              <dd className="tabular mt-1 text-[18px] font-[600] text-ink">
+                {i.value}
+                {i.value !== "—" && <span className="ml-1 text-[12px] font-[400] text-steel">mm</span>}
+              </dd>
+            </div>
+          ),
+        )}
       </dl>
-      {!any && <p className="mt-4 text-[12px] text-steel">As medidas aparecem aqui quando forem informadas no cadastro do produto.</p>}
+      {!any && !explicacao && <p className="mt-4 text-[12px] text-steel">As medidas aparecem aqui quando forem informadas no cadastro do produto.</p>}
     </div>
   );
 }

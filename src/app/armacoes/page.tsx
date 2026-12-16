@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { ogImage, pageMetadata } from "@/lib/seo";
 import { CatalogView } from "@/components/catalog/CatalogView";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { trilhaJsonLd } from "@/lib/dados-estruturados";
 
 export const metadata: Metadata = pageMetadata({
   title: "Armações",
@@ -19,6 +21,9 @@ export const metadata: Metadata = pageMetadata({
 export default async function ArmacoesPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   await searchParams;
   return (
-    <CatalogView />
+    <>
+      <JsonLd dados={trilhaJsonLd([{ href: "/", label: "Início" }, { label: "Armações" }])} />
+      <CatalogView />
+    </>
   );
 }

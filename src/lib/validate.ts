@@ -3,6 +3,8 @@ import { categories } from "@/data/categories";
 
 const catSet = new Set<string>(categories.map((c) => c.slug));
 
+const listaDeTextos = (x: unknown): boolean => Array.isArray(x) && x.every((t) => typeof t === "string" && !!t.trim());
+
 export interface ValidationIssue {
   index: number;
   id?: string;
@@ -33,6 +35,15 @@ export function validateProducts(input: unknown): { products: Product[]; issues:
     if (!Array.isArray(p.colors) || !Array.isArray(p.images) || !Array.isArray(p.variants)) return fail("colors, images e variants devem ser listas");
     if (!["disponivel", "sob-encomenda", "indisponivel"].includes(p.availability as string)) return fail("availability inválido");
     if (p.demo) return fail("itens de demonstração não podem ser cadastrados no catálogo real");
+    // Textos do modelo (descrição, destaques, características e cuidados): formato certo ou nada.
+    if (p.description !== undefined && (typeof p.description !== "string" || !p.description.trim())) return fail("description deve ser um texto");
+    if (p.features !== undefined && !listaDeTextos(p.features)) return fail("features deve ser uma lista de textos");
+    if (p.care !== undefined && !listaDeTextos(p.care)) return fail("care deve ser uma lista de textos");
+    if (
+      p.specs !== undefined &&
+      !(Array.isArray(p.specs) && p.specs.every((s) => s && typeof s.label === "string" && !!s.label.trim() && typeof s.value === "string" && !!s.value.trim()))
+    )
+      return fail("specs deve ser uma lista de { label, value } com textos");
     seen.add(p.slug!);
     products.push(p as Product);
   });

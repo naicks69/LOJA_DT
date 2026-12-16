@@ -10,6 +10,8 @@ import { SmartVideo } from "@/components/media/SmartVideo";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Reveal, RevealWords } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { trilhaJsonLd } from "@/lib/dados-estruturados";
 
 export const metadata: Metadata = pageMetadata({
   title: "Coleção Fotossensível",
@@ -23,9 +25,12 @@ export default function FotossensivelPage() {
 
   return (
     <>
+      <JsonLd dados={trilhaJsonLd([{ href: "/", label: "Início" }, { href: "/colecoes", label: "Coleções" }, { label: "Coleção Fotossensível" }])} />
       <header className="container-dt pb-10 pt-28 md:pb-12 md:pt-32">
         <nav aria-label="Trilha de navegação" className="text-[12px] text-steel">
           <Link href="/" className="link-line hover:text-ink">Início</Link>
+          <span aria-hidden="true"> / </span>
+          <Link href="/colecoes" className="link-line hover:text-ink">Coleções</Link>
           <span aria-hidden="true"> / </span>
           <span aria-current="page" className="text-graphite">Coleção Fotossensível</span>
         </nav>

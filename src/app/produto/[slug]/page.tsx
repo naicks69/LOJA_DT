@@ -9,6 +9,9 @@ import { ProductDetail } from "@/components/product/ProductDetail";
 import { ProductCard } from "@/components/product/ProductCard";
 import { SITE } from "@/lib/site";
 import { jsonLdSeguro } from "@/lib/seguranca/cabecalhos";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { trilhaJsonLd } from "@/lib/dados-estruturados";
+import { descricaoDoProduto } from "@/lib/descricoes";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -36,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const photo = p.demo ? undefined : p.images[0];
   return pageMetadata({
     title: p.demo ? `${p.name} (demonstração)` : `${p.name} · ${categoryName(p.category)}`,
-    description: p.demo ? "Página de demonstração da estrutura de produto DT Log." : (p.description ?? `${p.name} na DT Log.`),
+    description: p.demo ? "Página de demonstração da estrutura de produto DT Log." : descricaoDoProduto(p, categoryName(p.category)),
     path: `/produto/${p.slug}`,
     image: photo ? { url: photo.src, alt: photo.alt ?? p.name } : ogImage("armacoes", "Armações DT Log"),
     noindex: p.demo,
@@ -64,7 +67,7 @@ export default async function ProductPage({ params }: Props) {
           sku: product.code,
           ...(category?.brand ? { brand: { "@type": "Brand", name: category.name } } : {}),
           image: product.images.map((i) => `${SITE.url}${i.src}`),
-          description: product.description,
+          ...(product.description ? { description: product.description.replace(/\s+/g, " ").trim() } : {}),
           offers: {
             "@type": "Offer",
             priceCurrency: "BRL",
@@ -78,6 +81,16 @@ export default async function ProductPage({ params }: Props) {
   return (
     <div className="container-dt pb-24 pt-28 md:pb-32 md:pt-32">
       {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdSeguro(jsonLd) }} />}
+      {!product.demo && (
+        <JsonLd
+          dados={trilhaJsonLd([
+            { href: "/", label: "Início" },
+            { href: "/armacoes", label: "Armações" },
+            { href: categoryHref, label: categoryName(product.category) },
+            { label: product.name },
+          ])}
+        />
+      )}
       <nav aria-label="Trilha de navegação" className="mb-8 text-[12px] text-steel">
         <Link href="/" className="link-line hover:text-ink">Início</Link>
         <span aria-hidden="true"> / </span>

@@ -1,0 +1,32 @@
+OK     Navegação entre páginas pelos links (sem erro e sem tela em branco) — 9 trocas de página, todas sem recarregar a página inteira
+OK     Atualizar a página (F5) mantém conteúdo, sacola e favoritos
+OK     Armazenamento corrompido (sacola com 'lines' em texto) não derruba o site
+OK     Armazenamento corrompido (sacola com item nulo) não derruba o site
+OK     Armazenamento corrompido (sacola com preço e quantidade em texto) não derruba o site
+OK     Armazenamento corrompido (sacola com JSON quebrado) não derruba o site
+OK     Armazenamento corrompido (sacola de versão futura) não derruba o site
+OK     Armazenamento corrompido (favoritos em número) não derruba o site
+OK     Armazenamento bloqueado pelo navegador (localStorage lança erro) — 3 páginas abriram; a sacola funciona enquanto a página está aberta (sem guardar no aparelho)
+OK     Sem internet: aviso aparece, o clique não cai na tela de erro do navegador e a página abre quando a rede volta — ficou em /atendimento; abriu /garantia ao voltar a conexão
+OK     Sem internet: puxar para atualizar avisa a falha em vez de dizer 'atualizado' — offline: aviso de falha; online: 'Conteúdo atualizado' só depois da resposta
+OK     Resposta lenta (4 s): barra de carregamento logo no começo, some ao abrir, e relato de lentidão — barra em 254 ms depois do clique e some ao abrir; relato de 4023 ms
+OK     Sacola, checkout e favoritos não 'pulam' ao ler o que está salvo (deslocamento de layout abaixo de 0,1) — 18 medições; maior deslocamento 0
+OK     Página respondendo 500 na troca de página: o site carrega a página inteira em vez de travar
+OK     Parte do JavaScript some (publicação nova no meio da visita): aviso com 'Recarregar' ou página inteira, nunca branco — mostrou o aviso 'Nova versão no ar' com 'Recarregar a página'
+OK     Fotos e vídeos falhando: nada de ícone de imagem quebrada e falha relatada — 38 relatos de recurso (limite de 20 por página)
+OK     Teste virtual da lente sem os quadros: aviso com 'Tentar novamente', que recupera
+OK     Monitoramento fora do ar (500) não afeta o site nem entra em repetição — 0 envio(s) em lote
+OK     Navegador sem IntersectionObserver/ResizeObserver (iPhone antigo): a página abre inteira — 2155 caracteres na página; 0 seção(ões) trocada(s) por aviso; 0 erro(s) relatado(s)
+OK     JavaScript bloqueado ou que não roda: o HTML de cada página já traz o conteúdo inteiro — 7 páginas com conteúdo completo no HTML
+OK     Aparelho: iPhone 13 — páginas sem erro, sem rolagem lateral; aviso de conexão cabe na tela
+OK     Aparelho: Pixel 7 — páginas sem erro, sem rolagem lateral; aviso de conexão cabe na tela
+OK     Aparelho: iPad Mini — páginas sem erro, sem rolagem lateral; aviso de conexão cabe na tela
+OK     Aparelho: Computador 1440 — páginas sem erro, sem rolagem lateral; aviso de conexão cabe na tela
+OK     Checkout pela metade + atualizar: dados voltam, CPF não é guardado, 'Limpar' apaga
+OK     Rascunho é só da aba: outra aba começa com o checkout vazio
+OK     Duas abas abertas: item adicionado numa aparece na outra sem recarregar
+OK     Página inexistente: tela 404 da DT e relato de navegação (com link interno quebrado identificado) — 404-link-interno em /pagina-que-nao-existe (veio de /atendimento)
+OK     Relatos chegam ao servidor por sendBeacon (caminho normal dos navegadores) — 1 envio(s), servidor respondeu 204
+OK     Relatos de falha: só campos técnicos, sem e-mail, CPF, consulta de URL ou texto digitado — 48 relatos em 10 lotes — navegacao:offline, recurso_falhou:script, lentidao:navegacao, navegacao:chunk, recurso_falhou:imagem, recurso_falhou:estilo, navegacao:404-link-interno
+
+30/30 cenários OK

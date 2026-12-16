@@ -7,6 +7,18 @@ import type { Product } from "@/types/catalog";
 import { getCategory } from "@/data/categories";
 import { ProductGallery } from "./ProductGallery";
 import { FrameMeasures } from "./FrameMeasures";
+import {
+  BrandStory,
+  FrameSpecs,
+  LensSpecs,
+  ProductCare,
+  ProductDescription,
+  ProductSpecs,
+  temArmacao,
+  temDescricao,
+  temHistoriaDaMarca,
+  temLentes,
+} from "./ProductInfo";
 import { FavoriteButton } from "@/components/ui/FavoriteButton";
 import { Swatch } from "@/components/ui/Swatches";
 import { Button } from "@/components/ui/Button";
@@ -80,21 +92,6 @@ function DetailSection({ title, children }: { title: string; children: ReactNode
   );
 }
 
-function Spec({ rows }: { rows: [string, string | undefined][] }) {
-  const shown = rows.filter((r): r is [string, string] => !!r[1]);
-  if (!shown.length) return null;
-  return (
-    <dl className="divide-y divide-ink/10">
-      {shown.map(([k, v]) => (
-        <div key={k} className="grid grid-cols-[9rem_1fr] gap-4 py-2.5">
-          <dt className="text-steel">{k}</dt>
-          <dd className="text-ink">{v}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
 const availabilityText: Record<Product["availability"], string> = {
   disponivel: "Disponível",
   "sob-encomenda": "Sob encomenda",
@@ -145,7 +142,6 @@ export function ProductDetail({ product }: { product: Product }) {
   };
 
   const f = product.frame;
-  const l = product.lens;
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14 xl:gap-20">
@@ -292,42 +288,39 @@ export function ProductDetail({ product }: { product: Product }) {
         </p>
 
         <div className="mt-10 border-t border-ink/10">
-          {(product.description || product.features?.length) && (
+          {temDescricao(product) && (
             <Accordion title="Descrição" defaultOpen>
-              {product.description && <p>{product.description}</p>}
-              {!!product.features?.length && (
-                <ul className="mt-4 space-y-2">
-                  {product.features.map((x) => (
-                    <li key={x} className="flex gap-3">
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-signal" />
-                      {x}
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <ProductDescription product={product} />
             </Accordion>
           )}
-          {f && (f.material || f.formato || f.aro || f.peso) && (
+          {temArmacao(product) && (
             <DetailSection title="Armação">
-              <Spec rows={[["Material", f.material], ["Formato", f.formato], ["Aro", f.aro], ["Peso", f.peso]]} />
+              <FrameSpecs product={product} />
             </DetailSection>
           )}
-          {l && (l.tipo || l.protecao || l.tratamentos?.length || l.polarizada != null || l.fotossensivel != null) && (
+          {temLentes(product) && (
             <DetailSection title="Lentes">
-              <Spec
-                rows={[
-                  ["Tipo", l.tipo],
-                  ["Proteção", l.protecao],
-                  ["Tratamentos", l.tratamentos?.join(", ")],
-                  ["Polarizada", l.polarizada == null ? undefined : l.polarizada ? "Sim" : "Não"],
-                  ["Fotossensível", l.fotossensivel == null ? undefined : l.fotossensivel ? "Sim" : "Não"],
-                ]}
-              />
+              <LensSpecs product={product} />
+            </DetailSection>
+          )}
+          {!!product.specs?.length && (
+            <DetailSection title="Outras características">
+              <ProductSpecs product={product} />
             </DetailSection>
           )}
           <DetailSection title="Medidas">
             <FrameMeasures measures={f?.medidas} />
           </DetailSection>
+          {!!product.care?.length && (
+            <DetailSection title="Cuidados">
+              <ProductCare product={product} />
+            </DetailSection>
+          )}
+          {category?.brand && temHistoriaDaMarca(category.brand) && (
+            <DetailSection title="Sobre a marca">
+              <BrandStory slug={category.brand} nome={category.name} titulo={false} className="[&_div]:text-[14px]" />
+            </DetailSection>
+          )}
           <DetailSection title="Condições de compra">
             <CondicoesCompra variante="compacta" />
           </DetailSection>

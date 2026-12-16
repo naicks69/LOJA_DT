@@ -10,6 +10,10 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { ButtonLink } from "@/components/ui/Button";
 import { IconArrowLeft, IconArrowRight } from "@/components/icons/Icons";
 import { pad2 } from "@/lib/format";
+import { BrandStory } from "@/components/product/ProductInfo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { descricaoDaMarca } from "@/lib/descricoes";
+import { trilhaJsonLd } from "@/lib/dados-estruturados";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!b) return {};
   return pageMetadata({
     title: b.name,
-    description: `Armações ${b.name} na DT Log.`,
+    description: descricaoDaMarca(b.slug, b.name),
     path: `/marcas/${b.slug}`,
     image: ogImage(`marca-${b.slug}`, b.photoAlt),
   });
@@ -42,6 +46,7 @@ export default async function BrandPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd dados={trilhaJsonLd([{ href: "/", label: "Início" }, { href: "/marcas", label: "Marcas" }, { label: brand.name }])} />
       <section className="container-dt pb-16 pt-28 md:pt-32">
         <nav aria-label="Trilha de navegação" className="text-[12px] text-steel">
           <Link href="/" className="link-line hover:text-ink">Início</Link>
@@ -84,6 +89,8 @@ export default async function BrandPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      <BrandStory slug={brand.slug} nome={brand.name} className="container-dt pb-16 md:pb-20" />
 
       <section aria-labelledby="modelos" className="container-dt pb-20">
         <div className="flex items-baseline justify-between gap-4 border-b border-ink/10 pb-4">

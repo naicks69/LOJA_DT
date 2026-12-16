@@ -7,6 +7,7 @@ export const PAGINAS_INSTITUCIONAIS = [
   { href: "/politica-de-entrega", titulo: "Política de Entrega" },
   { href: "/garantia", titulo: "Garantia" },
   { href: "/atendimento", titulo: "Atendimento e contato" },
+  { href: "/perguntas-frequentes", titulo: "Perguntas frequentes" },
 ] as const;
 
 export type PaginaInstitucional = (typeof PAGINAS_INSTITUCIONAIS)[number]["href"];

@@ -77,3 +77,15 @@ Medições antes e depois (LCP, CLS, INP), gargalos e melhorias em
   de trocar um filme).
 - `node scripts/performance/medir.cjs <endereço>` e `comparar.cjs` — medição com rede e processador
   limitados (computador, tablet, celular e 3G).
+
+## Conteúdo e SEO
+
+Mapa do site, onde fica cada texto oficial, regra de publicação (prévia → no ar), perguntas
+frequentes, editorial e componentes de produto em [`docs/CONTEUDO-E-SEO.md`](docs/CONTEUDO-E-SEO.md).
+
+- Textos oficiais da marca (história, materiais, descrição das marcas…) em `src/data/conteudo.ts`;
+  coleções em `src/data/colecoes.ts`; artigos em `src/data/editorial.ts`. Nada é publicado com texto
+  provisório: o que falta aparece como "A preencher" e a página fica fora dos buscadores.
+- `npm run pendencias` — tudo o que a DT Log ainda precisa enviar (empresa e conteúdo).
+- `node scripts/conteudo/verificar-seo.cjs <endereço>` — auditoria de títulos, metadados, dados
+  estruturados, links internos e sitemap (só leitura).

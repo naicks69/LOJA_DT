@@ -1,24 +1,16 @@
 import type { MetadataRoute } from "next";
-import { brands } from "@/data/brands";
-import { getAllProducts } from "@/lib/catalog";
-import { getPublishedNews } from "@/lib/news";
+import { enderecosDoSitemap } from "@/lib/sitemap-enderecos";
 import { SITE } from "@/lib/site";
 
-/** Regera a cada hora, junto com as Novidades. */
+/** Regera a cada hora, junto com as Novidades, os artigos e as coleções agendados. */
 export const revalidate = 3600;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const pages = ["", "/armacoes", "/marcas", "/lancamentos", "/colecao-fotossensivel", "/novidades", "/fornecedores"].map((p) => ({
-    url: `${SITE.url}${p}`,
-    lastModified: now,
-    changeFrequency: "weekly" as const,
-    priority: p === "" ? 1 : 0.8,
+  return enderecosDoSitemap().map((e) => ({
+    url: `${SITE.url}${e.path}`,
+    lastModified: e.data ? new Date(`${e.data}T12:00:00Z`) : now,
+    priority: e.prioridade,
+    ...(e.prioridade >= 0.8 ? { changeFrequency: "weekly" as const } : {}),
   }));
-  const brandPages = brands.map((b) => ({ url: `${SITE.url}/marcas/${b.slug}`, lastModified: now, priority: 0.7 }));
-  const productPages = getAllProducts().map((p) => ({ url: `${SITE.url}/produto/${p.slug}`, lastModified: now, priority: 0.6 }));
-  const newsPages = getPublishedNews()
-    .filter((n) => n.body?.length)
-    .map((n) => ({ url: `${SITE.url}/novidades/${n.slug}`, lastModified: new Date(`${n.date}T12:00:00Z`), priority: 0.6 }));
-  return [...pages, ...brandPages, ...productPages, ...newsPages];
 }

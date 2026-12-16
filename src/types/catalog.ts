@@ -115,6 +115,11 @@ export interface ProductVariant {
   available: boolean;
 }
 
+export interface ProductSpec {
+  label: string;
+  value: string;
+}
+
 export interface FrameDetails {
   material?: string;
   formato?: string;
@@ -146,8 +151,14 @@ export interface Product {
   /** Preço em reais. `null` enquanto não houver preço definido. */
   price: number | null;
   compareAtPrice?: number | null;
+  /** Texto oficial do modelo. Parágrafos separados por uma linha em branco. */
   description?: string;
+  /** Pontos de destaque do modelo (curtos), conforme o fabricante ou a DT Log. */
   features?: string[];
+  /** Outras características que não cabem em `frame`/`lens` (ex.: { label: "Dobradiça", value: "Flex" }). */
+  specs?: ProductSpec[];
+  /** Cuidados específicos deste modelo (os gerais ficam em /materiais#cuidados). */
+  care?: string[];
   frame?: FrameDetails;
   lens?: LensDetails;
   colors: ProductColor[];

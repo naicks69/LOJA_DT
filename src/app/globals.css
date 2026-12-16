@@ -257,10 +257,11 @@
 .prosa strong { color: var(--color-ink); font-weight: 600; }
 .prosa a:not([data-btn]) { color: var(--color-ink); font-weight: 560; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .prosa a:not([data-btn]):hover { color: var(--color-signal); }
+/* Listas com marcador vermelho; grades de cartões dentro do texto usam a classe "not-prose" e ficam de fora. */
 .prosa ul { list-style: none; padding: 0; }
-.prosa ul > li { position: relative; padding-left: 1.25rem; }
-.prosa ul > li + li { margin-top: 0.5rem; }
-.prosa ul > li::before { content: ""; position: absolute; left: 0.15rem; top: 0.72em; width: 6px; height: 6px; border-radius: 999px; background: var(--color-signal); }
+.prosa ul:not(.not-prose) > li { position: relative; padding-left: 1.25rem; }
+.prosa ul:not(.not-prose) > li + li { margin-top: 0.5rem; }
+.prosa ul:not(.not-prose) > li::before { content: ""; position: absolute; left: 0.15rem; top: 0.72em; width: 6px; height: 6px; border-radius: 999px; background: var(--color-signal); }
 .prosa ol { list-style: decimal; padding-left: 1.25rem; }
 .prosa ol > li + li { margin-top: 0.5rem; }
 .prosa h3 { color: var(--color-ink); font-size: 1.0625rem; font-weight: 600; margin-top: 1.75rem; }

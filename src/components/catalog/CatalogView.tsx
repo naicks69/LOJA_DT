@@ -4,15 +4,8 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import type { CatalogQuery, SortKey } from "@/types/catalog";
-import {
-  activeFilterCount,
-  computeFacets,
-  getAllProducts,
-  parseQuery,
-  queryProducts,
-  serializeQuery,
-} from "@/lib/catalog";
+import type { CatalogQuery, Product, SortKey } from "@/types/catalog";
+import { activeFilterCount, computeFacets, parseQuery, queryProducts, serializeQuery } from "@/lib/catalog-rules";
 import { demoProducts } from "@/data/demo";
 import { categories, colorFamilies } from "@/data/categories";
 import { FilterPanel } from "./FilterPanel";
@@ -40,14 +33,15 @@ const SORT_OPTIONS = (Object.keys(SORT_LABELS) as SortKey[]).map((k) => ({ value
  * ordenação e busca, tudo sincronizado com a URL. As categorias são as marcas da DT Log,
  * mais Essência, Acessórios, Elo e Vew (pedido de 2026-12-11).
  */
-export function CatalogView() {
+export function CatalogView({ produtos }: { produtos: Product[] }) {
   const sp = useSearchParams();
   const pathname = usePathname();
   const [pending, startTransition] = useTransition();
   const spKey = sp.toString();
   const query = useMemo(() => parseQuery(Object.fromEntries(new URLSearchParams(spKey))), [spKey]);
   const demo = sp.get("demonstracao") === "1";
-  const source = useMemo(() => (demo ? demoProducts : getAllProducts()), [demo]);
+  // `produtos` vem da página (servidor): o catálogo não vai junto no JavaScript das outras páginas.
+  const source = useMemo(() => (demo ? demoProducts : produtos), [demo, produtos]);
   const results = useMemo(() => queryProducts(source, query), [source, query]);
   const facets = useMemo(() => computeFacets(source, query), [source, query]);
   const active = activeFilterCount(query);

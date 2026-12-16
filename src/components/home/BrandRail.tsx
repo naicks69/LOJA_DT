@@ -127,7 +127,7 @@ export function BrandRail() {
         {brands.map((b, i) => (
           <motion.li
             key={b.slug}
-            className="w-[42vw] shrink-0 snap-start xs:w-[38vw] sm:w-[27vw] md:w-[21vw] lg:w-[15.6vw] 3xl:w-[236px]"
+            className="relative w-[42vw] shrink-0 snap-start xs:w-[38vw] sm:w-[27vw] md:w-[21vw] lg:w-[15.6vw] 3xl:w-[236px]"
             initial={{ opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -137,12 +137,15 @@ export function BrandRail() {
               href={`/marcas/${b.slug}`}
               draggable={false}
               onClick={(e) => dragging && e.preventDefault()}
-              className="group relative block aspect-[4/5] overflow-hidden bg-mist"
+              className="group peer relative block aspect-[4/5] overflow-hidden bg-mist"
               aria-label={`${b.name} — ver produtos da marca`}
             >
+              {/* A foto é decorativa aqui: o nome do link é o da marca (a descrição da foto ficaria repetida e,
+                  com ela, o nome lido pelo leitor de tela deixaria de bater com o texto visível — WCAG 2.5.3).
+                  A descrição completa continua na página da marca. */}
               <Image
                 src={b.tile}
-                alt={b.tileAlt}
+                alt=""
                 fill
                 draggable={false}
                 sizes="(max-width: 640px) 42vw, (max-width: 768px) 27vw, (max-width: 1024px) 21vw, (max-width: 1920px) 18vw, 270px"
@@ -162,10 +165,12 @@ export function BrandRail() {
                   </span>
                 </span>
               </span>
-              <span className="label tabular absolute left-3 top-3 text-ink/40 transition-colors group-hover:text-signal">
-                {String(b.order).padStart(2, "0")}
-              </span>
             </Link>
+            {/* Número da vitrine fora do link: o texto visível do link fica sendo só o nome da marca, igual ao
+                nome lido pelo leitor de tela (WCAG 2.5.3). Não recebe toque nem clique. */}
+            <span aria-hidden="true" className="label tabular pointer-events-none absolute left-3 top-3 text-ink/40 transition-colors peer-hover:text-signal peer-focus-visible:text-signal">
+              {String(b.order).padStart(2, "0")}
+            </span>
           </motion.li>
         ))}
         <li className="w-1 shrink-0" aria-hidden="true" />

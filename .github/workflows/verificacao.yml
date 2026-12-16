@@ -1,0 +1,43 @@
+# Verificação a cada envio: tipos (TypeScript), testes automáticos e build de produção.
+#
+# O Render publica o ramo sozinho, com ou sem esta verificação. Ela não bloqueia a publicação, mas avisa:
+# se falhar, o GitHub manda e-mail para quem acompanha o repositório e o commit aparece com um "X"
+# vermelho. Entre os testes está a conferência do cadastro de produtos (src/data/catalog/products.test.ts):
+# um products.json com erro aparece aqui antes de alguém notar no site.
+#
+# Custo: nenhum. Repositório público usa os minutos do GitHub Actions de graça.
+name: Verificação
+
+on:
+  push:
+    branches: [claude/vibrant-sagan-29isp6]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificacao-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci
+      - name: Tipos (TypeScript)
+        run: npm run lint
+      - name: Testes automáticos
+        run: npm test
+      - name: Build de produção
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: npm run build

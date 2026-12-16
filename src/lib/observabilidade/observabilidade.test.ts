@@ -10,7 +10,9 @@ import { avisarAlertas, esquecerNotificacoes, textoDoAviso } from "./notificacao
 import { registrarFalha } from "../monitoramento/registro.ts";
 import { registrarEvento } from "../seguranca/registro.ts";
 
-const T0 = Date.UTC(2026, 11, 15, 12, 0, 0);
+// Hora de referência dos testes: o minuto atual. Uma data fixa (antes, 15/12/2026 12:00 UTC) fazia um teste
+// falhar sozinho 24 h depois — os eventos registrados com a hora real descartam o que ficou para trás.
+const T0 = Math.floor(Date.now() / 60_000) * 60_000;
 const MIN = 60_000;
 const TOKEN = "t".repeat(20) + "-segredo-do-painel-0123456789";
 

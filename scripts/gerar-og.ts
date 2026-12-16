@@ -36,7 +36,6 @@ function pick(file: string, pattern: RegExp): string {
 }
 
 // Fotos reais já usadas no site.
-const HERO = pick("src/data/media.ts", /poster: `(\/media\/apresentacao\/hero-continuo-poster\.webp)/);
 const FOTOSSENSIVEL = pick("src/data/photo-films.ts", /creme:[\s\S]*?poster: "([^"]+)"/);
 const DESTAQUE_1 = pick("src/data/highlight-files.ts", /"destaque-01": \{ frame: \{ src: "([^"]+)"/);
 const DESTAQUE_3 = pick("src/data/highlight-files.ts", /"destaque-03": \{ frame: \{ src: "([^"]+)"/);

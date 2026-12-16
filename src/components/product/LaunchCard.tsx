@@ -8,7 +8,7 @@ import { categoryName } from "@/data/categories";
 import { FavoriteButton } from "@/components/ui/FavoriteButton";
 import { SwatchRow } from "@/components/ui/Swatches";
 import { IconGlasses, IconUser } from "@/components/icons/Icons";
-import { effectivePrice } from "@/lib/catalog";
+import { effectivePrice } from "@/lib/catalog-rules";
 import { formatPrice, pad2 } from "@/lib/format";
 import { cn } from "@/lib/cn";
 

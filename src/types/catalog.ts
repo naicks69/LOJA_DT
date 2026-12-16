@@ -104,10 +104,18 @@ export interface ProductColor {
   images?: ProductImage[];
 }
 
+/**
+ * Variação vendável do modelo (cor + tamanho). É a variação que vai para a sacola e para o pedido:
+ * cada uma tem SKU próprio e, quando a fonte informar, preço e estoque próprios.
+ */
 export interface ProductVariant {
   sku: string;
+  /** Uma das cores de `Product.colors` (id). */
   colorId: string;
+  /** Tamanho da armação, quando a marca vende mais de um (ex.: "52", "54"). */
   size?: string;
+  /** Código de barras (EAN/GTIN), quando a fonte informar. */
+  ean?: string;
   /** Preço específico da variação (sobrepõe `Product.price`). */
   price?: number | null;
   /** `null` = estoque não informado/controlado externamente. */

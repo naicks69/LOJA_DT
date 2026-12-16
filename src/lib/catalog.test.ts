@@ -33,7 +33,7 @@ const base = (o: Partial<Product>): Product => ({
 });
 
 const fx: Product[] = [
-  base({ slug: "a", name: "Armação Aurora", category: "icon", price: 300, colors: [{ id: "t", name: "Havana", hex: "#432", family: "tartaruga" }] }),
+  base({ slug: "a", name: "Armação Aurora", category: "icon", price: 300, colors: [{ id: "t", name: "Havana", hex: "#432", family: "tartaruga" }], variants: [{ sku: "s", colorId: "t", available: true }] }),
   base({ slug: "b", name: "Solar Brisa", category: "vdt-solar", price: 150, isLaunch: true, launchedAt: "2026-11-01" }),
   base({ slug: "c", name: "Clip Cometa", category: "icon", price: null }),
   base({ slug: "d", name: "Kids Dália", category: "essencia", price: 90, availability: "indisponivel" }),

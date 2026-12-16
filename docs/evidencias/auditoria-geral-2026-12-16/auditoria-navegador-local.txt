@@ -1,0 +1,24 @@
+Auditoria no navegador — http://localhost:3400
+44 páginas × 3 telas, com axe-core
+....................................................................................................................................
+
+Interações
+OK     Teclado: primeiro Tab mostra 'Pular para o conteúdo' — leva para #conteudo (foco em BODY)
+OK     Teclado: foco visível nos links e botões do cabeçalho — 12 paradas de Tab com contorno visível
+OK     Busca: abre, foco no campo, Esc fecha e devolve o foco — foco voltou para "Buscar"
+OK     Sacola: abre, Esc fecha e devolve o foco — foco voltou para "Abrir sacola"
+OK     Celular: menu abre, Esc fecha e devolve o foco — foco voltou para "Abrir menu"
+OK     Celular: filtros do catálogo em folha inferior — foco voltou para "Filtros"
+OK     Aviso de cookies: aparece na primeira visita e passa no axe — sem falhas
+OK     Movimento reduzido: vídeos não tocam sozinhos — nenhum vídeo tocando
+OK     Vídeos sem som — todos os vídeos estão sem som
+
+Acessibilidade (axe-core, WCAG A/AA)
+Nenhuma violação.
+
+Alvos de toque < 24 px no celular: nenhum
+
+Problemas: 0
+Avisos: 0
+
+Tempo: 243 s

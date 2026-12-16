@@ -10,7 +10,7 @@ export function Pendente({ rotulo, className }: { rotulo: string; className?: st
     <span
       data-pendente=""
       className={cn(
-        "inline rounded-[6px] border border-dashed border-signal/70 bg-signal/[0.06] px-1.5 py-0.5 text-[0.92em] font-[560] text-signal [box-decoration-break:clone] [-webkit-box-decoration-break:clone]",
+        "inline rounded-[6px] border border-dashed border-signal/70 bg-signal/[0.06] px-1.5 py-0.5 text-[0.92em] font-[560] text-signal-deep [box-decoration-break:clone] [-webkit-box-decoration-break:clone]",
         className,
       )}
     >

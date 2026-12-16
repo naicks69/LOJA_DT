@@ -6,7 +6,9 @@
   --color-ink: #0b0b0c;
   --color-ink-2: #19191b;
   --color-graphite: #3a3a38;
-  --color-steel: #8a8a87;
+  /* Cinza dos textos secundários: #666663 passa no contraste mínimo de leitura (WCAG AA, 4,5:1) sobre o
+     branco, o mist e o fog. O tom anterior (#8a8a87) ficava em 3,5:1 — ver docs/AUDITORIA-GERAL.md. */
+  --color-steel: #666663;
   --color-silver: #d4d4d2;
   --color-fog: #e6e6e4;
   --color-mist: #f0f0f0;

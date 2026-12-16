@@ -382,7 +382,7 @@ src/app/                 rotas (home, armacoes, produto/[slug], marcas, marcas/[
                          checkout, conta)
 src/components/          brand, layout, home, catalog, product, checkout, ui, media
 src/data/                marcas, mídia, lançamentos, categorias, cores, fornecedores, produtos (JSON)
-src/lib/                 catálogo (filtros/ordenação/busca), validação, formatação
+src/lib/                 catálogo (dados só no servidor; regras em catalog-rules), validação, pedidos
 src/store/               carrinho, favoritos e estado de interface
 ```
 
@@ -413,9 +413,11 @@ já atualiza.
   é inventado, descrição em texto (o HTML da Tray nunca entra na página).
 - `npm run tray:diagnostico` (só leitura): faz o login, lê peças, marcas e categorias,
   mostra um resumo e salva as respostas em `.tray-cache/` (fora do git, sem custo).
-- Próximo passo, com os dados reais: conferir o encaixe nas categorias e trocar o
-  `products.json` (que hoje vai junto para o navegador) por leitura no servidor, com
-  estoque e preço conferidos na hora de pôr na sacola.
+- Próximo passo, com os dados reais: conferir o encaixe nas categorias e trocar a fonte
+  de `src/lib/catalog.ts` (hoje o `products.json`) pela Tray, com estoque e preço
+  conferidos no servidor antes de criar o pedido. Desde 2026-12-16 o catálogo já é lido
+  só no servidor: o navegador recebe os produtos pela página ou por `/api/busca` e
+  `/api/catalogo/produtos` (ver `docs/AUDITORIA-GERAL.md`).
 - Plugin oficial da Tray para IAs (tray-api-claude-code.tray.com.br, lido em 2026-12-14):
   chave de acesso vale 3 h, a de renovação 30 dias, e o code seria de **uso único**. Por isso
   `auth.ts` aceita um `TrayTokenStore` para guardar as chaves renovadas; o diagnóstico usa

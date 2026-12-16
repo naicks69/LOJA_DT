@@ -1,0 +1,49 @@
+Auditoria de conteúdo e SEO — http://localhost:3400
+42 páginas (26 no sitemap), 42 destinos de links internos conferidos
+
+Situação  HTTP Página                                   Título
+busca  200  /                                        DT Log
+busca  200  /armacoes                                Armações · DT Log
+busca  200  /marcas                                  Marcas · DT Log
+busca  200  /lancamentos                             Lançamentos · DT Log
+busca  200  /colecoes                                Coleções · DT Log
+busca  200  /colecao-fotossensivel                   Coleção Fotossensível · DT Log
+busca  200  /novidades                               Novidades · DT Log
+busca  200  /fornecedores                            Fornecedores homologados · DT Log
+busca  200  /perguntas-frequentes                    Perguntas frequentes · DT Log
+busca  200  /marcas/dt-eyewear                       DT EYEWEAR · DT Log
+busca  200  /marcas/vdt                              VDT · DT Log
+busca  200  /marcas/icon                             ICON · DT Log
+busca  200  /marcas/vdt-gold                         VDT GOLD · DT Log
+busca  200  /marcas/icon-clipon                      ICON CLIPON · DT Log
+busca  200  /marcas/vdt-gold-clipon                  VDT GOLD CLIPON · DT Log
+busca  200  /marcas/bee                              BEE · DT Log
+busca  200  /marcas/vdt-kids                         VDT KIDS · DT Log
+busca  200  /marcas/maiara-e-maiarisa                MAIARA E MAIARISA · DT Log
+busca  200  /marcas/rio                              RIO · DT Log
+busca  200  /marcas/vdt-solar                        VDT SOLAR · DT Log
+busca  200  /marcas/vdt-plus                         VDT+ · DT Log
+busca  200  /marcas/vdt-kids-solar                   VDT KIDS SOLAR · DT Log
+busca  200  /marcas/dtrack                           DTRACK · DT Log
+busca  200  /marcas/vdt-teens                        VDT TEENS · DT Log
+busca  200  /marcas/vdt-titanio                      VDT TITANIO · DT Log
+busca  200  /marcas/oculos-de-seguranca              ÓCULOS DE SEGURANÇA · DT Log
+fora   200  /sobre                                   Sobre a DT Log · DT Log
+fora   200  /materiais                               Materiais e características · DT Log
+fora   200  /editorial                               Editorial · DT Log
+fora   200  /editorial/cuidados-com-armacoes         Cuidados com armações · Editorial · DT Log
+fora   200  /editorial/tendencias                    Tendências de eyewear · Editorial · DT Log
+fora   200  /editorial/estilo                        Estilo · Editorial · DT Log
+fora   200  /editorial/materiais                     Materiais · Editorial · DT Log
+fora   200  /editorial/conservacao                   Dicas de conservação · Editorial · DT Log
+fora   200  /editorial/modelo-de-artigo              Modelo de artigo (prévia) · DT Log
+fora   200  /atendimento                             Atendimento e contato · DT Log
+fora   200  /politica-de-privacidade                 Política de Privacidade · DT Log
+fora   200  /termos-de-uso                           Termos de Uso · DT Log
+fora   200  /politica-de-cookies                     Política de Cookies · DT Log
+fora   200  /trocas-e-devolucoes                     Trocas e Devoluções · DT Log
+fora   200  /politica-de-entrega                     Política de Entrega · DT Log
+fora   200  /garantia                                Garantia · DT Log
+
+Problemas: 0
+Avisos: 0

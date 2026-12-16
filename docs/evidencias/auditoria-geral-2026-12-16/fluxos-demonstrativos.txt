@@ -1,0 +1,23 @@
+Fluxos demonstrativos — http://localhost:3400
+
+OK     Navegação: início → Marcas → marca → catálogo da marca — 4 páginas, pelos links do próprio site (1833 ms)
+OK     Catálogo de demonstração: filtro por categoria pela URL — 12 itens de demonstração → 1 com o filtro (406 ms)
+OK     Produto de demonstração: 'Testar carrinho' põe na sacola, sem preço — sacola com 1 item de demonstração, preço nulo (358 ms)
+OK     Sacola → checkout (285 ms)
+OK     Checkout, contato: enviar vazio mostra os erros e leva o foco ao primeiro — 4 campos marcados como inválidos (948 ms)
+OK     Checkout, contato: e-mail e CPF inválidos são recusados (120 ms)
+OK     Checkout: dados de teste corretos avançam até o pagamento — etapas Contato, Entrega e Frete concluídas (2523 ms)
+OK     Checkout: pagamento desligado — nenhum pedido, nenhuma cobrança (5 ms)
+OK     Privacidade: os dados digitados não saíram do navegador e o CPF não ficou guardado — 328 pedidos de rede conferidos (5 ms)
+OK     Navegação sem erros de JavaScript (0 ms)
+OK     Busca: marcas na hora e produtos pelo servidor (/api/busca) — 6 marcas VDT; catálogo ainda não publicado (816 ms)
+OK     Busca: sem conexão com o servidor, avisa e não trava (826 ms)
+OK     Busca: Enter leva ao catálogo com o termo (65 ms)
+OK     Favoritos: demonstração na hora; os outros pelo servidor; removido do catálogo some — 1 item (demonstração); o endereço inexistente foi ignorado (284 ms)
+OK     Favoritos: esqueleto enquanto carrega — esqueleto → lista (vazia: o modelo não existe) (2032 ms)
+OK     Favoritos: falha de rede mostra aviso e 'Tentar novamente' recupera — a lista salva continuou no navegador (1993 ms)
+OK     Página inexistente: 404 com caminho de volta (211 ms)
+OK     Segurança: cabeçalhos de proteção na página — CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy (156 ms)
+OK     Segurança: rotas do catálogo recusam entrada maliciosa — HTML injetado recusado; POST de outra origem → 403 (49 ms)
+
+19/19 fluxos OK

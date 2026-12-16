@@ -1,0 +1,697 @@
+{
+  "base": "http://localhost:3400",
+  "rotulo": "auditoria",
+  "quando": "2026-12-16T13:07:05.656Z",
+  "perfis": {
+    "celular-3g": "Celular intermediário em 3G (CPU 4× mais lenta, 0,7 Mbit/s, 300 ms)"
+  },
+  "resumo": [
+    {
+      "perfil": "celular-3g",
+      "rota": "/",
+      "lcp": 1754,
+      "fcp": 1754,
+      "ttfb": 305.5,
+      "cls": 0.0012,
+      "inp": 112,
+      "tbt": 194.5,
+      "load": 7590.5,
+      "bytesLoad": 793880,
+      "bytes15s": 1221602,
+      "bytesRolagem": 1575650,
+      "porTipo15s": {
+        "html": 28802,
+        "js": 307541,
+        "css": 17277,
+        "fonte": 91083,
+        "imagem": 256828,
+        "video": 496691,
+        "outros": 23380
+      },
+      "quadrosLentos": 0.5,
+      "quadros": 236,
+      "lcpElemento": "p#cookies-aviso-texto.mt-3.text-[14px]",
+      "js": {
+        "totalKb": 909.1,
+        "naoUsadoKb": 454.4,
+        "naoUsadoPct": 50,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 45
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 40
+          },
+          {
+            "arquivo": "/_next/static/chunks/3he3wop2f2xm6.js",
+            "kb": 41.3,
+            "naoUsadoPct": 46
+          },
+          {
+            "arquivo": "/_next/static/chunks/3wpb13n-h65pl.js",
+            "kb": 34.8,
+            "naoUsadoPct": 63
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "celular-3g",
+      "rota": "/armacoes",
+      "lcp": 1288,
+      "fcp": 1288,
+      "ttfb": 304.5,
+      "cls": 0.0001,
+      "inp": 72,
+      "tbt": 148.5,
+      "load": 5304.5,
+      "bytesLoad": 501416,
+      "bytes15s": 501416,
+      "bytesRolagem": 556737,
+      "porTipo15s": {
+        "html": 19841,
+        "js": 324771,
+        "css": 17277,
+        "fonte": 91083,
+        "imagem": 16230,
+        "video": 0,
+        "outros": 32214
+      },
+      "quadrosLentos": 0,
+      "quadros": 117.5,
+      "lcpElemento": "p.max-w-[48ch].text-[15px]",
+      "js": {
+        "totalKb": 906.9,
+        "naoUsadoKb": 485.3,
+        "naoUsadoPct": 54,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 53
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 52
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/28soexk4cwfsg.js",
+            "kb": 42.5,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/3he3wop2f2xm6.js",
+            "kb": 41.3,
+            "naoUsadoPct": 41
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "celular-3g",
+      "rota": "/produto/demonstracao-01",
+      "lcp": 1266,
+      "fcp": 1266,
+      "ttfb": 302.5,
+      "cls": 0,
+      "inp": 88,
+      "tbt": 219.5,
+      "load": 5335,
+      "bytesLoad": 512076.5,
+      "bytes15s": 512076.5,
+      "bytesRolagem": 579086.5,
+      "porTipo15s": {
+        "html": 16495,
+        "js": 332349,
+        "css": 17277,
+        "fonte": 91083,
+        "imagem": 20034,
+        "video": 0,
+        "outros": 34838.5
+      },
+      "quadrosLentos": 0,
+      "quadros": 146,
+      "lcpElemento": "h1.stretch-semi.mt-2",
+      "js": {
+        "totalKb": 930.4,
+        "naoUsadoKb": 510.6,
+        "naoUsadoPct": 55,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 52
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 45
+          },
+          {
+            "arquivo": "/_next/static/chunks/2-qtf62_pa7od.js",
+            "kb": 49.2,
+            "naoUsadoPct": 46
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/3he3wop2f2xm6.js",
+            "kb": 41.3,
+            "naoUsadoPct": 47
+          }
+        ]
+      }
+    }
+  ],
+  "execucoes": [
+    {
+      "perfil": "celular-3g",
+      "rota": "/",
+      "erroDeCarga": null,
+      "ttfb": 306,
+      "fcp": 1752,
+      "lcp": 1752,
+      "lcpElemento": "p#cookies-aviso-texto.mt-3.text-[14px]",
+      "lcpUrl": null,
+      "load": 7545,
+      "tbt": 204,
+      "clsCarga": 0.0012,
+      "cls": 0.0012,
+      "deslocamentos": [
+        {
+          "t": 5690,
+          "valor": 0.0012,
+          "fontes": [
+            "div.absolute.inset-x-0"
+          ]
+        }
+      ],
+      "inp": 120,
+      "interacoes": 4,
+      "interacoesFeitas": 3,
+      "rolagem": {
+        "quadros": 236,
+        "lentos": 1,
+        "p95": 33.30000000000109,
+        "pior": 66.59999999999854
+      },
+      "bytesNoLoad": {
+        "total": 789380,
+        "porTipo": {
+          "html": 28802,
+          "imagem": 256828,
+          "css": 17277,
+          "js": 305141,
+          "fonte": 91083,
+          "outros": 16501,
+          "video": 73748
+        },
+        "pedidos": 51
+      },
+      "bytes15s": {
+        "total": 1218583,
+        "porTipo": {
+          "html": 28802,
+          "imagem": 256828,
+          "css": 17277,
+          "js": 307541,
+          "fonte": 91083,
+          "outros": 23380,
+          "video": 493672
+        },
+        "pedidos": 53
+      },
+      "bytesRolagem": {
+        "total": 1575631,
+        "porTipo": {
+          "html": 28802,
+          "imagem": 409723,
+          "css": 17277,
+          "js": 307541,
+          "fonte": 91083,
+          "outros": 29401,
+          "video": 691804
+        },
+        "pedidos": 67
+      },
+      "js": {
+        "totalKb": 909.1,
+        "naoUsadoKb": 454.4,
+        "naoUsadoPct": 50,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 45
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 40
+          },
+          {
+            "arquivo": "/_next/static/chunks/3he3wop2f2xm6.js",
+            "kb": 41.3,
+            "naoUsadoPct": 46
+          },
+          {
+            "arquivo": "/_next/static/chunks/3wpb13n-h65pl.js",
+            "kb": 34.8,
+            "naoUsadoPct": 63
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "celular-3g",
+      "rota": "/",
+      "erroDeCarga": null,
+      "ttfb": 305,
+      "fcp": 1756,
+      "lcp": 1756,
+      "lcpElemento": "p#cookies-aviso-texto.mt-3.text-[14px]",
+      "lcpUrl": null,
+      "load": 7636,
+      "tbt": 185,
+      "clsCarga": 0.0012,
+      "cls": 0.0012,
+      "deslocamentos": [
+        {
+          "t": 5659,
+          "valor": 0.0012,
+          "fontes": [
+            "div.absolute.inset-x-0"
+          ]
+        }
+      ],
+      "inp": 104,
+      "interacoes": 4,
+      "interacoesFeitas": 3,
+      "rolagem": {
+        "quadros": 236,
+        "lentos": 0,
+        "p95": 33.29999999999927,
+        "pior": 50
+      },
+      "bytesNoLoad": {
+        "total": 798380,
+        "porTipo": {
+          "html": 28802,
+          "imagem": 256828,
+          "css": 17277,
+          "js": 305141,
+          "fonte": 91083,
+          "outros": 18001,
+          "video": 81248
+        },
+        "pedidos": 52
+      },
+      "bytes15s": {
+        "total": 1224621,
+        "porTipo": {
+          "html": 28802,
+          "imagem": 256828,
+          "css": 17277,
+          "js": 307541,
+          "fonte": 91083,
+          "outros": 23380,
+          "video": 499710
+        },
+        "pedidos": 53
+      },
+      "bytesRolagem": {
+        "total": 1575669,
+        "porTipo": {
+          "html": 28802,
+          "imagem": 408223,
+          "css": 17277,
+          "js": 307541,
+          "fonte": 91083,
+          "outros": 29401,
+          "video": 693342
+        },
+        "pedidos": 67
+      },
+      "js": null
+    },
+    {
+      "perfil": "celular-3g",
+      "rota": "/armacoes",
+      "erroDeCarga": null,
+      "ttfb": 305,
+      "fcp": 1304,
+      "lcp": 1304,
+      "lcpElemento": "p.max-w-[48ch].text-[15px]",
+      "lcpUrl": null,
+      "load": 5363,
+      "tbt": 185,
+      "clsCarga": 0.0001,
+      "cls": 0.0001,
+      "deslocamentos": [],
+      "inp": 72,
+      "interacoes": 4,
+      "interacoesFeitas": 3,
+      "rolagem": {
+        "quadros": 117,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 33.399999999999636
+      },
+      "bytesNoLoad": {
+        "total": 501416,
+        "porTipo": {
+          "html": 19841,
+          "css": 17277,
+          "js": 324771,
+          "fonte": 91083,
+          "outros": 32214,
+          "imagem": 16230
+        },
+        "pedidos": 36
+      },
+      "bytes15s": {
+        "total": 501416,
+        "porTipo": {
+          "html": 19841,
+          "css": 17277,
+          "js": 324771,
+          "fonte": 91083,
+          "outros": 32214,
+          "imagem": 16230
+        },
+        "pedidos": 36
+      },
+      "bytesRolagem": {
+        "total": 556737,
+        "porTipo": {
+          "html": 19841,
+          "css": 17277,
+          "js": 324771,
+          "fonte": 91083,
+          "outros": 72622,
+          "imagem": 31143
+        },
+        "pedidos": 55
+      },
+      "js": {
+        "totalKb": 906.9,
+        "naoUsadoKb": 485.3,
+        "naoUsadoPct": 54,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 53
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 52
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/28soexk4cwfsg.js",
+            "kb": 42.5,
+            "naoUsadoPct": 47
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/3he3wop2f2xm6.js",
+            "kb": 41.3,
+            "naoUsadoPct": 41
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "celular-3g",
+      "rota": "/armacoes",
+      "erroDeCarga": null,
+      "ttfb": 304,
+      "fcp": 1272,
+      "lcp": 1272,
+      "lcpElemento": "p.max-w-[48ch].text-[15px]",
+      "lcpUrl": null,
+      "load": 5246,
+      "tbt": 112,
+      "clsCarga": 0.0001,
+      "cls": 0.0001,
+      "deslocamentos": [],
+      "inp": 72,
+      "interacoes": 4,
+      "interacoesFeitas": 3,
+      "rolagem": {
+        "quadros": 118,
+        "lentos": 0,
+        "p95": 16.799999999999272,
+        "pior": 16.80000000000291
+      },
+      "bytesNoLoad": {
+        "total": 501416,
+        "porTipo": {
+          "html": 19841,
+          "css": 17277,
+          "js": 324771,
+          "fonte": 91083,
+          "outros": 32214,
+          "imagem": 16230
+        },
+        "pedidos": 36
+      },
+      "bytes15s": {
+        "total": 501416,
+        "porTipo": {
+          "html": 19841,
+          "css": 17277,
+          "js": 324771,
+          "fonte": 91083,
+          "outros": 32214,
+          "imagem": 16230
+        },
+        "pedidos": 36
+      },
+      "bytesRolagem": {
+        "total": 556737,
+        "porTipo": {
+          "html": 19841,
+          "css": 17277,
+          "js": 324771,
+          "fonte": 91083,
+          "outros": 72622,
+          "imagem": 31143
+        },
+        "pedidos": 55
+      },
+      "js": null
+    },
+    {
+      "perfil": "celular-3g",
+      "rota": "/produto/demonstracao-01",
+      "erroDeCarga": null,
+      "ttfb": 302,
+      "fcp": 1236,
+      "lcp": 1236,
+      "lcpElemento": "h1.stretch-semi.mt-2",
+      "lcpUrl": null,
+      "load": 5391,
+      "tbt": 256,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 96,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 146,
+        "lentos": 0,
+        "p95": 16.700000000000728,
+        "pior": 16.80000000000291
+      },
+      "bytesNoLoad": {
+        "total": 512077,
+        "porTipo": {
+          "html": 16495,
+          "css": 17277,
+          "js": 332349,
+          "fonte": 91083,
+          "outros": 34839,
+          "imagem": 20034
+        },
+        "pedidos": 38
+      },
+      "bytes15s": {
+        "total": 512077,
+        "porTipo": {
+          "html": 16495,
+          "css": 17277,
+          "js": 332349,
+          "fonte": 91083,
+          "outros": 34839,
+          "imagem": 20034
+        },
+        "pedidos": 38
+      },
+      "bytesRolagem": {
+        "total": 579087,
+        "porTipo": {
+          "html": 16495,
+          "css": 17277,
+          "js": 332349,
+          "fonte": 91083,
+          "outros": 70706,
+          "imagem": 51177
+        },
+        "pedidos": 62
+      },
+      "js": {
+        "totalKb": 930.4,
+        "naoUsadoKb": 510.6,
+        "naoUsadoPct": 55,
+        "maiores": [
+          {
+            "arquivo": "/_next/static/chunks/1nhrizgqejp7j.js",
+            "kb": 230.8,
+            "naoUsadoPct": 55
+          },
+          {
+            "arquivo": "/_next/static/chunks/2x1i4rdkgc7w2.js",
+            "kb": 170.3,
+            "naoUsadoPct": 52
+          },
+          {
+            "arquivo": "/_next/static/chunks/3hq0ok7qcjyq2.js",
+            "kb": 54.8,
+            "naoUsadoPct": 45
+          },
+          {
+            "arquivo": "/_next/static/chunks/2-qtf62_pa7od.js",
+            "kb": 49.2,
+            "naoUsadoPct": 46
+          },
+          {
+            "arquivo": "/_next/static/chunks/0bxx8lhrn4qv1.js",
+            "kb": 42.3,
+            "naoUsadoPct": 48
+          },
+          {
+            "arquivo": "/_next/static/chunks/3he3wop2f2xm6.js",
+            "kb": 41.3,
+            "naoUsadoPct": 47
+          }
+        ]
+      }
+    },
+    {
+      "perfil": "celular-3g",
+      "rota": "/produto/demonstracao-01",
+      "erroDeCarga": null,
+      "ttfb": 303,
+      "fcp": 1296,
+      "lcp": 1296,
+      "lcpElemento": "h1.stretch-semi.mt-2",
+      "lcpUrl": null,
+      "load": 5279,
+      "tbt": 183,
+      "clsCarga": 0,
+      "cls": 0,
+      "deslocamentos": [],
+      "inp": 80,
+      "interacoes": 2,
+      "interacoesFeitas": 1,
+      "rolagem": {
+        "quadros": 146,
+        "lentos": 0,
+        "p95": 16.700000000000728,
+        "pior": 16.799999999999272
+      },
+      "bytesNoLoad": {
+        "total": 512076,
+        "porTipo": {
+          "html": 16495,
+          "css": 17277,
+          "js": 332349,
+          "fonte": 91083,
+          "outros": 34838,
+          "imagem": 20034
+        },
+        "pedidos": 38
+      },
+      "bytes15s": {
+        "total": 512076,
+        "porTipo": {
+          "html": 16495,
+          "css": 17277,
+          "js": 332349,
+          "fonte": 91083,
+          "outros": 34838,
+          "imagem": 20034
+        },
+        "pedidos": 38
+      },
+      "bytesRolagem": {
+        "total": 579086,
+        "porTipo": {
+          "html": 16495,
+          "css": 17277,
+          "js": 332349,
+          "fonte": 91083,
+          "outros": 70705,
+          "imagem": 51177
+        },
+        "pedidos": 61
+      },
+      "js": null
+    }
+  ]
+}

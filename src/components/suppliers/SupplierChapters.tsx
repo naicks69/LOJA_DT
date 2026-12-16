@@ -297,14 +297,15 @@ export function SupplierChapters() {
                   </motion.p>
                 </AnimatePresence>
                 {/* Marcadores: posição na lista e atalho para cada fornecedor */}
-                <ol className="flex items-center gap-1.5" aria-label="Ir para o fornecedor">
+                {/* Cada marcador tem 24 px de área de toque (a barrinha continua fina): WCAG 2.2, critério 2.5.8. */}
+                <ol className="flex items-center" aria-label="Ir para o fornecedor">
                   {suppliers.map((s, i) => (
                     <li key={s.slug}>
                       <a
                         href={`#fornecedor-${s.slug}`}
                         aria-label={s.name}
                         aria-current={i === index ? "true" : undefined}
-                        className="block py-3"
+                        className="block px-[7px] py-3"
                       >
                         <motion.span
                           className={cn("block h-1 rounded-full", i === index ? "bg-signal" : "bg-silver")}

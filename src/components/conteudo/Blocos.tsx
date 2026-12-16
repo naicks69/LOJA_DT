@@ -33,7 +33,7 @@ export function AvisoPrevia({ faltam }: { faltam: string[] }) {
           <span className="font-[560] text-ink">{f}</span>
         </span>
       ))}
-      . Os trechos marcados com <span className="font-[560] text-signal">“A preencher”</span> dependem dessas informações.
+      . Os trechos marcados com <span className="font-[560] text-signal-deep">“A preencher”</span> dependem dessas informações.
     </div>
   );
 }

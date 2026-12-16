@@ -3,6 +3,7 @@ import { ogImage, pageMetadata } from "@/lib/seo";
 import { CatalogView } from "@/components/catalog/CatalogView";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { trilhaJsonLd } from "@/lib/dados-estruturados";
+import { getAllProducts } from "@/lib/catalog";
 
 export const metadata: Metadata = pageMetadata({
   title: "Armações",
@@ -23,7 +24,7 @@ export default async function ArmacoesPage({ searchParams }: { searchParams: Pro
   return (
     <>
       <JsonLd dados={trilhaJsonLd([{ href: "/", label: "Início" }, { label: "Armações" }])} />
-      <CatalogView />
+      <CatalogView produtos={getAllProducts()} />
     </>
   );
 }

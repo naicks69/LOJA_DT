@@ -66,7 +66,7 @@ export function InstitutionalPage({
           {TEXTOS.preliminar && (
             <div role="note" className="rounded-[18px] border border-dashed border-signal/60 bg-signal/[0.04] p-4 text-[14px] leading-relaxed text-graphite md:p-5">
               <strong className="font-[600] text-ink">Versão preliminar.</strong> Este texto foi preparado a partir do funcionamento atual do
-              site. Os trechos marcados com <span className="font-[560] text-signal">“A preencher”</span> dependem de informações da DT Log
+              site. Os trechos marcados com <span className="font-[560] text-signal-deep">“A preencher”</span> dependem de informações da DT Log
               {faltam ? ` (${faltam} no total)` : ""}, e a versão final deve passar por revisão jurídica antes da publicação definitiva.
             </div>
           )}

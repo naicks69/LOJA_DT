@@ -14,8 +14,10 @@ npm install
 npm run dev        # http://localhost:3000
 npm run build && npm start
 npm run lint       # verificação de tipos
-npm test           # testes (catálogo, filtros, sacola, máscaras)
+npm test           # testes (catálogo, filtros, sacola, máscaras, validação do products.json)
 ```
+
+A cada envio para o ramo, o GitHub roda tipos, testes e build (`.github/workflows/verificacao.yml`).
 
 Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion, Zustand.
 
@@ -30,13 +32,19 @@ Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion, Zu
 | `src/components/` | Interface (home, catálogo, produto, checkout, layout, ui) |
 | `src/data/` | Marcas, categorias, mídias, lançamentos, itens de demonstração |
 | `src/data/catalog/products.json` | Catálogo real — **vazio até a fase 2** |
-| `src/lib/` | Regras de catálogo, filtros, URL, sacola, validações |
+| `src/lib/catalog.ts` | Dados do catálogo — **só no servidor** |
+| `src/lib/catalog-rules.ts` | Regras do catálogo (preço, filtros, busca, URL), sem dados — usadas no navegador |
+| `src/app/api/busca`, `src/app/api/catalogo/produtos` | Leitura do catálogo para a busca e os favoritos |
+| `src/types/pedido.ts`, `src/lib/pedidos/` | Contrato de pedidos e clientes (fase 2; nada é gravado ou cobrado) |
+| `src/lib/` | Sacola, validações, formulários, segurança, monitoramento |
 
 ## Fase 2 — cadastrar produtos
 
 1. Fotos dos produtos em `public/media/produtos/` (ou URLs de CDN liberadas em `next.config.ts`).
 2. Produtos em `src/data/catalog/products.json` seguindo `Product` em
-   `src/types/catalog.ts`. Itens inválidos são ignorados com aviso no build.
+   `src/types/catalog.ts`. Itens inválidos são ignorados com aviso no build; `npm test` mostra
+   os descartados e os alertas de cadastro (SKU repetido, estoque zerado como disponível…).
+   Passo a passo da troca para a Tray em [`docs/AUDITORIA-GERAL.md`](docs/AUDITORIA-GERAL.md), capítulo 7.
 3. Lançamentos: em `src/data/launches.ts`, informe o `productSlug` e a foto da Tina
    usando **exatamente aquele óculos** (`public/media/tina/`). Sem foto, o card mostra
    "fotografia em produção" — nunca outra imagem no lugar.
@@ -89,3 +97,13 @@ frequentes, editorial e componentes de produto em [`docs/CONTEUDO-E-SEO.md`](doc
 - `npm run pendencias` — tudo o que a DT Log ainda precisa enviar (empresa e conteúdo).
 - `node scripts/conteudo/verificar-seo.cjs <endereço>` — auditoria de títulos, metadados, dados
   estruturados, links internos e sitemap (só leitura).
+
+## Auditoria geral
+
+Análise do projeto, achados, correções, testes e preparação para o catálogo real em
+[`docs/AUDITORIA-GERAL.md`](docs/AUDITORIA-GERAL.md).
+
+- `AXE_CORE=<axe.min.js> node scripts/auditoria/auditar-navegador.cjs <endereço>` — todas as páginas
+  em 3 telas: acessibilidade (axe-core), estouro horizontal, erros e teclado (só leitura).
+- `node scripts/auditoria/fluxos.cjs http://localhost:3400` — fluxos de navegação, sacola, checkout,
+  busca e favoritos com dados de teste (só em servidor local; nada é comprado nem enviado).

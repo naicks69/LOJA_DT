@@ -1,0 +1,15 @@
+celular-3g /                          #1  LCP 1752 ms (p#cookies-aviso-texto.mt-3.text-[14px])  CLS 0.0012  INP 120 ms  TBT 204 ms  load 7545 ms  bytes(load) 771 KB  bytes(15 s) 1.16 MB  quadros lentos 1/236
+celular-3g /                          #2  LCP 1756 ms (p#cookies-aviso-texto.mt-3.text-[14px])  CLS 0.0012  INP 104 ms  TBT 185 ms  load 7636 ms  bytes(load) 780 KB  bytes(15 s) 1.17 MB  quadros lentos 0/236
+celular-3g /armacoes                  #1  LCP 1304 ms (p.max-w-[48ch].text-[15px])  CLS 0.0001  INP 72 ms  TBT 185 ms  load 5363 ms  bytes(load) 490 KB  bytes(15 s) 490 KB  quadros lentos 0/117
+celular-3g /armacoes                  #2  LCP 1272 ms (p.max-w-[48ch].text-[15px])  CLS 0.0001  INP 72 ms  TBT 112 ms  load 5246 ms  bytes(load) 490 KB  bytes(15 s) 490 KB  quadros lentos 0/118
+celular-3g /produto/demonstracao-01   #1  LCP 1236 ms (h1.stretch-semi.mt-2)  CLS 0  INP 96 ms  TBT 256 ms  load 5391 ms  bytes(load) 500 KB  bytes(15 s) 500 KB  quadros lentos 0/146
+celular-3g /produto/demonstracao-01   #2  LCP 1296 ms (h1.stretch-semi.mt-2)  CLS 0  INP 80 ms  TBT 183 ms  load 5279 ms  bytes(load) 500 KB  bytes(15 s) 500 KB  quadros lentos 0/146
+
+Resumo (medianas de 2 medições, cache vazio) auditoria
+| Perfil | Página | LCP | CLS | INP | TBT | FCP | Baixado até o load | Baixado em 15 s | Quadros lentos na rolagem |
+|---|---|---|---|---|---|---|---|---|---|
+| celular-3g | / | 1754 ms | 0.001 | 112 ms | 194.5 ms | 1754 ms | 775 KB | 1.17 MB | 0.5/236 |
+| celular-3g | /armacoes | 1288 ms | 0.000 | 72 ms | 148.5 ms | 1288 ms | 490 KB | 490 KB | 0/117.5 |
+| celular-3g | /produto/demonstracao-01 | 1266 ms | 0.000 | 88 ms | 219.5 ms | 1266 ms | 500 KB | 500 KB | 0/146 |
+
+Resultado completo: performance-celular-3g.json (nesta pasta)

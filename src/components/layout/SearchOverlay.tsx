@@ -3,17 +3,26 @@
 import { Foto as Image } from "@/components/media/Foto";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useDeferredValue, useMemo, useRef, useState } from "react";
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { IconArrowRight, IconClose, IconSearch } from "@/components/icons/Icons";
 import { brands } from "@/data/brands";
-import { getAllProducts, matchesQuery, searchBrands, searchCategories } from "@/lib/catalog";
+import { searchBrands, searchCategories } from "@/lib/catalog-rules";
+import { ehRespostaBusca, type RespostaBusca, type ResumoDeProduto } from "@/lib/catalogo-api";
+import { requisitar } from "@/lib/rede/requisicao";
 import { useFocusTrap, useLockBody } from "@/hooks/useOverlay";
 import { useUI } from "@/store/ui";
-import { categoryName } from "@/data/categories";
 import { LIMITES } from "@/lib/formularios";
 
 const ease = [0.16, 1, 0.3, 1] as const;
+
+/** Produtos vêm do servidor (/api/busca): o catálogo não vai junto no JavaScript de todas as páginas. */
+interface BuscaDeProdutos {
+  termo: string;
+  estado: "carregando" | "ok" | "falha";
+  lista: ResumoDeProduto[];
+  publicado: boolean;
+}
 
 export function SearchOverlay() {
   const open = useUI((s) => s.searchOpen);
@@ -26,15 +35,37 @@ export function SearchOverlay() {
   useLockBody(open);
   useFocusTrap(ref, open, close);
 
+  const [busca, setBusca] = useState<BuscaDeProdutos | null>(null);
+  useEffect(() => {
+    const termo = dq.trim();
+    if (!termo) {
+      setBusca(null);
+      return;
+    }
+    // Espera a pessoa parar de digitar (220 ms) e cancela a consulta anterior: um pedido por pausa, não por tecla.
+    const ctrl = new AbortController();
+    const espera = setTimeout(async () => {
+      setBusca((b) => ({ termo, estado: "carregando", lista: b?.lista ?? [], publicado: b?.publicado ?? true }));
+      const r = await requisitar<RespostaBusca>(`/api/busca?q=${encodeURIComponent(termo)}`, { validar: ehRespostaBusca, sinal: ctrl.signal, tentativas: 2 });
+      if (ctrl.signal.aborted) return;
+      setBusca(r.ok ? { termo, estado: "ok", lista: r.dados.produtos, publicado: r.dados.catalogoPublicado } : { termo, estado: "falha", lista: [], publicado: true });
+    }, 220);
+    return () => {
+      clearTimeout(espera);
+      ctrl.abort();
+    };
+  }, [dq]);
+
   const results = useMemo(() => {
     const term = dq.trim();
     if (!term) return null;
     return {
       brands: searchBrands(term).slice(0, 6),
       categories: searchCategories(term).slice(0, 4),
-      products: getAllProducts().filter((p) => matchesQuery(p, term)).slice(0, 6),
+      products: busca && busca.termo === term ? busca.lista : [],
     };
-  }, [dq]);
+  }, [dq, busca]);
+  const produtosProntos = !!busca && busca.termo === dq.trim() && busca.estado === "ok";
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,7 +74,8 @@ export function SearchOverlay() {
     router.push(term ? `/armacoes?q=${encodeURIComponent(term)}` : "/armacoes");
   };
 
-  const nothing = results && !results.brands.length && !results.categories.length && !results.products.length;
+  const nothing = results && produtosProntos && !results.brands.length && !results.categories.length && !results.products.length;
+  const catalogoPublicado = busca?.publicado ?? true;
 
   return (
     <AnimatePresence>
@@ -152,8 +184,8 @@ export function SearchOverlay() {
                         {results.products.map((p) => (
                           <li key={p.slug}>
                             <Link href={`/produto/${p.slug}`} onClick={close} className="flex items-center gap-3 border-b border-ink/[0.08] py-3 hover:text-signal">
-                              <span className="text-[14px] font-[560]">{p.name}</span>
-                              <span className="text-[12px] text-steel">{categoryName(p.category)}</span>
+                              <span className="text-[14px] font-[560]">{p.nome}</span>
+                              <span className="text-[12px] text-steel">{p.categoria}</span>
                             </Link>
                           </li>
                         ))}
@@ -162,14 +194,18 @@ export function SearchOverlay() {
                   )}
                   {nothing && (
                     <p className="text-[15px] text-graphite md:col-span-12">
-                      Nenhuma marca ou categoria encontrada para “{dq}”. Pressione Enter para buscar no catálogo.
+                      {catalogoPublicado ? "Nenhum resultado" : "Nenhuma marca ou categoria encontrada"} para “{dq}”. Pressione Enter para buscar no catálogo.
                     </p>
                   )}
-                  {!results.products.length && !nothing && (
-                    <p className="text-[13px] text-steel md:col-span-12">
-                      Os produtos aparecerão aqui assim que o catálogo for publicado.
-                    </p>
-                  )}
+                  <p className="text-[13px] text-steel md:col-span-12" role="status">
+                    {busca?.estado === "falha"
+                      ? "Não foi possível buscar os produtos agora. Pressione Enter para buscar no catálogo."
+                      : busca?.estado === "carregando" && !results.products.length
+                        ? "Buscando produtos…"
+                        : produtosProntos && !catalogoPublicado && !nothing
+                          ? "Os produtos aparecerão aqui assim que o catálogo for publicado."
+                          : ""}
+                  </p>
                 </div>
               )}
             </div>

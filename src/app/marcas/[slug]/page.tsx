@@ -10,6 +10,7 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { ButtonLink } from "@/components/ui/Button";
 import { IconArrowLeft, IconArrowRight } from "@/components/icons/Icons";
 import { pad2 } from "@/lib/format";
+import { cn } from "@/lib/cn";
 import { BrandStory } from "@/components/product/ProductInfo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { descricaoDaMarca } from "@/lib/descricoes";
@@ -35,6 +36,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
+/** Tamanho, em letras, da palavra mais longa do nome da marca. */
+const palavraMaisLonga = (nome: string) => Math.max(...nome.split(/\s+/).map((p) => p.length));
+
 export default async function BrandPage({ params }: Props) {
   const { slug } = await params;
   const brand = getBrand(slug);
@@ -57,11 +61,18 @@ export default async function BrandPage({ params }: Props) {
         </nav>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <p className="label flex items-center gap-2 text-steel">
               <span className="h-1.5 w-1.5 rounded-full bg-signal" /> Marca {pad2(brand.order)} de {brands.length}
             </p>
-            <h1 className="stretch-wide mt-4 break-words text-[clamp(2.8rem,9vw,8.5rem)] font-[700] leading-[0.86] tracking-[-0.04em]">
+            <h1
+              className={cn(
+                "stretch-wide mt-4 break-words font-[700] leading-[0.86] tracking-[-0.04em]",
+                // Nome com palavra muito longa ("SEGURANÇA") não cabia em celulares de 320–360 px no tamanho mínimo
+                // padrão e empurrava a página para o lado; só esses nomes descem um pouco no celular.
+                palavraMaisLonga(brand.name) >= 9 ? "text-[clamp(2.1rem,9vw,8.5rem)]" : "text-[clamp(2.8rem,9vw,8.5rem)]",
+              )}
+            >
               {brand.name}
             </h1>
           </div>

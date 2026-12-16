@@ -3,7 +3,7 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { CatalogQuery, CategorySlug, ColorFamily } from "@/types/catalog";
-import type { Facets } from "@/lib/catalog";
+import type { Facets } from "@/lib/catalog-rules";
 import { categories, colorFamilies } from "@/data/categories";
 import { IconCheck, IconChevronDown } from "@/components/icons/Icons";
 import { formatPrice } from "@/lib/format";

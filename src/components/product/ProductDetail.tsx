@@ -27,7 +27,7 @@ import { ProductQuickActions } from "./ProductQuickActions";
 import { IconBag, IconChevronDown, IconChevronRight, IconMinus, IconPlus } from "@/components/icons/Icons";
 import { useCart, MAX_QTY } from "@/store/cart";
 import { useUI } from "@/store/ui";
-import { effectivePrice, isPurchasable } from "@/lib/catalog";
+import { effectivePrice, isPurchasable } from "@/lib/catalog-rules";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { CondicoesCompra } from "@/components/legal/Condicoes";

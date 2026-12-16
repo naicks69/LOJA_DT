@@ -1,0 +1,53 @@
+CONFERÊNCIA NO SITE NO AR — 2026-12-16 13:13 UTC — só leitura (GET/HEAD), nenhum dado enviado
+Versão: {"status":"ok","versao":"58109a9","noArHaSegundos":26}
+
+-- Rotas novas do catálogo
+GET /api/busca?q=vdt → {"produtos":[],"catalogoPublicado":false} [200]
+GET /api/catalogo/produtos?slugs=demonstracao-01 → {"produtos":[]} [200]
+GET /api/catalogo/produtos?slugs=<script> → 400
+GET /api/catalogo/produtos (sem slugs) → 200
+Cabeçalhos de /api/busca: cache-control: public, max-age=60, stale-while-revalidate=300 x-robots-tag: noindex 
+
+-- Páginas
+200  /
+200  /armacoes
+200  /marcas
+200  /marcas/oculos-de-seguranca
+200  /favoritos
+200  /sacola
+200  /checkout
+200  /fornecedores
+200  /politica-de-entrega
+200  /produto/demonstracao-01
+200  /sitemap.xml
+200  /robots.txt
+404  /pagina-que-nao-existe
+
+-- Cabeçalhos de segurança da página inicial
+presente: content-security-policy
+presente: cross-origin-opener-policy
+presente: permissions-policy
+presente: referrer-policy
+presente: strict-transport-security
+presente: x-content-type-options
+presente: x-frame-options
+
+-- Rotas restritas continuam fechadas
+404  /admin
+404  /api/admin/x
+404  /api/saude/detalhes
+404  /.env
+404  /.git/config
+GET /api/saude/simular → 405
+
+-- Cor do cinza de texto no CSS publicado
+/_next/static/chunks/1-i18l_0842i9.css: --color-steel:#666663
+
+-- Verificação automática no GitHub (commit 58109a9)
+Tipos, testes e build: sucesso em 57 s — https://github.com/naicks69/LOJA_DT/actions/runs/49804650138
+
+-- Auditoria no navegador no site no ar (44 páginas × 3 telas, axe-core, só leitura)
+Nenhuma violação de acessibilidade, nenhum estouro horizontal, nenhum alvo de toque < 24 px, 9 interações OK — auditoria-navegador-no-ar.txt
+
+-- SEO no site no ar
+0 problemas, 0 avisos — seo-no-ar.txt

@@ -261,7 +261,8 @@ Nenhuma funcionalidade foi removida.
 | Segurança (cabeçalhos, rajadas, CSRF, entradas maliciosas, registros) | servidor local | **87 de 87**, mais as rotas novas — `seguranca-local.txt` |
 | SEO | servidor local | 0 problemas, 0 avisos — `seo-local.txt` |
 | Performance (celular em 3G) | servidor local | sem piora — `performance-comparacao.md` |
-| Conferência depois da publicação (só leitura) | site no ar | `conferencia-no-ar.txt` |
+| Verificação automática (tipos, testes, build) | GitHub | sucesso em 57 s no primeiro envio |
+| Conferência depois da publicação: rotas novas, páginas, cabeçalhos, rotas fechadas, auditoria no navegador e SEO (só leitura) | site no ar | **0 problemas** — `conferencia-no-ar.txt`, `auditoria-navegador-no-ar.txt`, `seo-no-ar.txt` |
 
 Não foram feitas compras, pagamentos, envios de mensagem nem operações com custo. Os testes de rajada só
 rodaram no servidor local.

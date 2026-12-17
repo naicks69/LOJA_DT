@@ -301,6 +301,16 @@ img[data-dt-falhou] { opacity: 0 !important; }
 /* Entradas que não esperam o JavaScript (docs/PERFORMANCE.md): a legenda do filme de abertura e as
    peças da primeira dobra começam a aparecer com a página, numa animação só de opacidade e
    deslocamento (transform). Com movimento reduzido, aparecem direto. */
+/* Altura da primeira dobra (Hero.tsx). No Safari do iPhone (iOS 26), a barra de abas flutuante fica
+   fora da "tela inteira" do navegador (100lvh), mas a página aparece por baixo dela: com só 100lvh
+   sobrava uma faixa da seção seguinte embaixo do filme. Por isso, só no iPhone/iPad (o único que
+   entende -webkit-touch-callout), o filme desce mais 4,5rem — a parte a mais fica sob a barra ou logo
+   abaixo da tela, e a legenda sobe o mesmo tanto (fica onde estava). */
+.hero-altura { --hero-extra: 0px; height: calc(100lvh + var(--hero-extra)); }
+@supports (-webkit-touch-callout: none) {
+  .hero-altura { --hero-extra: 4.5rem; }
+}
+
 @keyframes entrada-suave {
   from { opacity: 0; transform: translateY(var(--entrada-y, 12px)); }
 }

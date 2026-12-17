@@ -23,6 +23,9 @@ const SLOGAN_MS = 7000; // tempo de cada frase na tela — calmo, para sugerir s
  */
 export function Hero() {
   const [paused, setPaused] = useState(false);
+  // O filme só aparece quando está tocando de fato: até lá fica a foto do primeiro quadro (abaixo).
+  // No Safari do iPhone, ao começar a carregar o filme o pôster do <video> some e sobrava só o cinza.
+  const [rodando, setRodando] = useState(false);
   const [slogan, setSlogan] = useState(0);
   const [naTela, setNaTela] = useState(true);
   const reduced = usePrefersReducedMotion();
@@ -94,37 +97,51 @@ export function Hero() {
     <section
       ref={section}
       aria-label="Armações em exposição"
-      // Altura da tela inteira com as barras do navegador recolhidas (lvh): no celular o filme vai até
-      // a borda de baixo também enquanto a barra de endereço está aberta (ela fica por cima do filme),
-      // então a primeira tela mostra só o filme, como no computador — com svh, uma faixa da seção
-      // seguinte aparecia embaixo. No computador lvh = svh = altura da janela.
-      className="relative h-[100lvh] min-h-[560px] overflow-hidden"
+      // Altura: a tela inteira com as barras do navegador recolhidas (lvh) mais --hero-extra (só no
+      // iPhone/iPad, globals.css): no celular o filme vai até a borda de baixo também com a barra de
+      // endereço aberta por cima dele, então a primeira tela mostra só o filme, como no computador.
+      // No computador lvh = svh = altura da janela e --hero-extra = 0.
+      className="hero-altura relative min-h-[560px] overflow-hidden"
       style={{ backgroundColor: heroFilm.stage }}
     >
       {/* O filme ocupa a primeira dobra inteira, sem máscara, com o menu (transparente) e a
           legenda por cima: nos trechos de longe as bordas já são o cinza da seção; nos de perto,
           a peça é cortada pela borda da tela, como uma foto. Paisagem: 1920×1080 | retrato: 720×1080. */}
       <motion.div className="absolute inset-0" style={reduced ? undefined : { y: filmY }}>
+        {/* Primeiro quadro do filme como foto, já no HTML: aparece assim que a página abre (antes do
+            JavaScript e do filme) e fica por baixo até o filme estar tocando. Com movimento reduzido ou
+            "economizar dados" é o que fica na tela. */}
+        <picture aria-hidden="true">
+          <source media="(orientation: portrait)" srcSet={heroFilm.posterMobile} />
+          <img
+            src={heroFilm.poster}
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_46%] portrait:object-center"
+          />
+        </picture>
         <video
           ref={video}
-          className="h-full w-full object-cover object-[50%_46%] portrait:object-center"
+          className={`relative h-full w-full object-cover object-[50%_46%] transition-opacity duration-300 portrait:object-center ${rodando ? "opacity-100" : "opacity-0"}`}
           muted
           loop
           playsInline
           preload="auto"
-          poster={hydrated && portrait ? heroFilm.posterMobile : heroFilm.poster}
           src={filme}
           onLoadedData={sync}
+          onPlaying={() => setRodando(true)}
+          onEmptied={() => setRodando(false)} // troca de arquivo (ex.: girar o celular): a foto volta até o novo tocar
           disablePictureInPicture
           aria-label={`Armações em exposição, de longe e em detalhes de perto, em sequência: ${heroFilm.pieces.join(", ")}`}
         />
       </motion.div>
 
       {/* Legenda mínima, centralizada sobre a parte de baixo do filme. A distância da base soma a
-          altura das barras do navegador (100lvh − 100svh): ela fica acima da barra de endereço quando
-          a barra está aberta, no mesmo lugar em que ficava antes. */}
+          altura das barras do navegador (100lvh − 100svh) e o --hero-extra: ela fica acima da barra
+          de endereço quando a barra está aberta, no mesmo lugar em que ficava antes. */}
       <motion.div
-        className="absolute inset-x-0 bottom-[calc(clamp(3.25rem,9svh,5.5rem)+100lvh-100svh)] z-10 px-6 text-center"
+        className="absolute inset-x-0 bottom-[calc(clamp(3.25rem,9svh,5.5rem)+100lvh-100svh+var(--hero-extra))] z-10 px-6 text-center"
         style={reduced ? undefined : { opacity: captionOpacity, y: captionY }}
       >
         {/* Entrada em CSS (globals.css): começa no primeiro desenho da página, sem esperar o JavaScript */}

@@ -94,7 +94,11 @@ export function Hero() {
     <section
       ref={section}
       aria-label="Armações em exposição"
-      className="relative h-[100svh] min-h-[560px] overflow-hidden"
+      // Altura da tela inteira com as barras do navegador recolhidas (lvh): no celular o filme vai até
+      // a borda de baixo também enquanto a barra de endereço está aberta (ela fica por cima do filme),
+      // então a primeira tela mostra só o filme, como no computador — com svh, uma faixa da seção
+      // seguinte aparecia embaixo. No computador lvh = svh = altura da janela.
+      className="relative h-[100lvh] min-h-[560px] overflow-hidden"
       style={{ backgroundColor: heroFilm.stage }}
     >
       {/* O filme ocupa a primeira dobra inteira, sem máscara, com o menu (transparente) e a
@@ -116,9 +120,11 @@ export function Hero() {
         />
       </motion.div>
 
-      {/* Legenda mínima, centralizada sobre a parte de baixo do filme */}
+      {/* Legenda mínima, centralizada sobre a parte de baixo do filme. A distância da base soma a
+          altura das barras do navegador (100lvh − 100svh): ela fica acima da barra de endereço quando
+          a barra está aberta, no mesmo lugar em que ficava antes. */}
       <motion.div
-        className="absolute inset-x-0 bottom-[clamp(3.25rem,9svh,5.5rem)] z-10 px-6 text-center"
+        className="absolute inset-x-0 bottom-[calc(clamp(3.25rem,9svh,5.5rem)+100lvh-100svh)] z-10 px-6 text-center"
         style={reduced ? undefined : { opacity: captionOpacity, y: captionY }}
       >
         {/* Entrada em CSS (globals.css): começa no primeiro desenho da página, sem esperar o JavaScript */}

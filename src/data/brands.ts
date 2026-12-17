@@ -5,7 +5,7 @@ import { brandFiles } from "./brand-files";
  * As 17 marcas da DT Log, na ordem definida pela gerência.
  * Cada recorte vem de uma fotografia real (assets-originais/fotos-marcas),
  * gerado por scripts/recortar-marcas.py no mesmo padrão para todas: o canto
- * da armação, de frente, na mesma escala e posição — veja docs/ANALISE-E-PLANO.md.
+ * da armação, de frente, com a mesma altura no quadro — veja docs/ANALISE-E-PLANO.md.
  */
 const raw: Array<Omit<Brand, "order" | "tile" | "photo">> = [
   { slug: "dt-eyewear", name: "DT EYEWEAR", tileAlt: "Canto da armação DT Eyewear verde translúcida, vista de frente", photoAlt: "Armação DT Eyewear em acetato verde translúcido, vista frontal" },

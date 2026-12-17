@@ -2,20 +2,25 @@
 
 Padrão único, como a vitrine "Shop by color" usada de referência: todas as
 marcas aparecem do mesmo jeito — o canto esquerdo da frente da armação, visto
-de frente, na mesma escala e na mesma posição do quadro (o canto encostado à
-esquerda, o aro superior a ~19% do topo e a lente correndo para fora pela
-direita e por baixo).
+de frente, com a mesma altura no quadro (o canto encostado à esquerda, o topo a
+19% do quadro e a base da frente logo abaixo da borda de baixo, a 110%: a lente
+sai pela direita e por baixo na mesma altura em todas as marcas).
 
 - Nunca altera os originais (assets-originais/fotos-marcas).
 - Não redesenha nem distorce: apenas recorta (proporção 4:5) e redimensiona
   com a mesma escala nos dois eixos.
-- Escala: a largura do quadro é sempre 35% da largura da frente da armação,
-  medida na própria foto (caixa da armação sobre o fundo), então todas as
-  armações aparecem do mesmo tamanho.
-- Resolução: o recorte sai com os pixels reais da foto (sem ampliar). Só as
-  fotos originais de 1080 px, em que a armação ocupa menos espaço, ficam
-  abaixo de 600 px de largura; essas são levadas a 600 px com Lanczos e uma
-  nitidez leve — e estão listadas no relatório para troca por fotos maiores.
+- Escala (padrão de altura, desde 2026-12-17, a pedido da DT Log): a altura da
+  frente, medida na própria foto (caixa da armação sobre o fundo), ocupa sempre
+  de TOP a BASE da altura do quadro. Antes a escala seguia a largura da frente
+  (35%), e as armações mais altas ou mais baixas terminavam em alturas diferentes.
+  Nos clip-ons fotografados de frente, o clip fica erguido acima da armação: o
+  topo do clip vai na linha de cima e a base da armação logo abaixo da borda, então
+  o clip e a armação aparecem juntos (pedido de 2026-12-10).
+- Resolução: o recorte sai com os pixels reais da foto quando eles passam de
+  600 px de largura. Abaixo disso (cerca de 520–590 px nas fotos de 2000 px e
+  260–310 px nas de 1080 px) o recorte é levado a 600 px com Lanczos e uma
+  nitidez leve; as fotos de 1080 px estão listadas no relatório para troca por
+  fotos maiores.
 - Fundo: normalizado para #F0F0F0 (o mesmo da seção) com um ganho linear
   único por foto (fundo 240 -> sem alteração; fundo branco 255 -> 0,941).
 
@@ -29,9 +34,9 @@ SRC = os.path.join(ROOT, "assets-originais", "fotos-marcas")
 OUT = os.path.join(ROOT, "public", "media", "marcas")
 OUT_TILES = os.path.join(OUT, "cantos")
 TARGET = 240
-ZOOM = 0.35  # largura do quadro / largura da frente da armação
 LEFT = 0.03  # folga à esquerda do canto, em fração da largura do quadro
-TOP = 0.19  # posição do aro superior, em fração da altura do quadro
+TOP = 0.19  # posição do topo da armação, em fração da altura do quadro
+BASE = 1.10  # posição da base da frente da armação (passa da borda de baixo)
 MIN_W = 600
 
 
@@ -52,14 +57,9 @@ def frame_box(im: Image.Image):
 
 def tile_for(c: dict):
     im = normalize(Image.open(os.path.join(SRC, c["foto"])))
-    x0, y0, x1, _ = frame_box(im)
-    # Nos clip-ons fotografados de frente o clip fica erguido acima da armação:
-    # "canto" e "largura" (px da foto original) ancoram o recorte na armação.
-    if "canto" in c:
-        x0, y0 = c["canto"]
-    fw = c.get("largura", x1 - x0)
-    cw = ZOOM * fw * c.get("zoom", 1)
-    ch = cw * 1.25
+    x0, y0, _, y1 = frame_box(im)
+    ch = (y1 - y0) / (BASE - TOP)
+    cw = ch / 1.25
     left = x0 - LEFT * cw
     top = y0 - TOP * ch
     box = tuple(round(v) for v in (left, top, left + cw, top + ch))

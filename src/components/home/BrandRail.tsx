@@ -14,7 +14,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 /**
  * "Compre por marca" — referência: seção de cores da Warby Parker.
  * Cada recorte mostra o canto real da armação de uma das 17 marcas, todos no
- * mesmo padrão (de frente, mesma escala e posição), gerados com os pixels
+ * mesmo padrão (de frente, mesma altura e posição), gerados com os pixels
  * reais das fotos originais por scripts/recortar-marcas.py.
  *
  * A faixa rola só para o lado (setas, arrasto ou gesto). Ela nunca rola na vertical

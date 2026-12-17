@@ -129,11 +129,14 @@ Todas as 17 marcas têm foto. Fundos uniformes
 color" da Warby Parker).** Antes cada marca tinha um recorte diferente (dobradiça,
 haste, logo, ângulos e zooms variados), o que deixava a vitrine sem unidade. Agora
 todas aparecem do mesmo jeito: o canto esquerdo da frente da armação, visto de frente,
-na mesma escala e posição — o quadro tem 35% da largura da frente da armação (medida
-na própria foto), o canto encosta à esquerda (3% de folga) e o aro superior fica a 19%
-do topo. É só um corte 4:5 com redimensionamento proporcional, sem redesenho ou
-distorção, e usa os pixels reais da foto (sem ampliar) — cerca de 670×835 px nas fotos
-de 2000 px. Configuração reproduzível: `scripts/recortes-marcas.json` e
+com a mesma altura no quadro — o canto encosta à esquerda (3% de folga), o topo da
+armação fica a 19% do topo do quadro e a base da frente logo abaixo da borda de baixo
+(110%), então a lente sai pela direita e por baixo na mesma altura em todas as marcas.
+Esse **padrão de altura** vale desde 2026-12-17, a pedido da DT Log (referência: a mesma
+vitrine "Shop by color"); antes a escala seguia a largura da frente (35%), e as armações
+mais altas ou mais baixas terminavam em alturas diferentes. É só um corte 4:5 com
+redimensionamento proporcional, sem redesenho ou distorção; nas fotos de 2000 px o
+recorte tem cerca de 520 a 730 px reais, levados a 600 px quando ficam abaixo disso. Configuração reproduzível: `scripts/recortes-marcas.json` e
 `scripts/recortar-marcas.py` (`npm run media:marcas`); os arquivos ficam em
 `public/media/marcas/cantos/`. Como `/media` é servido com cache de 1 ano, o script põe um
 hash do conteúdo no nome de cada arquivo e gera `src/data/brand-files.ts` com os endereços:
@@ -145,8 +148,8 @@ uma foto trocada ganha endereço novo e aparece para todos sem precisar limpar o
 | VDT | VDT2.0 | | VDT2.0 |
 | ICON | ICON | | ICON |
 | VDT GOLD | VDT GOLD1 | | VDT GOLD1 |
-| ICON CLIPON | ICON CLIPON1 | Exceção pedida pela DT Log em 2026-12-10: o recorte abre mais (zoom 1,6) para mostrar o canto do clip erguido e o da armação logo abaixo, deixando claro que é um clip-on | ICON CLIPON1 |
-| VDT GOLD CLIPON | VDT GOLD CLIPON1 | Mesma exceção da ICON CLIPON (pedido de 2026-12-10): zoom 1,6 mostrando o clip erguido e a armação logo abaixo | VDT GOLD CLIPON1 |
+| ICON CLIPON | ICON CLIPON1 | Pedido da DT Log em 2026-12-10: mostrar o clip erguido e a armação logo abaixo, deixando claro que é um clip-on. No padrão de altura (2026-12-17), o topo do clip fica na linha de cima e a base da armação logo abaixo da borda | ICON CLIPON1 |
+| VDT GOLD CLIPON | VDT GOLD CLIPON1 | Igual à ICON CLIPON: o clip erguido e a armação logo abaixo, no mesmo padrão de altura | VDT GOLD CLIPON1 |
 | BEE | BEE1 | | BEE1 |
 | VDT KIDS | VDT KIDS1 | | VDT KIDS1 |
 | MAIARA E MAIARISA | MAIARA E MAIARISA3 | Foto nova (2026-12-10), ainda de 1080 px | MAIARA E MAIARISA3 |

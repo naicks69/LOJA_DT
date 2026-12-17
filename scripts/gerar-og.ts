@@ -100,7 +100,7 @@ function html(c: Card): string {
 html,body{width:1200px;height:630px;overflow:hidden;background:#fff}
 body{font-family:Archivo,sans-serif;color:#0b0b0c;display:grid;grid-template-columns:560px 640px}
 .left{display:flex;flex-direction:column;justify-content:space-between;padding:58px 56px 54px 64px}
-.logo{width:168px;height:auto;display:block}
+.logo{width:260px;height:auto;display:block}
 .label{display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:.16em;text-transform:uppercase;font-stretch:82%;font-weight:560;color:#8a8a87}
 .dot{width:9px;height:9px;border-radius:50%;background:#e3141b}
 h1{margin-top:22px;font-size:${c.titleSize ?? (long ? 58 : 72)}px;line-height:.95;letter-spacing:-.04em;font-weight:600;font-stretch:112%}
@@ -114,7 +114,7 @@ h1{margin-top:22px;font-size:${c.titleSize ?? (long ? 58 : 72)}px;line-height:.9
 </style></head><body>
 <div class="left">
   <svg class="logo" viewBox="${DTLOG_VIEWBOX}" aria-label="DT Log"><path d="${DTLOG_LETTERS}" fill="#0b0b0c" fill-rule="evenodd"/><path d="${DTLOG_SMILE}" fill="#0b0b0c" fill-rule="evenodd"/></svg>
-  <div>
+  <div class="meio">
     <p class="label"><span class="dot"></span>${esc(c.label)}</p>
     <h1>${esc(c.title).replace(/\n/g, "<br>")}</h1>
     <p class="sub">${esc(c.sub)}</p>
@@ -141,6 +141,13 @@ try {
     await page.evaluate(() => document.fonts.ready);
     const broken = await page.evaluate(() => [...document.images].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src));
     if (broken.length) throw new Error(`Foto não carregou em ${c.key}: ${broken.join(", ")}`);
+    // Logo maior (pedido de 2026-12-17): garante que logo, texto e rodapé não se encostam em nenhuma imagem.
+    const encosta = await page.evaluate(() => {
+      const r = (sel: string) => document.querySelector(sel)!.getBoundingClientRect();
+      const logo = r(".logo"), meio = r(".meio"), foot = r(".foot");
+      return logo.bottom + 24 > meio.top || meio.bottom + 24 > foot.top;
+    });
+    if (encosta) throw new Error(`Em ${c.key} o logo, o texto e o rodapé ficaram encostados`);
     const jpg: Buffer = await page.screenshot({ type: "jpeg", quality: 86 });
     const hash = createHash("sha256").update(jpg).digest("hex").slice(0, 8);
     const name = `${c.key}-${hash}.jpg`;

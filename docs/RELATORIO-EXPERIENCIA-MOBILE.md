@@ -78,7 +78,7 @@ npm run og:gerar
   marcas da DT Log". Texto do link (descrição do site): "Qual VDT é a sua? Solar e clip-on de
   17 marcas, com lançamentos apresentados pela Tina." É também a imagem padrão de qualquer página sem imagem
   própria. A Tina aparece como já está no site, sem óculos.
-- **24 imagens de compartilhamento** (`public/media/og/`), geradas por `scripts/gerar-og.ts`:
+- **24 imagens de compartilhamento** (`public/media/og/`), geradas por `scripts/gerar-og.ts` (logo DT LOG com 260 px de largura desde 2026-12-17; antes 168 px):
   - páginas: início, armações, marcas, Coleção Fotossensível, lançamentos, novidades e fornecedores;
   - uma para cada uma das 17 marcas.
 - **Identidade das imagens:** fundo branco, logo oficial, rótulo com o ponto vermelho e título na

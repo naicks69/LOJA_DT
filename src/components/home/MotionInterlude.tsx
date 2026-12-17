@@ -9,8 +9,8 @@ import { ButtonLink } from "@/components/ui/Button";
 import { useIsMobile, usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 
 /**
- * "Em movimento" — storytelling em vídeo (referência Nike), com os dois vídeos
- * reais que não estão na primeira dobra.
+ * "Em movimento" — storytelling em vídeo (referência Nike), com dois vídeos reais
+ * (bordô com pingente e, desde 2026-12-17, a VDT KIDS cinza com hastes laranja).
  */
 export function MotionInterlude() {
   const ref = useRef<HTMLElement>(null);

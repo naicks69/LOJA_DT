@@ -15,37 +15,21 @@
     "bytesH264": 2358749,
     "bytesAv1": 694241
   },
-  "/media/apresentacao/gatinho-rosa-lilas-mobile.mp4": {
-    "fonteSha": "8afa5b974d4e58fa2f966e9e858b5a4ad099117a4c64c06fb32ba82144e3aeb7",
-    "crf": 34,
-    "av1": "/media/apresentacao/gatinho-rosa-lilas-mobile-av1-3e222f6c.mp4",
-    "ssim": 0.9966,
-    "bytesH264": 775298,
-    "bytesAv1": 318294
-  },
-  "/media/apresentacao/gatinho-rosa-lilas.mp4": {
-    "fonteSha": "b0a6666cb2a1603ede37733890e04fa4663b37b4fbd9227eac84b04258742866",
-    "crf": 34,
-    "av1": "/media/apresentacao/gatinho-rosa-lilas-av1-a1799a91.mp4",
-    "ssim": 0.997,
-    "bytesH264": 2077837,
-    "bytesAv1": 460935
-  },
   "/media/apresentacao/hero-continuo-mobile.mp4": {
-    "fonteSha": "debf82b78a4755b61199e3f835d309289334235b58e7096534edaabe3e340632",
+    "fonteSha": "a14b4ec98b2a6a11382461a1d41d3151376df3c7513f21a675a5250916dfe76b",
     "crf": 34,
-    "av1": "/media/apresentacao/hero-continuo-mobile-av1-a73617fb.mp4",
-    "ssim": 0.9971,
-    "bytesH264": 4240116,
-    "bytesAv1": 1727717
+    "av1": "/media/apresentacao/hero-continuo-mobile-av1-5551030c.mp4",
+    "ssim": 0.997,
+    "bytesH264": 4690036,
+    "bytesAv1": 1919680
   },
   "/media/apresentacao/hero-continuo.mp4": {
-    "fonteSha": "0497ba266b7de9a8f60200445a6264ae30648d145f95db6f3316124b6352fdbd",
+    "fonteSha": "cb0478853e193d3d7a928565d94d3461cac40a5edc09ca90518595256e4a2cd3",
     "crf": 34,
-    "av1": "/media/apresentacao/hero-continuo-av1-adba6cd0.mp4",
-    "ssim": 0.9969,
-    "bytesH264": 16849757,
-    "bytesAv1": 4313901
+    "av1": "/media/apresentacao/hero-continuo-av1-f5de257a.mp4",
+    "ssim": 0.9967,
+    "bytesH264": 18295241,
+    "bytesAv1": 4598738
   },
   "/media/fotossensivel/creme-5f0991fb.mp4": {
     "fonteSha": "32aac76639afb8e01dc24de957c042665726aea972a786977f56fb8d98873a94",
@@ -94,5 +78,21 @@
     "ssim": 0.9969,
     "bytesH264": 1770631,
     "bytesAv1": 949584
+  },
+  "/media/apresentacao/vdt-kids-cinza-mobile.mp4": {
+    "fonteSha": "d536124bd86f83d3e814f4ed4bd9a521f562b469738a0ae2f40155832c7b301a",
+    "crf": 34,
+    "av1": "/media/apresentacao/vdt-kids-cinza-mobile-av1-20844ac4.mp4",
+    "ssim": 0.9969,
+    "bytesH264": 726365,
+    "bytesAv1": 442103
+  },
+  "/media/apresentacao/vdt-kids-cinza.mp4": {
+    "fonteSha": "b629728634869d36f94446708500c53fbfb3d30477cf6f003790b2c24fc7e042",
+    "crf": 34,
+    "av1": "/media/apresentacao/vdt-kids-cinza-av1-fc2ca24f.mp4",
+    "ssim": 0.9972,
+    "bytesH264": 1631592,
+    "bytesAv1": 669971
   }
 }

@@ -24,6 +24,18 @@ Recebidos depois, no mesmo dia, como arquivos avulsos (nomes originais, sem alte
 | `Children_sunglasses_commercial_p__8d502d75_1080p.mp4` | Solar infantil azul-marinho com hastes amarelas | 404932d283ee2b7acbfaf0ac36a6030b |
 | `Safety_eyewear_commercial_produc__f0c132d6_1080p.mp4` | Óculos de segurança transparente com hastes pretas | 7461411ffdf50e9231209b87227a2478 |
 
+Recebidos em 2026-12-17 como arquivos avulsos (nomes originais, sem alteração):
+
+| Arquivo | Conteúdo | MD5 |
+|---|---|---|
+| `Eyewear_commercial_video_production_a3757fab_1080p.mp4` | Solar tartaruga com ornamento dourado na haste (OZZY na lente) | fb95918f376ee7efab9fd7d64d15309e |
+| `Eyewear_commercial_video_production_10d04396_1080p.mp4` | Armação VDT KIDS cinza translúcida com hastes laranja | ebe9912950857f993ccdb38c8e1baf72 |
+
+Desde 2026-12-17, a pedido da DT Log, `2.mp4` (solar gatinho rosa com hastes lilás) saiu do filme da
+primeira dobra e do interlúdio "Em movimento". O arquivo continua guardado aqui, sem alteração.
+As duas peças acima entraram no filme da primeira dobra, e a VDT KIDS também ocupa o segundo cartão
+do interlúdio "Em movimento" (versão gerada por `scripts/processar-videos.sh`, a partir de 2,05 s).
+
 Ficaram fora do filme da primeira dobra (e não foram copiados):
 
 - `1.mp4`: é o vídeo de exemplo com "GENTLE MONSTER" na haste — marca de terceiros.

@@ -60,7 +60,7 @@ const VIDEOS = {
   laranja: "9.mp4",
   preto: "3.mp4",
   preto2: "6.mp4",
-  rosa: "2.mp4",
+  kids: "Eyewear_commercial_video_production_10d04396_1080p.mp4",
   medalhao: "Criar_comercial_de_oculos_luxo_292692cc_1080p.mp4",
   bordo: "4.mp4",
   semaro: "Eyewear_commercial_video_production_98d69e6d_1080p.mp4",
@@ -68,6 +68,7 @@ const VIDEOS = {
   corrente: "Eyewear_commercial_production_pr__7be67548_1080p.mp4",
   infantil: "Children_sunglasses_commercial_p__8d502d75_1080p.mp4",
   seguranca: "Safety_eyewear_commercial_produc__f0c132d6_1080p.mp4",
+  ozzy: "Eyewear_commercial_video_production_a3757fab_1080p.mp4",
 };
 const file = (k) => join(SRC, VIDEOS[k]);
 
@@ -101,10 +102,11 @@ const CLIPS = [
   { id: "icon-preto", perto: true, src: "preto", from: 6.1, to: 10.1, speed: 1, flat: [190.1, 88.7, 29.3, -89.9, -28.8, 1.3], ring: [216, 222, 221], mx: 0.49, inteiro: 1920 },
   { id: "icon-preto-haste", perto: true, src: "preto2", from: 2.0, to: 3.9, speed: 0.8, flat: [141.3, 116.4, 40.3, -73.8, -28.5, 14.1], ring: [195, 199, 199], mx: 0.6 },
   { id: "icon-preto-haste-interna", perto: true, src: "preto", from: 13.05, to: 14.9, speed: 0.8, flat: [194.9, 74.3, 23.2, -74.7, -23.6, 1.0], ring: [215, 222, 220], mx: 0.45, fadeIn: FADE_CLOSE },
-  // Solar gatinho rosa com hastes lilás
-  { id: "rosa-lilas", perto: true, src: "rosa", from: 12.4, to: 14.9, speed: 0.7, flat: [219.0, -9.1, 20.5, -51.2, -27.8, 10.1], ring: [207, 208, 202], mx: 0.49, inteiro: 1920 },
-  { id: "rosa-lilas-frente", perto: true, src: "rosa", from: 2.0, to: 3.92, speed: 0.6, flat: [213.1, -8.3, 14.1, -17.2, -9.4, 3.8], ring: [213, 212, 206], mx: 0.55 },
-  { id: "rosa-lilas-hastes", perto: true, src: "rosa", from: 6.25, to: 8.4, speed: 0.65, flat: [217.5, -9.6, 7.9, -19.2, -8.7, 2.4], ring: [211, 210, 204], mx: 0.75, fadeIn: FADE_CLOSE },
+  // VDT KIDS cinza translúcida com hastes laranja (2026-12-17, no lugar da solar gatinho rosa, que saiu
+  // a pedido da DT Log). Cortes do original em 2, 4, 6, 8 e 10 s.
+  { id: "kids-frente", perto: true, src: "kids", from: 10.1, to: 14.0, speed: 1, flat: [195.0, 35.2, -2.7, -34.3, 17.7, 3.9], ring: [207, 207, 207], mx: 0.5, inteiro: 1920 },
+  { id: "kids-aro", perto: true, src: "kids", from: 2.05, to: 3.95, speed: 0.6, flat: [204.5, 37.8, -7.9, -38.0, 3.5, 6.3], ring: [211, 214, 210], mx: 0.66 },
+  { id: "kids-dobradica", perto: true, src: "kids", from: 6.05, to: 7.95, speed: 0.6, flat: [189.1, 49.2, -2.3, -47.8, 15.2, 10.7], ring: [212, 212, 212], mx: 0.52, fadeIn: FADE_CLOSE },
   // Solar infantil azul-marinho com hastes amarelas (fundo com vinheta: corrigida pelo `flat`)
   { id: "infantil-giro", perto: true, src: "infantil", from: 0.5, to: 4.4, speed: 1, flat: [151.0, 195.8, 34.5, -200.8, -9.8, -4.4], ring: [212, 212, 212], mx: 0.5, inteiro: 1920 },
   { id: "infantil-frente", perto: true, src: "infantil", from: 4.55, to: 6.5, speed: 0.8, flat: [155.5, 140.6, 40.0, -94.1, -17.6, -24.4], ring: [212, 212, 211], mx: 0.66 },
@@ -121,6 +123,11 @@ const CLIPS = [
   { id: "corrente-giro", perto: true, src: "corrente", from: 0.05, to: 2.95, speed: 1, ring: [194, 194, 194], mx: 0.5, inteiro: 1920 },
   { id: "corrente-haste", perto: true, src: "corrente", from: 3.05, to: 5.85, speed: 1, ring: [188, 188, 188], mx: 0.58 },
   { id: "corrente-frente", perto: true, src: "corrente", from: 9.0, to: 11.5, speed: 1, ring: [195, 195, 195], mx: 0.5, inteiro: 1920 },
+  // Solar tartaruga com ornamento dourado na haste, OZZY na lente (2026-12-17). Fundo liso: só o tom.
+  // Cortes do original em 2, 4, 5,17, 6, 8,42, 10,46 e 12,79 s; de 5,17 a 6 s a câmera gira rápido demais.
+  { id: "ozzy-giro", perto: true, src: "ozzy", from: 10.55, to: 12.6, speed: 0.7, ring: [200, 200, 200], mx: 0.5, inteiro: 1920 },
+  { id: "ozzy-ornamento", perto: true, src: "ozzy", from: 6.05, to: 8.35, speed: 0.7, ring: [200, 200, 200], mx: 0.5 },
+  { id: "ozzy-lente", perto: true, src: "ozzy", from: 4.03, to: 5.14, speed: 0.4, ring: [199, 199, 199], mx: 0.56, fadeIn: FADE_CLOSE },
   // Sem aro, hastes pretas
   { id: "sem-aro-giro", perto: true, src: "semaro", from: 2.6, to: 5.6, speed: 1, ring: [195, 201, 201], mx: 0.5, inteiro: 1920 },
   { id: "sem-aro-haste", perto: true, src: "semaro", from: 6.05, to: 8.4, speed: 0.8, flat: [171.8, 56.1, 26.0, -12.8, -2.6, -26.0], ring: [199, 205, 204], mx: 0.5 },

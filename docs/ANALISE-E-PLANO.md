@@ -30,7 +30,7 @@ design e arquitetura tomadas a partir deles.
 | `16.03.06` | Solar tartaruga octogonal com medalhão dourado, lente degradê marrom | Frente, dobradiça, medalhão em macro, luz de janela | **Primeira dobra** — longe 0,6–1,98 s (3/4) · perto 6,03–7,88 s (dobradiça vista por trás) e 12,03–13,95 s (medalhão em macro) |
 | `15.57.38` | ICON — bicolor laranja + tartaruga ("ITALY DESIGN / CE" na haste interna) | Frente, 3/4, close no logo, dobradiça metálica | **Primeira dobra** — longe 0–3,9 s (3/4 flutuando, abre o filme) · perto 5,21–6,42 s (frente e aros) e 12,05–13,95 s (dobradiça e haste interna) |
 | `16.08.07` | Bordô com pingente de coração dourado na haste metálica | 3/4, canto da lente, pingente em macro, ponteira | **Primeira dobra** — longe 12,0–14,95 s (frente) · perto 4,03–5,75 s (pingente na dobradiça) e 8,6–10,9 s (haste e ponteira por trás) · **Interlúdio "Em movimento"** (detalhes) |
-| `15.00.53` | Solar gatinho rosa com hastes lilás (estilo infantil/teen) | 3/4, canto com rebite, ponteiras, perfil | **Primeira dobra** — longe 12,4–14,95 s (3/4) · perto 2,0–3,92 s (frente e aros) e 6,25–8,4 s (hastes e ponteiras) · **Interlúdio "Em movimento"** |
+| `15.00.53` | Solar gatinho rosa com hastes lilás (estilo infantil/teen) | 3/4, canto com rebite, ponteiras, perfil | Até 2026-12-17: primeira dobra e interlúdio "Em movimento". Saiu dos dois a pedido da DT Log; o vídeo segue guardado |
 
 **Filme da primeira dobra** (`scripts/montar-hero.mjs` → `public/media/apresentacao/hero-continuo*`):
 desde 2026-12-09 é montado com os vídeos **Full HD** (1920×1080) de
@@ -41,7 +41,12 @@ Entraram três peças novas: solar gatinho ICON preta (vídeos 3 e 6), sem aro c
 esportivo DTRACK vermelho. Preto-cristal e ICON havana saíram por enquanto: só existem em HD e
 voltam quando chegarem em Full HD. Depois chegaram mais três vídeos Full HD avulsos, cada um com
 giro, close e plano médio: solar infantil azul-marinho com hastes amarelas, preta com hastes de
-corrente dourada e óculos de segurança transparente com hastes pretas.
+corrente dourada e óculos de segurança transparente com hastes pretas. Em 2026-12-17 a solar
+gatinho rosa com hastes lilás saiu e entraram dois vídeos Full HD novos: VDT KIDS cinza
+translúcida com hastes laranja (no lugar da rosa, depois da ICON preta) e solar OZZY tartaruga
+com ornamento dourado na haste (depois da corrente dourada). A VDT KIDS cinza também passou a
+ocupar o segundo cartão do interlúdio "Em movimento", no lugar da rosa (a pedido da DT Log, por
+ter uma cor diferente do bordô ao lado), começando aos 2,05 s do vídeo original.
 
 Para cada armação, o filme mostra a peça inteira e depois dois ou três ângulos de perto (frente
 e aros, ponte, dobradiça por dentro, hastes e ponteiras, ornamentos), sempre em trechos sem

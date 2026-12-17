@@ -50,11 +50,12 @@ export const heroFilm = {
   pieces: [
     "ICON laranja e tartaruga",
     "solar gatinho ICON preta",
-    "solar gatinho rosa com hastes lilás",
+    "VDT KIDS cinza translúcida com hastes laranja",
     "solar infantil azul-marinho com hastes amarelas",
     "solar tartaruga com medalhão dourado",
     "bordô com pingente de coração",
     "preta com hastes de corrente dourada",
+    "solar OZZY tartaruga com ornamento dourado na haste",
     "sem aro com hastes pretas",
     "óculos de segurança transparente com hastes pretas",
     "esportivo DTRACK vermelho com lente espelhada",
@@ -64,7 +65,7 @@ export const heroFilm = {
     "9.mp4",
     "3.mp4",
     "6.mp4",
-    "2.mp4",
+    "Eyewear_commercial_video_production_10d04396_1080p.mp4",
     "Criar_comercial_de_oculos_luxo_292692cc_1080p.mp4",
     "4.mp4",
     "Eyewear_commercial_video_production_98d69e6d_1080p.mp4",
@@ -72,13 +73,18 @@ export const heroFilm = {
     "Eyewear_commercial_production_pr__7be67548_1080p.mp4",
     "Children_sunglasses_commercial_p__8d502d75_1080p.mp4",
     "Safety_eyewear_commercial_produc__f0c132d6_1080p.mp4",
+    "Eyewear_commercial_video_production_a3757fab_1080p.mp4",
   ],
 };
 
-/** Interlúdio "Em movimento" — storytelling com dois dos vídeos de apresentação. */
+/**
+ * Interlúdio "Em movimento" — storytelling com dois dos vídeos de apresentação. Desde 2026-12-17 o
+ * segundo cartão mostra a VDT KIDS cinza (cor diferente do bordô ao lado) no lugar da solar gatinho
+ * rosa com hastes lilás; o vídeo começa aos 2,05 s do original (scripts/processar-videos.sh).
+ */
 export const interludeReel: ReelItem[] = [
   { id: "bordo-coracao", label: "Bordô e pingente", detail: "Pingente de coração dourado na haste", stage: "#c9c8be", original: "WhatsApp Video 2026-12-08 at 16.08.07.mp4", ...v("bordo-pingente-coracao") },
-  { id: "rosa-lilas", label: "Rosa e lilás", detail: "Solar gatinho com hastes lilás", stage: "#d1d1cb", original: "WhatsApp Video 2026-12-08 at 15.00.53.mp4", ...v("gatinho-rosa-lilas") },
+  { id: "vdt-kids-cinza", label: "Cinza e laranja", brand: "VDT KIDS", detail: "VDT KIDS translúcida com hastes laranja", stage: "#cdcccd", original: "Eyewear_commercial_video_production_10d04396_1080p.mp4", ...v("vdt-kids-cinza") },
 ];
 
 /* ───────────── Coleção Fotossensível (antes "Monocromática") ───────────── */

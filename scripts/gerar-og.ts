@@ -64,8 +64,9 @@ type Card = {
 };
 
 const cards: Card[] = [
-  // Página inicial (o link mais compartilhado): a Tina e as novidades da DT Log (pedido de 2026-12-14).
-  { key: "inicio", label: "DT Log", title: "Novidades com a Tina.", sub: "Lançamentos, promoções e as 17 marcas da DT Log.", photos: [TINA], cutout: true },
+  // Página inicial (o link mais compartilhado): a Tina e o slogan escolhido em 2026-12-17, um convite
+  // para escolher a armação (sem prometer preço, estoque nem prazo).
+  { key: "inicio", label: "DT Log", title: "Escolha a sua com a Tina.", sub: "Lançamentos, promoções e as 17 marcas da DT Log.", photos: [TINA], cutout: true },
   { key: "armacoes", label: "Catálogo", title: "Armações.", sub: "Grau, solar e clip-on das 17 marcas da DT Log, com filtros por cor e preço.", photos: [DESTAQUE_1] },
   { key: "marcas", label: "Nossas marcas", title: "17 marcas. Uma assinatura.", sub: "DT EYEWEAR, VDT, ICON, VDT GOLD, BEE, RIO, DTRACK e mais.", photos: brands.slice(0, 4).map((b) => b.photo) },
   { key: "colecao-fotossensivel", label: "Lançamento especial", title: "Coleção Fotossensível.", sub: "Lentes que escurecem com os raios UV e clareiam em ambientes fechados.", photos: [FOTOSSENSIVEL] },

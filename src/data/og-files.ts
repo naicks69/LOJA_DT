@@ -1,7 +1,7 @@
 // Gerado por scripts/gerar-og.ts — não editar à mão.
 // Imagens de compartilhamento 1200×630 (fotos reais do site + logo oficial DT LOG).
 export const ogFiles: Record<string, string> = {
-  "inicio": "/media/og/inicio-70b634e5.jpg",
+  "inicio": "/media/og/inicio-8ee43a5a.jpg",
   "armacoes": "/media/og/armacoes-2da21196.jpg",
   "marcas": "/media/og/marcas-1ecc6fdd.jpg",
   "colecao-fotossensivel": "/media/og/colecao-fotossensivel-af5908d5.jpg",

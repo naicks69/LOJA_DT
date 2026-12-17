@@ -3,7 +3,7 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   name: "DT Log",
   description:
-    "Qual delas é a sua? Solar e clip-on de 17 marcas, com lançamentos apresentados pela Tina.",
+    "Qual VDT é a sua? Solar e clip-on de 17 marcas, com lançamentos apresentados pela Tina.",
 };
 
 /**

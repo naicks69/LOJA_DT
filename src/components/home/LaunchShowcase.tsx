@@ -88,16 +88,16 @@ export function LaunchShowcase({
           <div className={`grid gap-8 md:grid-cols-12 md:items-center md:gap-10 ${v.heading ? "mt-10 md:mt-12" : ""}`}>
             <Reveal className="@container md:col-span-5" amount={0.15}>
               <figure className="relative h-[min(calc(100svh-7rem),125cqw)] overflow-hidden rounded-[22px] bg-mist md:h-[min(calc(100svh-7rem),130cqw)] md:rounded-[28px]">
-                {/* Tina da cintura para cima (fundo transparente): a foto termina no quadril e encosta o
-                    cotovelo na borda direita, então fica no canto inferior direito do quadro */}
-                <div className="absolute bottom-0 right-0 aspect-[1024/1535] h-[calc(100%-4.5rem)]">
+                {/* Tina da cintura para cima (fundo transparente): a foto termina no quadril, então fica
+                    apoiada na base do quadro, centralizada (a mão e o cotovelo não encostam nas bordas da foto) */}
+                <div className="absolute bottom-0 left-1/2 aspect-[1024/1535] h-[calc(100%-4.5rem)] -translate-x-1/2">
                   <Image
                     src={tinaCintura.src}
                     alt="Tina, a embaixadora digital da DT Log, acenando, de camisa polo com o logo DT Log"
                     fill
                     sizes="(max-width: 768px) 60vw, 26vw"
                     quality={90}
-                    className="object-contain object-right-bottom"
+                    className="object-contain object-bottom"
                   />
                 </div>
                 <p className="absolute left-5 top-5 rounded-[18px] rounded-bl-[6px] bg-paper px-4 py-2.5 text-[14px] font-[600] shadow-[0_10px_30px_-18px_rgba(0,0,0,0.45)] md:left-6 md:top-6 md:text-[15px]">

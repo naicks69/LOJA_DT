@@ -34,7 +34,7 @@ export function NewsEmpty({ surface = "paper", className }: { surface?: "paper" 
           </ButtonLink>
         </div>
       </div>
-      {/* A foto termina no quadril e encosta o cotovelo na borda direita: fica no canto inferior direito */}
+      {/* A foto termina no quadril: fica apoiada na base do card, no canto inferior direito */}
       <div className="relative ml-auto mt-6 aspect-[1024/1535] h-[320px] md:mt-10 md:h-[min(400px,calc(100svh-11rem))] md:self-end lg:h-[min(460px,calc(100svh-11rem))]">
         <Image
           src={tinaCintura.src}

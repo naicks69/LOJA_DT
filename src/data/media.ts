@@ -147,9 +147,9 @@ export const monoColors: MonoColor[] = [
 
 /**
  * Tina da cintura para cima, acenando, com sorriso fechado e fundo transparente (imagem enviada pela DT Log
- * em 2026-12-17). Sem óculos. Termina no quadril e encosta o cotovelo na borda direita: fica sempre encostada
- * no canto inferior direito do quadro. Usada no card de "Novidades com a Tina" (página inicial e /novidades)
- * e no quadro "Oi! Eu sou a Tina." dos destaques (página inicial) e dos lançamentos.
+ * em 2026-12-17). Sem óculos. Termina no quadril: fica sempre apoiada na base do quadro (a mão e o cotovelo
+ * não encostam nas bordas da foto). No card de "Novidades com a Tina" (página inicial e /novidades) fica no
+ * canto inferior direito; no quadro "Oi! Eu sou a Tina." dos destaques e dos lançamentos, centralizada.
  * A de corpo inteiro de abertura enviada no mesmo dia ("Tina acenando - 2026-12-17.webp") segue guardada.
  */
 export const tinaCintura = {

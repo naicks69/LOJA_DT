@@ -146,23 +146,23 @@ export const monoColors: MonoColor[] = [
 ];
 
 /**
- * Tina, embaixadora digital da DT Log, de corpo inteiro, acenando, com fundo transparente.
- * Desde 2026-12-17 é a imagem nova enviada pela DT Log nessa data (antes:
- * "Personagem 3D DT LOG Acenando.png", de 2026-12-10, que segue guardada). Ela não usa
- * óculos nesta imagem: as imagens dela com cada lançamento entram nos cards da vitrine.
+ * Tina da cintura para cima, acenando, com sorriso fechado e fundo transparente (imagem enviada pela DT Log
+ * em 2026-12-17). Sem óculos. Termina no quadril e encosta o cotovelo na borda direita: fica sempre encostada
+ * no canto inferior direito do quadro. Usada no card de "Novidades com a Tina" (página inicial e /novidades)
+ * e no quadro "Oi! Eu sou a Tina." dos destaques (página inicial) e dos lançamentos.
+ * A de corpo inteiro de abertura enviada no mesmo dia ("Tina acenando - 2026-12-17.webp") segue guardada.
  */
-export const tinaPortrait = {
-  src: "/media/tina/tina-acenando-v2.webp",
+export const tinaCintura = {
+  src: "/media/tina/tina-cintura.webp",
   width: 1024,
   height: 1535,
-  original: "Tina acenando - 2026-12-17.webp",
+  original: "Tina meio corpo sorriso fechado - 2026-12-17.webp",
 };
 
 /**
  * Tina de corpo inteiro, acenando, com sorriso fechado e fundo transparente (imagem enviada pela DT Log em
- * 2026-12-17). Sem óculos. Usada no card de "Novidades com a Tina" (página inicial e /novidades) e nas
- * imagens de compartilhamento da página inicial e de Novidades (scripts/gerar-og.ts). Os pés tocam a borda
- * de baixo: fica sempre apoiada na base do quadro.
+ * 2026-12-17). Sem óculos. Usada nas imagens de compartilhamento da página inicial e de Novidades
+ * (scripts/gerar-og.ts). Os pés tocam a borda de baixo: fica sempre apoiada na base do quadro.
  */
 export const tinaNovidades = {
   src: "/media/tina/tina-novidades.webp",

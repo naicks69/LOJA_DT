@@ -1,7 +1,7 @@
 import { Foto as Image } from "@/components/media/Foto";
 import { launchSlots } from "@/data/launches";
 import { highlightSlots } from "@/data/highlights";
-import { tinaPortrait } from "@/data/media";
+import { tinaCintura } from "@/data/media";
 import { getProductBySlug } from "@/lib/catalog";
 import { LaunchCard } from "@/components/product/LaunchCard";
 import { Reveal, RevealWords } from "@/components/ui/Reveal";
@@ -88,17 +88,16 @@ export function LaunchShowcase({
           <div className={`grid gap-8 md:grid-cols-12 md:items-center md:gap-10 ${v.heading ? "mt-10 md:mt-12" : ""}`}>
             <Reveal className="@container md:col-span-5" amount={0.15}>
               <figure className="relative h-[min(calc(100svh-7rem),125cqw)] overflow-hidden rounded-[22px] bg-mist md:h-[min(calc(100svh-7rem),130cqw)] md:rounded-[28px]">
-                {/* Tina de corpo inteiro, em pé dentro do quadro (a imagem tem fundo transparente) */}
-                <div className="absolute bottom-6 left-1/2 aspect-[1024/1535] h-[calc(100%-4.5rem)] -translate-x-1/2">
-                  {/* Sombra no chão, sob os pés (na imagem: de 43% a 72% da largura, 0,8% acima da base) */}
-                  <span aria-hidden="true" className="absolute bottom-[0.8%] left-[57%] h-[2.2%] w-[36%] -translate-x-1/2 translate-y-1/2 rounded-[50%] bg-ink/15 blur-[6px]" />
+                {/* Tina da cintura para cima (fundo transparente): a foto termina no quadril e encosta o
+                    cotovelo na borda direita, então fica no canto inferior direito do quadro */}
+                <div className="absolute bottom-0 right-0 aspect-[1024/1535] h-[calc(100%-4.5rem)]">
                   <Image
-                    src={tinaPortrait.src}
+                    src={tinaCintura.src}
                     alt="Tina, a embaixadora digital da DT Log, acenando, de camisa polo com o logo DT Log"
                     fill
                     sizes="(max-width: 768px) 60vw, 26vw"
                     quality={90}
-                    className="object-contain object-bottom"
+                    className="object-contain object-right-bottom"
                   />
                 </div>
                 <p className="absolute left-5 top-5 rounded-[18px] rounded-bl-[6px] bg-paper px-4 py-2.5 text-[14px] font-[600] shadow-[0_10px_30px_-18px_rgba(0,0,0,0.45)] md:left-6 md:top-6 md:text-[15px]">

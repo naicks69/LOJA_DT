@@ -203,6 +203,15 @@ fundo transparente, sorriso fechado, sem óculos), guardada sem alteração em
 idêntica). A Tina da cintura para cima (abaixo) saiu desses lugares, mas continua nas páginas de
 conteúdo e como origem do avatar redondo.
 
+**Tina até a cintura (2026-12-17, à tarde):** a pedido da DT Log, o card de "Novidades com a
+Tina" (página inicial e /novidades) e o quadro "Oi! Eu sou a Tina." dos destaques e dos lançamentos
+passaram a usar `Tina meio corpo sorriso fechado - 2026-12-17.webp` (1024×1535, da cintura para
+cima, sorriso fechado, fundo transparente, sem óculos), no mesmo enquadramento da antiga: encostada
+no canto inferior direito. Guardada sem alteração em `assets-originais/tina/` e publicada como
+`public/media/tina/tina-cintura.webp` (cópia idêntica). A de corpo inteiro com sorriso fechado
+ficou só nas imagens de compartilhamento; `tina-acenando-v2.webp` saiu do site (o original segue
+guardado).
+
 **Segunda imagem (2026-12-10):** `tina_acenando_site01.png` (de `tina_acenando_site01.rar`;
 dentro dele o arquivo se chamava `785ef9b8-be01-4908-897d-ad78eaf8dabe.png`), 1024×1536,
 fundo transparente — a Tina da cintura para cima, acenando, sem óculos. Guardada sem

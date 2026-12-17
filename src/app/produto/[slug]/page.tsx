@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllProducts, getProductBySlug, getRelated, effectivePrice, isPurchasable } from "@/lib/catalog";
 import { demoProducts, getDemoProduct } from "@/data/demo";
-import { categoryName, getCategory } from "@/data/categories";
+import { catalogoDaCategoria, categoryName, getCategory } from "@/data/categories";
 import { ProductDetail } from "@/components/product/ProductDetail";
 import { ProductCard } from "@/components/product/ProductCard";
 import { SITE } from "@/lib/site";
@@ -55,8 +55,8 @@ export default async function ProductPage({ params }: Props) {
   const related = getRelated(product, pool, 4);
   const price = effectivePrice(product);
   const category = getCategory(product.category);
-  // Categoria que é marca leva à página da marca; as demais (Essência, Acessórios, Elo, Vew) ao catálogo filtrado.
-  const categoryHref = category?.brand ? `/marcas/${category.brand}` : `/armacoes?categoria=${product.category}`;
+  // A categoria (marca ou não) leva ao catálogo filtrado, com todas as peças dela (pedido de 2026-12-17).
+  const categoryHref = catalogoDaCategoria(product.category);
 
   const jsonLd =
     !product.demo && price != null

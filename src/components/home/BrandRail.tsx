@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { brands } from "@/data/brands";
+import { catalogoDaCategoria } from "@/data/categories";
 import { IconArrowLeft, IconArrowRight } from "@/components/icons/Icons";
 import { RevealWords, Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
@@ -134,7 +135,7 @@ export function BrandRail() {
             transition={{ duration: 0.9, ease, delay: Math.min(i, 7) * 0.05 }}
           >
             <Link
-              href={`/marcas/${b.slug}`}
+              href={catalogoDaCategoria(b.slug)}
               draggable={false}
               onClick={(e) => dragging && e.preventDefault()}
               className="group peer relative block aspect-[4/5] overflow-hidden bg-mist"

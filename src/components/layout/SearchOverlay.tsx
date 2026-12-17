@@ -7,6 +7,7 @@ import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } f
 import { AnimatePresence, motion } from "motion/react";
 import { IconArrowRight, IconClose, IconSearch } from "@/components/icons/Icons";
 import { brands } from "@/data/brands";
+import { catalogoDaCategoria } from "@/data/categories";
 import { searchBrands, searchCategories } from "@/lib/catalog-rules";
 import { ehRespostaBusca, type RespostaBusca, type ResumoDeProduto } from "@/lib/catalogo-api";
 import { requisitar } from "@/lib/rede/requisicao";
@@ -130,7 +131,7 @@ export function SearchOverlay() {
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {brands.map((b) => (
                       <li key={b.slug}>
-                        <Link href={`/marcas/${b.slug}`} onClick={close} className="inline-flex h-9 items-center rounded-full border border-ink/12 px-4 text-[13px] transition-colors hover:border-ink hover:bg-ink hover:text-paper">
+                        <Link href={catalogoDaCategoria(b.slug)} onClick={close} className="inline-flex h-9 items-center rounded-full border border-ink/12 px-4 text-[13px] transition-colors hover:border-ink hover:bg-ink hover:text-paper">
                           {b.name}
                         </Link>
                       </li>
@@ -152,7 +153,7 @@ export function SearchOverlay() {
                       <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6 md:grid-cols-3 lg:grid-cols-6">
                         {results.brands.map((b) => (
                           <li key={b.slug}>
-                            <Link href={`/marcas/${b.slug}`} onClick={close} className="group block">
+                            <Link href={catalogoDaCategoria(b.slug)} onClick={close} className="group block">
                               <span className="relative block aspect-[4/5] overflow-hidden bg-mist">
                                 <Image src={b.tile} alt="" fill sizes="120px" className="object-cover transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-110" />
                               </span>

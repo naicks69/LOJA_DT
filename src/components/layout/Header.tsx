@@ -8,6 +8,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import { Logo } from "@/components/brand/Logo";
 import { IconBag, IconHeart, IconMenu, IconSearch, IconUser, IconArrowUpRight } from "@/components/icons/Icons";
 import { brands } from "@/data/brands";
+import { catalogoDaCategoria } from "@/data/categories";
 import { useCart, cartCount } from "@/store/cart";
 import { useFavorites } from "@/store/favorites";
 import { useUI } from "@/store/ui";
@@ -195,7 +196,7 @@ export function Header() {
                 {brands.map((b) => (
                   <li key={b.slug}>
                     <Link
-                      href={`/marcas/${b.slug}`}
+                      href={catalogoDaCategoria(b.slug)}
                       onMouseEnter={() => setPreview(b.slug)}
                       onFocus={() => setPreview(b.slug)}
                       className={cn(

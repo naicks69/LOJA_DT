@@ -25,6 +25,15 @@ export function categoryName(slug: CategorySlug): string {
   return bySlug.get(slug)?.name ?? slug;
 }
 
+/**
+ * Catálogo já filtrado por uma categoria. Clicar numa marca (vitrine "Compre por marca", menus, busca, trilha da
+ * peça) leva direto para cá, com todas as peças e cores da marca (pedido de 2026-12-17). A página da marca
+ * (/marcas/<marca>) continua existindo para quem quer conhecer a história dela: é aberta pela página "Marcas".
+ */
+export function catalogoDaCategoria(slug: CategorySlug): string {
+  return `/armacoes?categoria=${slug}`;
+}
+
 /** Famílias de cor usadas no filtro. A amostra é apenas referência visual. */
 export const colorFamilies: ColorFamilyInfo[] = [
   { slug: "preto", name: "Preto", swatch: "#111111" },

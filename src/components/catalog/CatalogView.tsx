@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import type { CatalogQuery, Product, SortKey } from "@/types/catalog";
+import type { CatalogQuery, Category, Product, SortKey } from "@/types/catalog";
 import { activeFilterCount, computeFacets, parseQuery, queryProducts, serializeQuery } from "@/lib/catalog-rules";
 import { demoProducts } from "@/data/demo";
 import { categories, colorFamilies } from "@/data/categories";
+import { getBrand } from "@/data/brands";
+import { Foto as Image } from "@/components/media/Foto";
 import { FilterPanel } from "./FilterPanel";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ButtonLink, Button } from "@/components/ui/Button";
@@ -76,6 +78,19 @@ export function CatalogView({ produtos }: { produtos: Product[] }) {
 
   const singleCat = query.categories?.length === 1 ? categories.find((c) => c.slug === query.categories![0]) : undefined;
   const title = singleCat?.name ?? "Armações";
+
+  // No celular a fileira de categorias rola de lado: quem chega pelo clique numa marca (ex.: ICON CLIPON) veria só
+  // "Todas, DT EYEWEAR, VDT…" e não a marca escolhida. A fileira rola sozinha até ela, sem mexer na página.
+  const fileira = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = fileira.current;
+    const ativo = el?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!el || !ativo || el.scrollWidth <= el.clientWidth) return;
+    const caixa = el.getBoundingClientRect();
+    const botao = ativo.getBoundingClientRect();
+    if (botao.left >= caixa.left && botao.right <= caixa.right) return;
+    el.scrollTo({ left: el.scrollLeft + botao.left - caixa.left - (caixa.width - botao.width) / 2 });
+  }, [singleCat?.slug]);
 
   const chips: { key: string; label: string; next: CatalogQuery }[] = [
     ...(query.q ? [{ key: "q", label: `“${query.q}”`, next: { ...query, q: undefined } }] : []),
@@ -156,7 +171,7 @@ export function CatalogView({ produtos }: { produtos: Product[] }) {
         </div>
 
         {/* Categorias rápidas: no celular rolam de lado; a partir do tablet aparecem todas, em linhas. */}
-        <div className="no-scrollbar -mx-[var(--gutter)] mt-8 flex gap-2 overflow-x-auto overflow-y-hidden px-[var(--gutter)] md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
+        <div ref={fileira} className="no-scrollbar -mx-[var(--gutter)] mt-8 flex gap-2 overflow-x-auto overflow-y-hidden px-[var(--gutter)] md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
           <button
             type="button"
             aria-pressed={!query.categories?.length}
@@ -280,7 +295,7 @@ export function CatalogView({ produtos }: { produtos: Product[] }) {
 
         <div className={cn("min-w-0 transition-opacity duration-300", pending && "opacity-60")}>
           {source.length === 0 ? (
-            <CatalogEmpty onDemo={() => go(query, true)} />
+            <CatalogEmpty onDemo={() => go(query, true)} categoria={singleCat} />
           ) : results.length === 0 ? (
             <div className="flex flex-col items-start gap-5 rounded-[22px] bg-mist p-8 md:p-12">
               <p className="destaque font-[600] tracking-[-0.04em] text-[clamp(2rem,4vw,3rem)] leading-none">Nada por aqui.</p>
@@ -337,7 +352,13 @@ export function CatalogView({ produtos }: { produtos: Product[] }) {
   );
 }
 
-function CatalogEmpty({ onDemo }: { onDemo: () => void }) {
+/**
+ * Catálogo ainda sem peças publicadas. Aberto a partir de uma marca (clique em "Compre por marca", nos menus ou na
+ * busca), diz que as peças daquela marca entram aqui e mostra a fotografia real de uma armação dela, com o caminho para a página
+ * da marca; sem filtro, mantém o aviso geral.
+ */
+function CatalogEmpty({ onDemo, categoria }: { onDemo: () => void; categoria?: Category }) {
+  const marca = categoria?.brand ? getBrand(categoria.brand) : undefined;
   return (
     <div className="grid overflow-hidden rounded-[22px] bg-mist md:grid-cols-[1.1fr_1fr]">
       <div className="flex flex-col items-start gap-5 p-8 md:p-12">
@@ -345,22 +366,38 @@ function CatalogEmpty({ onDemo }: { onDemo: () => void }) {
           <span className="h-1.5 w-1.5 rounded-full bg-signal" /> Catálogo em preparação
         </p>
         <p className="stretch-semi text-[clamp(2rem,4vw,3.4rem)] font-[600] leading-[0.95] tracking-[-0.04em]">
-          As armações estão <span className="destaque">chegando.</span>
+          {categoria ? "As peças estão" : "As armações estão"} <span className="destaque">chegando.</span>
         </p>
         <p className="max-w-[48ch] text-[15px] leading-relaxed text-graphite">
-          Os modelos de cada categoria estão sendo cadastrados com fotos, cores e preços reais. A busca, os filtros e a
-          ordenação já funcionam e passam a mostrar resultados assim que os produtos forem publicados.
+          {categoria
+            ? `Todas as peças ${categoria.name}, em todas as cores, aparecem aqui com fotos e preços reais assim que forem publicadas no catálogo. A busca, os filtros e a ordenação já funcionam.`
+            : "Os modelos de cada categoria estão sendo cadastrados com fotos, cores e preços reais. A busca, os filtros e a ordenação já funcionam e passam a mostrar resultados assim que os produtos forem publicados."}
         </p>
         <div className="mt-2 flex flex-wrap gap-3">
-          <Button onClick={onDemo} arrow>Visualizar estrutura</Button>
-          <ButtonLink href="/marcas" variant="outline">Conhecer as marcas</ButtonLink>
+          {marca ? (
+            <>
+              <ButtonLink href={`/marcas/${marca.slug}`}>Conhecer a marca {marca.name}</ButtonLink>
+              <Button onClick={onDemo} variant="outline">Visualizar estrutura</Button>
+            </>
+          ) : (
+            <>
+              <Button onClick={onDemo} arrow>Visualizar estrutura</Button>
+              <ButtonLink href="/marcas" variant="outline">Conhecer as marcas</ButtonLink>
+            </>
+          )}
         </div>
       </div>
-      <ul aria-hidden="true" className="grid grid-cols-3 gap-2 p-4 md:p-6">
-        {Array.from({ length: 6 }, (_, i) => (
-          <li key={i} className="aspect-[4/5] rounded-[14px] border border-dashed border-ink/15 bg-paper/50" />
-        ))}
-      </ul>
+      {marca ? (
+        <figure className="relative min-h-[300px] md:min-h-0">
+          <Image src={marca.photo} alt={marca.photoAlt} fill sizes="(max-width: 768px) 100vw, 40vw" quality={90} className="object-cover" />
+        </figure>
+      ) : (
+        <ul aria-hidden="true" className="grid grid-cols-3 gap-2 p-4 md:p-6">
+          {Array.from({ length: 6 }, (_, i) => (
+            <li key={i} className="aspect-[4/5] rounded-[14px] border border-dashed border-ink/15 bg-paper/50" />
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Logo } from "@/components/brand/Logo";
 import { IconChevronDown, IconClose, IconHeart, IconUser } from "@/components/icons/Icons";
 import { brands } from "@/data/brands";
+import { catalogoDaCategoria } from "@/data/categories";
 import { useFocusTrap, useLockBody } from "@/hooks/useOverlay";
 import { useUI } from "@/store/ui";
 import { cn } from "@/lib/cn";
@@ -87,7 +88,7 @@ export function MobileMenu() {
                           >
                             {brands.map((b) => (
                               <li key={b.slug} className="shrink-0">
-                                <Link href={`/marcas/${b.slug}`} onClick={close} className="block w-[104px]">
+                                <Link href={catalogoDaCategoria(b.slug)} onClick={close} className="block w-[104px]">
                                   <span className="relative block aspect-[4/5] overflow-hidden bg-mist">
                                     <Image src={b.tile} alt="" fill sizes="104px" className="object-cover" />
                                   </span>

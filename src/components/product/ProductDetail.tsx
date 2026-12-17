@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { Product } from "@/types/catalog";
-import { getCategory } from "@/data/categories";
+import { catalogoDaCategoria, getCategory } from "@/data/categories";
 import { ProductGallery } from "./ProductGallery";
 import { FrameMeasures } from "./FrameMeasures";
 import {
@@ -100,7 +100,7 @@ const availabilityText: Record<Product["availability"], string> = {
 
 export function ProductDetail({ product }: { product: Product }) {
   const category = getCategory(product.category);
-  const categoryHref = category?.brand ? `/marcas/${category.brand}` : `/armacoes?categoria=${product.category}`;
+  const categoryHref = catalogoDaCategoria(product.category);
   const [colorId, setColorId] = useState(product.colors[0]?.id);
   const color = product.colors.find((c) => c.id === colorId);
   const variantsForColor = useMemo(() => product.variants.filter((v) => !colorId || v.colorId === colorId), [product.variants, colorId]);

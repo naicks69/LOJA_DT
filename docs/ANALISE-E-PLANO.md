@@ -216,6 +216,15 @@ da DT Log). Guardada sem alteração em `assets-originais/tina/` e publicada com
 ficou só nas imagens de compartilhamento; `tina-acenando-v2.webp` saiu do site (o original segue
 guardado).
 
+**Clique na marca abre o catálogo (2026-12-17):** a pedido da DT Log, clicar numa marca leva direto
+ao catálogo filtrado por ela (`/armacoes?categoria=<marca>`), com todas as peças e cores da marca.
+Vale para a vitrine "Compre por marca" da página inicial, o menu Marcas do topo, o menu do celular,
+a busca e a trilha da página da peça (função `catalogoDaCategoria` em `src/data/categories.ts`). A
+página da marca (`/marcas/<marca>`) continua no ar, aberta pela página "Marcas" e pelo botão
+"Conhecer a marca" do catálogo. Enquanto o catálogo real não tem peças publicadas, o catálogo
+filtrado mostra "As peças estão chegando", com a fotografia real de uma armação da marca. No
+celular, a fileira de categorias rola sozinha até a marca escolhida.
+
 **Segunda imagem (2026-12-10):** `tina_acenando_site01.png` (de `tina_acenando_site01.rar`;
 dentro dele o arquivo se chamava `785ef9b8-be01-4908-897d-ad78eaf8dabe.png`), 1024×1536,
 fundo transparente — a Tina da cintura para cima, acenando, sem óculos. Guardada sem

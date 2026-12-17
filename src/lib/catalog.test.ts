@@ -14,7 +14,7 @@ import {
 } from "./catalog";
 import { validateProducts } from "./validate";
 import { brands } from "@/data/brands";
-import { categories, getCategory } from "@/data/categories";
+import { catalogoDaCategoria, categories, getCategory } from "@/data/categories";
 import { cartCount, cartHasUnpriced, cartSubtotal } from "./cart-math";
 
 /** Fixtures de TESTE (não fazem parte da loja). */
@@ -81,6 +81,14 @@ describe("categorias", () => {
 });
 
 describe("catálogo", () => {
+  it("clicar numa marca abre o catálogo filtrado só por ela", () => {
+    for (const b of brands) {
+      const link = catalogoDaCategoria(b.slug);
+      expect(link.startsWith("/armacoes?")).toBe(true);
+      const q = parseQuery(Object.fromEntries(new URL(link, "https://x").searchParams));
+      expect(q.categories).toEqual([b.slug]);
+    }
+  });
   it("fase 1: catálogo real vazio", () => {
     expect(getAllProducts()).toEqual([]);
   });

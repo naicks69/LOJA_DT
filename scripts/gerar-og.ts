@@ -39,7 +39,7 @@ function pick(file: string, pattern: RegExp): string {
 const FOTOSSENSIVEL = pick("src/data/photo-films.ts", /creme:[\s\S]*?poster: "([^"]+)"/);
 const DESTAQUE_1 = pick("src/data/highlight-files.ts", /"destaque-01": \{ frame: \{ src: "([^"]+)"/);
 const DESTAQUE_3 = pick("src/data/highlight-files.ts", /"destaque-03": \{ frame: \{ src: "([^"]+)"/);
-const TINA = pick("src/data/media.ts", /tinaHalf = \{\s*src: "([^"]+)"/);
+const TINA = pick("src/data/media.ts", /tinaNovidades = \{\s*src: "([^"]+)"/);
 const BORDO = "/media/apresentacao/bordo-pingente-coracao-poster.webp";
 
 const brandsSrc = readFileSync(join(ROOT, "src/data/brands.ts"), "utf8");
@@ -60,7 +60,7 @@ type Card = {
   photos: string[];
   /** Posição do recorte (CSS object-position). */
   position?: string;
-  /** Foto com fundo transparente (Tina): vai num fundo cinza, encostada no canto inferior direito. */
+  /** Foto com fundo transparente (Tina de corpo inteiro): vai num fundo cinza, em pé na base, centralizada. */
   cutout?: boolean;
   /** Tamanho do título em px, quando a quebra automática deixaria uma palavra sozinha numa linha. */
   titleSize?: number;
@@ -108,7 +108,7 @@ h1{margin-top:22px;font-size:${c.titleSize ?? (long ? 58 : 72)}px;line-height:.9
 .foot{font-size:15px;color:#8a8a87;letter-spacing:.02em}
 .right{position:relative;overflow:hidden;background:#f0f0f0}
 .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cutout{position:absolute;right:0;bottom:0;height:96%;width:auto;object-fit:contain;object-position:right bottom}
+.cutout{position:absolute;left:50%;bottom:0;height:96%;width:auto;transform:translateX(-50%);object-fit:contain;object-position:center bottom}
 .grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;background:#fff}
 .grid img{width:100%;height:100%;object-fit:cover;display:block}
 </style></head><body>

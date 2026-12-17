@@ -58,6 +58,7 @@ export const imageVariants: Record<string, ReadonlyArray<readonly [number, strin
   "/media/marcas/vdt-titanio-completa-1ea00112.webp": [[96, "a96470fb"], [256, "ddaa11cf"], [384, "617759d2"], [640, "22588dcd"], [1080, "e264d69b"]],
   "/media/tina/tina-acenando-v2.webp": [[96, "2327d060"], [256, "0a312e19"], [384, "228a34a1"], [640, "473a1edb"]],
   "/media/tina/tina-meio-corpo.webp": [[96, "6c5123d1"], [256, "9ad52824"], [384, "aa56cec8"], [640, "feca79c3"]],
+  "/media/tina/tina-novidades.webp": [[96, "d526c7df"], [256, "8c83ed7c"], [384, "46801e02"], [640, "91d2ac55"]],
   "/media/tina/tina-rosto.webp": [[96, "3db1cd52"], [256, "fd6b45e7"]],
 };
 
@@ -118,5 +119,6 @@ export const imageVariantsAvif: Record<string, ReadonlyArray<readonly [number, s
   "/media/marcas/vdt-titanio-completa-1ea00112.webp": [[96, "e73be361"], [256, "3d855793"], [384, "49817651"], [640, "f50e0ddf"], [1080, "73476dd9"], [1400, "dcad51b6"]],
   "/media/tina/tina-acenando-v2.webp": [[96, "7d6a0293"], [256, "a4df79c6"], [384, "b0f2eec1"], [640, "2deffa15"]],
   "/media/tina/tina-meio-corpo.webp": [[96, "295d5276"], [256, "00010dba"], [384, "8e9ef226"], [640, "5fd29cc5"]],
+  "/media/tina/tina-novidades.webp": [[96, "4729bef0"], [256, "9cab7859"], [384, "bd4ae994"], [640, "35d7e43e"]],
   "/media/tina/tina-rosto.webp": [[96, "a516eb8e"], [256, "2eedb078"]],
 };

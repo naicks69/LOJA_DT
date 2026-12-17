@@ -1,5 +1,5 @@
 import { Foto as Image } from "@/components/media/Foto";
-import { tinaHalf } from "@/data/media";
+import { tinaNovidades } from "@/data/media";
 import { ButtonLink } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 
@@ -34,10 +34,10 @@ export function NewsEmpty({ surface = "paper", className }: { surface?: "paper" 
           </ButtonLink>
         </div>
       </div>
-      {/* A foto termina no quadril e corta o cotovelo na borda direita: fica encostada no canto inferior direito */}
-      <div className="relative ml-auto mt-6 aspect-[1024/1536] h-[320px] md:mt-10 md:h-[min(400px,calc(100svh-11rem))] md:self-end lg:h-[min(460px,calc(100svh-11rem))]">
+      {/* Tina de corpo inteiro, em pé na base do card, à direita */}
+      <div className="relative ml-auto mt-6 aspect-[1024/1535] h-[320px] md:mt-10 md:h-[min(400px,calc(100svh-11rem))] md:self-end lg:h-[min(460px,calc(100svh-11rem))]">
         <Image
-          src={tinaHalf.src}
+          src={tinaNovidades.src}
           alt="Tina, a embaixadora digital da DT Log, acenando"
           fill
           sizes="(max-width: 768px) 214px, 360px"

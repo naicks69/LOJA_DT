@@ -1,12 +1,12 @@
 // Gerado por scripts/gerar-og.ts — não editar à mão.
 // Imagens de compartilhamento 1200×630 (fotos reais do site + logo oficial DT LOG).
 export const ogFiles: Record<string, string> = {
-  "inicio": "/media/og/inicio-b0fe2327.jpg",
+  "inicio": "/media/og/inicio-41b0ec7c.jpg",
   "armacoes": "/media/og/armacoes-2da21196.jpg",
   "marcas": "/media/og/marcas-1ecc6fdd.jpg",
   "colecao-fotossensivel": "/media/og/colecao-fotossensivel-af5908d5.jpg",
   "lancamentos": "/media/og/lancamentos-6d2563d5.jpg",
-  "novidades": "/media/og/novidades-b5f1103e.jpg",
+  "novidades": "/media/og/novidades-c763ce42.jpg",
   "fornecedores": "/media/og/fornecedores-1cf06dda.jpg",
   "marca-dt-eyewear": "/media/og/marca-dt-eyewear-026d7976.jpg",
   "marca-vdt": "/media/og/marca-vdt-b80733d2.jpg",

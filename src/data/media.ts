@@ -159,9 +159,23 @@ export const tinaPortrait = {
 };
 
 /**
+ * Tina de corpo inteiro, acenando, com sorriso fechado e fundo transparente (imagem enviada pela DT Log em
+ * 2026-12-17). Sem óculos. Usada no card de "Novidades com a Tina" (página inicial e /novidades) e nas
+ * imagens de compartilhamento da página inicial e de Novidades (scripts/gerar-og.ts). Os pés tocam a borda
+ * de baixo: fica sempre apoiada na base do quadro.
+ */
+export const tinaNovidades = {
+  src: "/media/tina/tina-novidades.webp",
+  width: 1024,
+  height: 1535,
+  original: "Tina acenando sorriso fechado - 2026-12-17.webp",
+};
+
+/**
  * Tina da cintura para cima, acenando (fundo transparente). O original termina
  * no quadril e corta o cotovelo direito na borda: deve ficar encostada no canto
- * inferior direito do quadro. Sem óculos. Usada em "Novidades com a Tina".
+ * inferior direito do quadro. Sem óculos. Até 2026-12-17 ficava em "Novidades com a Tina"; hoje
+ * é a imagem das páginas de conteúdo (imagens-conteudo.ts) e a origem do avatar tinaFace.
  */
 export const tinaHalf = {
   src: "/media/tina/tina-meio-corpo.webp",

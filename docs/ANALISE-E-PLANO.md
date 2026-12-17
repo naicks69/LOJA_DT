@@ -195,6 +195,14 @@ mesma pose, camisa polo da DT Log por fora da calça, sem óculos), guardada sem
 idêntica; nome novo porque /media tem cache imutável). `Personagem 3D DT LOG Acenando.png`
 segue guardada, mas saiu do site. As imagens da cintura para cima (abaixo) não mudaram.
 
+**Tina de Novidades (2026-12-17):** a pedido da DT Log, o card de "Novidades com a Tina"
+(página inicial e /novidades) e as imagens de compartilhamento da página inicial e de Novidades
+passaram a usar `Tina acenando sorriso fechado - 2026-12-17.webp` (1024×1535, corpo inteiro,
+fundo transparente, sorriso fechado, sem óculos), guardada sem alteração em
+`assets-originais/tina/` e publicada como `public/media/tina/tina-novidades.webp` (cópia
+idêntica). A Tina da cintura para cima (abaixo) saiu desses lugares, mas continua nas páginas de
+conteúdo e como origem do avatar redondo.
+
 **Segunda imagem (2026-12-10):** `tina_acenando_site01.png` (de `tina_acenando_site01.rar`;
 dentro dele o arquivo se chamava `785ef9b8-be01-4908-897d-ad78eaf8dabe.png`), 1024×1536,
 fundo transparente — a Tina da cintura para cima, acenando, sem óculos. Guardada sem

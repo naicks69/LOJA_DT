@@ -56,7 +56,7 @@ export const imageVariants: Record<string, ReadonlyArray<readonly [number, strin
   "/media/marcas/vdt-solar-completa-1b830776.webp": [[96, "e0e02768"], [256, "b8240a95"], [384, "5f540d75"], [640, "d4134c43"], [1080, "8ff7fe7a"]],
   "/media/marcas/vdt-teens-completa-91c4b43b.webp": [[96, "134b4e11"], [256, "c012f01e"], [384, "60199603"], [640, "5efc8f8e"], [1080, "b3e1f942"]],
   "/media/marcas/vdt-titanio-completa-1ea00112.webp": [[96, "a96470fb"], [256, "ddaa11cf"], [384, "617759d2"], [640, "22588dcd"], [1080, "e264d69b"]],
-  "/media/tina/tina-acenando.webp": [[96, "16a6d132"], [256, "2e30542e"], [384, "a3fface0"], [640, "6aab1940"]],
+  "/media/tina/tina-acenando-v2.webp": [[96, "2327d060"], [256, "0a312e19"], [384, "228a34a1"], [640, "473a1edb"]],
   "/media/tina/tina-meio-corpo.webp": [[96, "6c5123d1"], [256, "9ad52824"], [384, "aa56cec8"], [640, "feca79c3"]],
   "/media/tina/tina-rosto.webp": [[96, "3db1cd52"], [256, "fd6b45e7"]],
 };
@@ -116,7 +116,7 @@ export const imageVariantsAvif: Record<string, ReadonlyArray<readonly [number, s
   "/media/marcas/vdt-solar-completa-1b830776.webp": [[256, "2bc78e31"], [384, "7298591b"], [640, "dcdfa68d"], [1080, "54e58f3a"], [1400, "520372c9"]],
   "/media/marcas/vdt-teens-completa-91c4b43b.webp": [[256, "e460b150"], [384, "77b0576a"], [640, "c37c5eb7"], [1080, "ec0bf8b9"], [1400, "51f7a693"]],
   "/media/marcas/vdt-titanio-completa-1ea00112.webp": [[96, "e73be361"], [256, "3d855793"], [384, "49817651"], [640, "f50e0ddf"], [1080, "73476dd9"], [1400, "dcad51b6"]],
-  "/media/tina/tina-acenando.webp": [[96, "bd395a61"], [256, "e613e48a"], [384, "def19360"], [640, "5545fd1d"]],
+  "/media/tina/tina-acenando-v2.webp": [[96, "7d6a0293"], [256, "a4df79c6"], [384, "b0f2eec1"], [640, "2deffa15"]],
   "/media/tina/tina-meio-corpo.webp": [[96, "295d5276"], [256, "00010dba"], [384, "8e9ef226"], [640, "5fd29cc5"]],
   "/media/tina/tina-rosto.webp": [[96, "a516eb8e"], [256, "2eedb078"]],
 };

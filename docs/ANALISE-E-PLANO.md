@@ -185,6 +185,13 @@ então continua **não** sendo exibida como se usasse os lançamentos; as imagen
 cada modelo entram nos cards da vitrine. A imagem anterior (`Tina - Essencia.webp`,
 apresentando o spray "Essências") continua guardada, mas saiu do site.
 
+**Imagem nova de corpo inteiro (2026-12-17):** a pedido da DT Log, a Tina da seção de
+lançamentos passou a ser `Tina acenando - 2026-12-17.webp` (1024×1535, fundo transparente,
+mesma pose, camisa polo da DT Log por fora da calça, sem óculos), guardada sem alteração em
+`assets-originais/tina/` e publicada como `public/media/tina/tina-acenando-v2.webp` (cópia
+idêntica; nome novo porque /media tem cache imutável). `Personagem 3D DT LOG Acenando.png`
+segue guardada, mas saiu do site. As imagens da cintura para cima (abaixo) não mudaram.
+
 **Segunda imagem (2026-12-10):** `tina_acenando_site01.png` (de `tina_acenando_site01.rar`;
 dentro dele o arquivo se chamava `785ef9b8-be01-4908-897d-ad78eaf8dabe.png`), 1024×1536,
 fundo transparente — a Tina da cintura para cima, acenando, sem óculos. Guardada sem

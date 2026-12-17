@@ -89,8 +89,9 @@ export function LaunchShowcase({
             <Reveal className="@container md:col-span-5" amount={0.15}>
               <figure className="relative h-[min(calc(100svh-7rem),125cqw)] overflow-hidden rounded-[22px] bg-mist md:h-[min(calc(100svh-7rem),130cqw)] md:rounded-[28px]">
                 {/* Tina de corpo inteiro, em pé dentro do quadro (a imagem tem fundo transparente) */}
-                <div className="absolute bottom-6 left-1/2 aspect-[941/1672] h-[calc(100%-4.5rem)] -translate-x-1/2">
-                  <span aria-hidden="true" className="absolute bottom-0 left-[61%] h-[2.2%] w-[42%] -translate-x-1/2 translate-y-1/2 rounded-[50%] bg-ink/15 blur-[6px]" />
+                <div className="absolute bottom-6 left-1/2 aspect-[1024/1535] h-[calc(100%-4.5rem)] -translate-x-1/2">
+                  {/* Sombra no chão, sob os pés (na imagem: de 43% a 72% da largura, 0,8% acima da base) */}
+                  <span aria-hidden="true" className="absolute bottom-[0.8%] left-[57%] h-[2.2%] w-[36%] -translate-x-1/2 translate-y-1/2 rounded-[50%] bg-ink/15 blur-[6px]" />
                   <Image
                     src={tinaPortrait.src}
                     alt="Tina, a embaixadora digital da DT Log, acenando, de camisa polo com o logo DT Log"

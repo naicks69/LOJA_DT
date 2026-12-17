@@ -146,15 +146,16 @@ export const monoColors: MonoColor[] = [
 ];
 
 /**
- * Tina, embaixadora digital da DT Log (enviada pela DT Log em 2026-12-10, de corpo
- * inteiro, acenando, com fundo transparente). Ela não usa óculos nesta imagem:
- * as imagens dela com cada lançamento entram nos cards da vitrine.
+ * Tina, embaixadora digital da DT Log, de corpo inteiro, acenando, com fundo transparente.
+ * Desde 2026-12-17 é a imagem nova enviada pela DT Log nessa data (antes:
+ * "Personagem 3D DT LOG Acenando.png", de 2026-12-10, que segue guardada). Ela não usa
+ * óculos nesta imagem: as imagens dela com cada lançamento entram nos cards da vitrine.
  */
 export const tinaPortrait = {
-  src: "/media/tina/tina-acenando.webp",
-  width: 941,
-  height: 1672,
-  original: "Personagem 3D DT LOG Acenando.png",
+  src: "/media/tina/tina-acenando-v2.webp",
+  width: 1024,
+  height: 1535,
+  original: "Tina acenando - 2026-12-17.webp",
 };
 
 /**

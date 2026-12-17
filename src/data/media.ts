@@ -36,7 +36,7 @@ const v = (slug: string) => ({
  * Primeira dobra — filme contínuo em que as armações se sucedem, passando pelo cinza do
  * fundo, alternando a peça inteira (de longe) e detalhes de perto em vários ângulos.
  * Montado por scripts/montar-hero.mjs a partir dos vídeos de apresentação em Full HD
- * (paisagem 1920×1080, retrato 720×1080).
+ * (paisagem 1920×1080, retrato 720×1560 — a proporção das telas de celular).
  */
 const heroV = `?v=${HERO_VERSAO}`; // /media é servido com cache imutável: endereço novo a cada filme
 export const heroFilm = {

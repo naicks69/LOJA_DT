@@ -62,11 +62,14 @@ No site, o filme ocupa a primeira dobra inteira e passa por trás do menu e da l
 referência). O tom do fundo é igualado ao cinza da página; a câmera só é desacelerada (por
 interpolação de movimento) onde o plano original é curto demais. A passagem de um trecho ao
 outro é pelo cinza do fundo: a peça que sai se dissolve no fundo e a próxima surge dele, sem
-sobrepor duas imagens. Nas telas em retrato, cada trecho tem o próprio recorte (720×1080),
-centrado no detalhe, com os closes em resolução nativa; nos planos em que a armação ocupa
-quase toda a largura (giros e vistas de longe), ela aparece inteira, reduzida, com a parede e o
-chão do próprio estúdio estendidos acima e abaixo. O fim do filme emenda no começo, então
-o loop não tem costura. Entrega: 1920×1080 (paisagem) e 720×1080 (retrato), sem ampliação.
+sobrepor duas imagens. Nas telas em retrato, o quadro tem a proporção dos celulares atuais
+(720×1560) e cada trecho entra numa faixa com a largura toda da tela, centrada no detalhe: nos
+closes, um recorte de 1080 px do original; nos giros, o quadro inteiro (1920 px), como no
+computador; acima e abaixo, a imagem se
+dissolve no cinza do fundo. Antes (até 2026-12-17) o retrato era 720×1080 com os closes em recorte
+1:1 de 720 px, e no celular a armação ficava ampliada demais — a DT Log pediu menos zoom. O fim do
+filme emenda no começo, então o loop não tem costura. Entrega: 1920×1080 (paisagem) e 720×1560
+(retrato), sem ampliação.
 
 Ficaram fora: o vídeo com "GENTLE MONSTER" na haste (marca de terceiros), dois vídeos de fundo
 escuro (o menu do site, preto, sumiria sobre eles) e, no vídeo 6, o trecho em que a haste aparece

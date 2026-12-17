@@ -106,7 +106,8 @@ export function Hero() {
     >
       {/* O filme ocupa a primeira dobra inteira, sem máscara, com o menu (transparente) e a
           legenda por cima: nos trechos de longe as bordas já são o cinza da seção; nos de perto,
-          a peça é cortada pela borda da tela, como uma foto. Paisagem: 1920×1080 | retrato: 720×1080. */}
+          a peça é cortada pela borda da tela, como uma foto. Paisagem: 1920×1080 | retrato: 720×1560 (proporção
+          do celular: no retrato cada cena aparece inteira na largura da tela). */}
       <motion.div className="absolute inset-0" style={reduced ? undefined : { y: filmY }}>
         {/* Primeiro quadro do filme como foto, já no HTML: aparece assim que a página abre (antes do
             JavaScript e do filme) e fica por baixo até o filme estar tocando. Com movimento reduzido ou

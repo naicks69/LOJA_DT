@@ -3,7 +3,7 @@
 export const videosAv1: Record<string, string> = {
   "/media/apresentacao/bordo-pingente-coracao-mobile.mp4": "/media/apresentacao/bordo-pingente-coracao-mobile-av1-a1d5b822.mp4",
   "/media/apresentacao/bordo-pingente-coracao.mp4": "/media/apresentacao/bordo-pingente-coracao-av1-a5f73f68.mp4",
-  "/media/apresentacao/hero-continuo-mobile.mp4": "/media/apresentacao/hero-continuo-mobile-av1-5551030c.mp4",
+  "/media/apresentacao/hero-continuo-mobile.mp4": "/media/apresentacao/hero-continuo-mobile-av1-d0cefb34.mp4",
   "/media/apresentacao/hero-continuo.mp4": "/media/apresentacao/hero-continuo-av1-f5de257a.mp4",
   "/media/apresentacao/vdt-kids-cinza-mobile.mp4": "/media/apresentacao/vdt-kids-cinza-mobile-av1-20844ac4.mp4",
   "/media/apresentacao/vdt-kids-cinza.mp4": "/media/apresentacao/vdt-kids-cinza-av1-fc2ca24f.mp4",

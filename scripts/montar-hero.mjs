@@ -19,7 +19,8 @@
  *   próxima surge dele (curva suave), sem sobrepor duas imagens.
  * - O fim do filme emenda exatamente no começo (loop sem costura).
  * - Trabalha e entrega em 1920×1080 (resolução dos originais) para telas em paisagem e
- *   720×1080 para celulares em retrato (detalhes de perto em recorte nativo, sem ampliar).
+ *   720×1560 para celulares em retrato (proporção das telas de celular atuais; cada cena aparece
+ *   inteira na largura da tela, sem ampliar — veja RETRATO).
  *
  * Os originais em assets-originais/ são apenas lidos; nada é sobrescrito.
  * Uso: node scripts/montar-hero.mjs [--limpar]   (requer ffmpeg e ffprobe no PATH)
@@ -47,10 +48,15 @@ const FEATHER = 110 * K; // px de transição padrão entre o quadro original e 
 const REACH = 90 * K; // px em que o fundo estendido ainda segue o vídeo antes de virar cinza comum
 const MARGIN = { x: 64 * K, y: 44 * K }; // folga (px) em volta da armação antes de o fundo se dissolver
 const FADE_OUT = 0.5; // comprimento da dissolução do fundo (fração do semieixo)
-// Retrato (celular, tela cheia): quadro 720×1080. Os detalhes de perto entram em recorte nativo
-// de 720×1080; os trechos de longe, num recorte de `longe` px de largura completado em cima e
-// embaixo pelo cinza do fundo e reduzido ao quadro (a armação inteira cabe na tela estreita).
-const RETRATO = { w: 720, h: 1080, longe: 1080 };
+// Retrato (celular, tela cheia): quadro 720×1560, a proporção das telas de celular atuais (o site
+// mostra o filme sem cortar quase nada dos lados). Cada trecho entra numa faixa com a largura toda
+// do quadro: um recorte de `perto` px do original nos detalhes de perto, a largura `inteiro` (o
+// quadro todo, como no computador) nos giros — a armação se aproxima durante o giro e passaria das
+// bordas num recorte menor — e `longe` px nos trechos de longe, reduzido a 720 px de largura; em cima e embaixo, a imagem se
+// dissolve no cinza comum em `fade` px. Antes (até 2026-12-17) o quadro era 720×1080 e os detalhes
+// entravam em recorte 1:1 de 720 px — no celular, com o corte da tela, sobravam ~460 px do original
+// e a armação ficava ampliada demais (pedido da DT Log: menos zoom no celular).
+const RETRATO = { w: 720, h: 1560, perto: 1080, longe: 1080, fade: 110 };
 const WIDE_ZOOM = 0.82; // escala extra dos trechos de longe (o filme é exibido de ponta a ponta)
 const FADE_CLOSE = 0.8; // passagem entre dois detalhes da mesma armação (s)
 const FLAT_MAX = { longe: 1.2, perto: 1.5 }; // ganho máximo da correção de vinheta
@@ -86,8 +92,8 @@ const file = (k) => join(SRC, VIDEOS[k]);
  *   os giros em que a parede do estúdio não é lisa; o ajuste `flat` é normalizado no centro do quadro.
  * mx: centro (fração da largura) do recorte usado nas telas em retrato (padrão 0,5).
  * sobe: px que o quadro inteiro sobe (a peça de longe fica acima da legenda do site).
- * inteiro: largura (px do original) que aparece inteira no retrato, em vez do recorte 1:1 — para
- *   os giros em que a armação ocupa quase toda a largura do quadro.
+ * inteiro: largura (px do original) que aparece inteira no retrato, em vez do recorte dos detalhes —
+ *   para os giros em que a armação ocupa quase toda a largura do quadro.
  * O primeiro trecho é dividido em `split` para fechar o loop sem costura.
  * from/to nunca atravessam um corte de cena nem uma emenda forte da geração do vídeo (salto de um
  * quadro, que a câmera lenta transforma em tranco visível): p. ex. 9.mp4 em 5,15 s e o corte de
@@ -367,39 +373,23 @@ const master =
     : combine("master.mp4");
 const mobileX = (p, w) => Math.min(W - w, Math.max(0, Math.round((p.mx ?? TARGET.x) * W - w / 2)));
 const retrato = (p) => {
-  if (p.inteiro) {
-    // Giro inteiro: reduz a largura `inteiro` ao retrato e estende acima e abaixo a parede e o chão
-    // do próprio estúdio (última linha repetida, desfocada só na horizontal para não riscar), que
-    // se dissolve no cinza comum à medida que se afasta da imagem; a imagem nítida tem as bordas
-    // de cima e de baixo esfumadas.
-    const w = p.inteiro;
-    const h = Math.round((H * RETRATO.w) / w) & ~1;
-    const top = ((RETRATO.h - h) / 2) & ~1;
-    const bottom = RETRATO.h - h - top;
-    const L = `r${p.id.replace(/\W/g, "")}`;
-    return (
-      `,crop=${w}:${H}:${mobileX(p, w)}:0,scale=${RETRATO.w}:${h}:flags=lanczos+accurate_rnd,split[${L}a][${L}b];` +
-      `[${L}a]pad=${RETRATO.w}:${RETRATO.h}:0:${top},fillborders=top=${top}:bottom=${bottom}:mode=smear,` +
-      `gblur=sigma=28:sigmaV=0[${L}e];` +
-      `color=c=0x${hex}:s=${RETRATO.w}x${RETRATO.h}:r=24,format=yuva420p,` +
-      `geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*clip((max(${top}-Y,Y-${top + h})-24)/240,0,1)'[${L}c];` +
-      `[${L}e][${L}c]overlay=0:0:shortest=1:format=yuv420[${L}f];` +
-      `[${L}b]format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*clip(min(Y,H-1-Y)/56,0,1)'[${L}p];` +
-      `[${L}f][${L}p]overlay=0:${top}:format=yuv420,format=yuv420p`
-    );
-  }
-  if (p.perto) return `,crop=${RETRATO.w}:${RETRATO.h}:${mobileX(p, RETRATO.w)}:0`; // 1:1, nativo
-  // Longe: as bordas já são o cinza do fundo; completa a altura e reduz ao quadro de retrato.
-  const w = RETRATO.longe;
-  const h = Math.round((w * RETRATO.h) / RETRATO.w);
+  // Faixa com a largura toda do quadro: recorte de `w` px do original (centrado em `mx`), reduzido a
+  // 720 px; a imagem nítida se dissolve no cinza comum em cima e embaixo. O cinza vem do próprio
+  // trecho (pad + drawbox) para manter os tempos dele na sobreposição.
+  const w = p.inteiro ?? (p.perto ? RETRATO.perto : RETRATO.longe);
+  const h = Math.round((H * RETRATO.w) / w) & ~1;
+  const top = ((RETRATO.h - h) / 2) & ~1;
+  const L = `r${p.id.replace(/\W/g, "")}`;
   return (
-    `,crop=${w}:${H}:${mobileX(p, w)}:0,pad=${w}:${h}:0:${(h - H) / 2}:color=0x${hex},` +
-    `scale=${RETRATO.w}:${RETRATO.h}:flags=lanczos+accurate_rnd`
+    `,crop=${w}:${H}:${mobileX(p, w)}:0,scale=${RETRATO.w}:${h}:flags=lanczos+accurate_rnd,split[${L}a][${L}b];` +
+    `[${L}a]pad=${RETRATO.w}:${RETRATO.h}:0:${top},drawbox=x=0:y=0:w=iw:h=ih:color=0x${hex}@1:t=fill[${L}c];` +
+    `[${L}b]format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='255*clip(min(Y,H-1-Y)/${RETRATO.fade},0,1)'[${L}p];` +
+    `[${L}c][${L}p]overlay=0:${top}:format=yuv420,format=yuv420p`
   );
 };
 const masterMobile = combine("master-retrato.mp4", retrato);
 
-/** 4) Entregas: paisagem 1920×1080, retrato 720×1080 e pôsteres (1º quadro), sem ampliar nada. */
+/** 4) Entregas: paisagem 1920×1080, retrato 720×1560 e pôsteres (1º quadro), sem ampliar nada. */
 const tags = ["-colorspace", "smpte170m", "-color_primaries", "bt709", "-color_trc", "iec61966-2-1", "-color_range", "tv"];
 const h264 = (crf) => [
   "-an", "-c:v", "libx264", "-preset", "slow", "-crf", String(crf), "-profile:v", "high",

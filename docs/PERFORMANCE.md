@@ -96,7 +96,7 @@ Nenhum elemento visual foi retirado. O filme de abertura, a legenda com as frase
 | Filme | H.264 | AV1 | Redução | Fidelidade (SSIM) |
 | --- | --- | --- | --- | --- |
 | Abertura (computador, 1920 × 1080, 60 s) | 16,85 MB | 4,31 MB | 74% | 0,9969 |
-| Abertura (celular, 720 × 1080) | 4,24 MB | 1,73 MB | 59% | 0,9971 |
+| Abertura (celular, 720 × 1560; até 2026-12-17 era 720 × 1080, 4,24 MB / 1,73 MB) | 3,36 MB | 1,58 MB | 53% | 0,9984 |
 | Fotossensível creme / dourada / marrom (1080p) | 4,59 / 4,97 / 4,93 MB | 1,25 / 1,59 / 1,57 MB | 68 a 73% | 0,9970 a 0,9972 |
 | Fotossensível, versões de celular (720p) | 1,67 / 1,93 / 1,77 MB | 0,78 / 0,99 / 0,95 MB | 46 a 53% | 0,9967 a 0,9969 |
 | "Em movimento": pingente coração / gatinho (720p) | 2,36 / 2,08 MB | 0,69 / 0,46 MB | 71 e 78% | 0,9964 e 0,9970 |
@@ -106,7 +106,7 @@ Nenhum elemento visual foi retirado. O filme de abertura, a legenda com as frase
 - **Sob demanda e depois do resto:** nenhum filme vem no HTML; cada um ganha o endereço só depois do `load` e quando está perto da tela (o de abertura, que já está na tela, logo depois do `load`). Na Coleção Fotossensível, só o filme da cor escolhida baixa por inteiro; as outras cores baixam o começo, e a cor que a pessoa mira (cursor, foco ou toque na amostra) passa a baixar inteira antes do clique, para a troca continuar instantânea.
 - **Pôster adequado:** cada filme tem pôster (primeiro quadro), em versão de celular e de computador; o da primeira dobra vem com prioridade alta.
 - **Sem áudio automático:** todos os vídeos são `muted`, sem trilha de áudio no arquivo, e não há reprodução com som.
-- **Celular:** versões próprias (720 × 1080 em retrato para a abertura; 720p e 480p para os demais), agora também em AV1 onde o aparelho decodifica por hardware.
+- **Celular:** versões próprias (720 × 1560 em retrato para a abertura, na proporção da tela; 720p e 480p para os demais), agora também em AV1 onde o aparelho decodifica por hardware.
 - **Economia de dados:** com "economizar dados" ligado ou em 2G, os filmes não baixam; fica o pôster.
 - **Movimento reduzido:** o filme de abertura fica parado no primeiro quadro, como antes.
 

@@ -16,12 +16,12 @@
     "bytesAv1": 694241
   },
   "/media/apresentacao/hero-continuo-mobile.mp4": {
-    "fonteSha": "a14b4ec98b2a6a11382461a1d41d3151376df3c7513f21a675a5250916dfe76b",
+    "fonteSha": "273166ef1384aa394c32fff6f04ef7b70f4458222bd83380c8b51dcd04fe45f8",
     "crf": 34,
-    "av1": "/media/apresentacao/hero-continuo-mobile-av1-5551030c.mp4",
-    "ssim": 0.997,
-    "bytesH264": 4690036,
-    "bytesAv1": 1919680
+    "av1": "/media/apresentacao/hero-continuo-mobile-av1-d0cefb34.mp4",
+    "ssim": 0.9984,
+    "bytesH264": 3362984,
+    "bytesAv1": 1575506
   },
   "/media/apresentacao/hero-continuo.mp4": {
     "fonteSha": "cb0478853e193d3d7a928565d94d3461cac40a5edc09ca90518595256e4a2cd3",

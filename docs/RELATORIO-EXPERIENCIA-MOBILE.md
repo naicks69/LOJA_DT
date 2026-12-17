@@ -73,9 +73,10 @@ npm run og:gerar
   no link da página inicial. O site usa somente o nome DT Log: a DT Log não tem mais relação com a
   distribuidora anterior (2026-12-14). A exceção é o rodapé do site, que continua igual a pedido da
   DT Log (e-mail e "© DT Log · Visão de Todos Distribuidora").
-- **Imagem da página inicial:** a Tina acenando, com o slogan "Escolha a sua com a Tina."
+- **Imagem da página inicial:** a Tina acenando, com o slogan "Escolha a sua VDT com a Tina."
   (escolhido em 2026-12-17; antes era "Novidades com a Tina.") e "Lançamentos, promoções e as 17
-  marcas da DT Log". É também a imagem padrão de qualquer página sem imagem
+  marcas da DT Log". Texto do link (descrição do site): "Qual delas é a sua? Solar e clip-on de
+  17 marcas, com lançamentos apresentados pela Tina." É também a imagem padrão de qualquer página sem imagem
   própria. A Tina aparece como já está no site, sem óculos.
 - **24 imagens de compartilhamento** (`public/media/og/`), geradas por `scripts/gerar-og.ts`:
   - páginas: início, armações, marcas, Coleção Fotossensível, lançamentos, novidades e fornecedores;

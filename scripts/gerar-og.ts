@@ -53,6 +53,7 @@ const brands = [...brandsSrc.matchAll(/\{ slug: "([^"]+)", name: "([^"]+)"/g)].m
 type Card = {
   key: string;
   label: string;
+  /** "\n" força a quebra de linha. */
   title: string;
   sub: string;
   /** Uma foto ou um mosaico de 4. */
@@ -61,12 +62,14 @@ type Card = {
   position?: string;
   /** Foto com fundo transparente (Tina): vai num fundo cinza, encostada no canto inferior direito. */
   cutout?: boolean;
+  /** Tamanho do título em px, quando a quebra automática deixaria uma palavra sozinha numa linha. */
+  titleSize?: number;
 };
 
 const cards: Card[] = [
   // Página inicial (o link mais compartilhado): a Tina e o slogan escolhido em 2026-12-17, um convite
   // para escolher a armação (sem prometer preço, estoque nem prazo).
-  { key: "inicio", label: "DT Log", title: "Escolha a sua com a Tina.", sub: "Lançamentos, promoções e as 17 marcas da DT Log.", photos: [TINA], cutout: true },
+  { key: "inicio", label: "DT Log", title: "Escolha a sua\nVDT com a Tina.", titleSize: 54, sub: "Lançamentos, promoções e as 17 marcas da DT Log.", photos: [TINA], cutout: true },
   { key: "armacoes", label: "Catálogo", title: "Armações.", sub: "Grau, solar e clip-on das 17 marcas da DT Log, com filtros por cor e preço.", photos: [DESTAQUE_1] },
   { key: "marcas", label: "Nossas marcas", title: "17 marcas. Uma assinatura.", sub: "DT EYEWEAR, VDT, ICON, VDT GOLD, BEE, RIO, DTRACK e mais.", photos: brands.slice(0, 4).map((b) => b.photo) },
   { key: "colecao-fotossensivel", label: "Lançamento especial", title: "Coleção Fotossensível.", sub: "Lentes que escurecem com os raios UV e clareiam em ambientes fechados.", photos: [FOTOSSENSIVEL] },
@@ -100,7 +103,7 @@ body{font-family:Archivo,sans-serif;color:#0b0b0c;display:grid;grid-template-col
 .logo{width:168px;height:auto;display:block}
 .label{display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:.16em;text-transform:uppercase;font-stretch:82%;font-weight:560;color:#8a8a87}
 .dot{width:9px;height:9px;border-radius:50%;background:#e3141b}
-h1{margin-top:22px;font-size:${long ? 58 : 72}px;line-height:.95;letter-spacing:-.04em;font-weight:600;font-stretch:112%}
+h1{margin-top:22px;font-size:${c.titleSize ?? (long ? 58 : 72)}px;line-height:.95;letter-spacing:-.04em;font-weight:600;font-stretch:112%}
 .sub{margin-top:22px;font-size:22px;line-height:1.35;color:#3a3a3c;max-width:30ch}
 .foot{font-size:15px;color:#8a8a87;letter-spacing:.02em}
 .right{position:relative;overflow:hidden;background:#f0f0f0}
@@ -113,7 +116,7 @@ h1{margin-top:22px;font-size:${long ? 58 : 72}px;line-height:.95;letter-spacing:
   <svg class="logo" viewBox="${DTLOG_VIEWBOX}" aria-label="DT Log"><path d="${DTLOG_LETTERS}" fill="#0b0b0c" fill-rule="evenodd"/><path d="${DTLOG_SMILE}" fill="#0b0b0c" fill-rule="evenodd"/></svg>
   <div>
     <p class="label"><span class="dot"></span>${esc(c.label)}</p>
-    <h1>${esc(c.title)}</h1>
+    <h1>${esc(c.title).replace(/\n/g, "<br>")}</h1>
     <p class="sub">${esc(c.sub)}</p>
   </div>
   <p class="foot">Armações de grau, óculos de sol e clip-on</p>

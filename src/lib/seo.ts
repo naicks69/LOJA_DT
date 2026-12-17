@@ -16,7 +16,7 @@ export function ogImage(key: string, alt: string): ShareImage {
   return { url: ogFiles[key] ?? ogFiles.inicio, width: 1200, height: 630, alt };
 }
 
-export const DEFAULT_SHARE_IMAGE = ogImage("inicio", "Tina, a embaixadora digital da DT Log, acenando: escolha a sua com a Tina");
+export const DEFAULT_SHARE_IMAGE = ogImage("inicio", "Tina, a embaixadora digital da DT Log, acenando: escolha a sua VDT com a Tina");
 
 /**
  * Metadados completos de uma página: título, descrição comercial, URL canônica e Open Graph / Twitter

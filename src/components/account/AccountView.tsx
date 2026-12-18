@@ -1,14 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Field } from "@/components/ui/Field";
 import { Button } from "@/components/ui/Button";
-import { IconBag, IconHeart, IconLock } from "@/components/icons/Icons";
-import { useFavorites } from "@/store/favorites";
-import { useCart, cartCount } from "@/store/cart";
-import { useUI } from "@/store/ui";
+import { IconLock } from "@/components/icons/Icons";
+import { AtalhosDaConta } from "./AtalhosDaConta";
 import { LIMITES, validarConta } from "@/lib/formularios";
 import { cn } from "@/lib/cn";
 
@@ -25,10 +22,6 @@ export function AccountView() {
   const [nome, setNome] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState(false);
-  const favs = useFavorites((s) => s.slugs.length);
-  const items = useCart((s) => cartCount(s.lines));
-  const hydrated = useUI((s) => s.hydrated);
-  const setCart = useUI((s) => s.setCart);
 
   // Link direto para a aba de cadastro: /conta?aba=criar (ex.: vindo de um aplicativo externo).
   useEffect(() => {
@@ -103,30 +96,12 @@ export function AccountView() {
         </div>
       </div>
 
-      <aside aria-label="Atalhos" className="space-y-3">
-        <Link href="/favoritos" className="group/a flex items-center gap-4 rounded-[18px] border border-ink/10 p-5 transition-colors hover:border-ink">
-          <span className="grid h-11 w-11 place-items-center rounded-full bg-mist text-signal">
-            <IconHeart size={20} />
-          </span>
-          <span className="flex-1">
-            <span className="block text-[15px] font-[600]">Favoritos</span>
-            <span className="block text-[12px] text-steel">{hydrated ? `${favs} ${favs === 1 ? "item salvo" : "itens salvos"}` : "…"} neste navegador</span>
-          </span>
-        </Link>
-        <button type="button" onClick={() => setCart(true)} className="flex w-full items-center gap-4 rounded-[18px] border border-ink/10 p-5 text-left transition-colors hover:border-ink">
-          <span className="grid h-11 w-11 place-items-center rounded-full bg-mist">
-            <IconBag size={20} />
-          </span>
-          <span className="flex-1">
-            <span className="block text-[15px] font-[600]">Sacola</span>
-            <span className="block text-[12px] text-steel">{hydrated ? `${items} ${items === 1 ? "item" : "itens"}` : "…"}</span>
-          </span>
-        </button>
+      <AtalhosDaConta>
         <div className="rounded-[18px] border border-dashed border-ink/15 p-5">
           <p className="text-[15px] font-[600]">Pedidos</p>
           <p className="mt-1 text-[12px] leading-relaxed text-steel">O histórico de pedidos aparece aqui depois que a conta e os pagamentos forem ativados.</p>
         </div>
-      </aside>
+      </AtalhosDaConta>
     </div>
   );
 }

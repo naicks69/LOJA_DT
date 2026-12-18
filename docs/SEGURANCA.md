@@ -119,7 +119,9 @@ Login, cadastro e checkout **conferem o preenchimento no navegador e não enviam
 ### 4.1 Login das lojas — fase de testes (2026-12-18)
 
 Ligado com a **Better Auth** (biblioteca mantida, de código aberto, coleta de uso desligada), no banco
-de `DATABASE_URL`. Só a página escondida `/conta/teste` usa o login; `/conta` continua igual.
+de `DATABASE_URL`. A página `/conta` usa o login quando o teste está ligado (banco + lista
+`CONTA_TESTE_EMAILS`); sem a lista, mostra a tela de demonstração, que não envia nada. `/conta/teste`
+redireciona para `/conta`.
 Código: `src/lib/conta/` e `src/app/api/auth/[...all]/route.ts`.
 
 | Requisito | Como ficou |

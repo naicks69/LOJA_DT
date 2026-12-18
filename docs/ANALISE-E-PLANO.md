@@ -218,9 +218,9 @@ guardado).
 
 **Banco de testes e conta de teste (2026-12-18):** o site está ligado ao banco grátis do Neon em
 São Paulo (conferido em `/api/saude`, trecho `banco`). As tabelas da conta são criadas sozinhas quando
-o servidor sobe. A página escondida `/conta/teste` cria a conta, entra e sai, só para os e-mails da
-variável `CONTA_TESTE_EMAILS` do Render (item AY do formulário). Pedidos ainda não: o teste de compra
-começa quando o catálogo tiver as peças reais da Tray. Detalhes de segurança em `docs/SEGURANCA.md`, 4.1.
+o servidor sobe. A página da conta (`/conta`, ícone de pessoa do topo) cria a conta, entra e sai, só
+para os e-mails da variável `CONTA_TESTE_EMAILS` do Render (item AY do formulário); sem a lista, volta a
+tela de demonstração. O endereço antigo `/conta/teste` leva para `/conta`. Pedidos ainda não. Detalhes de segurança em `docs/SEGURANCA.md`, 4.1.
 
 **Clique na marca abre o catálogo (2026-12-17):** a pedido da DT Log, clicar numa marca leva direto
 ao catálogo filtrado por ela (`/armacoes?categoria=<marca>`), com todas as peças e cores da marca.

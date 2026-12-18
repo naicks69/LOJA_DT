@@ -36,9 +36,9 @@ export function mensagemDeErro(status: number, codigo: string | undefined): stri
 }
 
 /** Entrar ou criar a conta de teste. Envia para /api/auth e, se der certo, recarrega a página. */
-export function FormularioContaTeste() {
+export function FormularioContaTeste({ abaInicial = "entrar" }: { abaInicial?: Aba }) {
   const router = useRouter();
-  const [aba, setAba] = useState<Aba>("entrar");
+  const [aba, setAba] = useState<Aba>(abaInicial);
   const [nome, setNome] = useState("");
   const [loja, setLoja] = useState("");
   const [email, setEmail] = useState("");

@@ -7,6 +7,7 @@ import {
   avaliarDisponibilidade,
   avaliarMidias,
   avaliarPaginas,
+  bancoVistoPeloSite,
   corpoDaIssue,
   juntar,
   planejarIssues,
@@ -159,5 +160,38 @@ describe("alvos da rotina", () => {
     const alvos = JSON.parse(readFileSync(join(import.meta.dirname, "alvos.json"), "utf8")) as { midias: string[] };
     const faltando = alvos.midias.filter((m) => !existsSync(join(raiz, "public", m)) && !existsSync(join(raiz, "src", "app", m)));
     expect(faltando).toEqual([]);
+  });
+});
+
+describe("bancoVistoPeloSite", () => {
+  const corpo = (banco: unknown) => JSON.stringify({ status: "ok", banco });
+
+  it("resume o banco conferido pelo site, com provedor, região e tabelas", () => {
+    expect(bancoVistoPeloSite(corpo({ estado: "ok", provedor: "neon", regiao: "sa-east-1", ms: 179.4, tabelas: "prontas" }))).toBe(
+      "o site conferiu o banco em 179 ms (neon, sa-east-1); tabelas da conta: prontas",
+    );
+  });
+
+  it("conta a falha só com o motivo em uma palavra", () => {
+    expect(bancoVistoPeloSite(corpo({ estado: "falha", motivo: "tempo_esgotado", provedor: "neon" }))).toBe(
+      "o site NÃO conseguiu falar com o banco (tempo_esgotado) (neon)",
+    );
+  });
+
+  it("distingue banco não configurado e conferência em andamento", () => {
+    expect(bancoVistoPeloSite(corpo({ estado: "nao_configurado" }))).toMatch(/não configurado/);
+    expect(bancoVistoPeloSite(corpo({ estado: "verificando" }))).toMatch(/conferindo/);
+  });
+
+  it("não repassa textos estranhos vindos da resposta", () => {
+    const r = bancoVistoPeloSite(corpo({ estado: "falha", motivo: "postgres://u:senha@host/db", provedor: "<b>x</b>" }));
+    expect(r).toBe("o site NÃO conseguiu falar com o banco (motivo desconhecido)");
+  });
+
+  it("devolve null sem corpo, com JSON inválido ou sem o campo banco", () => {
+    expect(bancoVistoPeloSite(undefined)).toBeNull();
+    expect(bancoVistoPeloSite("<html>")).toBeNull();
+    expect(bancoVistoPeloSite(JSON.stringify({ status: "ok" }))).toBeNull();
+    expect(bancoVistoPeloSite(corpo({ estado: "outro" }))).toBeNull();
   });
 });

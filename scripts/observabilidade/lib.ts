@@ -155,6 +155,38 @@ export function avaliarBanco(m: MedidaBanco | null, limiteMb: number, L = LIMITE
   return motivos.length ? alertaExterno("banco-no-limite", `${motivos.join("; ")}.`) : null;
 }
 
+/**
+ * Resume, em uma linha, o que o próprio site diz do banco em /api/saude (campo `banco`). Serve quando
+ * a rotina não tem o segredo BANCO_MONITORAMENTO_URL: o site confere o banco dele e conta só o estado,
+ * o provedor, a região, o tempo e o estado das tabelas da conta (nunca o endereço nem a senha).
+ */
+export function bancoVistoPeloSite(corpo: string | undefined): string | null {
+  if (!corpo) return null;
+  let b: unknown;
+  try {
+    b = (JSON.parse(corpo) as { banco?: unknown }).banco;
+  } catch {
+    return null;
+  }
+  if (!b || typeof b !== "object") return null;
+  const { estado, motivo, provedor, regiao, ms, tabelas } = b as Record<string, unknown>;
+  const texto = (v: unknown) => (typeof v === "string" && /^[\w.-]{1,40}$/.test(v) ? v : null);
+  const onde = [texto(provedor), texto(regiao)].filter(Boolean).join(", ");
+  const sufixo = (onde ? ` (${onde})` : "") + (texto(tabelas) ? `; tabelas da conta: ${texto(tabelas)}` : "");
+  switch (estado) {
+    case "nao_configurado":
+      return "não configurado no site (sem DATABASE_URL)";
+    case "verificando":
+      return "o site ainda está conferindo o banco";
+    case "ok":
+      return `o site conferiu o banco${typeof ms === "number" ? ` em ${Math.round(ms)} ms` : ""}${sufixo}`;
+    case "falha":
+      return `o site NÃO conseguiu falar com o banco (${texto(motivo) ?? "motivo desconhecido"})${sufixo}`;
+    default:
+      return null;
+  }
+}
+
 /** Junta, sem repetir id (o primeiro a aparecer fica; os da rotina vêm antes dos do servidor). */
 export function juntar(...listas: (AlertaExterno | null | undefined)[][]): AlertaExterno[] {
   const vistos = new Set<string>();

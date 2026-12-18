@@ -12,7 +12,8 @@
  *   4. API: o sinal de vida responde o JSON esperado;
  *   5. contadores do servidor (/api/saude/detalhes, com PAINEL_TECNICO_TOKEN): alertas internos;
  *   6. backup: última execução do "Backup do repositório" no GitHub;
- *   7. banco de dados (só com BANCO_MONITORAMENTO_URL): consulta simples, conexões e espaço.
+ *   7. banco de dados: o estado que o site conta em /api/saude; com BANCO_MONITORAMENTO_URL, também
+ *      consulta simples, conexões e espaço.
  *
  * Alertas: uma Issue por alerta ativo (etiqueta "alerta-monitoramento"; o GitHub avisa por e-mail quem
  * acompanha o repositório), lembrete no máximo a cada 3 h, fechada sozinha quando resolve. Com
@@ -36,6 +37,7 @@ import {
   avaliarApi,
   avaliarBackup,
   avaliarBanco,
+  bancoVistoPeloSite,
   avaliarDisponibilidade,
   avaliarMidias,
   avaliarPaginas,
@@ -195,7 +197,10 @@ if (REPO) {
 }
 
 /* ── 7. Banco de dados ── */
-let banco = "não configurado (o site ainda não tem banco; quando tiver, crie o segredo BANCO_MONITORAMENTO_URL com um usuário só de leitura)";
+// Sem o segredo próprio da rotina, vale o que o site conta de si em /api/saude (sem tamanho nem conexões).
+let banco =
+  bancoVistoPeloSite(saude?.corpo) ??
+  "sem informação (o site não contou o estado do banco; para medir tamanho e conexões, crie o segredo BANCO_MONITORAMENTO_URL com um usuário só de leitura)";
 let medidaBanco: MedidaBanco | null = null;
 const LIMITE_MB = Number(env.SAUDE_BANCO_LIMITE_MB) || 1024;
 if (env.BANCO_MONITORAMENTO_URL) {

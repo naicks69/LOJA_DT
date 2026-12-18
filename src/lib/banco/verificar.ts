@@ -55,8 +55,8 @@ export function descreverEndereco(url: string): { provedor: string; regiao?: str
   if (u.protocol !== "postgres:" && u.protocol !== "postgresql:") return null;
   const host = u.hostname.toLowerCase();
   if (!host) return null;
-  // Neon: ep-<nome>[-pooler].<região>.aws.neon.tech (ou .azure.neon.tech)
-  const neon = /^[^.]+\.([a-z0-9-]+)\.(?:aws|azure)\.neon\.tech$/.exec(host);
+  // Neon: ep-<nome>[-pooler][.c-<n>].<região>.aws.neon.tech (ou .azure.neon.tech)
+  const neon = /^[^.]+\.(?:c-\d+\.)?([a-z0-9-]+)\.(?:aws|azure)\.neon\.tech$/.exec(host);
   if (neon) return { provedor: "neon", regiao: neon[1] };
   if (host.endsWith(".neon.tech")) return { provedor: "neon" };
   // Render: dpg-<id>-a.<região>-postgres.render.com (externo) ou dpg-<id>-a (interno)

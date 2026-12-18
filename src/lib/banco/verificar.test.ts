@@ -22,6 +22,8 @@ describe("endereço do banco", () => {
   it("reconhece Neon e Render sem guardar endereço, usuário ou senha", () => {
     expect(descreverEndereco(NEON)).toEqual({ provedor: "neon", regiao: "sa-east-1" });
     expect(descreverEndereco("postgresql://u:p@ep-x-123.us-east-2.aws.neon.tech/db")).toEqual({ provedor: "neon", regiao: "us-east-2" });
+    // Endereços mais novos do Neon trazem um trecho "c-<n>." antes da região
+    expect(descreverEndereco("postgresql://u:p@ep-x-123-pooler.c-2.sa-east-1.aws.neon.tech/db")).toEqual({ provedor: "neon", regiao: "sa-east-1" });
     expect(descreverEndereco("postgresql://u:p@dpg-abc123-a.oregon-postgres.render.com/db")).toEqual({ provedor: "render", regiao: "oregon" });
     expect(descreverEndereco("postgresql://u:p@dpg-abc123-a/db")).toEqual({ provedor: "render" });
     expect(descreverEndereco("postgres://u:p@localhost:5432/db")).toEqual({ provedor: "outro" });

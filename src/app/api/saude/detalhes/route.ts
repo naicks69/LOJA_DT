@@ -1,3 +1,4 @@
+import { estadoDoBanco, resumoPublico } from "@/lib/banco/verificar";
 import { exigirBearer, SEM_CACHE } from "@/lib/observabilidade/rotas";
 import { acompanharAlertas, resumoDeSaude } from "@/lib/observabilidade/saude";
 
@@ -12,5 +13,5 @@ export function GET(request: Request): Response {
   if (recusa) return recusa;
   const r = resumoDeSaude();
   acompanharAlertas(r.alertas);
-  return Response.json(r, { headers: SEM_CACHE });
+  return Response.json({ ...r, banco: resumoPublico(estadoDoBanco()) }, { headers: SEM_CACHE });
 }

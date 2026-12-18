@@ -64,6 +64,7 @@ Data: 15/12/2026. Evidências: [`docs/evidencias/teste-observabilidade-2026-12-1
 | Senha do painel | `src/lib/observabilidade/acesso.ts`, conferida em `src/proxy.ts` |
 | Painel (HTML sem JavaScript) | `src/lib/observabilidade/painel.ts`, rota `src/app/admin/saude/route.ts` |
 | Sinal de vida público | `src/app/api/saude/route.ts` |
+| Conferência do banco do site (`DATABASE_URL`) | `src/lib/banco/verificar.ts`, mostrada em `/api/saude` |
 | Detalhes, resumo da rotina e simulação (com token) | `src/app/api/saude/{detalhes,verificacao,simular}/route.ts` |
 | Rotina externa | `scripts/observabilidade/verificar-saude.ts` + `lib.ts` + `alvos.json`, `.github/workflows/saude-do-site.yml` |
 | Diagnóstico pelos logs | `scripts/observabilidade/diagnosticar.ts` + `diagnostico.ts` |
@@ -88,10 +89,11 @@ mesmos contadores e alertas.
 | Memória do servidor | Amostragem a cada minuto (o plano gratuito tem 512 MB) | Painel, alerta `memoria-alta` |
 | Acesso indevido | Senha errada no painel, limites de tentativas estourados, área administrativa | Log `"evento":"seguranca"`, alertas `falhas-de-autenticacao` e `possivel-abuso` |
 | Backup | Última execução do "Backup do repositório" no GitHub | Alertas `falha-de-backup` e `backup-atrasado` |
-| Banco de dados | Consulta simples, conexões e espaço. Só com `BANCO_MONITORAMENTO_URL`; o site ainda não tem banco | Alertas `banco-indisponivel` e `banco-no-limite` |
+| Banco de dados | Rotina: consulta simples, conexões e espaço, só com `BANCO_MONITORAMENTO_URL`. Site: com `DATABASE_URL`, o próprio servidor confere se o banco responde, em segundo plano, no máximo a cada 6 horas (10 min depois de uma falha), para não manter acordado o banco grátis do Neon | `/api/saude` → `banco` (`estado`, `motivo` em uma palavra, `provedor`, `regiao`, `ms`; nunca endereço, usuário ou senha), log `"tipo":"banco_conferido"`, alertas `banco-indisponivel` e `banco-no-limite` (rotina) |
 
 Páginas e mídias conferidas pela rotina: `scripts/observabilidade/alvos.json`. Ao trocar o nome
-de um arquivo de mídia principal, atualize esse arquivo.
+de um arquivo de mídia principal, atualize esse arquivo (um teste em `scripts/observabilidade/lib.test.ts`
+falha se uma mídia listada não existir mais).
 
 ## 4. Logs estruturados
 

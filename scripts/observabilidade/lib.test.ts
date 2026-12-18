@@ -150,3 +150,14 @@ describe("Issues", () => {
     ]);
   });
 });
+
+describe("alvos da rotina", () => {
+  it("toda mídia conferida existe no site (troca de nome de arquivo precisa atualizar alvos.json)", async () => {
+    const { readFileSync, existsSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const raiz = join(import.meta.dirname, "..", "..");
+    const alvos = JSON.parse(readFileSync(join(import.meta.dirname, "alvos.json"), "utf8")) as { midias: string[] };
+    const faltando = alvos.midias.filter((m) => !existsSync(join(raiz, "public", m)) && !existsSync(join(raiz, "src", "app", m)));
+    expect(faltando).toEqual([]);
+  });
+});

@@ -137,6 +137,15 @@ export const INFO = {
     "termos",
     "Quem compra na loja: consumidor final, óticas/franqueados (revenda) ou os dois",
     "Muda as regras aplicáveis: o Código de Defesa do Consumidor protege o consumidor final; compras para revenda seguem o contrato comercial.",
+    // Resposta da DT Log (2026-12-18): qualquer loja compra, da rede ou de fora; o consumidor final não.
+    "lojas e óticas (pessoa jurídica, com CNPJ), para revenda; o consumidor final não compra no site",
+  ),
+  pedidoMinimo: campo(
+    "termos",
+    "Pedido mínimo",
+    "Regra de compra que aparece antes de finalizar o pedido.",
+    // Decisão da DT Log (2026-12-18): mínimo só na primeira compra de loja nova, somando as unidades.
+    "na primeira compra, a loja nova leva no mínimo 20 peças, somando as unidades (pode repetir o mesmo modelo). Lojas que já são clientes da DT Log não têm esse mínimo",
   ),
   confirmacaoPedido: campo("termos", "Como o cliente recebe a confirmação do pedido (e-mail, WhatsApp)", "Confirmação imediata do pedido (Decreto 7.962/2013, art. 4º, III)."),
   idadeMinima: campo("termos", "Idade mínima para criar conta e comprar", "Termos de Uso."),
@@ -156,11 +165,14 @@ export const LOJA: {
   pagamentosAtivos: boolean;
   freteAtivo: boolean;
   contaAtiva: boolean;
+  /** Consumidor final compra no site? Resposta da DT Log (2026-12-18): não, só lojas com CNPJ. */
+  vendeAoConsumidor: boolean;
 } = {
   assinaturas: false,
   pagamentosAtivos: false,
   freteAtivo: false,
   contaAtiva: false,
+  vendeAoConsumidor: false,
 };
 
 /** Prazos que vêm da lei (não são condição comercial da DT Log). */

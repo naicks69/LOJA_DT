@@ -21,7 +21,7 @@ const secoes: Secao[] = [
           precisar dizer o motivo. É o direito de arrependimento (Código de Defesa do Consumidor, art. 49).
         </p>
         <p>
-          Esta regra protege o consumidor. Compras para revenda seguem o acordo comercial: quem compra na loja é{" "}
+          Esta regra protege o consumidor. Compras para revenda seguem o acordo comercial. Quem compra na loja:{" "}
           <Campo id="publico" rotulo="consumidor final, revenda ou os dois" />.
         </p>
       </>

@@ -25,6 +25,15 @@ export function PrecoInfo() {
   );
 }
 
+/** Quem compra e o pedido mínimo da primeira compra (decisão da DT Log, 2026-12-18). */
+export function PedidoMinimoInfo() {
+  return (
+    <>
+      Venda para <Campo id="publico" rotulo="quem compra" />. Pedido mínimo: <Campo id="pedidoMinimo" rotulo="pedido mínimo" />.
+    </>
+  );
+}
+
 export function PagamentoInfo({ curto = false }: { curto?: boolean }) {
   return (
     <>
@@ -94,6 +103,7 @@ export function RenovacaoInfo({ valor, periodicidade, cancelamento }: { valor: s
 
 const LINHAS: { id: string; titulo: string; href: string; link: string; conteudo: (curto: boolean) => ReactNode }[] = [
   { id: "precos", titulo: "Preços", href: "/termos-de-uso#precos", link: "Termos de Uso", conteudo: () => <PrecoInfo /> },
+  { id: "pedido-minimo", titulo: "Quem compra e pedido mínimo", href: "/termos-de-uso#pedido-minimo", link: "Termos de Uso", conteudo: () => <PedidoMinimoInfo /> },
   { id: "pagamento", titulo: "Pagamento", href: "/termos-de-uso#pagamento", link: "Termos de Uso", conteudo: (c) => <PagamentoInfo curto={c} /> },
   { id: "entrega", titulo: "Entrega", href: "/politica-de-entrega", link: "Política de Entrega", conteudo: (c) => <EntregaInfo curto={c} /> },
   { id: "cancelamento", titulo: "Cancelamento", href: "/trocas-e-devolucoes#cancelamento", link: "Trocas e Devoluções", conteudo: (c) => <CancelamentoInfo curto={c} /> },

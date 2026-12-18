@@ -9,6 +9,7 @@ import { useCart, cartSubtotal, cartHasUnpriced, cartHasDemo, MAX_QTY } from "@/
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { LEI } from "@/data/empresa";
+import { MINIMO_PRIMEIRA_COMPRA, totalDePecas } from "@/lib/pedidos/minimo";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -106,6 +107,7 @@ export function CartSummary({ onNavigate, onContinue, className }: { onNavigate?
   const subtotal = cartSubtotal(lines);
   const unpriced = cartHasUnpriced(lines);
   const demo = cartHasDemo(lines);
+  const pecas = totalDePecas(lines);
   return (
     <div className={className}>
       <dl className="space-y-2 text-[14px]">
@@ -123,6 +125,12 @@ export function CartSummary({ onNavigate, onContinue, className }: { onNavigate?
         <Link href="/atendimento#condicoes-de-compra" onClick={onNavigate} className="font-[560] text-graphite underline underline-offset-4 hover:text-ink">
           Condições de compra
         </Link>
+      </p>
+      {/* Pedido mínimo (decisão de 2026-12-18): o servidor confere com a conta da loja ao criar o pedido. */}
+      <p className="mt-3 text-[12px] leading-relaxed text-steel">
+        Loja nova: a primeira compra pede no mínimo {MINIMO_PRIMEIRA_COMPRA} peças, somando as unidades. Na sacola:{" "}
+        <span className="tabular font-[600] text-graphite">{pecas} {pecas === 1 ? "peça" : "peças"}</span>
+        {pecas > 0 && pecas < MINIMO_PRIMEIRA_COMPRA ? ` (faltam ${MINIMO_PRIMEIRA_COMPRA - pecas})` : ""}.
       </p>
       {(unpriced || demo) && (
         <p className="mt-3 rounded-sm bg-mist px-3 py-2 text-[12px] text-graphite">

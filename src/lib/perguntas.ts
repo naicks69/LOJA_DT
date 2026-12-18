@@ -78,6 +78,20 @@ const DEFINICOES: Definicao[] = [
           ],
   },
   {
+    id: "quem-pode-comprar",
+    tema: "lojistas",
+    pergunta: "Quem pode comprar no site? Existe pedido mínimo?",
+    depende: `${INFO.publico.rotulo}; ${INFO.pedidoMinimo.rotulo}`,
+    resposta: () =>
+      v("publico") && v("pedidoMinimo")
+        ? [
+            [`Vendemos para ${ponto(v("publico")!)}`],
+            [`Pedido mínimo: ${ponto(v("pedidoMinimo")!)}`],
+            ["O preço das peças aparece para a loja que entrou com o login dela."],
+          ]
+        : null,
+  },
+  {
     id: "formas-de-pagamento",
     tema: "compra",
     pergunta: "Quais são as formas de pagamento?",
@@ -108,9 +122,11 @@ const DEFINICOES: Definicao[] = [
     id: "desistencia",
     tema: "compra",
     pergunta: "Posso desistir da compra?",
-    depende: `${INFO.canalTrocas.rotulo}; ${INFO.publico.rotulo}`,
+    // A resposta abaixo é a do consumidor (CDC). Como só lojas compram (2026-12-18), ela não aparece; a regra
+    // de desistência e troca para lojas é o item AX do formulário da DT Log.
+    depende: `${INFO.canalTrocas.rotulo}; regra de desistência e troca para lojas (compra para revenda)`,
     resposta: () =>
-      v("canalTrocas") && v("publico")
+      LOJA.vendeAoConsumidor && v("canalTrocas") && v("publico")
         ? [
             [
               `Sim. Em compras feitas pela internet, o consumidor pode desistir em até ${LEI.arrependimentoDias} dias, contados do recebimento do produto (Código de Defesa do Consumidor, art. 49).`,
@@ -180,7 +196,7 @@ const DEFINICOES: Definicao[] = [
             ["Os modelos entram no catálogo com fotos, cores e preços reais à medida que são cadastrados. Por enquanto, o catálogo está em preparação."],
             ["Enquanto isso, veja as fotografias reais de cada linha em ", link("/marcas", "Marcas"), " e as ", link("/colecoes", "Coleções"), "."],
           ]
-        : [["No ", link("/armacoes", "catálogo de armações"), ", com filtro por marca. Cada modelo tem a sua página, com fotos e cores; o preço aparece quando estiver definido."]],
+        : [["No ", link("/armacoes", "catálogo de armações"), ", com filtro por marca. Cada modelo tem a sua página, com fotos e ficha técnica; o preço aparece para a loja que entrou com o login dela."]],
   },
 
   // ── Óticas e lojistas ───────────────────────────────────────────────────────────────────────────

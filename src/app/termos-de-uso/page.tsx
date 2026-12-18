@@ -36,6 +36,9 @@ const secoes: Secao[] = [
           Quem pode comprar: <Campo id="publico" rotulo="consumidor final, revenda ou os dois" />. Idade mínima para criar conta e comprar:{" "}
           <Campo id="idadeMinima" rotulo="idade mínima" />.
         </p>
+        <p id="pedido-minimo">
+          Pedido mínimo: <Campo id="pedidoMinimo" rotulo="pedido mínimo" />.
+        </p>
       </>
     ),
   },

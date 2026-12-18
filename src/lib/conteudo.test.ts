@@ -86,11 +86,10 @@ describe("perguntas frequentes", () => {
     const p = perguntasPublicadas().find((x) => x.id === "prazo-de-entrega");
     expect(p).toBeDefined();
     expect(respostaEmTexto(p!)).toContain("2 dias úteis.");
-    // Desistência depende também de quem compra na loja (consumidor ou revenda).
+    // Desistência: a resposta é a do consumidor (CDC), e só lojas compram (2026-12-18). Não aparece nem com
+    // o canal de trocas preenchido, até a DT Log definir a regra para lojas.
     INFO.canalTrocas.valor = "Pelo WhatsApp";
     expect(perguntasPublicadas().some((x) => x.id === "desistencia")).toBe(false);
-    INFO.publico.valor = "Consumidor final";
-    expect(perguntasPublicadas().some((x) => x.id === "desistencia")).toBe(true);
   });
 
   it("respostas usam só fatos do site: marcas, fornecedores, contatos, sem o e-mail antigo", () => {

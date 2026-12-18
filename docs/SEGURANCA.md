@@ -116,6 +116,29 @@ Login, cadastro e checkout **conferem o preenchimento no navegador e não enviam
 - **Tentativas:** por IP (já pronto) e por conta, com espera crescente. Avisar a pessoa por e-mail quando houver muitas tentativas.
 - **Administrador:** contas separadas, com verificação em duas etapas. Liberar `/admin` no guarda só depois disso.
 
+### 4.1 Login das lojas — fase de testes (2026-12-18)
+
+Ligado com a **Better Auth** (biblioteca mantida, de código aberto, coleta de uso desligada), no banco
+de `DATABASE_URL`. Só a página escondida `/conta/teste` usa o login; `/conta` continua igual.
+Código: `src/lib/conta/` e `src/app/api/auth/[...all]/route.ts`.
+
+| Requisito | Como ficou |
+| --- | --- |
+| Quem entra | Só e-mails da variável `CONTA_TESTE_EMAILS` do Render, conferidos na rota e de novo na hora de gravar. Sem a lista, cadastro e login ficam fechados |
+| Senhas | Hash **scrypt** com sal (o padrão da biblioteca; alternativa ao Argon2id/bcrypt também recomendada pela OWASP). De 10 a 128 caracteres. Conferido no banco: nada em texto |
+| Cookie de sessão | `dtlog.session_token`, `HttpOnly`, `SameSite=Lax` e, em HTTPS, `Secure` com prefixo `__Secure-` (não `__Host-`, que a biblioteca não usa). Sessão nova a cada login |
+| Expiração | 7 dias, renovada uma vez por dia de uso. **Pendente:** limite absoluto de 30 dias |
+| Logout | Apaga a sessão no banco (testado) |
+| Tentativas | Por IP no guarda (login 20/15 min, cadastro 5/h, demais 60/10 min) e **por conta**: 5 a cada 15 min, mesmo vindo de IPs diferentes (testado) |
+| Origem | Guarda do site + conferência da própria biblioteca: pedido de outro site recebe 403 (testado) |
+| Superfície | Só 4 caminhos respondem (`sign-up/email`, `sign-in/email`, `sign-out`, `get-session`); os outros dão 404 (testado) |
+| Recuperação de senha e confirmação de e-mail | **Ainda não existem**: dependem do serviço de e-mail (item AR) |
+| Registros | Nenhum e-mail, senha ou token nos logs (testado) |
+| Segredo da sessão | `BETTER_AUTH_SECRET` se existir; senão, derivado do `DATABASE_URL` (HKDF), para o teste não exigir mais uma variável |
+
+As tabelas (`usuarios`, `sessoes`, `contas_de_acesso`, `verificacoes`) são criadas quando o servidor
+sobe (`src/lib/conta/tabelas.ts`): só cria o que falta, nunca apaga, e recusa mudança insegura.
+
 ## 5. Autorização
 
 **Hoje:** não há dados de clientes no servidor. As tentativas típicas de acessar dados de outra pessoa (`/api/conta/1`, `/api/pedidos/1001`, `/api/usuarios/2`, a mesma página com o cookie ou o token de outra pessoa) não devolvem nada (testado).

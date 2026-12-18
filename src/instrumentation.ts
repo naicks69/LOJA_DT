@@ -3,6 +3,7 @@ import type { Instrumentation } from "next";
 /**
  * Ao subir o servidor (só no Node): linha "evento":"servidor" de início e amostragem de minuto em minuto
  * (memória, engasgos, alertas) — src/lib/observabilidade/processo.ts. Ver docs/OBSERVABILIDADE.md.
+ * Com banco (DATABASE_URL), cria em segundo plano as tabelas da conta que faltarem (src/lib/conta/tabelas.ts).
  */
 export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
@@ -11,6 +12,13 @@ export async function register(): Promise<void> {
     iniciarAmostragem();
   } catch {
     /* sem amostragem o site continua no ar */
+  }
+  if (process.env.DATABASE_URL?.trim()) {
+    import("./lib/conta/tabelas.ts")
+      .then(({ prepararTabelas }) => prepararTabelas())
+      .catch(() => {
+        /* sem as tabelas, só a conta de teste fica fora; o site continua no ar */
+      });
   }
 }
 

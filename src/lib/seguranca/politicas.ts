@@ -8,11 +8,10 @@ import { HORA, MINUTO, type Regra } from "./limite.ts";
  * Os números consideram que muitas pessoas no Brasil saem para a internet pelo mesmo IP (CGNAT das
  * operadoras móveis): o limite por IP precisa caber várias pessoas reais ao mesmo tempo.
  *
- * Hoje a loja não tem login, cadastro, recuperação de senha, envio de formulários, busca no servidor
- * nem checkout no servidor — tudo isso ainda roda só no navegador e não envia nada. As políticas já
- * valem para os endereços onde essas rotas vão existir, para nascerem protegidas. Quando forem criadas,
- * a rota de login também precisa limitar por CONTA (e-mail), além do IP: use LimitadorJanela direto
- * na rota com a chave da conta (veja docs/SEGURANCA.md).
+ * Login e cadastro existem só na fase de testes (/api/auth, src/lib/conta/auth.ts, que também limita
+ * por CONTA). Recuperação de senha, envio de formulários, busca no servidor e checkout no servidor ainda
+ * não existem: as políticas já valem para os endereços onde essas rotas vão existir, para nascerem
+ * protegidas (veja docs/SEGURANCA.md).
  */
 
 export interface Politica {
@@ -44,16 +43,22 @@ export const POLITICAS: { padrao: RegExp; politica: Politica }[] = [
     politica: { nome: "admin", porIp: r(10, 10 * MINUTO), geral: r(200, 10 * MINUTO), bloquear: true },
   },
   {
-    padrao: /^\/api\/(conta|auth)\/(entrar|login|sessao)\/?$/,
+    // Login das lojas (src/lib/conta/auth.ts): /api/auth/sign-in/email.
+    padrao: /^\/api\/(conta|auth)\/(entrar|login|sessao|sign-in\/email)\/?$/,
     politica: { nome: "login", porIp: r(20, 15 * MINUTO), geral: r(600, 15 * MINUTO) },
   },
   {
-    padrao: /^\/api\/(conta|auth)\/(cadastro|criar|registrar)\/?$/,
+    padrao: /^\/api\/(conta|auth)\/(cadastro|criar|registrar|sign-up\/email)\/?$/,
     politica: { nome: "cadastro", porIp: r(5, HORA), geral: r(120, HORA) },
   },
   {
     padrao: /^\/api\/(conta|auth)\/(recuperar-senha|redefinir-senha|esqueci-senha)\/?$/,
     politica: { nome: "recuperacao", porIp: r(5, HORA), geral: r(60, HORA) },
+  },
+  {
+    // Demais caminhos do login (sessão, sair): a página da conta consulta a sessão a cada abertura.
+    padrao: /^\/api\/auth(\/|$)/,
+    politica: { nome: "conta", porIp: r(60, 10 * MINUTO), geral: r(1200, 10 * MINUTO) },
   },
   {
     padrao: /^\/api\/(formularios|contato|newsletter)(\/|$)/,

@@ -216,6 +216,12 @@ da DT Log). Guardada sem alteração em `assets-originais/tina/` e publicada com
 ficou só nas imagens de compartilhamento; `tina-acenando-v2.webp` saiu do site (o original segue
 guardado).
 
+**Banco de testes e conta de teste (2026-12-18):** o site está ligado ao banco grátis do Neon em
+São Paulo (conferido em `/api/saude`, trecho `banco`). As tabelas da conta são criadas sozinhas quando
+o servidor sobe. A página escondida `/conta/teste` cria a conta, entra e sai, só para os e-mails da
+variável `CONTA_TESTE_EMAILS` do Render (item AY do formulário). Pedidos ainda não: o teste de compra
+começa quando o catálogo tiver as peças reais da Tray. Detalhes de segurança em `docs/SEGURANCA.md`, 4.1.
+
 **Clique na marca abre o catálogo (2026-12-17):** a pedido da DT Log, clicar numa marca leva direto
 ao catálogo filtrado por ela (`/armacoes?categoria=<marca>`), com todas as peças e cores da marca.
 Vale para a vitrine "Compre por marca" da página inicial, o menu Marcas do topo, o menu do celular,

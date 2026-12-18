@@ -29,6 +29,8 @@ const SORT_LABELS: Record<SortKey, string> = {
   nome: "Nome (A–Z)",
 };
 const SORT_OPTIONS = (Object.keys(SORT_LABELS) as SortKey[]).map((k) => ({ value: k, label: SORT_LABELS[k] }));
+/** Peças por leva no catálogo (múltiplo de 2, 3 e 4: fecha as linhas em qualquer largura de tela). */
+const POR_VEZ = 24;
 
 /**
  * Catálogo (referência Ray-Ban): filtros reais por categoria, cor, preço e disponibilidade,
@@ -45,6 +47,11 @@ export function CatalogView({ produtos }: { produtos: Product[] }) {
   // `produtos` vem da página (servidor): o catálogo não vai junto no JavaScript das outras páginas.
   const source = useMemo(() => (demo ? demoProducts : produtos), [demo, produtos]);
   const results = useMemo(() => queryProducts(source, query), [source, query]);
+  // Mostra as peças aos poucos (o catálogo da Tray tem centenas): "Ver mais" acrescenta outra leva.
+  // Mudou filtro, busca ou ordem → volta para a primeira leva.
+  const [mais, setMais] = useState({ chave: spKey, n: POR_VEZ });
+  const limite = mais.chave === spKey ? mais.n : POR_VEZ;
+  const visiveis = results.length > limite ? results.slice(0, limite) : results;
   const facets = useMemo(() => computeFacets(source, query), [source, query]);
   const active = activeFilterCount(query);
 
@@ -305,24 +312,38 @@ export function CatalogView({ produtos }: { produtos: Product[] }) {
               <Button onClick={() => go(cleared)}>Limpar filtros</Button>
             </div>
           ) : (
-            <ul
-              className={cn(
-                "grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-5 md:gap-y-14",
-                desktopFilters ? "md:grid-cols-3" : "md:grid-cols-3 xl:grid-cols-4",
+            <>
+              <ul
+                className={cn(
+                  "grid grid-cols-2 gap-x-3 gap-y-10 md:gap-x-5 md:gap-y-14",
+                  desktopFilters ? "md:grid-cols-3" : "md:grid-cols-3 xl:grid-cols-4",
+                )}
+              >
+                {visiveis.map((p, i) => (
+                  <motion.li
+                    key={p.slug}
+                    layout="position"
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: Math.min(i % POR_VEZ, 8) * 0.03 }}
+                  >
+                    <ProductCard product={p} priority={i < 4} />
+                  </motion.li>
+                ))}
+              </ul>
+              {results.length > POR_VEZ && (
+                <div className="mt-14 flex flex-col items-center gap-4">
+                  <p className="tabular text-[13px] text-steel" aria-live="polite">
+                    Mostrando {visiveis.length} de {results.length}
+                  </p>
+                  {visiveis.length < results.length && (
+                    <Button variant="outline" onClick={() => setMais({ chave: spKey, n: limite + POR_VEZ })}>
+                      Ver mais peças
+                    </Button>
+                  )}
+                </div>
               )}
-            >
-              {results.map((p, i) => (
-                <motion.li
-                  key={p.slug}
-                  layout="position"
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: Math.min(i, 8) * 0.03 }}
-                >
-                  <ProductCard product={p} priority={i < 4} />
-                </motion.li>
-              ))}
-            </ul>
+            </>
           )}
         </div>
       </div>

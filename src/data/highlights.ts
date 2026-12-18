@@ -8,7 +8,7 @@ import { highlightFiles } from "./highlight-files";
  * Tina apontando, guardadas em assets-originais/destaques/fora-do-site/). Cada destaque tem a foto real da
  * armação e a da Tina usando essa mesma armação (pares conferidos pelo
  * formato e pela cor). Nome, marca e preço ainda não foram informados: o card
- * mostra "Destaque 0N" e "Preço a definir" até a DT Log enviar.
+ * mostra "Destaque 0N" e "Preço para lojistas" até a DT Log enviar.
  *
  * Originais em assets-originais/destaques/; scripts/preparar-destaques.py gera
  * as versões do site e highlight-files.ts.

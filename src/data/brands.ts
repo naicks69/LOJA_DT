@@ -1,5 +1,5 @@
 import type { Brand, BrandSlug } from "@/types/catalog";
-import { brandFiles } from "./brand-files";
+import { brandFiles } from "./brand-files.ts";
 
 /**
  * As 17 marcas da DT Log, na ordem definida pela gerência.

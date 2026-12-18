@@ -1,5 +1,5 @@
 import type { Product } from "@/types/catalog";
-import { categories, colorFamilies } from "@/data/categories";
+import { categories, colorFamilies } from "../data/categories.ts";
 
 const catSet = new Set<string>(categories.map((c) => c.slug));
 const familias = new Set<string>(colorFamilies.map((c) => c.slug));
@@ -62,7 +62,7 @@ export function validateProducts(input: unknown): { products: Product[]; issues:
     if (ids.has(p.id!)) return fail(`id duplicado: ${p.id}`);
     if (!p.category || !catSet.has(p.category)) return fail(`categoria desconhecida: ${String(p.category)}`);
 
-    // Preço: número ≥ 0 ou null ("Preço a definir"). O preço "de" só faz sentido acima do preço atual.
+    // Preço: número ≥ 0 ou null ("Preço para lojistas"). O preço "de" só faz sentido acima do preço atual.
     if (p.price !== null && (typeof p.price !== "number" || !Number.isFinite(p.price) || p.price < 0)) return fail("preço deve ser número ≥ 0 ou null");
     if (!numeroOuNulo(p.compareAtPrice)) return fail("compareAtPrice deve ser número ≥ 0 ou null");
     if (typeof p.compareAtPrice === "number" && (p.price == null || p.compareAtPrice <= p.price)) return fail("compareAtPrice (preço \"de\") deve ser maior que o preço atual");

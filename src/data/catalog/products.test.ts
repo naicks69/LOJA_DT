@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import rawProducts from "./products.json";
 import { validateProducts } from "@/lib/validate";
+import { citaVisaoDeTodos } from "@/lib/tray/publico";
 
 /**
  * Conferência do cadastro REAL (src/data/catalog/products.json). Rode `npm test` antes de publicar um
@@ -26,8 +27,13 @@ describe("cadastro de produtos (products.json)", () => {
     expect(Array.isArray(alertas)).toBe(true);
   });
 
-  it("fase 1: nenhum produto cadastrado (os itens de demonstração não entram aqui)", () => {
-    // Quando o catálogo real chegar (fase 2), apague este teste.
-    expect(products).toEqual([]);
+  it("catálogo público sem preço: o preço aparece só para a loja com login (decisão de 2026-12-18)", () => {
+    const comPreco = products.filter((p) => p.price != null || p.compareAtPrice != null || p.variants.some((v) => v.price != null));
+    expect(comPreco.map((p) => p.id)).toEqual([]);
+  });
+
+  it("catálogo público não cita a Visão de Todos (o nome fica só no rodapé)", () => {
+    const citam = products.filter((p) => citaVisaoDeTodos(p.name) || citaVisaoDeTodos(p.description));
+    expect(citam.map((p) => p.id)).toEqual([]);
   });
 });

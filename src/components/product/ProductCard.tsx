@@ -84,7 +84,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
             {product.name}
           </Link>
         </h3>
-        <p className={cn("tabular mt-1 text-[14px]", price == null ? "text-steel" : "font-[600]")}>{formatPrice(price)}</p>
+        <p className={cn("tabular mt-1 text-[14px]", price == null ? "text-steel" : "font-[600]")}>{product.demo && price == null ? "Demonstração" : formatPrice(price)}</p>
         {product.colors.length > 0 && (
           <div className="relative z-10 mt-3 flex items-center gap-1.5" role="radiogroup" aria-label={`Cores de ${product.name}`}>
             {product.colors.slice(0, 5).map((c) => (

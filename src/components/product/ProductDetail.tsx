@@ -113,6 +113,10 @@ export function ProductDetail({ product }: { product: Product }) {
 
   const unitPrice = variant?.price ?? effectivePrice(product);
   const purchasable = isPurchasable(product) && !!variant?.available;
+  /** Peça que a Tray deixa comprar, mas cujo preço só a loja com login vê (decisão de 2026-12-18). */
+  const pecaNoAr = product.availability !== "indisponivel" && !!variant?.available;
+  const soParaLojistas = !product.demo && unitPrice == null && pecaNoAr;
+  const medidasNaFicha = !product.frame?.medidas && !!product.specs?.some((s) => s.label.startsWith("Tamanho"));
   const maxQty = variant?.stock != null ? Math.max(1, Math.min(variant.stock, MAX_QTY)) : MAX_QTY;
   const images = color?.images?.length ? color.images : product.images;
 
@@ -177,7 +181,7 @@ export function ProductDetail({ product }: { product: Product }) {
         </p>
 
         <div className="mt-6 flex items-baseline gap-3">
-          <p className={cn("tabular text-[24px]", unitPrice == null ? "text-steel" : "font-[600]")}>{formatPrice(product.demo ? null : unitPrice)}</p>
+          <p className={cn("tabular text-[24px]", unitPrice == null ? "text-steel" : "font-[600]")}>{product.demo ? "Demonstração" : formatPrice(unitPrice)}</p>
           {product.compareAtPrice != null && unitPrice != null && product.compareAtPrice > unitPrice && (
             <p className="tabular text-[15px] text-steel line-through">{formatPrice(product.compareAtPrice)}</p>
           )}
@@ -238,11 +242,11 @@ export function ProductDetail({ product }: { product: Product }) {
         )}
 
         <p className="mt-6 flex items-center gap-2 text-[13px]">
-          <span className={cn("h-2 w-2 rounded-full", purchasable ? "bg-ink" : "bg-silver")} />
+          <span className={cn("h-2 w-2 rounded-full", purchasable || (!product.demo && pecaNoAr) ? "bg-ink" : "bg-silver")} />
           {product.demo
             ? "Demonstração · não disponível para compra"
             : unitPrice == null
-              ? "Preço a definir · compra liberada quando o preço for publicado"
+              ? `${availabilityText[product.availability]} · preço e compra só para lojistas com login`
               : availabilityText[product.availability]}
         </p>
 
@@ -274,10 +278,15 @@ export function ProductDetail({ product }: { product: Product }) {
             </Button>
           ) : (
             <Button size="lg" className="flex-1" onClick={onAdd} disabled={!purchasable}>
-              <IconBag size={18} /> {purchasable ? "Adicionar ao carrinho" : "Indisponível"}
+              <IconBag size={18} /> {purchasable ? "Adicionar ao carrinho" : soParaLojistas ? "Compra para lojistas" : "Indisponível"}
             </Button>
           )}
         </div>
+        {soParaLojistas && (
+          <p className="mt-3 text-[12px] leading-relaxed text-steel">
+            O preço e a compra aparecem para a loja que entrou com o login dela. O acesso das lojas ao site está em preparação.
+          </p>
+        )}
         {product.demo && (
           <p className="mt-3 text-[12px] leading-relaxed text-steel">
             “Testar carrinho” adiciona o item de demonstração para você conferir o carrinho. Ele não segue para pagamento.
@@ -304,13 +313,16 @@ export function ProductDetail({ product }: { product: Product }) {
             </DetailSection>
           )}
           {!!product.specs?.length && (
-            <DetailSection title="Outras características">
+            <DetailSection title={medidasNaFicha ? "Cor e medidas" : "Outras características"}>
               <ProductSpecs product={product} />
             </DetailSection>
           )}
-          <DetailSection title="Medidas">
-            <FrameMeasures measures={f?.medidas} />
-          </DetailSection>
+          {/* Peças da Tray: as medidas vêm escritas na ficha (como a Tray informa), sem o desenho. */}
+          {!medidasNaFicha && (
+            <DetailSection title="Medidas">
+              <FrameMeasures measures={f?.medidas} />
+            </DetailSection>
+          )}
           {!!product.care?.length && (
             <DetailSection title="Cuidados">
               <ProductCare product={product} />

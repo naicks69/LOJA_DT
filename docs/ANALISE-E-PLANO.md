@@ -481,3 +481,30 @@ já atualiza.
   esse chamado só depois que a rota de aviso existir no site.
 - Variações: a documentação oficial usa `/products/variants`; o plugin fala em `/variants`.
   Vale a oficial; conferir com a loja real.
+
+### Catálogo importado da Tray, sem preço (2026-12-18)
+
+A consulta pública da Tray (`GET https://ecommerce.visaodetodos.com.br/web_api/products`,
+sem chave) já traz as peças, as fotos e a ficha técnica. A DT Log decidiu que **o preço aparece
+só para a loja que entrou com login** (como na vitrine da Tray). Então:
+
+- `npm run tray:importar` (só leitura; `scripts/tray-importar.ts`) lê as peças ativas
+  (`available=1`) e a ficha de cada uma (`GET /products/:id`), no máximo ~3 consultas por segundo,
+  e grava `src/data/catalog/products.json` e `src/data/catalog/importacao.json` (data e total).
+  `npm run tray:importar -- --conferir` só mostra o resumo. Neste ambiente de nuvem, rode com
+  `NODE_USE_ENV_PROXY=1` (o fetch do Node não usa o proxy sozinho).
+- `src/lib/tray/publico.ts` converte cada peça: categoria pelo número da categoria na Tray e pelo
+  começo do nome (ICON / VDT GOLD dividem a categoria 9), fotos do CDN da Tray
+  (`images.tcdn.com.br`, liberado na CSP), ficha (material, formato, gênero, RX, cor, medidas de
+  lente/ponte/haste como a Tray escreve). **Nenhum preço** entra: nem `price`, nem o
+  "Preço Cliente Final" da descrição. Ficam de fora: peças escondidas da loja, nomes que citam a
+  Visão de Todos (o nome só aparece no rodapé), MAKE (categoria 75, sem categoria no site) e
+  peças cujo nome não bate com a categoria (ex.: "VDT 50128 C1" na categoria ICON / VDT GOLD).
+- O teste `src/data/catalog/products.test.ts` falha se alguma peça tiver preço ou citar a rede.
+- No site: "Preço para lojistas" no cartão e na página da peça; o botão vira "Compra para
+  lojistas" (desligado) e um aviso diz que o acesso das lojas está em preparação. O catálogo
+  mostra 24 peças por vez ("Ver mais peças") e a página da marca, 12, com link para todas.
+- Próximo passo: preço vindo do servidor só para a sessão de uma loja logada (Better Auth),
+  nunca no HTML de visitante nem no repositório (que é público).
+- Atenção: a API pública da Tray entrega o preço a qualquer pessoa, embora a vitrine peça
+  login. Vale perguntar à Tray se isso é esperado.

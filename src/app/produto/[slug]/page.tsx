@@ -66,7 +66,7 @@ export default async function ProductPage({ params }: Props) {
           name: product.name,
           sku: product.code,
           ...(category?.brand ? { brand: { "@type": "Brand", name: category.name } } : {}),
-          image: product.images.map((i) => `${SITE.url}${i.src}`),
+          image: product.images.map((i) => (/^https:\/\//.test(i.src) ? i.src : `${SITE.url}${i.src}`)),
           ...(product.description ? { description: product.description.replace(/\s+/g, " ").trim() } : {}),
           offers: {
             "@type": "Offer",

@@ -19,8 +19,8 @@ const Hoje = ({ children }: { children: ReactNode }) => (
 export function PrecoInfo() {
   return (
     <>
-      Preços em reais (R$), por unidade. A entrega não está incluída: o valor aparece separado antes de finalizar. Produto sem preço
-      publicado aparece como “Preço a definir” e não pode ser comprado.
+      Preços em reais (R$), por unidade. A entrega não está incluída: o valor aparece separado antes de finalizar. O preço das peças
+      aparece só para a loja que entrou com o login dela; sem login, a peça mostra “Preço para lojistas” e não pode ser comprada.
     </>
   );
 }

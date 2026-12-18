@@ -5,7 +5,7 @@ import { Foto as Image } from "@/components/media/Foto";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { brands, getBrand } from "@/data/brands";
-import { getProductsByBrand } from "@/lib/catalog";
+import { getProductsByBrand, resumoParaLista } from "@/lib/catalog";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ButtonLink } from "@/components/ui/Button";
 import { IconArrowLeft, IconArrowRight } from "@/components/icons/Icons";
@@ -37,6 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /** Tamanho, em letras, da palavra mais longa do nome da marca. */
+/** A página da marca mostra uma amostra; a lista completa (com filtros e "Ver mais") fica no catálogo. */
+const NA_PAGINA_DA_MARCA = 12;
+
 const palavraMaisLonga = (nome: string) => Math.max(...nome.split(/\s+/).map((p) => p.length));
 
 export default async function BrandPage({ params }: Props) {
@@ -109,18 +112,27 @@ export default async function BrandPage({ params }: Props) {
           <p className="tabular text-[13px] text-steel">{products.length}</p>
         </div>
         {products.length ? (
-          <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3 md:gap-x-5 xl:grid-cols-4">
-            {products.map((p, i) => (
-              <li key={p.slug}>
-                <ProductCard product={p} priority={i < 4} />
-              </li>
-            ))}
-          </ul>
+          <>
+            <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3 md:gap-x-5 xl:grid-cols-4">
+              {products.slice(0, NA_PAGINA_DA_MARCA).map((p, i) => (
+                <li key={p.slug}>
+                  <ProductCard product={resumoParaLista(p)} priority={i < 4} />
+                </li>
+              ))}
+            </ul>
+            {products.length > NA_PAGINA_DA_MARCA && (
+              <div className="mt-14 flex justify-center">
+                <ButtonLink href={`/armacoes?categoria=${brand.slug}`} variant="outline" arrow>
+                  Ver as {products.length} peças {brand.name}
+                </ButtonLink>
+              </div>
+            )}
+          </>
         ) : (
           <div className="mt-8 flex flex-col items-start gap-4 rounded-[22px] bg-mist p-8 md:p-12">
             <p className="destaque font-[600] tracking-[-0.04em] text-[clamp(1.8rem,3.6vw,2.8rem)] leading-none">Modelos em cadastro.</p>
             <p className="max-w-[52ch] text-[15px] leading-relaxed text-graphite">
-              Os modelos {brand.name} entram aqui com fotos, cores e preços reais assim que forem publicados no catálogo.
+              Os modelos {brand.name} entram aqui, com fotos e ficha técnica, assim que forem publicados no catálogo.
             </p>
             <ButtonLink href="/marcas" variant="outline" size="sm">Ver outras marcas</ButtonLink>
           </div>

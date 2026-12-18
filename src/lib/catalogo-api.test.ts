@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { NextRequest } from "next/server";
-import { ehRespostaBusca, ehRespostaProdutos, emPartes, lerSlugs, LIMITE_SLUGS } from "./catalogo-api";
+import { ehRespostaBusca, ehRespostaProdutos, emPartes, lerSlugs, LIMITE_RESULTADOS_BUSCA, LIMITE_SLUGS } from "./catalogo-api";
 import { GET as buscar } from "@/app/api/busca/route";
 import { GET as produtos } from "@/app/api/catalogo/produtos/route";
 
@@ -29,14 +29,17 @@ describe("contrato das rotas do catálogo", () => {
   });
 });
 
-describe("rotas /api/busca e /api/catalogo/produtos (fase 1: catálogo vazio)", () => {
-  it("busca responde sem produtos e avisa que o catálogo não foi publicado", async () => {
+describe("rotas /api/busca e /api/catalogo/produtos (catálogo da Tray)", () => {
+  it("busca acha peças reais, no máximo o limite, e nunca manda preço", async () => {
     const r = buscar(new NextRequest("http://localhost/api/busca?q=vdt"));
     expect(r.status).toBe(200);
     expect(r.headers.get("cache-control")).toMatch(/max-age=60/);
     const corpo = await r.json();
-    expect(corpo).toEqual({ produtos: [], catalogoPublicado: false });
     expect(ehRespostaBusca(corpo)).toBe(true);
+    expect(corpo.catalogoPublicado).toBe(true);
+    expect(corpo.produtos.length).toBeGreaterThan(0);
+    expect(corpo.produtos.length).toBeLessThanOrEqual(LIMITE_RESULTADOS_BUSCA);
+    expect(JSON.stringify(corpo)).not.toMatch(/"price":\s*\d/);
   });
 
   it("busca aceita termo enorme sem erro (corta no limite)", async () => {

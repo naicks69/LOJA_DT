@@ -107,7 +107,7 @@ Componentes em `src/components/legal/Condicoes.tsx`:
 
 | Componente | O que mostra |
 |---|---|
-| `PrecoInfo` | Preços em R$, por unidade; entrega separada; “Preço a definir” não pode ser comprado. |
+| `PrecoInfo` | Preços em R$, por unidade; entrega separada; preço só para a loja com login; sem login, “Preço para lojistas” e sem compra. |
 | `PagamentoInfo` | Crédito, Débito, Boleto à vista (já informados) + parcelamento e boleto (a preencher) + aviso “hoje os pagamentos não estão ativos”. |
 | `EntregaInfo` | Prazo = preparação + transporte por CEP; regiões; aviso “hoje o frete não é calculado”. |
 | `CancelamentoInfo` | Desistência em 7 dias (CDC, art. 49) + como cancelar antes do envio. |

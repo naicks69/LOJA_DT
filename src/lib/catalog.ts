@@ -21,9 +21,18 @@ if (typeof window === "undefined") {
 /** Regras puras (preço, filtros, busca, URL) continuam disponíveis por aqui para o código do servidor. */
 export * from "./catalog-rules";
 
-/** Produtos reais cadastrados (fase 2). Na fase 1 a lista é vazia. */
+/** Produtos reais cadastrados (importados da Tray: npm run tray:importar). */
 export function getAllProducts(): Product[] {
   return catalog;
+}
+
+/**
+ * Só o que a lista usa (busca, filtros e cartão): a ficha técnica fica na página da peça. Com centenas de
+ * peças da Tray, isso deixa o HTML do catálogo bem menor (os dados vão junto para o navegador).
+ */
+export function resumoParaLista(p: Product): Product {
+  const { specs: _specs, care: _care, frame: _frame, lens: _lens, ...resto } = p;
+  return { ...resto, images: p.images.slice(0, 2) };
 }
 
 export function getProductBySlug(slug: string): Product | undefined {

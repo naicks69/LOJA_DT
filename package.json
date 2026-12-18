@@ -13,6 +13,7 @@
     "media:marcas": "python3 scripts/recortar-marcas.py",
     "media:imagens": "python3 scripts/gerar-variantes-imagens.py",
     "tray:diagnostico": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/tray-diagnostico.ts",
+    "tray:importar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/tray-importar.ts",
     "logo:vetorizar": "python3 scripts/vetorizar-logo.py",
     "icones:gerar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gerar-icones.ts",
     "og:gerar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/gerar-og.ts",

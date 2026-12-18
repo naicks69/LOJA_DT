@@ -101,7 +101,7 @@ export default async function ColecaoPage({ params }: Props) {
           <div className="mt-8 flex flex-col items-start gap-4 rounded-[22px] bg-mist p-8 md:p-12">
             <p className="destaque text-[clamp(1.8rem,3.6vw,2.8rem)] font-[600] leading-none tracking-[-0.04em]">Modelos em cadastro.</p>
             <p className="max-w-[52ch] text-[15px] leading-relaxed text-graphite">
-              Os modelos da {c.nome} aparecem aqui, com fotos, cores e preços reais, assim que forem cadastrados.
+              Os modelos da {c.nome} aparecem aqui, com fotos e ficha técnica, assim que forem cadastrados.
             </p>
             <ButtonLink href="/armacoes" variant="outline" size="sm">Ver o catálogo</ButtonLink>
           </div>

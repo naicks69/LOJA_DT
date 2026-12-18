@@ -89,8 +89,10 @@ describe("catálogo", () => {
       expect(q.categories).toEqual([b.slug]);
     }
   });
-  it("fase 1: catálogo real vazio", () => {
-    expect(getAllProducts()).toEqual([]);
+  it("catálogo real importado da Tray, sem preço público", () => {
+    const todos = getAllProducts();
+    expect(todos.length).toBeGreaterThan(0);
+    expect(todos.every((p) => p.price == null && p.variants.every((v) => v.price == null))).toBe(true);
   });
   it("filtra por categoria, cor e preço", () => {
     expect(queryProducts(fx, { categories: ["icon"] }).map((p) => p.slug)).toEqual(["a", "c"]);

@@ -20,6 +20,7 @@ function rotaExiste(href: string): boolean {
   const candidatos = [`src/app/${partes.join("/")}/page.tsx`];
   if (partes[0] === "marcas" && partes.length === 2) candidatos.push("src/app/marcas/[slug]/page.tsx");
   if (partes[0] === "colecoes" && partes.length === 2) candidatos.push("src/app/colecoes/[slug]/page.tsx");
+  if (partes[0] === "produto" && partes.length === 2) candidatos.push("src/app/produto/[slug]/page.tsx");
   if (path === "/") candidatos.push("src/app/page.tsx");
   return candidatos.some((c) => existsSync(c));
 }

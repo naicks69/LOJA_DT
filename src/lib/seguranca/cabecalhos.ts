@@ -44,7 +44,8 @@ export function montarCsp(o: OpcoesSeguranca): string {
   const log = origemDe(o.logUrl);
 
   const script = ["'self'", "'unsafe-inline'"];
-  const img = ["'self'", "data:", "blob:"];
+  // Fotos das peças: vêm direto do CDN da Tray (importação do catálogo, 2026-12-18).
+  const img = ["'self'", "data:", "blob:", "https://images.tcdn.com.br"];
   const connect = ["'self'"];
   if (o.desenvolvimento) script.push("'unsafe-eval'"); // recarga rápida do modo de desenvolvimento
   if (ga) {

@@ -8,7 +8,7 @@ import type { TrayImage, TrayProduct } from "./types.ts";
  * - Identificação: a referência da Tray, que na DT Log é o sequencial do SavWin.
  * - Categoria: pela marca da Tray ou pelo começo do nome da peça ("VDT GOLD 55020 C5" → VDT GOLD).
  * - Estoque: com estoque e disponível → "disponivel"; senão → "indisponivel" (a peça continua no site).
- * - Preço: o da Tray, enquanto o SavWin não estiver ligado. Sem preço → null ("Preço a definir").
+ * - Preço: o da Tray, enquanto o SavWin não estiver ligado. Sem preço → null ("Preço para lojistas").
  * - Fotos: as da Tray, em https. Peça sem foto fica sem foto: nada de imagem genérica.
  * - Nada é inventado: cor, material e medidas só entram quando vierem de uma fonte real.
  */
@@ -53,7 +53,16 @@ export function parseAmount(s: string | undefined, allowZero = false): number | 
   return n;
 }
 
-const ENTITIES: Record<string, string> = { nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
+const ACENTOS: Record<string, string> = { acute: "\u0301", grave: "\u0300", circ: "\u0302", tilde: "\u0303", uml: "\u0308", cedil: "\u0327" };
+/** As entidades que o editor da Tray usa nas descrições: "G&ecirc;nero", "C&oacute;digo", "Pre&ccedil;o"... */
+const ENTITIES: Record<string, string> = {
+  nbsp: " ", amp: "&", lt: "<", gt: ">", quot: '"', apos: "'",
+  ordm: "º", ordf: "ª", deg: "°", ndash: "–", mdash: "—", hellip: "…", middot: "·",
+  lsquo: "‘", rsquo: "’", ldquo: "“", rdquo: "”", laquo: "«", raquo: "»",
+  ...Object.fromEntries(
+    [..."aeioucnyAEIOUCNY"].flatMap((l) => Object.entries(ACENTOS).map(([nome, marca]) => [`${l}${nome}`, `${l}${marca}`.normalize("NFC")])),
+  ),
+};
 
 /** Descrição da Tray (HTML) em texto simples. O site nunca injeta o HTML da Tray na página. */
 export function htmlToText(html: string | undefined): string {
@@ -68,7 +77,7 @@ export function htmlToText(html: string | undefined): string {
         const code = e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
         return Number.isFinite(code) ? String.fromCodePoint(code) : m;
       }
-      return ENTITIES[e.toLowerCase()] ?? m;
+      return ENTITIES[e] ?? ENTITIES[e.toLowerCase()] ?? m;
     })
     .replace(/[ \t ]+/g, " ")
     .replace(/ *\n */g, "\n")

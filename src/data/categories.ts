@@ -1,5 +1,5 @@
 import type { Category, CategorySlug, ColorFamilyInfo } from "@/types/catalog";
-import { brands } from "./brands";
+import { brands } from "./brands.ts";
 
 /**
  * Categorias do catálogo (pedido da DT Log, 2026-12-11): as 17 marcas, na ordem da vitrine,

@@ -1,7 +1,13 @@
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 
+/**
+ * Decisão da DT Log (2026-12-18): o preço das peças aparece só para a loja que entrou com login.
+ * O catálogo público (products.json, importado da Tray) não leva preço; sem preço, o site mostra este aviso.
+ */
+export const PRECO_PARA_LOJISTAS = "Preço para lojistas";
+
 export function formatPrice(value: number | null | undefined): string {
-  if (value == null || Number.isNaN(value)) return "Preço a definir";
+  if (value == null || Number.isNaN(value)) return PRECO_PARA_LOJISTAS;
   return brl.format(value);
 }
 

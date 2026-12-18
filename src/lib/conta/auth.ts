@@ -5,7 +5,8 @@ import { opcoesDeConexao } from "../banco/verificar.ts";
 import { escreverLog, type Nivel } from "../observabilidade/log.ts";
 import { cabecalhosConfiados } from "../seguranca/ip.ts";
 import { LimitadorJanela, MINUTO } from "../seguranca/limite.ts";
-import { chaveDoEmail, emailLiberado, segredoDaSessao } from "./acesso-teste.ts";
+import { chaveDoEmail, ehAdmin, emailLiberado, segredoDaSessao } from "./acesso-teste.ts";
+import { cnpjValido, normalizarCnpj } from "./cnpj.ts";
 
 /**
  * Login das lojas (fase de testes). Usa a Better Auth, biblioteca mantida e de código aberto, como pede
@@ -58,6 +59,9 @@ function criar(url: string, segredo: string) {
       modelName: "usuarios",
       additionalFields: {
         loja: { type: "string", required: true, input: true },
+        // CNPJ da loja (só loja com CNPJ compra, decisão de 2026-12-18). Obrigatório no cadastro, menos
+        // para o administrador (CONTA_ADMIN_EMAILS). Guardado só com letras e números.
+        cnpj: { type: "string", required: false, input: true },
       },
     },
     session: { modelName: "sessoes", expiresIn: 7 * 24 * 60 * 60, updateAge: 24 * 60 * 60 },
@@ -87,6 +91,16 @@ function criar(url: string, segredo: string) {
           if (!texto(corpo.name, 2, 120) || !texto(corpo.loja, 2, 120)) {
             throw new APIError("BAD_REQUEST", { code: "DADOS_INVALIDOS", message: "Preencha seu nome e o nome da loja." });
           }
+          if (corpo.cnpj !== undefined && corpo.cnpj !== null && typeof corpo.cnpj !== "string") {
+            throw new APIError("BAD_REQUEST", { code: "CNPJ_INVALIDO", message: "Confira o CNPJ." });
+          }
+          const cnpj = typeof corpo.cnpj === "string" ? corpo.cnpj.trim() : "";
+          if (!cnpj && !ehAdmin(corpo.email)) {
+            throw new APIError("BAD_REQUEST", { code: "CNPJ_OBRIGATORIO", message: "Informe o CNPJ da loja." });
+          }
+          if (cnpj && !cnpjValido(cnpj)) {
+            throw new APIError("BAD_REQUEST", { code: "CNPJ_INVALIDO", message: "Confira o CNPJ." });
+          }
           return;
         }
         const r = porConta.consumir([{ chave: chaveDoEmail(String(corpo.email)), regra: REGRA_CONTA }]);
@@ -99,7 +113,14 @@ function criar(url: string, segredo: string) {
       user: {
         create: {
           // Segunda trava, no momento de gravar: nenhuma conta nasce fora da lista do teste.
-          before: async (usuario) => (emailLiberado(usuario.email) ? undefined : false),
+          // O CNPJ é gravado só com letras e números (ou vazio, no caso do administrador).
+          before: async (usuario) => {
+            if (!emailLiberado(usuario.email)) return false;
+            const bruto = (usuario as { cnpj?: unknown }).cnpj;
+            const cnpj = typeof bruto === "string" && bruto.trim() ? normalizarCnpj(bruto) : null;
+            if (cnpj && !cnpjValido(cnpj)) return false;
+            return { data: { ...usuario, cnpj } };
+          },
         },
       },
     },

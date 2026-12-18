@@ -98,9 +98,8 @@ const DEFINICOES: Definicao[] = [
     resposta: () => {
       const formas = PAYMENT_METHODS.map((f, i) => (i === 0 ? f : minusculaInicial(f)));
       const p: Paragrafo[] = [[`${juntar(formas)}.`]];
-      if (v("parcelamento")) p.push([`Parcelamento no crédito: ${ponto(v("parcelamento")!)}`]);
       if (v("descontos")) p.push([`Descontos: ${ponto(v("descontos")!)}`]);
-      if (!LOJA.pagamentosAtivos) p.push(["O pagamento pelo site ainda não está ativo."]);
+      if (!LOJA.pagamentosAtivos) p.push(["O site não faz cobrança: o boleto é enviado pela DT Log para a loja, depois do pedido."]);
       return p;
     },
   },

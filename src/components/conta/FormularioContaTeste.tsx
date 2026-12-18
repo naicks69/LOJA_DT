@@ -5,6 +5,8 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
 import { cn } from "@/lib/cn";
+import { cnpjValido, mascararCnpj, normalizarCnpj } from "@/lib/conta/cnpj";
+import { recarregarLoja } from "@/store/loja";
 
 type Aba = "entrar" | "criar";
 
@@ -30,6 +32,10 @@ export function mensagemDeErro(status: number, codigo: string | undefined): stri
       return "Confira o e-mail.";
     case "DADOS_INVALIDOS":
       return "Preencha seu nome e o nome da loja.";
+    case "CNPJ_OBRIGATORIO":
+      return "Informe o CNPJ da loja. Só a conta de administrador pode ficar sem CNPJ.";
+    case "CNPJ_INVALIDO":
+      return "Confira o CNPJ: os dígitos não batem.";
   }
   if (status === 404) return "O teste da conta não está ligado agora.";
   return "Não deu certo agora. Tente de novo em instantes.";
@@ -41,6 +47,7 @@ export function FormularioContaTeste({ abaInicial = "entrar" }: { abaInicial?: A
   const [aba, setAba] = useState<Aba>(abaInicial);
   const [nome, setNome] = useState("");
   const [loja, setLoja] = useState("");
+  const [cnpj, setCnpj] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [erros, setErros] = useState<Record<string, string>>({});
@@ -58,6 +65,7 @@ export function FormularioContaTeste({ abaInicial = "entrar" }: { abaInicial?: A
     const e: Record<string, string> = {};
     if (aba === "criar" && nome.trim().length < 2) e.nome = "Escreva seu nome.";
     if (aba === "criar" && loja.trim().length < 2) e.loja = "Escreva o nome da loja.";
+    if (aba === "criar" && cnpj.trim() && !cnpjValido(cnpj)) e.cnpj = "Confira o CNPJ: os dígitos não batem.";
     if (!EMAIL.test(email.trim())) e.email = "Confira o e-mail.";
     if (aba === "criar" ? senha.length < MINIMO_SENHA : !senha) e.senha = aba === "criar" ? `Mínimo de ${MINIMO_SENHA} caracteres.` : "Escreva a senha.";
     setErros(e);
@@ -68,7 +76,7 @@ export function FormularioContaTeste({ abaInicial = "entrar" }: { abaInicial?: A
     try {
       const corpo =
         aba === "criar"
-          ? { name: nome.trim(), loja: loja.trim(), email: email.trim(), password: senha }
+          ? { name: nome.trim(), loja: loja.trim(), email: email.trim(), password: senha, ...(cnpj.trim() ? { cnpj: normalizarCnpj(cnpj) } : {}) }
           : { email: email.trim(), password: senha, rememberMe: true };
       const r = await fetch(`/api/auth/${aba === "criar" ? "sign-up" : "sign-in"}/email`, {
         method: "POST",
@@ -79,6 +87,7 @@ export function FormularioContaTeste({ abaInicial = "entrar" }: { abaInicial?: A
       if (r.ok) {
         setSenha("");
         router.refresh();
+        void recarregarLoja();
         return;
       }
       const dados = (await r.json().catch(() => null)) as { code?: string } | null;
@@ -115,6 +124,16 @@ export function FormularioContaTeste({ abaInicial = "entrar" }: { abaInicial?: A
             <>
               <Field label="Seu nome" autoComplete="name" maxLength={120} value={nome} onChange={(e) => setNome(e.target.value)} error={erros.nome} required />
               <Field label="Nome da loja" autoComplete="organization" maxLength={120} value={loja} onChange={(e) => setLoja(e.target.value)} error={erros.loja} required />
+              <Field
+                label="CNPJ da loja"
+                autoComplete="off"
+                autoCapitalize="characters"
+                maxLength={18}
+                value={cnpj}
+                onChange={(e) => setCnpj(mascararCnpj(e.target.value))}
+                error={erros.cnpj}
+                hint="Só compra loja com CNPJ. A conta de administrador pode deixar em branco."
+              />
             </>
           )}
           <Field label="E-mail" type="email" autoComplete="email" maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} error={erros.email} required />
@@ -155,6 +174,7 @@ export function BotaoSair() {
       const r = await fetch("/api/auth/sign-out", { method: "POST", headers: { "content-type": "application/json" }, body: "{}", credentials: "same-origin" });
       if (!r.ok) throw new Error(String(r.status));
       router.refresh();
+      void recarregarLoja();
     } catch {
       setFalha(true);
     } finally {

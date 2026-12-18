@@ -220,7 +220,18 @@ guardado).
 São Paulo (conferido em `/api/saude`, trecho `banco`). As tabelas da conta são criadas sozinhas quando
 o servidor sobe. A página da conta (`/conta`, ícone de pessoa do topo) cria a conta, entra e sai, só
 para os e-mails da variável `CONTA_TESTE_EMAILS` do Render (item AY do formulário); sem a lista, volta a
-tela de demonstração. O endereço antigo `/conta/teste` leva para `/conta`. Pedidos ainda não. Detalhes de segurança em `docs/SEGURANCA.md`, 4.1.
+tela de demonstração. O endereço antigo `/conta/teste` leva para `/conta`. Detalhes de segurança em `docs/SEGURANCA.md`, 4.1.
+
+**Pedido de teste, administrador e trava de 20 peças (2026-12-18):** a pedido da DT Log, o cadastro
+pede o CNPJ da loja (só quem compra é loja com CNPJ), menos para os e-mails de administrador da
+variável `CONTA_ADMIN_EMAILS` do Render (item BC do formulário). Com login, o catálogo, a peça e a
+sacola mostram o preço da Tray, buscado no servidor. A primeira compra precisa de no mínimo 20
+peças, somando as unidades: com menos, a sacola e o checkout travam o botão de seguir para o
+pagamento, e o servidor recusa também. O pedido é gravado no banco como "aguardando pagamento" (o
+pagamento é o boleto que a DT Log envia; o site não cobra nada) e aparece em `/conta`. O
+administrador vê os pedidos de todas as lojas e muda a situação (pago, cancelado...); pedido
+cancelado não conta como primeira compra, então dá para testar a trava de novo. Os textos de
+pagamento passaram a dizer só "boleto da DT Log". Detalhes em `docs/SEGURANCA.md`, 4.2.
 
 **Clique na marca abre o catálogo (2026-12-17):** a pedido da DT Log, clicar numa marca leva direto
 ao catálogo filtrado por ela (`/armacoes?categoria=<marca>`), com todas as peças e cores da marca.

@@ -11,9 +11,11 @@ const DESCRICAO = "Como a DT Log trata dados pessoais no site: o que é coletado
 
 export const metadata: Metadata = pageMetadata({ title: "Política de Privacidade", description: DESCRICAO, path: "/politica-de-privacidade", noindex: TEXTOS.preliminar });
 
-const hojeNada = "Hoje o formulário só confere os dados na tela: nada é enviado nem guardado.";
+// Fase de teste (2026-12-18): só as contas liberadas pela DT Log (CONTA_TESTE_EMAILS e CONTA_ADMIN_EMAILS) entram e fazem pedido.
+const hojeNada =
+  "Hoje só as lojas com conta de teste liberada pela DT Log entram: o nome, o nome da loja, o CNPJ, o e-mail e a senha (guardada só como código embaralhado) ficam no banco de dados do site. Para os outros visitantes, o formulário só confere os dados na tela e nada é enviado nem guardado.";
 const hojeNadaCheckout =
-  "Hoje o formulário só confere os dados na tela e nada é enviado. Para não se perder se a página for atualizada, o que você digitou (menos o CPF) fica só nesta aba do navegador e some quando ela é fechada.";
+  "Hoje só as lojas com conta de teste liberada pela DT Log enviam pedido: o nome de contato, o telefone, o endereço de entrega e as peças ficam no banco de dados do site (sem CPF: a loja compra pelo CNPJ da conta). Para os outros visitantes, o formulário só confere os dados na tela e nada é enviado; o que foi digitado (menos o CPF) fica só nesta aba do navegador e some quando ela é fechada.";
 
 const secoes: Secao[] = [
   {

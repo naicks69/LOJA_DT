@@ -5,7 +5,8 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import { armazenamentoLocalSeguro } from "@/lib/armazenamento-seguro";
 import { campoSalvo, sanearLinhas } from "@/lib/estado-salvo";
 
-export const MAX_QTY = 10;
+/** Unidades de uma mesma peça na sacola (a loja pode repetir o modelo; o mínimo da primeira compra é 20). */
+export const MAX_QTY = 99;
 /** Nome do item no armazenamento local (também listado na Política de Cookies). */
 export const CHAVE_SACOLA = "dt-carrinho";
 

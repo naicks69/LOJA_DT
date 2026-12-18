@@ -141,9 +141,30 @@ Código: `src/lib/conta/` e `src/app/api/auth/[...all]/route.ts`.
 As tabelas (`usuarios`, `sessoes`, `contas_de_acesso`, `verificacoes`) são criadas quando o servidor
 sobe (`src/lib/conta/tabelas.ts`): só cria o que falta, nunca apaga, e recusa mudança insegura.
 
+### 4.2 Administrador, CNPJ, preço com login e pedidos de teste (2026-12-18)
+
+| Requisito | Como ficou |
+| --- | --- |
+| Administrador | E-mails da variável `CONTA_ADMIN_EMAILS` do Render (nunca no código). Entram mesmo fora de `CONTA_TESTE_EMAILS`, compram sem CNPJ, veem os pedidos de todas as lojas e mudam a situação deles. A conferência é feita no servidor a cada pedido (`ehAdmin`, `src/lib/conta/acesso-teste.ts`) |
+| CNPJ | Obrigatório no cadastro de quem não é administrador. Conferido no servidor (dígitos verificadores, numérico e alfanumérico, `src/lib/conta/cnpj.ts`) e gravado só com números e letras |
+| Preço | Vem da Tray **no servidor** (`src/lib/tray/precos.ts`, guardado por 10 min; se a Tray falhar, usa a última tabela boa por até 1 h, depois recusa). Só sai para a loja com login (`GET /api/conta/loja`); o visitante recebe `{logado:false}` e a Tray nem é chamada |
+| Pedido | `POST /api/pedidos` (só JSON, até 32 KB, sem login: 401). O navegador manda só peça, quantidade, contato e endereço: **nenhum preço**; campo a mais é recusado. O servidor refaz o preço, confere disponibilidade e o mínimo |
+| Mínimo de 20 peças | Primeira compra da loja (soma das unidades), conferido no servidor dentro da mesma transação, com trava por loja (`pg_advisory_xact_lock`) para dois pedidos ao mesmo tempo não escaparem. Vale também para o administrador. Pedido cancelado ou recusado não conta como compra |
+| Situação do pedido | `POST /api/pedidos/status`: só administrador (os outros: 403). Só as mudanças previstas em `src/lib/pedidos/regras.ts`; cada mudança fica registrada em `eventos_do_pedido`. Nada é apagado |
+| Pagamento | Nenhuma cobrança no site. O pedido fica "aguardando pagamento" e a DT Log envia o boleto |
+| Limites | `/api/pedidos` e `/api/pedidos/status`: 30 a cada 10 min por IP; `/api/conta/loja`: 30 por minuto. POST só da mesma origem |
+| Cache | Respostas com preço ou pedido: `private, no-store`, `Vary: Cookie` |
+| Registros | `pedido_criado`, `pedido_recusado` e `pedido_falhou` só com número do pedido, código e contagem; sem e-mail, CNPJ, telefone ou endereço |
+
+As tabelas `pedidos`, `itens_do_pedido` e `eventos_do_pedido` são criadas quando o servidor sobe
+(`src/lib/pedidos/banco.ts`), só com `create table if not exists`. Testado de ponta a ponta num
+Postgres descartável: administrador sem CNPJ, trava com 5 peças (sacola, checkout e 422 na API),
+pedido de 20 peças criado, cancelado pelo administrador, loja sem CNPJ recusada e loja comum
+recebendo 403 ao tentar mudar a situação.
+
 ## 5. Autorização
 
-**Hoje:** não há dados de clientes no servidor. As tentativas típicas de acessar dados de outra pessoa (`/api/conta/1`, `/api/pedidos/1001`, `/api/usuarios/2`, a mesma página com o cookie ou o token de outra pessoa) não devolvem nada (testado).
+**Hoje:** o servidor guarda só as contas de teste e os pedidos de teste (seção 4.2). A loja vê só os próprios pedidos (busca sempre pelo `usuario_id` da sessão); só o administrador vê todos e muda a situação. Antes disso, não havia dados de clientes no servidor. As tentativas típicas de acessar dados de outra pessoa (`/api/conta/1`, `/api/pedidos/1001`, `/api/usuarios/2`, a mesma página com o cookie ou o token de outra pessoa) não devolvem nada (testado).
 
 **Regra para tudo que vier.** Toda rota que devolve ou altera dado de cliente confere **no servidor** se o dado é da pessoa da sessão:
 - busca sempre "pedido X **do cliente da sessão**", nunca só "pedido X";

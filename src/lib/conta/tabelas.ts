@@ -1,10 +1,12 @@
 import { getMigrations } from "better-auth/db/migration";
 import { escreverLog } from "../observabilidade/log.ts";
+import { criarTabelasDePedidos } from "../pedidos/banco.ts";
 import { obterAuth } from "./auth.ts";
 
 /**
- * Cria no banco as tabelas da conta (usuarios, sessoes, contas_de_acesso, verificacoes) quando o
- * servidor sobe (src/instrumentation.ts). Só cria tabelas e colunas que faltam: nunca apaga nem altera
+ * Cria no banco as tabelas da conta (usuarios, sessoes, contas_de_acesso, verificacoes) e, desde
+ * 2026-12-18, as dos pedidos de teste (pedidos, itens_do_pedido, eventos_do_pedido; src/lib/pedidos/banco.ts)
+ * quando o servidor sobe (src/instrumentation.ts). Só cria tabelas e colunas que faltam: nunca apaga nem altera
  * dado existente, e recusa (sem fazer nada) uma mudança que não seja segura. Uma trava no próprio banco
  * impede duas criações ao mesmo tempo.
  */
@@ -51,7 +53,8 @@ async function executar(): Promise<EstadoTabelas> {
       const criar = m.toBeCreated.map((t) => t.table);
       const colunas = m.toBeAdded.map((t) => t.table);
       if (criar.length || colunas.length || m.toBeAddedIndexes.length) await m.runMigrations();
-      registrar("prontas", { criadas: criar.join(",") || "nenhuma", colunasEm: colunas.join(",") || "nenhuma" });
+      await criarTabelasDePedidos(cliente);
+      registrar("prontas", { criadas: criar.join(",") || "nenhuma", colunasEm: colunas.join(",") || "nenhuma", pedidos: "ok" });
       return "prontas";
     } finally {
       await cliente.query("select pg_advisory_unlock($1)", [TRAVA]).catch(() => {});

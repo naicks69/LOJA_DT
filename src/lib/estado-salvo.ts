@@ -38,10 +38,15 @@ const texto = (v: unknown, max = 200): string | undefined => {
   return t && t.length <= max ? t : undefined;
 };
 
-/** Caminho de imagem do próprio site (nunca endereço externo nem `javascript:`). */
+/** Fotos das peças importadas da Tray: só este endereço, o mesmo que o site já libera para imagens. */
+const IMAGEM_DA_TRAY = /^https:\/\/images\.tcdn\.com\.br\/[^\s"'<>\\]+$/;
+
+/** Caminho de imagem do próprio site ou foto da Tray (nunca outro endereço externo nem `javascript:`). */
 const imagemLocal = (v: unknown): string | undefined => {
   const t = texto(v, 300);
-  return t && t.startsWith("/") && !t.startsWith("//") ? t : undefined;
+  if (!t) return undefined;
+  if (t.startsWith("/") && !t.startsWith("//")) return t;
+  return IMAGEM_DA_TRAY.test(t) ? t : undefined;
 };
 
 const inteiro = (v: unknown): number | undefined => (typeof v === "number" && Number.isInteger(v) ? v : undefined);

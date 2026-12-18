@@ -4,7 +4,6 @@ import { Logo } from "@/components/brand/Logo";
 import {
   IconArrowUpRight,
   IconBarcode,
-  IconCard,
   IconChat,
   IconClock,
   IconMail,
@@ -47,9 +46,7 @@ const contacts: { icon: ReactNode; label: string; value: string; href?: string; 
 ];
 
 const paymentIcon: Record<(typeof PAYMENT_METHODS)[number], ReactNode> = {
-  "Crédito": <IconCard size={16} />,
-  "Débito": <IconCard size={16} />,
-  "Boleto à vista": <IconBarcode size={16} />,
+  Boleto: <IconBarcode size={16} />,
 };
 
 /**

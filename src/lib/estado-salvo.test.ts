@@ -38,6 +38,20 @@ describe("sanearLinha", () => {
     expect(ok?.image).toBe("/media/x.webp");
     expect(ok?.colorHex).toBe("#1a1a1a");
   });
+
+  it("mantém a foto da peça importada da Tray e recusa imitações do endereço", () => {
+    const foto = "https://images.tcdn.com.br/img/img_prod/1390179/am3033_c1_1.jpg";
+    expect(sanearLinha({ ...boa, image: foto })?.image).toBe(foto);
+    for (const falsa of [
+      "http://images.tcdn.com.br/img/x.jpg",
+      "https://images.tcdn.com.br.exemplo.com/x.jpg",
+      "https://exemplo.com/https://images.tcdn.com.br/x.jpg",
+      'https://images.tcdn.com.br/x.jpg" onerror="x',
+      "javascript:alert(1)",
+    ]) {
+      expect(sanearLinha({ ...boa, image: falsa })?.image).toBeUndefined();
+    }
+  });
 });
 
 describe("sanearLinhas", () => {

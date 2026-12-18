@@ -8,7 +8,7 @@
  *
  * Importa com extensão `.ts` para também rodar no script de pendências (Node, sem o bundler).
  */
-import { CONTACT, PAYMENT_METHODS } from "../lib/site.ts";
+import { CONTACT } from "../lib/site.ts";
 
 export type Grupo = "empresa" | "privacidade" | "pagamento" | "entrega" | "trocas" | "garantia" | "termos";
 
@@ -91,7 +91,7 @@ export const INFO = {
   ),
 
   // ── Preços e pagamento ──────────────────────────────────────────────────────────────────────────
-  formasPagamento: campo("pagamento", "Formas de pagamento", "Condições integrais da oferta (Decreto 7.962/2013, art. 2º, V).", PAYMENT_METHODS.join(", ")),
+  formasPagamento: campo("pagamento", "Formas de pagamento", "Condições integrais da oferta (Decreto 7.962/2013, art. 2º, V).", "boleto da DT Log, enviado para a loja depois do pedido"),
   parcelamento: campo("pagamento", "Parcelamento no crédito (número de parcelas, valor mínimo da parcela e juros)", "Condições de pagamento visíveis antes da compra."),
   boleto: campo("pagamento", "Boleto: vencimento e quando o pedido é confirmado", "Condições de pagamento."),
   descontos: campo("pagamento", "Descontos por forma de pagamento (se houver)", "Só aparece se a DT Log oferecer."),

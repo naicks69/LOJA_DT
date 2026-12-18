@@ -16,6 +16,7 @@ import { cn } from "@/lib/cn";
 import { CondicoesCompra } from "@/components/legal/Condicoes";
 import { LOJA } from "@/data/empresa";
 import { apagarRascunho, carregarRascunho, guardarRascunho, montarRascunho } from "@/lib/rascunho";
+import { lojaLogada, recarregarLoja, useLoja } from "@/store/loja";
 
 const UF_OPTIONS = UFS.map((u) => ({ value: u, label: u }));
 
@@ -83,6 +84,19 @@ function Step({
   );
 }
 
+/** Aviso da trava do pedido mínimo (primeira compra da loja nova). */
+function AvisoMinimo({ minimo, pecas, faltam }: { minimo: number; pecas: number; faltam: number }) {
+  return (
+    <p id="trava-minimo" role="alert" className="mt-3 rounded-[12px] bg-mist px-4 py-3 text-[13px] leading-relaxed text-graphite">
+      <strong className="font-[600] text-signal">Faltam {faltam} {faltam === 1 ? "peça" : "peças"}.</strong> A primeira compra da loja precisa de no
+      mínimo {minimo} peças, somando as unidades. Na sacola: {pecas}.{" "}
+      <Link href="/sacola" className="font-[560] text-ink underline underline-offset-4 hover:text-signal">
+        Voltar à sacola
+      </Link>
+    </p>
+  );
+}
+
 export function CheckoutView() {
   const lines = useCart((s) => s.lines);
   const hydrated = useUI((s) => s.hydrated);
@@ -96,6 +110,14 @@ export function CheckoutView() {
   // Rascunho desta aba (src/lib/rascunho.ts): o que foi digitado volta depois de atualizar a página.
   const [recuperado, setRecuperado] = useState(false);
   const leuRascunho = useRef(false);
+  // Compra da loja com login (pedido da DT Log, 2026-12-18): pedido de verdade no banco de testes, pago por
+  // boleto da DT Log fora do site. Visitante continua vendo só a estrutura do checkout.
+  const loja = useLoja();
+  const logada = lojaLogada(loja);
+  const clear = useCart((s) => s.clear);
+  const [enviando, setEnviando] = useState(false);
+  const [falhaEnvio, setFalhaEnvio] = useState<string | null>(null);
+  const [pedido, setPedido] = useState<{ numero: string; pecas: number; subtotalCentavos: number } | null>(null);
 
   useEffect(() => {
     if (!hydrated || leuRascunho.current) return;
@@ -124,10 +146,51 @@ export function CheckoutView() {
     setRecuperado(false);
   };
 
-  const count = cartCount(lines);
-  const subtotal = cartSubtotal(lines);
-  const unpriced = cartHasUnpriced(lines);
-  const demo = cartHasDemo(lines);
+  // Para a loja com login, o preço mostrado é o da Tray agora (o servidor usa o mesmo ao criar o pedido).
+  const precosDaLoja = logada ? loja.precos : null;
+  const linhas = precosDaLoja ? lines.map((l) => (precosDaLoja[l.productId] != null ? { ...l, unitPrice: precosDaLoja[l.productId] / 100 } : l)) : lines;
+  const count = cartCount(linhas);
+  const subtotal = cartSubtotal(linhas);
+  const unpriced = cartHasUnpriced(linhas);
+  const demo = cartHasDemo(linhas);
+  // Trava do pedido mínimo: com menos peças que o mínimo da primeira compra, não segue para o pagamento.
+  const minimo = logada ? loja.minimo : 0;
+  const faltam = Math.max(0, minimo - count);
+  const travado = logada && faltam > 0;
+  const semCnpj = logada && !loja.admin && !loja.temCnpj;
+
+  const enviarPedido = async () => {
+    if (!logada || travado || semCnpj || enviando) return;
+    setEnviando(true);
+    setFalhaEnvio(null);
+    try {
+      const r = await fetch("/api/pedidos", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({
+          itens: lines.filter((l) => !l.demo).map((l) => ({ produto: l.productId, quantidade: l.qty })),
+          contato: { nome: contact.nome, telefone: contact.telefone },
+          endereco: address,
+        }),
+      });
+      const corpo = (await r.json().catch(() => null)) as { numero?: string; pecas?: number; subtotalCentavos?: number; erro?: string; codigo?: string } | null;
+      if (r.status === 201 && corpo?.numero) {
+        setPedido({ numero: corpo.numero, pecas: corpo.pecas ?? count, subtotalCentavos: corpo.subtotalCentavos ?? 0 });
+        clear();
+        apagarRascunho();
+        void recarregarLoja();
+        window.scrollTo({ top: 0 });
+        return;
+      }
+      setFalhaEnvio(corpo?.erro ?? "Não deu para enviar o pedido agora. Nenhum pedido foi criado.");
+      if (corpo?.codigo === "MINIMO" || corpo?.codigo === "SEM_LOGIN") void recarregarLoja();
+    } catch {
+      setFalhaEnvio("Sem conexão com o site. Nenhum pedido foi criado; confira a internet e tente de novo.");
+    } finally {
+      setEnviando(false);
+    }
+  };
 
   const finish = (n: number) => {
     setDone((d) => (d.includes(n) ? d : [...d, n]));
@@ -143,6 +206,15 @@ export function CheckoutView() {
       return;
     }
     finish(n);
+  };
+  // A loja com login compra pelo CNPJ da conta: o checkout não pede e-mail nem CPF.
+  const errosDoContato = (): Errors => {
+    const e = validarContato(contact);
+    if (logada) {
+      delete e.email;
+      delete e.cpf;
+    }
+    return e;
   };
   const c = (k: keyof Contact) => ({
     name: k,
@@ -171,6 +243,28 @@ export function CheckoutView() {
   // flex/grade), o que o Chrome conta como deslocamento.
   if (!hydrated) return <div key="carregando" className={`${ALTURA_MINIMA} animate-pulse rounded-[22px] bg-mist motion-reduce:animate-none`} aria-busy="true" aria-label="Carregando o checkout" />;
 
+  if (pedido) {
+    return (
+      <div key="pedido" role="status" className={`${ALTURA_MINIMA} flex flex-col items-start justify-center gap-5 rounded-[22px] bg-mist p-8 md:p-12`}>
+        <p className="label text-[10px] text-steel">Pedido de teste</p>
+        <p className="destaque font-[600] tracking-[-0.04em] text-[clamp(2rem,4vw,3rem)] leading-none">Pedido {pedido.numero} recebido.</p>
+        <p className="max-w-[56ch] text-[15px] leading-relaxed text-graphite">
+          Situação: <strong className="font-[600] text-ink">aguardando pagamento</strong>. {pedido.pecas} {pedido.pecas === 1 ? "peça" : "peças"} ·{" "}
+          {formatPrice(pedido.subtotalCentavos / 100)} sem a entrega.
+        </p>
+        <p className="max-w-[56ch] text-[14px] leading-relaxed text-steel">
+          O pagamento é por boleto da DT Log, enviado para a loja. O site não fez nenhuma cobrança. O frete ainda não é calculado no site.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <ButtonLink href="/conta">Ver meus pedidos</ButtonLink>
+          <ButtonLink href="/armacoes" variant="outline">
+            Voltar ao catálogo
+          </ButtonLink>
+        </div>
+      </div>
+    );
+  }
+
   if (!lines.length) {
     return (
       <div key="vazia" className={`${ALTURA_MINIMA} flex flex-col items-start justify-center gap-5 rounded-[22px] bg-mist p-8 md:p-12`}>
@@ -186,12 +280,19 @@ export function CheckoutView() {
       <div>
         <div role="note" className="flex gap-3 rounded-[16px] border border-ink/10 bg-mist p-4 text-[13px] leading-relaxed text-graphite">
           <IconLock size={18} className="mt-0.5 shrink-0" />
-          <p>
-            <strong className="font-[600] text-ink">Estrutura do checkout.</strong> Você pode preencher e validar os dados,
-            mas nada é enviado à loja: frete e pagamento serão ativados na integração com os serviços oficiais. Para não perder o
-            que digitou se a página for atualizada, os dados ficam só nesta aba do navegador e somem quando ela é fechada — o CPF
-            nunca é guardado.
-          </p>
+          {logada ? (
+            <p>
+              <strong className="font-[600] text-ink">Pedido de teste da loja {loja.loja}{loja.admin ? " (administrador)" : ""}.</strong> O pedido é gravado
+              e fica aguardando pagamento: o boleto é da DT Log, enviado para a loja, e o site não faz nenhuma cobrança. O frete
+              ainda não é calculado no site. O que você digita fica só nesta aba até enviar o pedido.
+            </p>
+          ) : (
+            <p>
+              <strong className="font-[600] text-ink">Estrutura do checkout.</strong> Você pode preencher e validar os dados,
+              mas nada é enviado à loja: para comprar, entre na conta da loja. Para não perder o que digitou se a página for
+              atualizada, os dados ficam só nesta aba do navegador e somem quando ela é fechada — o CPF nunca é guardado.
+            </p>
+          )}
         </div>
         {recuperado && (
           <div role="status" className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-ink/10 p-4 text-[13px] leading-relaxed text-graphite">
@@ -231,17 +332,17 @@ export function CheckoutView() {
           onEdit={() => setStep(1)}
           summary={
             <>
-              {contact.nome} · {contact.email}
+              {logada ? contact.nome : `${contact.nome} · ${contact.email}`}
               <br />
               {contact.telefone}
             </>
           }
         >
-          <form noValidate onSubmit={submit(1, validarContato(contact))} className="grid gap-4 sm:grid-cols-2">
-            <Field label="Nome completo" autoComplete="name" required className="sm:col-span-2" {...c("nome")} />
-            <Field label="E-mail" type="email" autoComplete="email" required {...c("email")} />
+          <form noValidate onSubmit={submit(1, errosDoContato())} className="grid gap-4 sm:grid-cols-2">
+            <Field label={logada ? "Nome de quem cuida do pedido" : "Nome completo"} autoComplete="name" required className="sm:col-span-2" {...c("nome")} />
+            {!logada && <Field label="E-mail" type="email" autoComplete="email" required {...c("email")} />}
             <Field label="Telefone" type="tel" inputMode="tel" autoComplete="tel-national" required {...c("telefone")} />
-            <Field label="CPF" inputMode="numeric" required hint="Usado na nota fiscal." {...c("cpf")} />
+            {!logada && <Field label="CPF" inputMode="numeric" required hint="Usado na nota fiscal." {...c("cpf")} />}
             <div className="sm:col-span-2">
               <Button type="submit" size="lg" arrow>
                 Continuar para entrega
@@ -299,22 +400,36 @@ export function CheckoutView() {
               frete é estimado nesta versão.
             </p>
           </div>
-          <Button size="lg" className="mt-6" arrow onClick={() => finish(3)}>
+          <Button size="lg" className="mt-6" arrow onClick={() => finish(3)} disabled={travado} aria-describedby={travado ? "trava-minimo" : undefined}>
             Continuar para pagamento
           </Button>
+          {travado && <AvisoMinimo minimo={minimo} pecas={count} faltam={faltam} />}
         </Step>
 
         <Step n={4} title="Pagamento" active={step === 4} done={false}>
-          <div className="rounded-[16px] border border-dashed border-ink/20 p-6">
-            <div className="flex items-center gap-3">
-              <IconLock size={18} />
-              <p className="text-[15px] font-[600]">Área reservada ao meio de pagamento</p>
+          {logada ? (
+            <div className="rounded-[16px] border border-ink/15 p-6">
+              <div className="flex items-center gap-3">
+                <IconLock size={18} />
+                <p className="text-[15px] font-[600]">Boleto da DT Log</p>
+              </div>
+              <p className="mt-2 max-w-[56ch] text-[14px] leading-relaxed text-steel">
+                Depois do pedido, a DT Log envia o boleto para a loja. O pedido fica &ldquo;aguardando pagamento&rdquo; até a DT Log
+                confirmar. O site não faz nenhuma cobrança.
+              </p>
             </div>
-            <p className="mt-2 max-w-[56ch] text-[14px] leading-relaxed text-steel">
-              As formas de pagamento aparecem aqui quando o gateway oficial for integrado. O formulário seguro do gateway é
-              carregado neste espaço — nenhum dado de cartão passa pela loja.
-            </p>
-          </div>
+          ) : (
+            <div className="rounded-[16px] border border-dashed border-ink/20 p-6">
+              <div className="flex items-center gap-3">
+                <IconLock size={18} />
+                <p className="text-[15px] font-[600]">Área reservada ao meio de pagamento</p>
+              </div>
+              <p className="mt-2 max-w-[56ch] text-[14px] leading-relaxed text-steel">
+                As formas de pagamento aparecem aqui quando o gateway oficial for integrado. O formulário seguro do gateway é
+                carregado neste espaço — nenhum dado de cartão passa pela loja.
+              </p>
+            </div>
+          )}
           <section aria-labelledby="antes-de-finalizar" className="mt-6 rounded-[16px] border border-ink/10 px-5 pt-5">
             <h3 id="antes-de-finalizar" className="text-[15px] font-[600]">
               Antes de finalizar: condições desta compra
@@ -345,17 +460,50 @@ export function CheckoutView() {
             </Link>
             .
           </p>
-          <Button size="lg" className="mt-6 w-full sm:w-auto" disabled={!LOJA.pagamentosAtivos || !aceite || demo || unpriced} aria-describedby="pagamento-aviso">
-            Finalizar pedido
-          </Button>
-          <p id="pagamento-aviso" className="mt-3 text-[12px] leading-relaxed text-steel">
-            {demo
-              ? "Itens de demonstração não podem ser comprados. "
-              : unpriced
-                ? "Há itens sem preço definido na sacola. "
-                : ""}
-            Pagamentos ainda não estão ativos: nenhum pedido é criado e nenhuma cobrança é feita.
-          </p>
+          {logada ? (
+            <>
+              <Button
+                size="lg"
+                className="mt-6 w-full sm:w-auto"
+                onClick={enviarPedido}
+                disabled={!aceite || demo || travado || semCnpj || enviando}
+                aria-describedby="pagamento-aviso"
+              >
+                {enviando ? "Enviando…" : "Enviar pedido"}
+              </Button>
+              {travado && <AvisoMinimo minimo={minimo} pecas={count} faltam={faltam} />}
+              {falhaEnvio && (
+                <p role="alert" className="mt-3 text-[14px] leading-relaxed text-signal">
+                  {falhaEnvio}
+                </p>
+              )}
+              <p id="pagamento-aviso" className="mt-3 text-[12px] leading-relaxed text-steel">
+                {demo
+                  ? "Itens de demonstração não podem ser comprados: tire da sacola. "
+                  : semCnpj
+                    ? "Falta o CNPJ da loja no cadastro: só loja com CNPJ compra. "
+                    : ""}
+                O preço de cada peça é conferido na Tray na hora do envio.
+              </p>
+            </>
+          ) : (
+            <>
+              <Button size="lg" className="mt-6 w-full sm:w-auto" disabled={!LOJA.pagamentosAtivos || !aceite || demo || unpriced} aria-describedby="pagamento-aviso">
+                Finalizar pedido
+              </Button>
+              <p id="pagamento-aviso" className="mt-3 text-[12px] leading-relaxed text-steel">
+                {demo
+                  ? "Itens de demonstração não podem ser comprados. "
+                  : unpriced
+                    ? "Há itens sem preço definido na sacola. "
+                    : ""}
+                Para comprar, entre na conta da loja.{" "}
+                <Link href="/conta" className="font-[560] text-graphite underline underline-offset-4 hover:text-ink">
+                  Entrar na conta
+                </Link>
+              </p>
+            </>
+          )}
         </Step>
       </div>
 
@@ -365,7 +513,7 @@ export function CheckoutView() {
             Resumo do pedido <span className="tabular text-[13px] font-[400] text-steel">{count} {count === 1 ? "item" : "itens"}</span>
           </h2>
           <ul className="mt-5 divide-y divide-ink/10">
-            {lines.map((l) => (
+            {linhas.map((l) => (
               <li key={l.key} className="flex gap-4 py-4">
                 <div className="relative grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-[12px] bg-paper text-silver">
                   {l.image ? <Image src={l.image} alt="" fill sizes="64px" className="object-contain p-1.5" /> : <IconGlasses size={30} strokeWidth={1} />}
@@ -390,7 +538,7 @@ export function CheckoutView() {
             </div>
             <div className="flex justify-between">
               <dt className="text-steel">Entrega</dt>
-              <dd>Calculada após integração</dd>
+              <dd>{logada ? "Não calculada no site" : "Calculada após integração"}</dd>
             </div>
             <div className="flex justify-between border-t border-ink/10 pt-3 text-[16px] font-[600]">
               <dt>Total</dt>

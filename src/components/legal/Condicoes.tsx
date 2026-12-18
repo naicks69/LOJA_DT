@@ -37,14 +37,14 @@ export function PedidoMinimoInfo() {
 export function PagamentoInfo({ curto = false }: { curto?: boolean }) {
   return (
     <>
-      <Campo id="formasPagamento" />. Parcelamento: <Campo id="parcelamento" rotulo={curto ? "parcelas e juros" : undefined} />.
+      <Campo id="formasPagamento" />.
       {!curto && (
         <>
           {" "}
           Boleto: <Campo id="boleto" />.
         </>
       )}
-      {!LOJA.pagamentosAtivos && <Hoje>os pagamentos ainda não estão ativos; nenhum pedido é criado e nenhuma cobrança é feita.</Hoje>}
+      {!LOJA.pagamentosAtivos && <Hoje>o site está em teste: só as contas liberadas pela DT Log fazem pedido, e o site não faz nenhuma cobrança.</Hoje>}
     </>
   );
 }

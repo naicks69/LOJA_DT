@@ -4,7 +4,8 @@ import { Foto as Image } from "@/components/media/Foto";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { IconBag, IconGlasses, IconMinus, IconPlus, IconTrash } from "@/components/icons/Icons";
-import { ButtonLink } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
+import { lojaLogada, useLoja } from "@/store/loja";
 import { useCart, cartSubtotal, cartHasUnpriced, cartHasDemo, MAX_QTY } from "@/store/cart";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/cn";
@@ -52,7 +53,7 @@ export function CartLines({ onNavigate, className }: { onNavigate?: () => void; 
           >
             <Link href={`/produto/${l.slug}`} onClick={onNavigate} className="relative block h-[112px] w-[90px] shrink-0 overflow-hidden bg-mist">
               {l.image ? (
-                <Image src={l.image} alt="" fill sizes="90px" className="object-cover" />
+                <Image src={l.image} alt="" fill sizes="90px" className="object-contain p-1.5" />
               ) : (
                 <span className="grid h-full w-full place-items-center text-silver"><IconGlasses size={34} /></span>
               )}
@@ -108,6 +109,13 @@ export function CartSummary({ onNavigate, onContinue, className }: { onNavigate?
   const unpriced = cartHasUnpriced(lines);
   const demo = cartHasDemo(lines);
   const pecas = totalDePecas(lines);
+  // Trava do pedido mínimo (pedido da DT Log, 2026-12-18): a loja com login não segue para o pagamento com
+  // menos peças do que o mínimo da primeira compra. O servidor confere de novo ao criar o pedido.
+  const loja = useLoja();
+  const logada = lojaLogada(loja);
+  const minimo = logada ? loja.minimo : MINIMO_PRIMEIRA_COMPRA;
+  const faltam = Math.max(0, minimo - pecas);
+  const travado = logada && minimo > 0 && faltam > 0;
   return (
     <div className={className}>
       <dl className="space-y-2 text-[14px]">
@@ -126,20 +134,28 @@ export function CartSummary({ onNavigate, onContinue, className }: { onNavigate?
           Condições de compra
         </Link>
       </p>
-      {/* Pedido mínimo (decisão de 2026-12-18): o servidor confere com a conta da loja ao criar o pedido. */}
-      <p className="mt-3 text-[12px] leading-relaxed text-steel">
-        Loja nova: a primeira compra pede no mínimo {MINIMO_PRIMEIRA_COMPRA} peças, somando as unidades. Na sacola:{" "}
+      <p id="sacola-minimo" className={cn("mt-3 text-[12px] leading-relaxed", travado ? "rounded-sm bg-mist px-3 py-2 text-graphite" : "text-steel")}>
+        {logada && minimo === 0
+          ? "Sua loja não tem pedido mínimo. Na sacola: "
+          : `${logada ? "Primeira compra da sua loja" : "Loja nova: a primeira compra"} pede no mínimo ${minimo} peças, somando as unidades. Na sacola: `}
         <span className="tabular font-[600] text-graphite">{pecas} {pecas === 1 ? "peça" : "peças"}</span>
-        {pecas > 0 && pecas < MINIMO_PRIMEIRA_COMPRA ? ` (faltam ${MINIMO_PRIMEIRA_COMPRA - pecas})` : ""}.
+        {pecas > 0 && faltam > 0 && minimo > 0 ? <span className={cn(travado && "font-[600] text-signal")}>{` (faltam ${faltam})`}</span> : ""}.
+        {travado && " Complete a sacola para seguir para o pagamento."}
       </p>
       {(unpriced || demo) && (
         <p className="mt-3 rounded-sm bg-mist px-3 py-2 text-[12px] text-graphite">
           {demo ? "Itens de demonstração não têm preço e não podem ser comprados." : "Há itens sem preço definido."}
         </p>
       )}
-      <ButtonLink href="/checkout" onClick={onNavigate} className="mt-5 w-full" size="lg">
-        Finalizar compra
-      </ButtonLink>
+      {travado ? (
+        <Button className="mt-5 w-full" size="lg" disabled aria-describedby="sacola-minimo">
+          Finalizar compra
+        </Button>
+      ) : (
+        <ButtonLink href="/checkout" onClick={onNavigate} className="mt-5 w-full" size="lg">
+          Finalizar compra
+        </ButtonLink>
+      )}
       {onContinue ? (
         <button type="button" onClick={onContinue} className="link-line mx-auto mt-4 block text-[13px] font-[560]">
           Continuar comprando

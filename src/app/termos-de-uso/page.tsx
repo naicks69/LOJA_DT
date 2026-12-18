@@ -108,7 +108,7 @@ const secoes: Secao[] = [
         Antes de finalizar, o checkout mostra um resumo do pedido: produtos, valores, entrega, forma de pagamento e as condições de
         desistência e troca (Decreto 7.962/2013, art. 4º). Depois da compra, a confirmação é enviada por{" "}
         <Campo id="confirmacaoPedido" rotulo="meio de confirmação do pedido" />.
-        {!LOJA.pagamentosAtivos && " Hoje os pagamentos ainda não estão ativos: nenhum pedido é criado."}
+        {!LOJA.pagamentosAtivos && " Hoje o site está em teste: só as contas liberadas pela DT Log fazem pedido, e o site não faz nenhuma cobrança (o boleto é da DT Log)."}
       </p>
     ),
   },

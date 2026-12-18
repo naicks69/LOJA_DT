@@ -50,7 +50,7 @@ describe("regras dos pedidos", () => {
     expect(itensDaSacola([linha])).toEqual({ ok: true, itens: [{ productId: "p", slug: "p", sku: "S", nome: "Modelo", marca: "VDT", quantidade: 2, precoUnitario: 9990 }] });
   });
 
-  it("as formas de pagamento do contrato são as informadas pela DT Log", () => {
-    expect(PAYMENT_METHODS).toEqual(["Crédito", "Débito", "Boleto à vista"]);
+  it("as formas de pagamento do contrato são as informadas pela DT Log (só boleto da DT Log, 2026-12-18)", () => {
+    expect(PAYMENT_METHODS).toEqual(["Boleto"]);
   });
 });

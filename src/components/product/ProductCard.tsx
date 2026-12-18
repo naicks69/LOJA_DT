@@ -11,6 +11,7 @@ import { IconGlasses } from "@/components/icons/Icons";
 import { effectivePrice } from "@/lib/catalog-rules";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { precoParaLoja, useLoja } from "@/store/loja";
 
 /** Espaço reservado quando o produto ainda não tem fotografia (nunca foto genérica). */
 export function ProductImagePlaceholder({ label, className }: { label: string; className?: string }) {
@@ -33,6 +34,20 @@ export function ProductCard({ product, priority = false }: { product: Product; p
   const [a, b] = imgs;
   const href = `/produto/${product.slug}`;
   const price = effectivePrice(product);
+  // Preço só para a loja com login (src/store/loja.ts); visitante vê "Preço para lojistas".
+  const loja = useLoja();
+  const daLoja = product.demo ? null : precoParaLoja(loja, product.id);
+  const textoPreco =
+    product.demo && price == null
+      ? "Demonstração"
+      : daLoja?.tipo === "preco"
+        ? formatPrice(daLoja.reais)
+        : daLoja?.tipo === "sem-preco"
+          ? "Indisponível agora"
+          : daLoja?.tipo === "fora"
+            ? "Preço não carregou"
+            : formatPrice(price);
+  const comPreco = daLoja?.tipo === "preco" || price != null;
 
   return (
     <article className="group/pc relative flex flex-col">
@@ -84,7 +99,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
             {product.name}
           </Link>
         </h3>
-        <p className={cn("tabular mt-1 text-[14px]", price == null ? "text-steel" : "font-[600]")}>{product.demo && price == null ? "Demonstração" : formatPrice(price)}</p>
+        <p className={cn("tabular mt-1 text-[14px]", comPreco ? "font-[600]" : "text-steel")}>{textoPreco}</p>
         {product.colors.length > 0 && (
           <div className="relative z-10 mt-3 flex items-center gap-1.5" role="radiogroup" aria-label={`Cores de ${product.name}`}>
             {product.colors.slice(0, 5).map((c) => (

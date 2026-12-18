@@ -21,8 +21,11 @@ export const CONTACT = {
   hours: "Segunda a sexta, das 9h às 18h",
 } as const;
 
-/** Formas de pagamento informadas pela DT Log. */
-export const PAYMENT_METHODS = ["Crédito", "Débito", "Boleto à vista"] as const;
+/**
+ * Formas de pagamento informadas pela DT Log. Desde 2026-12-18, só boleto da própria DT Log ("a gente mesmo
+ * realiza o método de pagamento, enviamos o boleto para a loja"): sem cartão, sem empresa de pagamento.
+ */
+export const PAYMENT_METHODS = ["Boleto"] as const;
 
 /** Link do WhatsApp da DT Log com uma mensagem já escrita (o visitante só confere e envia). */
 export function whatsappLink(message?: string): string {

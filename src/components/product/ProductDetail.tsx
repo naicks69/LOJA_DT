@@ -27,6 +27,7 @@ import { ProductQuickActions } from "./ProductQuickActions";
 import { IconBag, IconChevronDown, IconChevronRight, IconMinus, IconPlus } from "@/components/icons/Icons";
 import { useCart, MAX_QTY } from "@/store/cart";
 import { useUI } from "@/store/ui";
+import { precoParaLoja, useLoja } from "@/store/loja";
 import { effectivePrice, isPurchasable } from "@/lib/catalog-rules";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/cn";
@@ -111,11 +112,15 @@ export function ProductDetail({ product }: { product: Product }) {
   const add = useCart((s) => s.add);
   const { setCart, toast, bumpCart } = useUI();
 
-  const unitPrice = variant?.price ?? effectivePrice(product);
-  const purchasable = isPurchasable(product) && !!variant?.available;
-  /** Peça que a Tray deixa comprar, mas cujo preço só a loja com login vê (decisão de 2026-12-18). */
+  /** Preço da Tray para a loja com login (decisão de 2026-12-18: preço e compra só com login). */
+  const loja = useLoja();
+  const daLoja = product.demo ? null : precoParaLoja(loja, product.id);
+  const precoDaLoja = daLoja?.tipo === "preco" ? daLoja.reais : null;
+  const unitPrice = precoDaLoja ?? variant?.price ?? effectivePrice(product);
+  /** Peça que a Tray deixa comprar, mas cujo preço só a loja com login vê. */
   const pecaNoAr = product.availability !== "indisponivel" && !!variant?.available;
-  const soParaLojistas = !product.demo && unitPrice == null && pecaNoAr;
+  const purchasable = (isPurchasable(product) || (precoDaLoja != null && pecaNoAr)) && !!variant?.available;
+  const soParaLojistas = !product.demo && unitPrice == null && pecaNoAr && daLoja?.tipo !== "sem-preco";
   const medidasNaFicha = !product.frame?.medidas && !!product.specs?.some((s) => s.label.startsWith("Tamanho"));
   const maxQty = variant?.stock != null ? Math.max(1, Math.min(variant.stock, MAX_QTY)) : MAX_QTY;
   const images = color?.images?.length ? color.images : product.images;
@@ -245,9 +250,13 @@ export function ProductDetail({ product }: { product: Product }) {
           <span className={cn("h-2 w-2 rounded-full", purchasable || (!product.demo && pecaNoAr) ? "bg-ink" : "bg-silver")} />
           {product.demo
             ? "Demonstração · não disponível para compra"
-            : unitPrice == null
-              ? `${availabilityText[product.availability]} · preço e compra só para lojistas com login`
-              : availabilityText[product.availability]}
+            : daLoja?.tipo === "sem-preco"
+              ? "Indisponível na Tray agora"
+              : daLoja?.tipo === "fora"
+                ? `${availabilityText[product.availability]} · o preço não carregou agora; tente de novo em instantes`
+                : unitPrice == null
+                  ? `${availabilityText[product.availability]} · preço e compra só para lojistas com login`
+                  : `${availabilityText[product.availability]} · ${formatPrice(unitPrice)} a unidade`}
         </p>
 
         <div className="mt-6 flex gap-3">
@@ -282,9 +291,13 @@ export function ProductDetail({ product }: { product: Product }) {
             </Button>
           )}
         </div>
-        {soParaLojistas && (
+        {soParaLojistas && daLoja?.tipo !== "fora" && (
           <p className="mt-3 text-[12px] leading-relaxed text-steel">
-            O preço e a compra aparecem para a loja que entrou com o login dela. O acesso das lojas ao site está em preparação.
+            O preço e a compra aparecem para a loja que entrou na conta.{" "}
+            <Link href="/conta" className="font-[560] text-graphite underline underline-offset-4 hover:text-ink">
+              Entrar na conta
+            </Link>
+            . Por enquanto, só as contas liberadas pela DT Log entram.
           </p>
         )}
         {product.demo && (
